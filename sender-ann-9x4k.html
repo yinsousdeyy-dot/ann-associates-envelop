@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05261d">
+  <title>Private Sender Studio • Ann &amp; Associates New Year 2027</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305261d'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%230a3d2e' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @layer reset, tokens, base, components;
+
+    @layer tokens {
+      :root {
+        --emerald-950: #02140f;
+        --emerald-900: #05261d;
+        --emerald-700: #0a3d2e;
+        --gold-bright: #fcf6ba;
+        --gold-mid: #bf953f;
+        --gold-deep: #b38728;
+        --ink-on-dark: #f7f1e3;
+        --ink-on-dark-muted: #dfd2b5;
+        --ink-on-gold: #041d15;
+        --focus-ring: #fcf6ba;
+
+        --font-khmer: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+        --font-latin: "Cinzel", Georgia, serif;
+
+        --cotton-canvas-emerald:
+          repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            rgba(255, 252, 240, 0.06) 0deg 90deg,
+            rgba(0, 0, 0, 0.14) 90deg 180deg,
+            rgba(255, 252, 240, 0.06) 180deg 270deg,
+            rgba(0, 0, 0, 0.14) 270deg 360deg
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 250, 234, 0.07) 0px,
+            rgba(255, 250, 234, 0.07) 1px,
+            rgba(0, 0, 0, 0.2) 1px,
+            rgba(0, 0, 0, 0.2) 3px,
+            transparent 3px,
+            transparent 5px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 250, 234, 0.06) 0px,
+            rgba(255, 250, 234, 0.06) 1px,
+            rgba(0, 0, 0, 0.22) 1px,
+            rgba(0, 0, 0, 0.22) 3px,
+            transparent 3px,
+            transparent 5px
+          );
+      }
+    }
+
+    @layer reset {
+      html, body, header, main, section, form, div, h1, h2, p, label, input, button, a, ul, li, img, svg {
+        box-sizing: border-box;
+      }
+
+      html, body, h1, h2, p, ul {
+        margin: 0;
+        padding: 0;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+    }
+
+    @layer base {
+      html {
+        color-scheme: dark;
+        background-color: var(--emerald-950);
+        overflow-x: clip;
+      }
+
+      body {
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--font-khmer);
+        line-height: 1.65;
+        color: var(--ink-on-dark);
+        background-color: var(--emerald-900);
+        background-image:
+          radial-gradient(ellipse 80% 60% at 40% 25%, rgba(16, 86, 65, 0.88) 0%, transparent 62%),
+          linear-gradient(170deg, rgba(10, 61, 46, 0.9) 0%, rgba(5, 38, 29, 0.95) 55%, rgba(2, 20, 15, 0.98) 100%),
+          var(--cotton-canvas-emerald);
+        background-size: 100% 100%, 100% 100%, 6px 6px, 5px 100%, 100% 5px;
+      }
+
+      :where(button, a, input):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+    }
+
+    @layer components {
+      .site-header {
+        inline-size: 100%;
+        padding-block: 0.75rem;
+        padding-inline: clamp(0.9rem, 3.5vw, 2rem);
+        background: linear-gradient(180deg, rgba(2, 20, 15, 0.92) 0%, rgba(5, 38, 29, 0.76) 100%);
+        border-block-end: 1px solid rgba(252, 246, 186, 0.22);
+      }
+
+      .site-header-inner {
+        max-inline-size: 44rem;
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .brand-emblem {
+        display: grid;
+        place-items: center;
+        inline-size: 2.55rem;
+        block-size: 2.55rem;
+        padding: 0.22rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(252, 246, 186, 0.42);
+        background: rgba(3, 24, 18, 0.9);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .brand-logo {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .brand-name {
+        font-family: var(--font-latin);
+        font-size: clamp(0.84rem, 0.74rem + 0.4vw, 1.05rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--gold-bright);
+        text-transform: uppercase;
+      }
+
+      .private-badge {
+        padding-block: 0.28rem;
+        padding-inline: 0.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.4);
+        background: rgba(191, 149, 63, 0.16);
+        color: var(--gold-bright);
+        font-family: var(--font-latin);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .studio-main {
+        flex: 1;
+        inline-size: 100%;
+        max-inline-size: 44rem;
+        margin-inline: auto;
+        padding-block: clamp(1.25rem, 3.5dvh, 2.25rem);
+        padding-inline: clamp(0.9rem, 3.5vw, 1.75rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .studio-card {
+        border-radius: 0.9rem;
+        border: 1.5px solid var(--gold-mid);
+        background: rgba(4, 28, 21, 0.86);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
+        padding: clamp(1.2rem, 4vw, 1.85rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+      }
+
+      .studio-heading {
+        font-size: clamp(1.15rem, 0.98rem + 0.8vw, 1.48rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.4;
+      }
+
+      .studio-desc {
+        margin-block-start: 0.25rem;
+        font-size: 0.92rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .creator-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.95rem;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.32rem;
+      }
+
+      .field-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ink-on-dark);
+      }
+
+      .field-label .label-en {
+        font-family: var(--font-latin);
+        font-size: 0.82em;
+        letter-spacing: 0.08em;
+        color: var(--gold-bright);
+      }
+
+      .field-input {
+        inline-size: 100%;
+        min-block-size: 2.9rem;
+        padding-inline: 0.95rem;
+        padding-block: 0.55rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(252, 246, 186, 0.36);
+        background: rgba(2, 17, 12, 0.86);
+        color: var(--ink-on-dark);
+        font-family: var(--font-khmer);
+        font-size: 1rem;
+        line-height: 1.5;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .field-input::placeholder {
+        color: rgba(223, 210, 181, 0.54);
+      }
+
+      .field-input:focus {
+        border-color: var(--gold-bright);
+        background: rgba(3, 24, 18, 0.98);
+      }
+
+      .output-box {
+        padding: 0.95rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(191, 149, 63, 0.6);
+        background: rgba(2, 15, 11, 0.88);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .output-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .output-label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+      }
+
+      .output-tag {
+        font-family: var(--font-latin);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .generated-url {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: var(--ink-on-dark);
+        word-break: break-all;
+        user-select: all;
+      }
+
+      .status-line {
+        min-block-size: 1.3rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+      }
+
+      .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+        gap: 0.65rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-block-size: 2.9rem;
+        padding-inline: 1rem;
+        padding-block: 0.6rem;
+        border-radius: 0.55rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
+        color: var(--ink-on-gold);
+        font-weight: 700;
+      }
+
+      .btn-gold:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(252, 246, 186, 0.42);
+        background: rgba(10, 61, 46, 0.48);
+        color: var(--ink-on-dark);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--gold-bright);
+        background: rgba(10, 61, 46, 0.85);
+      }
+
+      .btn[hidden] {
+        display: none;
+      }
+
+      /* Recent Generated Links (Stored Only in Sender's Own Browser) */
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .history-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+
+      .clear-history-btn {
+        font-size: 0.8rem;
+        color: var(--ink-on-dark-muted);
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.26);
+      }
+
+      .clear-history-btn:hover {
+        color: var(--gold-bright);
+        border-color: var(--gold-bright);
+      }
+
+      .history-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .history-item {
+        padding: 0.7rem 0.85rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(252, 246, 186, 0.2);
+        background: rgba(2, 16, 12, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .history-name {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--ink-on-dark);
+      }
+
+      .history-sub {
+        font-size: 0.78rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .history-actions {
+        display: flex;
+        gap: 0.45rem;
+      }
+
+      .mini-btn {
+        min-block-size: 2.2rem;
+        padding-inline: 0.75rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(252, 246, 186, 0.38);
+        background: rgba(10, 61, 46, 0.55);
+        color: var(--gold-bright);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .mini-btn:hover {
+        border-color: var(--gold-bright);
+        background: rgba(10, 61, 46, 0.9);
+      }
+
+      .empty-history {
+        font-size: 0.86rem;
+        color: var(--ink-on-dark-muted);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-lockup">
+        <span class="brand-emblem">
+          <img src="./annlogo.png" alt="Ann & Associates" width="400" height="200" fetchpriority="high" class="brand-logo">
+        </span>
+        <span class="brand-name" lang="en">Ann &amp; Associates</span>
+      </div>
+      <span class="private-badge" lang="en">Sender Only</span>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <section class="studio-card" aria-labelledby="studio-heading">
+      <div>
+        <h1 id="studio-heading" class="studio-heading">បង្កើតលីងសំបុត្រជូនពរឆ្នាំថ្មី ២០២៧ (សម្រាប់អ្នកផ្ញើ)</h1>
+        <p class="studio-desc" lang="en">
+          Write the receiver's name in Khmer and/or English to generate a locked encoded link. Receivers can only open and close their envelope—they cannot create new links.
+        </p>
+      </div>
+
+      <form id="sender-form" class="creator-form">
+        <div class="field-group">
+          <label class="field-label" for="input-km">
+            ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Khmer Name</span>
+          </label>
+          <input
+            id="input-km"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="ឧ. លោក សុខ ចន្ទ្រា ឬ អ្នកនាង លីណា"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-en">
+            ឈ្មោះអ្នកទទួល (អង់គ្លេស) <span aria-hidden="true">•</span> <span class="label-en" lang="en">English Name</span>
+          </label>
+          <input
+            id="input-en"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="e.g. Mr. Sok Chantrea or Ms. Lina"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-from">
+            ពី (ស្រេចចិត្ត) <span aria-hidden="true">•</span> <span class="label-en" lang="en">From (Optional)</span>
+          </label>
+          <input
+            id="input-from"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            value="Ann & Associates"
+            placeholder="ឧ. Ann &amp; Associates"
+          >
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-label">លីងសម្ងាត់សម្រាប់ផ្ញើជូនអ្នកទទួល</span>
+            <span class="output-tag" lang="en">Encoded • Surprise Ready</span>
+          </div>
+          <p id="generated-url" class="generated-url"></p>
+          <p id="status-line" class="status-line" aria-live="polite"></p>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" id="copy-btn" class="btn btn-gold">
+            ចម្លងលីង / Copy Link
+          </button>
+          <a id="telegram-btn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+            ផ្ញើតាម Telegram
+          </a>
+          <button type="button" id="share-btn" class="btn btn-outline" hidden>
+            ចែករំលែក / Share
+          </button>
+          <a id="preview-btn" class="btn btn-outline" href="./index.html" target="_blank" rel="noopener noreferrer">
+            មើលសាកល្បង / Preview
+          </a>
+          <button type="button" id="next-btn" class="btn btn-outline">
+            អ្នកទទួលបន្ទាប់ / Clear Name
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="studio-card" aria-labelledby="history-title">
+      <div class="history-header">
+        <h2 id="history-title" class="history-title">លីងដែលអ្នកទើបបង្កើត • <span lang="en">Recent Links (This Device)</span></h2>
+        <button type="button" id="clear-history-btn" class="clear-history-btn">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <p id="empty-history" class="empty-history">មិនទាន់មានលីងនៅឡើយទេ • Copied links appear here for quick reuse.</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "ann_envelope_recent_links_v1";
+      const inputKm = document.getElementById("input-km");
+      const inputEn = document.getElementById("input-en");
+      const inputFrom = document.getElementById("input-from");
+      const generatedUrlEl = document.getElementById("generated-url");
+      const statusLine = document.getElementById("status-line");
+      const copyBtn = document.getElementById("copy-btn");
+      const telegramBtn = document.getElementById("telegram-btn");
+      const shareBtn = document.getElementById("share-btn");
+      const previewBtn = document.getElementById("preview-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const historyList = document.getElementById("history-list");
+      const emptyHistory = document.getElementById("empty-history");
+      const clearHistoryBtn = document.getElementById("clear-history-btn");
+
+      if (typeof navigator.share === "function") {
+        shareBtn.hidden = false;
+      }
+
+      function cleanText(raw) {
+        const cleaned = (raw || "").replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
+        return cleaned.length > 64 ? `${cleaned.slice(0, 64).trim()}…` : cleaned;
+      }
+
+      function encodePayload(payload) {
+        const json = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(json);
+        let binary = "";
+        for (const b of bytes) {
+          binary += String.fromCharCode(b);
+        }
+        return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
+
+      function getReceiverBaseUrl() {
+        if (window.location.protocol === "file:") {
+          return new URL("./index.html", window.location.href);
+        }
+        return new URL("./", window.location.href);
+      }
+
+      function buildEncodedLink() {
+        const km = cleanText(inputKm.value);
+        const en = cleanText(inputEn.value);
+        const from = cleanText(inputFrom.value);
+        const url = getReceiverBaseUrl();
+        url.search = "";
+
+        const payload = {};
+        if (km) payload.k = km;
+        if (en) payload.e = en;
+        if (from) payload.f = from;
+
+        if (Object.keys(payload).length > 0) {
+          url.searchParams.set("e", encodePayload(payload));
+        }
+
+        const displayName = km && en ? `${km} (${en})` : (km || en || "ភ្ញៀវកិត្តិយស");
+        return { url: url.toString(), km, en, from, displayName };
+      }
+
+      function updateUI() {
+        const { url, displayName } = buildEncodedLink();
+        generatedUrlEl.textContent = url;
+        previewBtn.href = url;
+        const shareText = `សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ជូន ${displayName}`;
+        telegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
+        statusLine.textContent = "";
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+        }
+      }
+
+      function loadHistory() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveToHistory(entry) {
+        if (!entry.km && !entry.en) return;
+        const list = loadHistory().filter((item) => item.url !== entry.url);
+        list.unshift({
+          displayName: entry.displayName,
+          from: entry.from,
+          url: entry.url,
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+        } catch {
+          // Ignore storage quota errors
+        }
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const list = loadHistory();
+        historyList.textContent = "";
+        emptyHistory.hidden = list.length > 0;
+
+        for (const item of list) {
+          const li = document.createElement("li");
+          li.className = "history-item";
+
+          const info = document.createElement("div");
+          const nameEl = document.createElement("p");
+          nameEl.className = "history-name";
+          nameEl.textContent = item.displayName;
+          info.appendChild(nameEl);
+
+          if (item.from) {
+            const subEl = document.createElement("p");
+            subEl.className = "history-sub";
+            subEl.textContent = `From: ${item.from}`;
+            info.appendChild(subEl);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "history-actions";
+
+          const reCopyBtn = document.createElement("button");
+          reCopyBtn.type = "button";
+          reCopyBtn.className = "mini-btn";
+          reCopyBtn.textContent = "Copy";
+          reCopyBtn.addEventListener("click", async () => {
+            await copyText(item.url);
+            statusLine.textContent = `Copied link for ${item.displayName}!`;
+          });
+
+          const openLink = document.createElement("a");
+          openLink.className = "mini-btn";
+          openLink.href = item.url;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          openLink.textContent = "Open";
+
+          actions.append(reCopyBtn, openLink);
+          li.append(info, actions);
+          historyList.appendChild(li);
+        }
+      }
+
+      [inputKm, inputEn, inputFrom].forEach((input) => {
+        input.addEventListener("input", updateUI);
+      });
+
+      document.getElementById("sender-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        copyBtn.click();
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        const entry = buildEncodedLink();
+        await copyText(entry.url);
+        saveToHistory(entry);
+        statusLine.textContent = `បានចម្លងលីងជូន ${entry.displayName} រួចរាល់! • Copied!`;
+      });
+
+      telegramBtn.addEventListener("click", () => {
+        saveToHistory(buildEncodedLink());
+      });
+
+      shareBtn.addEventListener("click", async () => {
+        const entry = buildEncodedLink();
+        saveToHistory(entry);
+        try {
+          await navigator.share({
+            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${entry.displayName}`,
+            text: `សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ជូន ${entry.displayName}`,
+            url: entry.url,
+          });
+        } catch {
+          // Cancelled by user
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        inputKm.value = "";
+        inputEn.value = "";
+        updateUI();
+        inputKm.focus();
+      });
+
+      clearHistoryBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // Ignore storage errors
+        }
+        renderHistory();
+      });
+
+      updateUI();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
