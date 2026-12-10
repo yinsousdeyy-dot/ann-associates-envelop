@@ -1282,6 +1282,10 @@
         color: var(--ink-on-dark);
       }
 
+      .action-pill[hidden] {
+        display: none;
+      }
+
       .action-pill .latin-label {
         font-family: var(--font-latin-luxury);
         font-size: 0.82em;
@@ -2098,6 +2102,7 @@
       }
 
       const stage1CreateBtn = document.getElementById("stage1-create-btn");
+      const stage2CreateBtn = document.getElementById("stage2-create-btn");
       const posterSenderNote = document.getElementById("poster-sender-note");
       let currentProfile = readRecipientFromUrl();
 
@@ -2127,6 +2132,7 @@
         }
 
         stage1CreateBtn.hidden = profile.isPersonalized;
+        stage2CreateBtn.hidden = profile.isPersonalized;
 
         const titleName = profile.secondaryEn
           ? `${profile.primaryName} (${profile.secondaryEn})`
@@ -2303,7 +2309,6 @@
          5. SENDER LINK GENERATOR MODAL (KHMER + ENGLISH PERSONALIZATION)
          =========================================================== */
       const creatorDialog = document.getElementById("creator-dialog");
-      const stage2CreateBtn = document.getElementById("stage2-create-btn");
       const dialogCloseBtn = document.getElementById("dialog-close-btn");
       const creatorForm = document.getElementById("creator-form");
       const inputKm = document.getElementById("input-km");
