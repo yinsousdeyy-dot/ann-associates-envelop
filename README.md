@@ -1,28 +1,23 @@
-# Ann & Associates — Khmer New Year Digital Envelope (`ann-envelop`)
+# Ann & Associates — New Year's Eve 2026 / Welcome 2027 Digital Envelope
 
-A lightweight, static, luxury Khmer New Year digital welcome envelope ("E-Theap") built with pure HTML, CSS, SVG, and HTML5 Canvas—ready for zero-build deployment on **Cloudflare Pages**.
+A lightweight, static luxury **International New Year's Eve (31 December 2026 → 2027)** digital welcome envelope built with pure HTML, CSS, SVG, and HTML5 Canvas—deployed free on Cloudflare.
 
 ## Features
 
-- **Pure-CSS Woven Cotton Duck Canvas:** Multi-layered CSS basket-weave emerald cotton duck envelope with tailored gold saddle-stitching, curved Euro-flap geometry, Khmer silk inner liner, and hand-poured gold wax seal.
-- **Smooth 3D Reveal & Surprise Confetti:** Tapping the gold wax seal unfolds the flap in 3D, glides the ivory card upward, bursts gold-leaf petals on an HTML5 `<canvas>`, and opens a full-screen bilingual Khmer New Year greeting poster.
+- **Pure-CSS Woven Cotton Duck Canvas:** Multi-layered CSS basket-weave emerald cotton duck envelope with tailored gold saddle-stitching, curved Euro-flap geometry, silk inner liner, and hand-poured metallic gold wax seal.
+- **Smooth 3D Reveal & Surprise Confetti:** Tapping the gold wax seal unfolds the flap in 3D, glides the ivory card upward, bursts gold-leaf petals on an HTML5 `<canvas>`, and opens a full-screen bilingual New Year 2027 greeting poster.
 - **Bilingual Khmer & English Link Generator:** Senders can enter the receiver's Khmer name, English name, and optional sender name to generate a personalized surprise link (`?km=...&en=...&from=...`, also compatible with `?to=` and `?name=`).
-- **Mobile & Desktop Ready:** Uses `100dvh`, fluid `clamp()` typography (`Moul`, `Kantumruy Pro`, `Cinzel`), accessible `<dialog>` and keyboard focus handling, reduced-motion support, and Open Graph previews.
+- **Envelope Link Preview (`envelope-preview.jpg`):** Configured via Open Graph (`og:image`) so sharing the link on Telegram or Messenger previews the sealed luxury emerald-and-gold envelope instead of the firm logo.
 
 ## Files
 
 - `index.html` — Complete self-contained application
-- `annlogo.png` — Ann & Associates brand header emblem & favicon
-- `_headers` — Cloudflare Pages security headers (CSP, `X-Frame-Options`, `nosniff`) and asset caching
+- `annlogo.png` — Ann & Associates website header emblem
+- `envelope-preview.jpg` — 1200×630 Open Graph luxury envelope thumbnail for Telegram/Messenger link previews
+- `_headers` — Security headers (CSP, `X-Frame-Options`, `nosniff`) and asset caching
 
-## Deploy Free on Cloudflare Pages
-
-1. Connect this `ann-envelop` repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-2. Leave **Build command** blank and set **Build output directory** to `/` (root).
-3. Click **Save and Deploy**.
-
-### Example Personalized Link
+## Example Personalized Link
 
 ```text
-https://ann-envelop.pages.dev/?km=លោក%20សុខ%20ចន្ទ្រា&en=Mr.%20Sok%20Chantrea&from=Ann%20%26%20Associates
+https://ann-associates-envelop.yinsousdeyy.workers.dev/?km=លោក%20សុខ%20ចន្ទ្រា&en=Mr.%20Sok%20Chantrea&from=Ann%20%26%20Associates
 ```
