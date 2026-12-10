@@ -950,6 +950,44 @@
         opacity: 0.85;
       }
 
+      .creator-trigger {
+        margin-block-start: 0.35rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-block-size: 2.65rem;
+        padding-block: 0.55rem;
+        padding-inline: 1.35rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.44);
+        background: rgba(5, 38, 29, 0.8);
+        backdrop-filter: blur(8px);
+        color: var(--gold-bright);
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s var(--ease-luxury);
+      }
+
+      .creator-trigger:hover {
+        background: rgba(10, 61, 46, 0.94);
+        border-color: var(--gold-bright);
+        transform: translateY(-2px);
+      }
+
+      .creator-trigger[hidden] {
+        display: none;
+      }
+
+      .creator-trigger .latin-label {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.82em;
+        letter-spacing: 0.1em;
+      }
+
       /* =======================================================
          STAGE 2: FULL-SCREEN PURE-CSS COTTON IVORY SURPRISE POSTER
          ======================================================= */
@@ -1255,6 +1293,212 @@
         block-size: 1rem;
         flex-shrink: 0;
       }
+
+      /* =======================================================
+         NATIVE ACCESSIBLE LINK CREATOR MODAL (<dialog>)
+         ======================================================= */
+      .creator-dialog {
+        inline-size: min(92vw, 31rem);
+        max-block-size: 90dvh;
+        margin: auto;
+        padding: 0;
+        border: 1.5px solid var(--gold-mid);
+        border-radius: 0.9rem;
+        background-color: var(--emerald-900);
+        background-image:
+          var(--cotton-canvas-emerald),
+          linear-gradient(165deg, rgba(10, 61, 46, 0.85) 0%, rgba(5, 38, 29, 0.92) 58%, rgba(2, 20, 15, 0.96) 100%);
+        background-size:
+          var(--cotton-canvas-emerald-sizes),
+          100% 100%;
+        color: var(--ink-on-dark);
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+        overflow: auto;
+      }
+
+      .creator-dialog::backdrop {
+        background: rgba(1, 11, 8, 0.76);
+        backdrop-filter: blur(6px);
+      }
+
+      .dialog-inner {
+        padding: clamp(1.25rem, 4vw, 1.85rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+
+      .dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block-end: 0.85rem;
+        border-block-end: 1px solid rgba(252, 246, 186, 0.22);
+      }
+
+      .dialog-title {
+        font-family: var(--font-khmer-body);
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--gold-bright);
+      }
+
+      .dialog-subtitle {
+        margin-block-start: 0.2rem;
+        font-size: 0.86rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .dialog-close {
+        min-inline-size: 2.5rem;
+        min-block-size: 2.5rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.34);
+        display: grid;
+        place-items: center;
+        color: var(--ink-on-dark);
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .dialog-close:hover {
+        background: rgba(252, 246, 186, 0.12);
+        border-color: var(--gold-bright);
+      }
+
+      .creator-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.95rem;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.32rem;
+        text-align: start;
+      }
+
+      .field-label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--ink-on-dark);
+      }
+
+      .field-label .label-en {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.82em;
+        letter-spacing: 0.08em;
+        color: var(--gold-bright);
+      }
+
+      .field-input {
+        inline-size: 100%;
+        min-block-size: 2.85rem;
+        padding-inline: 0.9rem;
+        padding-block: 0.55rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(252, 246, 186, 0.36);
+        background: rgba(2, 18, 13, 0.82);
+        color: var(--ink-on-dark);
+        font-family: var(--font-khmer-body);
+        font-size: 1rem;
+        line-height: 1.5;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .field-input::placeholder {
+        color: rgba(223, 210, 181, 0.56);
+      }
+
+      .field-input:focus {
+        border-color: var(--gold-bright);
+        background: rgba(3, 24, 18, 0.96);
+      }
+
+      .generated-box {
+        padding: 0.85rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(191, 149, 63, 0.55);
+        background: rgba(2, 16, 12, 0.84);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        text-align: start;
+      }
+
+      .generated-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+        letter-spacing: 0.04em;
+      }
+
+      .generated-url {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: var(--ink-on-dark);
+        word-break: break-all;
+        user-select: all;
+      }
+
+      .copy-feedback {
+        min-block-size: 1.25rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+      }
+
+      .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-block-start: 0.2rem;
+      }
+
+      .btn-gold {
+        flex: 1 1 9.5rem;
+        min-block-size: 2.85rem;
+        padding-inline: 1.1rem;
+        padding-block: 0.6rem;
+        border-radius: 0.55rem;
+        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
+        color: var(--ink-on-gold);
+        font-weight: 700;
+        font-size: 0.92rem;
+        transition: transform 0.2s var(--ease-luxury), filter 0.2s ease;
+      }
+
+      .btn-gold:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        flex: 1 1 8rem;
+        min-block-size: 2.85rem;
+        padding-inline: 1rem;
+        padding-block: 0.6rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(252, 246, 186, 0.45);
+        background: rgba(10, 61, 46, 0.45);
+        color: var(--ink-on-dark);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--gold-bright);
+        background: rgba(10, 61, 46, 0.82);
+      }
+
+      .btn-outline[hidden] {
+        display: none;
+      }
     }
 
     @layer states {
@@ -1353,7 +1597,8 @@
         .envelope-flap,
         .envelope-letter,
         .wax-seal,
-        .action-pill {
+        .action-pill,
+        .creator-trigger {
           transition-duration: 0.15s;
         }
       }
@@ -1368,6 +1613,11 @@
         .wax-seal,
         .year-badge,
         .action-pill,
+        .creator-trigger,
+        .creator-dialog,
+        .field-input,
+        .btn-gold,
+        .btn-outline,
         .motion-control {
           border: 2px solid ButtonText;
           background: Canvas;
@@ -1376,11 +1626,14 @@
 
         .wax-seal,
         .action-pill,
+        .creator-trigger,
+        .btn-gold,
+        .btn-outline,
         .motion-control {
           color: ButtonText;
         }
 
-        :where(button, [tabindex="-1"]):focus-visible {
+        :where(button, input, [tabindex="-1"]):focus-visible {
           outline: 3px solid Highlight;
         }
       }
@@ -1622,6 +1875,16 @@
         <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
         <p class="caption-hint">ចុចលើត្រាមាសដើម្បីបើកសំបុត្រភ្ញាក់ផ្អើល <span aria-hidden="true">•</span> <span lang="en">Tap the gold wax seal to open</span></p>
+
+        <button type="button" id="stage1-create-btn" class="creator-trigger">
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span>បង្កើតលីងជូនពរ</span>
+          <span aria-hidden="true">•</span>
+          <span class="latin-label" lang="en">Create Personal Link</span>
+        </button>
       </div>
     </div>
 
@@ -1694,7 +1957,7 @@
         </div>
       </article>
 
-      <!-- Receiver Action: Replay / Close Envelope Only -->
+      <!-- Bottom Poster Actions -->
       <div class="poster-actions">
         <button type="button" id="close-btn" class="action-pill">
           <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1705,79 +1968,173 @@
           <span aria-hidden="true">/</span>
           <span class="latin-label" lang="en">Close Envelope</span>
         </button>
+
+        <button type="button" id="stage2-create-btn" class="action-pill is-secondary">
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span>ផ្ញើជូនអ្នកផ្សេង</span>
+          <span aria-hidden="true">/</span>
+          <span class="latin-label" lang="en">Send a Link</span>
+        </button>
       </div>
     </div>
   </main>
+
+  <!-- ===========================================================
+       NATIVE ACCESSIBLE SENDER LINK GENERATOR DIALOG
+       =========================================================== -->
+  <dialog id="creator-dialog" class="creator-dialog" closedby="any" aria-labelledby="creator-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <h2 id="creator-title" class="dialog-title">បង្កើតលីងសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
+          <p class="dialog-subtitle" lang="en">Write the receiver's name in Khmer &amp; English to generate a surprise link</p>
+        </div>
+        <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Close link creator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="creator-form" class="creator-form">
+        <div class="field-group">
+          <label class="field-label" for="input-km">
+            ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Khmer Name</span>
+          </label>
+          <input
+            id="input-km"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="ឧ. លោក សុខ ចន្ទ្រា ឬ អ្នកនាង លីណា"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-en">
+            ឈ្មោះអ្នកទទួល (អង់គ្លេស) <span aria-hidden="true">•</span> <span class="label-en" lang="en">English Name</span>
+          </label>
+          <input
+            id="input-en"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="e.g. Mr. Sok Chantrea or Ms. Lina"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-from">
+            ពី (ស្រេចចិត្ត) <span aria-hidden="true">•</span> <span class="label-en" lang="en">From (Optional)</span>
+          </label>
+          <input
+            id="input-from"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="ឧ. Ann &amp; Associates"
+          >
+        </div>
+
+        <div class="generated-box">
+          <span class="generated-label">លីងផ្ទាល់ខ្លួនសម្រាប់ផ្ញើ • <span lang="en">Personalized Surprise Link</span></span>
+          <p id="generated-url" class="generated-url"></p>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" id="copy-link-btn" class="btn-gold">
+            ចម្លងលីង / Copy Link
+          </button>
+          <button type="button" id="native-share-btn" class="btn-outline" hidden>
+            ចែករំលែក / Share
+          </button>
+          <button type="submit" id="preview-link-btn" class="btn-outline">
+            មើលសាកល្បង / Preview
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <script>
     (() => {
       "use strict";
 
       /* ===========================================================
-         1. ENCODED LINK PERSONALIZATION (?e=<base64url> ONLY, XSS-SAFE)
-            Receivers cannot edit plain ?to= / ?km= query strings.
+         1. BILINGUAL URL PERSONALIZATION (XSS-SAFE via textContent)
          =========================================================== */
       const DEFAULT_KM = "ភ្ញៀវកិត្តិយស";
 
-      function cleanText(raw) {
-        if (typeof raw !== "string") return "";
+      function cleanParam(raw) {
+        if (!raw) return "";
         const cleaned = raw.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
         return cleaned.length > 64 ? `${cleaned.slice(0, 64).trim()}…` : cleaned;
       }
 
-      function decodeToken(token) {
-        if (!token || token.length > 640) return null;
-        try {
-          const normalized = token.replace(/-/g, "+").replace(/_/g, "/");
-          const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
-          const binary = atob(padded);
-          const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
-          const parsed = JSON.parse(new TextDecoder("utf-8").decode(bytes));
-          return parsed && typeof parsed === "object" ? parsed : null;
-        } catch {
-          return null;
-        }
-      }
-
       function readRecipientFromUrl() {
         const params = new URLSearchParams(window.location.search);
-        const data = decodeToken(params.get("e") ?? "");
-        const km = cleanText(data?.k ?? "");
-        const en = cleanText(data?.e ?? "");
-        const from = cleanText(data?.f ?? "");
+        const km = cleanParam(params.get("km") ?? "");
+        const en = cleanParam(params.get("en") ?? "");
+        const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "");
+        const from = cleanParam(params.get("from") ?? "");
 
-        const primaryName = km || en || DEFAULT_KM;
-        const secondaryEn = km && en && en.toLowerCase() !== km.toLowerCase() ? en : "";
+        const isPersonalized = Boolean(km || en || fallbackSingle);
+        const primaryName = km || fallbackSingle || en || DEFAULT_KM;
+        const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
-        return { primaryName, secondaryEn, from };
+        return {
+          km: km || fallbackSingle,
+          en,
+          from,
+          primaryName,
+          secondaryEn,
+          isPersonalized,
+        };
       }
 
+      const stage1CreateBtn = document.getElementById("stage1-create-btn");
       const posterSenderNote = document.getElementById("poster-sender-note");
-      const currentProfile = readRecipientFromUrl();
+      let currentProfile = readRecipientFromUrl();
 
-      document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
-        el.textContent = currentProfile.primaryName;
-      });
+      function applyPersonalization(profile) {
+        currentProfile = profile;
 
-      document.querySelectorAll("[data-recipient-en]").forEach((el) => {
-        if (currentProfile.secondaryEn) {
-          el.textContent = currentProfile.secondaryEn;
-          el.hidden = false;
+        document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
+          el.textContent = profile.primaryName;
+        });
+
+        document.querySelectorAll("[data-recipient-en]").forEach((el) => {
+          if (profile.secondaryEn) {
+            el.textContent = profile.secondaryEn;
+            el.hidden = false;
+          } else {
+            el.textContent = "";
+            el.hidden = true;
+          }
+        });
+
+        if (profile.from) {
+          posterSenderNote.textContent = `ដោយសេចក្តីគោរពពី ${profile.from} • Warmly from ${profile.from}`;
+          posterSenderNote.hidden = false;
         } else {
-          el.textContent = "";
-          el.hidden = true;
+          posterSenderNote.textContent = "";
+          posterSenderNote.hidden = true;
         }
-      });
 
-      if (currentProfile.from) {
-        posterSenderNote.textContent = `ដោយសេចក្តីគោរពពី ${currentProfile.from} • Warmly from ${currentProfile.from}`;
-        posterSenderNote.hidden = false;
+        stage1CreateBtn.hidden = profile.isPersonalized;
+
+        const titleName = profile.secondaryEn
+          ? `${profile.primaryName} (${profile.secondaryEn})`
+          : profile.primaryName;
+        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | Ann & Associates`;
       }
 
-      const titleName = currentProfile.secondaryEn
-        ? `${currentProfile.primaryName} (${currentProfile.secondaryEn})`
-        : currentProfile.primaryName;
-      document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | Ann & Associates`;
+      applyPersonalization(currentProfile);
 
       /* ===========================================================
          2. DISCRETE DISPLAY TRANSITION PROBE (Firefox-safe fallback)
@@ -1937,13 +2294,120 @@
       closeBtn.addEventListener("click", closeEnvelope);
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && isOpen && !isTransitioning) {
+        if (event.key === "Escape" && isOpen && !isTransitioning && !creatorDialog.open) {
           closeEnvelope();
         }
       });
 
       /* ===========================================================
-         5. 60FPS HTML5 CANVAS: GOLD DUST + SURPRISE GOLD-LEAF PETALS
+         5. SENDER LINK GENERATOR MODAL (KHMER + ENGLISH PERSONALIZATION)
+         =========================================================== */
+      const creatorDialog = document.getElementById("creator-dialog");
+      const stage2CreateBtn = document.getElementById("stage2-create-btn");
+      const dialogCloseBtn = document.getElementById("dialog-close-btn");
+      const creatorForm = document.getElementById("creator-form");
+      const inputKm = document.getElementById("input-km");
+      const inputEn = document.getElementById("input-en");
+      const inputFrom = document.getElementById("input-from");
+      const generatedUrlEl = document.getElementById("generated-url");
+      const copyFeedback = document.getElementById("copy-feedback");
+      const copyLinkBtn = document.getElementById("copy-link-btn");
+      const nativeShareBtn = document.getElementById("native-share-btn");
+
+      if (typeof navigator.share === "function") {
+        nativeShareBtn.hidden = false;
+      }
+
+      function buildShareUrl() {
+        const url = new URL(window.location.href);
+        url.search = "";
+        const km = cleanParam(inputKm.value);
+        const en = cleanParam(inputEn.value);
+        const from = cleanParam(inputFrom.value);
+
+        if (km) url.searchParams.set("km", km);
+        if (en) url.searchParams.set("en", en);
+        if (from) url.searchParams.set("from", from);
+        return url.toString();
+      }
+
+      function updateGeneratedPreview() {
+        generatedUrlEl.textContent = buildShareUrl();
+        copyFeedback.textContent = "";
+      }
+
+      function openCreatorModal() {
+        inputKm.value = currentProfile.isPersonalized ? currentProfile.km : "";
+        inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
+        inputFrom.value = currentProfile.from || "";
+        updateGeneratedPreview();
+        creatorDialog.showModal();
+      }
+
+      stage1CreateBtn.addEventListener("click", openCreatorModal);
+      stage2CreateBtn.addEventListener("click", openCreatorModal);
+      dialogCloseBtn.addEventListener("click", () => creatorDialog.close());
+
+      creatorDialog.addEventListener("click", (event) => {
+        if (event.target === creatorDialog) {
+          creatorDialog.close();
+        }
+      });
+
+      [inputKm, inputEn, inputFrom].forEach((input) => {
+        input.addEventListener("input", updateGeneratedPreview);
+      });
+
+      copyLinkBtn.addEventListener("click", async () => {
+        const shareUrl = buildShareUrl();
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copyFeedback.textContent = "បានចម្លងលីងរួចរាល់! ផ្ញើទៅកាន់អ្នកទទួលឥឡូវនេះ • Link copied!";
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = shareUrl;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+          copyFeedback.textContent = "បានចម្លងលីងរួចរាល់! • Link copied!";
+        }
+      });
+
+      nativeShareBtn.addEventListener("click", async () => {
+        const shareUrl = buildShareUrl();
+        const label = cleanParam(inputKm.value) || cleanParam(inputEn.value) || DEFAULT_KM;
+        try {
+          await navigator.share({
+            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label}`,
+            text: `សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ជូន ${label} — Tap to open your New Year 2027 surprise envelope!`,
+            url: shareUrl,
+          });
+        } catch {
+          // User cancelled native share sheet
+        }
+      });
+
+      creatorForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const nextUrl = buildShareUrl();
+        try {
+          window.history.replaceState(null, "", nextUrl);
+        } catch {
+          // Ignore replaceState restrictions on opaque origins
+        }
+        applyPersonalization(readRecipientFromUrl());
+        creatorDialog.close();
+        if (isOpen) {
+          await closeEnvelope();
+        }
+      });
+
+      /* ===========================================================
+         6. 60FPS HTML5 CANVAS: GOLD DUST + SURPRISE GOLD-LEAF PETALS
          =========================================================== */
       const canvas = document.getElementById("gold-dust-canvas");
       const ctx = canvas.getContext("2d");
