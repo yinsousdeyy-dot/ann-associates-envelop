@@ -19,3 +19,6 @@
 
 /envelope-preview.jpg
   Cache-Control: public, max-age=604800
+
+/paper-pattern.png
+  Cache-Control: public, max-age=2592000
