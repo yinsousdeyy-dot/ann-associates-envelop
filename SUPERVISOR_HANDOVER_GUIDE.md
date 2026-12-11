@@ -42,22 +42,31 @@ We strongly recommend hosting the digital envelope on a **dedicated isolated sub
 
 ## Step 2 — Apply the Chosen Domain (10 Seconds)
 
-You can switch the domain **at any time** (and re-run as often as needed if leadership changes the preferred subdomain).
+You can switch the domain **at any time** (and re-run as often as needed if leadership changes the preferred subdomain). Both **Mac** and **Windows** launchers sit directly in the top folder so they are easy to find:
 
-### Easiest Way (Windows — Double-Click)
-1. Double-click **`SET_ORG_DOMAIN.bat`** inside `digital_envelope/`.
-2. Enter **`1`**, **`2`**, **`3`**, **`4`**, or **`5`** (for a custom domain) and press **Enter**.
+### On Mac (macOS — Zero Setup Required)
+- **Double-click** **`SET_ORG_DOMAIN_MAC.command`** in Finder, then enter **`1`**, **`2`**, **`3`**, **`4`**, or **`5`** and press **Return**.
+  - *First-time macOS security tip:* If macOS says "unidentified developer", **Control-click (Right-click)** `SET_ORG_DOMAIN_MAC.command` → **Open**, **OR** open Terminal inside `digital_envelope/` and run:
+    ```bash
+    bash scripts/configure_org_domain.sh
+    # Or one-line direct substitution:
+    bash scripts/configure_org_domain.sh --domain greetings.ann-associates.com
+    ```
+  *(Uses built-in macOS `bash` — no Python, Homebrew, or Xcode Tools required.)*
 
-### One-Line Command (PowerShell or Python)
-```powershell
-# PowerShell (Windows)
-.\scripts\configure_org_domain.ps1 -Domain greetings.ann-associates.com
+### On Windows (Zero Setup Required)
+- **Double-click** **`SET_ORG_DOMAIN_WINDOWS.bat`** in File Explorer, then enter **`1`–`5`** and press **Enter**.
+- Or run in PowerShell:
+  ```powershell
+  .\scripts\configure_org_domain.ps1 -Domain greetings.ann-associates.com
 
-# Or cross-platform Python 3 (Windows / macOS / Linux)
-python scripts/configure_org_domain.py --domain greetings.ann-associates.com
+  # Preview changes without modifying files
+  .\scripts\configure_org_domain.ps1 -Domain newyear.ann-associates.com -DryRun
+  ```
 
-# Preview changes without modifying files
-.\scripts\configure_org_domain.ps1 -Domain newyear.ann-associates.com -DryRun
+### Cross-Platform Python Fallback
+```bash
+python3 scripts/configure_org_domain.py --domain greetings.ann-associates.com
 ```
 
 ### What Gets Updated Automatically
@@ -124,7 +133,12 @@ To prevent any mix-up between developer testing and official client communicatio
 Once DNS is live, complete these 5 quick checks before sending to VIP clients:
 
 1. **Automated Technical Audit:** Run from inside `digital_envelope/`:
+   ```bash
+   # Mac / Linux (built-in bash + curl + dig)
+   bash scripts/verify_live_domain.sh
+   ```
    ```powershell
+   # Windows PowerShell
    .\scripts\verify_live_domain.ps1
    ```
    Confirm **ALL CHECKS PASSED** (HTTPS 200, security headers, `og:image`, `robots.txt`, and private docs blocked).

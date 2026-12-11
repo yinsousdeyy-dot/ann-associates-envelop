@@ -1,7 +1,7 @@
 ================================================================================
   Ann & Associates - DIGITAL ENVELOPE DNS & DEPLOYMENT SHEET
 ================================================================================
-  Generated (UTC)  : 2026-12-11T00:43:28Z
+  Generated (UTC)  : 2026-12-11T00:59:49Z
   Production URL   : https://greetings.ann-associates.com/
   OG Preview Image : https://greetings.ann-associates.com/envelope-preview.jpg
   Isolated Scope   : Subdomain/Path only (Main corporate site & email DNS untouched)
@@ -59,8 +59,9 @@ OPTION C: EXISTING WEB HOSTING / CPANEL / APACHE / NGINX
 ================================================================================
 POST-DEPLOY VERIFICATION & LINK PREVIEW CACHE REFRESH
 ================================================================================
-1. Run automated live check (Windows PowerShell):
-   .\scripts\verify_live_domain.ps1
+1. Run automated live check:
+   - Mac / Linux : bash scripts/verify_live_domain.sh
+   - Windows     : .\scripts\verify_live_domain.ps1
 
 2. Refresh Telegram link preview cache (shows luxury emerald & gold envelope):
    - Open Telegram -> chat with @WebpageBot

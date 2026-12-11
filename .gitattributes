@@ -1,0 +1,6 @@
+# Ensure Mac/Linux shell scripts ALWAYS keep LF line endings even on Windows checkouts/ZIPs
+*.sh text eol=lf
+*.command text eol=lf
+
+# Keep Windows batch files in CRLF
+*.bat text eol=crlf

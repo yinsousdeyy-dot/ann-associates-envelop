@@ -19,24 +19,24 @@ A lightweight, static luxury **International New Year's Eve (31 December 2026 �
 
 ## Quick Domain Substitution (For Supervisor / IT Admin)
 
-Change the organization domain across every file in seconds (with 4 prepared recommended choices + custom domain support):
+Change the organization domain across every file in seconds (with 4 prepared recommended choices + custom domain support). Launchers for **Mac** and **Windows** are placed right at the top of the folder:
 
-- **Windows (Double-Click):** Open [`SET_ORG_DOMAIN.bat`](./SET_ORG_DOMAIN.bat)
-- **Windows PowerShell:**
-  ```powershell
-  .\scripts\configure_org_domain.ps1
-  # Or one-line direct substitution:
-  .\scripts\configure_org_domain.ps1 -Domain greetings.ann-associates.com
-  ```
-- **macOS / Linux / Python 3:**
-  ```bash
-  python scripts/configure_org_domain.py --domain greetings.ann-associates.com
-  ```
+| Platform | Double-Click Launcher | Terminal / CLI Command | Live Verification |
+| :--- | :--- | :--- | :--- |
+| **Mac (macOS)** | [`SET_ORG_DOMAIN_MAC.command`](./SET_ORG_DOMAIN_MAC.command) | `bash scripts/configure_org_domain.sh` | `bash scripts/verify_live_domain.sh` |
+| **Windows** | [`SET_ORG_DOMAIN_WINDOWS.bat`](./SET_ORG_DOMAIN_WINDOWS.bat) | `.\scripts\configure_org_domain.ps1` | `.\scripts\verify_live_domain.ps1` |
+| **Python 3 (Any OS)** | — | `python3 scripts/configure_org_domain.py` | — |
 
-After deploying **`public/`** to your organization's Cloudflare Pages, Cloudflare Workers, or web hosting, verify HTTPS, security headers, Open Graph preview tags, and private file isolation:
+One-line direct substitution examples:
+
+```bash
+# Mac / Linux (zero setup — uses built-in macOS bash)
+bash scripts/configure_org_domain.sh --domain greetings.ann-associates.com
+```
 
 ```powershell
-.\scripts\verify_live_domain.ps1
+# Windows PowerShell
+.\scripts\configure_org_domain.ps1 -Domain greetings.ann-associates.com
 ```
 
 ---
@@ -45,6 +45,12 @@ After deploying **`public/`** to your organization's Cloudflare Pages, Cloudflar
 
 ```text
 digital_envelope/
+├── SET_ORG_DOMAIN_MAC.command       # Mac: double-click domain picker launcher
+├── SET_ORG_DOMAIN_WINDOWS.bat       # Windows: double-click domain picker launcher
+├── SUPERVISOR_HANDOVER_GUIDE.md     # Non-technical supervisor decision & rollout guide
+├── README.md                        # Technical overview
+├── org-domain.config.json           # Active org domain & prepared recommended choices
+├── wrangler.jsonc                   # Cloudflare Workers config (serves ./public, workers_dev=false)
 ├── public/                          # ONLY deploy/upload this folder live
 │   ├── index.html                   # Complete self-contained bilingual envelope app
 │   ├── annlogo.png                  # Ann & Associates header emblem
@@ -55,15 +61,12 @@ digital_envelope/
 │   ├── DNS_SETUP_SHEET.txt          # Copy-paste DNS & deploy instructions (auto-updated)
 │   ├── apache.htaccess              # Optional Apache / cPanel security & cache headers
 │   └── nginx-snippet.conf           # Optional Nginx security & cache headers
-├── scripts/
-│   ├── configure_org_domain.ps1     # Windows PowerShell domain configurator
-│   ├── configure_org_domain.py      # Cross-platform Python 3 domain configurator
-│   └── verify_live_domain.ps1       # Post-deployment live verification check
-├── SET_ORG_DOMAIN.bat               # Windows double-click domain picker launcher
-├── org-domain.config.json           # Active org domain & prepared recommended choices
-├── wrangler.jsonc                   # Cloudflare Workers config (serves ./public, workers_dev=false)
-├── SUPERVISOR_HANDOVER_GUIDE.md     # Non-technical supervisor decision & rollout guide
-└── README.md                        # Technical overview
+└── scripts/
+    ├── configure_org_domain.sh      # Mac / Linux domain configurator (zero-setup built-in bash)
+    ├── verify_live_domain.sh        # Mac / Linux live deployment verification (dig + curl)
+    ├── configure_org_domain.ps1     # Windows PowerShell domain configurator
+    ├── verify_live_domain.ps1       # Windows PowerShell live deployment verification
+    └── configure_org_domain.py      # Cross-platform Python 3 fallback configurator
 ```
 
 ---

@@ -282,8 +282,9 @@ $dnsBlock
 ================================================================================
 POST-DEPLOY VERIFICATION & LINK PREVIEW CACHE REFRESH
 ================================================================================
-1. Run automated live check (Windows PowerShell):
-   .\scripts\verify_live_domain.ps1
+1. Run automated live check:
+   - Mac / Linux : bash scripts/verify_live_domain.sh
+   - Windows     : .\scripts\verify_live_domain.ps1
 
 2. Refresh Telegram link preview cache (shows luxury emerald & gold envelope):
    - Open Telegram -> chat with @WebpageBot
