@@ -8,5 +8,14 @@
 /annlogo.png
   Cache-Control: public, max-age=2592000
 
+/logo-academy.png
+  Cache-Control: public, max-age=2592000
+
+/logo-co-ltd.png
+  Cache-Control: public, max-age=2592000
+
+/logo-law-firm.png
+  Cache-Control: public, max-age=2592000
+
 /envelope-preview.jpg
   Cache-Control: public, max-age=604800

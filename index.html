@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05261d">
+  <meta id="theme-color-meta" name="theme-color" content="#05261d">
   <title>សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027 | Ann &amp; Associates</title>
   <meta name="description" content="សំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ — Tap the gold wax seal to open your personalized New Year surprise envelope.">
 
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
 
   <!-- Inline Gold Envelope Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305261d'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%230a3d2e' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305261d'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%230a3d2e' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
 
   <!-- Google Fonts: Moul (Display Khmer), Kantumruy Pro (Clean Khmer), Cinzel (Luxury English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,12 +37,53 @@
 
     @layer tokens {
       :root {
-        /* 60% Deep Emerald Green */
-        --emerald-950: #02140f;
-        --emerald-900: #05261d;
-        --emerald-800: #073226;
-        --emerald-700: #0a3d2e;
-        --emerald-600: #0f4e3b;
+        /* ==============================================================
+           DEFAULT THEME: ANN & ASSOCIATES CO., LTD. — DARK GREEN
+           ============================================================== */
+        --bg-950: #02140f;
+        --bg-900: #05261d;
+        --bg-800: #073226;
+        --bg-700: #0a3d2e;
+        --bg-600: #0f4e3b;
+        --firm-accent: #086444;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(16, 86, 65, 0.86) 0%, transparent 62%),
+          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(10, 61, 46, 0.88) 0%, rgba(5, 38, 29, 0.94) 55%, rgba(2, 20, 15, 0.98) 100%);
+        --bg-vignette: rgba(1, 10, 7, 0.66);
+        --header-bg: linear-gradient(180deg, rgba(2, 20, 15, 0.9) 0%, rgba(5, 38, 29, 0.72) 100%);
+
+        /* Interactive Surfaces */
+        --surface-pill: rgba(4, 30, 23, 0.8);
+        --surface-pill-hover: rgba(10, 61, 46, 0.95);
+        --surface-dialog: linear-gradient(165deg, rgba(10, 61, 46, 0.88) 0%, rgba(5, 38, 29, 0.94) 58%, rgba(2, 20, 15, 0.98) 100%);
+        --surface-backdrop: rgba(1, 11, 8, 0.76);
+        --surface-input: rgba(2, 18, 13, 0.84);
+        --surface-input-focus: rgba(3, 24, 18, 0.96);
+        --surface-generated: rgba(2, 16, 12, 0.86);
+        --surface-outline-btn: rgba(10, 61, 46, 0.45);
+        --surface-outline-btn-hover: rgba(10, 61, 46, 0.84);
+        --surface-card-idle: rgba(2, 22, 16, 0.66);
+        --surface-card-active: rgba(14, 72, 54, 0.9);
+        --select-picker-bg: #042119;
+        --select-option-hover: #0d4b38;
+
+        /* Envelope Cloth & Shadows (Dark Green) */
+        --env-shadow-tint: rgba(0, 6, 4, 0.54);
+        --env-fold-shadow: rgba(1, 10, 7, 0.68);
+        --env-back-grad: linear-gradient(155deg, #062a20 0%, #031a13 60%, #02110c 100%);
+        --env-back-fill: #042119;
+        --env-flap-back-fill: #062c21;
+        --env-back-shade: rgba(1, 10, 7, 0.48);
+        --cloth-left-base: #093b2d;
+        --cloth-left-grad: linear-gradient(125deg, rgba(22, 108, 82, 0.55) 0%, rgba(8, 52, 39, 0.2) 55%, rgba(2, 18, 13, 0.65) 100%);
+        --cloth-right-base: #062b21;
+        --cloth-right-grad: linear-gradient(235deg, rgba(16, 82, 62, 0.42) 0%, rgba(5, 36, 27, 0.25) 55%, rgba(2, 15, 11, 0.72) 100%);
+        --cloth-bottom-base: #083528;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(22, 102, 78, 0.52) 0%, rgba(9, 58, 44, 0.25) 32%, rgba(4, 29, 22, 0.55) 75%, rgba(2, 16, 12, 0.78) 100%);
+        --cloth-flap-base: #0b4131;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(28, 122, 93, 0.58) 0%, rgba(11, 66, 50, 0.24) 42%, rgba(4, 28, 21, 0.62) 86%, rgba(2, 18, 13, 0.8) 100%);
+        --wax-emboss-ink: #05231a;
 
         /* 30% Warm Silk Ivory */
         --ivory-50: #fdfaf2;
@@ -79,7 +120,7 @@
              3. 2-ply vertical warp cotton duck ribs (5px cycle)
              4. Tight horizontal weft cross-threads (5px cycle)
            ============================================================== */
-        --cotton-canvas-emerald:
+        --cotton-canvas-cloth:
           repeating-linear-gradient(
             90deg,
             rgba(252, 246, 186, 0.036) 0px,
@@ -134,7 +175,7 @@
             rgba(255, 250, 234, 0.04) 5px
           );
 
-        --cotton-canvas-emerald-sizes:
+        --cotton-canvas-cloth-sizes:
           37px 100%,
           100% 43px,
           6px 6px,
@@ -225,27 +266,134 @@
         --glare-x: 30%;
         --glare-y: 25%;
       }
+
+      /* ==============================================================
+         THEME 2: ANN & ASSOCIATES ACADEMY — IMPERIAL RED
+         ============================================================== */
+      :root[data-firm="academy"] {
+        --bg-950: #220307;
+        --bg-900: #450810;
+        --bg-800: #600d17;
+        --bg-700: #7c111e;
+        --bg-600: #9d1626;
+        --firm-accent: #fc1e26;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(164, 24, 38, 0.74) 0%, transparent 62%),
+          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(108, 15, 25, 0.88) 0%, rgba(64, 8, 15, 0.94) 55%, rgba(30, 3, 7, 0.98) 100%);
+        --bg-vignette: rgba(20, 2, 4, 0.68);
+        --header-bg: linear-gradient(180deg, rgba(34, 4, 8, 0.92) 0%, rgba(68, 9, 16, 0.76) 100%);
+
+        --surface-pill: rgba(58, 7, 13, 0.84);
+        --surface-pill-hover: rgba(112, 16, 28, 0.95);
+        --surface-dialog: linear-gradient(165deg, rgba(108, 15, 26, 0.9) 0%, rgba(66, 9, 16, 0.95) 58%, rgba(32, 4, 8, 0.98) 100%);
+        --surface-backdrop: rgba(24, 2, 5, 0.78);
+        --surface-input: rgba(40, 5, 9, 0.86);
+        --surface-input-focus: rgba(58, 7, 14, 0.96);
+        --surface-generated: rgba(34, 4, 8, 0.88);
+        --surface-outline-btn: rgba(118, 17, 29, 0.45);
+        --surface-outline-btn-hover: rgba(118, 17, 29, 0.86);
+        --surface-card-idle: rgba(44, 5, 10, 0.68);
+        --surface-card-active: rgba(124, 18, 30, 0.9);
+        --select-picker-bg: #3d070e;
+        --select-option-hover: #7c111e;
+
+        --env-shadow-tint: rgba(24, 2, 5, 0.58);
+        --env-fold-shadow: rgba(28, 2, 5, 0.72);
+        --env-back-grad: linear-gradient(155deg, #680b15 0%, #42060d 60%, #2a0308 100%);
+        --env-back-fill: #4f0810;
+        --env-flap-back-fill: #660b16;
+        --env-back-shade: rgba(26, 2, 5, 0.48);
+        --cloth-left-base: #9b1421;
+        --cloth-left-grad: linear-gradient(125deg, rgba(222, 40, 52, 0.54) 0%, rgba(138, 17, 30, 0.24) 55%, rgba(66, 6, 13, 0.68) 100%);
+        --cloth-right-base: #7a0f19;
+        --cloth-right-grad: linear-gradient(235deg, rgba(182, 26, 40, 0.44) 0%, rgba(104, 12, 22, 0.28) 55%, rgba(52, 4, 10, 0.74) 100%);
+        --cloth-bottom-base: #8c121e;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(208, 36, 48, 0.52) 0%, rgba(126, 15, 26, 0.24) 32%, rgba(76, 8, 16, 0.56) 75%, rgba(46, 4, 9, 0.78) 100%);
+        --cloth-flap-base: #b21827;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(238, 48, 58, 0.56) 0%, rgba(152, 19, 32, 0.24) 42%, rgba(82, 9, 17, 0.62) 86%, rgba(50, 4, 10, 0.8) 100%);
+        --wax-emboss-ink: #4f060f;
+
+        --ink-on-dark: #fdf5e8;
+        --ink-on-dark-muted: #eed9c4;
+        --ink-on-ivory: #5c0913;
+        --ink-on-ivory-body: #42171c;
+        --ink-on-ivory-gold: #7a520c;
+        --ink-on-gold: #3c040b;
+      }
+
+      /* ==============================================================
+         THEME 3: ANN & ASSOCIATES LAW FIRM — SLIGHT GREEN
+         ============================================================== */
+      :root[data-firm="lawfirm"] {
+        --bg-950: #122b11;
+        --bg-900: #1e461a;
+        --bg-800: #295f23;
+        --bg-700: #36782d;
+        --bg-600: #469438;
+        --firm-accent: #3cc60e;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 74% 60% at 44% 34%, rgba(92, 178, 58, 0.62) 0%, transparent 62%),
+          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(50, 114, 38, 0.86) 0%, rgba(30, 70, 25, 0.94) 55%, rgba(17, 42, 15, 0.98) 100%);
+        --bg-vignette: rgba(11, 26, 10, 0.56);
+        --header-bg: linear-gradient(180deg, rgba(20, 48, 17, 0.9) 0%, rgba(33, 76, 27, 0.74) 100%);
+
+        --surface-pill: rgba(26, 62, 22, 0.84);
+        --surface-pill-hover: rgba(48, 110, 38, 0.95);
+        --surface-dialog: linear-gradient(165deg, rgba(48, 110, 38, 0.9) 0%, rgba(30, 70, 25, 0.95) 58%, rgba(17, 42, 15, 0.98) 100%);
+        --surface-backdrop: rgba(11, 28, 10, 0.75);
+        --surface-input: rgba(19, 46, 16, 0.86);
+        --surface-input-focus: rgba(28, 66, 23, 0.96);
+        --surface-generated: rgba(17, 42, 15, 0.88);
+        --surface-outline-btn: rgba(52, 118, 40, 0.45);
+        --surface-outline-btn-hover: rgba(52, 118, 40, 0.86);
+        --surface-card-idle: rgba(21, 52, 18, 0.68);
+        --surface-card-active: rgba(54, 126, 42, 0.9);
+        --select-picker-bg: #1d4419;
+        --select-option-hover: #36782d;
+
+        --env-shadow-tint: rgba(10, 26, 9, 0.5);
+        --env-fold-shadow: rgba(13, 34, 11, 0.62);
+        --env-back-grad: linear-gradient(155deg, #2e6924 0%, #1f4a19 60%, #163612 100%);
+        --env-back-fill: #27591f;
+        --env-flap-back-fill: #327027;
+        --env-back-shade: rgba(12, 34, 11, 0.42);
+        --cloth-left-base: #4c9a39;
+        --cloth-left-grad: linear-gradient(125deg, rgba(138, 224, 88, 0.48) 0%, rgba(78, 160, 54, 0.22) 55%, rgba(38, 90, 28, 0.54) 100%);
+        --cloth-right-base: #3d822d;
+        --cloth-right-grad: linear-gradient(235deg, rgba(116, 204, 74, 0.4) 0%, rgba(62, 134, 44, 0.24) 55%, rgba(30, 74, 22, 0.62) 100%);
+        --cloth-bottom-base: #458f33;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(128, 216, 84, 0.46) 0%, rgba(70, 148, 50, 0.22) 32%, rgba(42, 100, 32, 0.5) 75%, rgba(28, 70, 21, 0.66) 100%);
+        --cloth-flap-base: #56aa41;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(152, 232, 102, 0.54) 0%, rgba(86, 174, 60, 0.22) 42%, rgba(44, 102, 33, 0.54) 86%, rgba(30, 76, 23, 0.7) 100%);
+        --wax-emboss-ink: #1a4714;
+
+        --ink-on-dark: #f8f5e9;
+        --ink-on-dark-muted: #e4e8cc;
+        --ink-on-ivory: #1a4f14;
+        --ink-on-ivory-body: #254d1f;
+        --ink-on-ivory-gold: #6e4f10;
+        --ink-on-gold: #153810;
+      }
     }
 
     @layer reset {
-      html,
-      body,
-      header,
-      main,
-      article,
-      footer,
-      div,
-      form,
-      label,
-      input,
-      dialog,
-      h1,
-      h2,
-      p,
-      button,
-      img,
-      svg {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+      }
+
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-inline-size: 0;
+      }
+
+      legend {
+        padding: 0;
       }
 
       html,
@@ -273,7 +421,7 @@
     @layer base {
       html {
         color-scheme: dark;
-        background-color: var(--emerald-950);
+        background-color: var(--bg-950);
         overflow-x: clip;
       }
 
@@ -284,19 +432,19 @@
         font-family: var(--font-khmer-body);
         line-height: 1.75;
         color: var(--ink-on-dark);
-        background-color: var(--emerald-900);
+        background-color: var(--bg-900);
         background-image:
-          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(16, 86, 65, 0.86) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(10, 61, 46, 0.88) 0%, rgba(5, 38, 29, 0.94) 55%, rgba(2, 20, 15, 0.98) 100%),
-          var(--cotton-canvas-emerald);
+          var(--bg-spotlight),
+          var(--cotton-canvas-cloth);
         background-size:
           100% 100%,
           100% 100%,
-          var(--cotton-canvas-emerald-sizes);
+          var(--cotton-canvas-cloth-sizes);
         overflow-x: clip;
         position: relative;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
+        transition: background-color 0.45s ease;
       }
 
       /* Natural warm studio spotlight + deep velvet vignette */
@@ -309,10 +457,10 @@
         background:
           radial-gradient(circle at 36% 24%, rgba(252, 246, 186, 0.09) 0%, transparent 48%),
           radial-gradient(circle at 68% 72%, rgba(191, 149, 63, 0.04) 0%, transparent 45%),
-          radial-gradient(circle at 50% 50%, transparent 46%, rgba(1, 10, 7, 0.66) 100%);
+          radial-gradient(circle at 50% 50%, transparent 46%, var(--bg-vignette) 100%);
       }
 
-      :where(button, input, [tabindex="-1"]):focus-visible {
+      :where(button, input, select, [tabindex="-1"]):focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 4px;
       }
@@ -349,18 +497,18 @@
       }
 
       /* =======================================================
-         WEBSITE HEADER WITH ANN & ASSOCIATES LOGO (annlogo.png)
+         WEBSITE HEADER WITH SELECTED FIRM WORDMARK PNG
          ======================================================= */
       .site-header {
         position: sticky;
         inset-block-start: 0;
         z-index: 30;
         inline-size: 100%;
-        padding-block: clamp(0.6rem, 1.5dvh, 0.9rem);
+        padding-block: clamp(0.55rem, 1.4dvh, 0.85rem);
         padding-inline: clamp(0.85rem, 3.5vw, 2rem);
-        background: linear-gradient(180deg, rgba(2, 20, 15, 0.88) 0%, rgba(5, 38, 29, 0.68) 100%);
+        background: var(--header-bg);
         backdrop-filter: blur(10px);
-        border-block-end: 1px solid rgba(252, 246, 186, 0.2);
+        border-block-end: 1px solid rgba(252, 246, 186, 0.24);
       }
 
       .site-header-inner {
@@ -375,53 +523,37 @@
       .brand-lockup {
         display: flex;
         align-items: center;
-        gap: clamp(0.55rem, 1.8vw, 0.85rem);
+        flex-wrap: wrap;
+        gap: 0.35rem clamp(0.6rem, 1.8vw, 0.95rem);
         min-inline-size: 0;
       }
 
-      .brand-emblem {
-        display: grid;
-        place-items: center;
-        inline-size: clamp(2.45rem, 5.5vw, 2.95rem);
-        block-size: clamp(2.45rem, 5.5vw, 2.95rem);
-        padding: 0.24rem;
-        border-radius: 0.65rem;
-        border: 1px solid rgba(252, 246, 186, 0.42);
-        background: radial-gradient(circle at 35% 30%, rgba(252, 246, 186, 0.14) 0%, rgba(3, 24, 18, 0.88) 78%);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
+      .brand-wordmark-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: 0.32rem;
+        padding-inline: clamp(0.55rem, 1.8vw, 0.85rem);
+        border-radius: 0.55rem;
+        border: 1px solid rgba(252, 246, 186, 0.68);
+        background: linear-gradient(155deg, #fffef9 0%, #f9f2e1 100%);
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
         flex-shrink: 0;
-        overflow: hidden;
       }
 
-      /* annlogo.png is 400x200 with shield centered at x=110..288; object-fit: cover frames the shield tightly */
       .brand-logo {
         display: block;
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: cover;
-        object-position: center;
-        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
-      }
-
-      .brand-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.25;
-        min-inline-size: 0;
-      }
-
-      .brand-name {
-        font-family: var(--font-latin-luxury);
-        font-size: clamp(0.84rem, 0.72rem + 0.55vw, 1.12rem);
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        color: var(--gold-bright);
-        text-transform: uppercase;
+        block-size: clamp(1.45rem, 3.6vw, 2rem);
+        inline-size: auto;
+        max-inline-size: clamp(8.5rem, 36vw, 13.5rem);
+        object-fit: contain;
       }
 
       .brand-tagline {
         font-family: var(--font-khmer-body);
-        font-size: clamp(0.68rem, 0.62rem + 0.25vw, 0.8rem);
+        font-size: clamp(0.68rem, 0.62rem + 0.24vw, 0.8rem);
         color: var(--ink-on-dark-muted);
         letter-spacing: 0.02em;
       }
@@ -436,8 +568,8 @@
         padding-inline: 0.85rem;
         padding-block: 0.35rem;
         border-radius: 999px;
-        border: 1px solid rgba(252, 246, 186, 0.34);
-        background: rgba(4, 30, 23, 0.76);
+        border: 1px solid rgba(252, 246, 186, 0.36);
+        background: var(--surface-pill);
         color: var(--ink-on-dark);
         font-family: var(--font-latin-luxury);
         font-size: 0.7rem;
@@ -448,7 +580,7 @@
 
       .motion-control:hover {
         border-color: var(--gold-bright);
-        background: rgba(10, 61, 46, 0.92);
+        background: var(--surface-pill-hover);
       }
 
       @media (pointer: coarse) {
@@ -508,6 +640,137 @@
         opacity: 0.92;
       }
 
+      /* =======================================================
+         ADMIN QUICK 3-FIRM ENVELOPE SWITCHER (HIDDEN FOR RECEIVERS)
+         ======================================================= */
+      .admin-firm-switcher {
+        inline-size: min(94vw, 34rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .admin-firm-switcher[hidden] {
+        display: none;
+      }
+
+      .admin-firm-hint {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.04em;
+      }
+
+      .admin-firm-hint .latin-accent {
+        font-family: var(--font-latin-luxury);
+        letter-spacing: 0.1em;
+        color: var(--gold-bright);
+      }
+
+      .admin-firm-pills {
+        inline-size: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .admin-firm-option {
+        position: relative;
+        min-inline-size: 0;
+      }
+
+      .admin-firm-pill {
+        inline-size: 100%;
+        min-block-size: 3.6rem;
+        padding: 0.42rem 0.45rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(252, 246, 186, 0.28);
+        background: var(--surface-card-idle);
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        cursor: pointer;
+        transition:
+          border-color 0.24s ease,
+          background-color 0.24s ease,
+          transform 0.24s var(--ease-luxury),
+          box-shadow 0.24s ease;
+      }
+
+      .admin-firm-pill:hover {
+        border-color: rgba(252, 246, 186, 0.68);
+        transform: translateY(-2px);
+      }
+
+      .admin-firm-radio:checked + .admin-firm-pill {
+        border-color: var(--gold-bright);
+        background: var(--surface-card-active);
+        box-shadow:
+          0 8px 22px rgba(0, 0, 0, 0.38),
+          0 0 0 1px rgba(252, 246, 186, 0.42);
+      }
+
+      .admin-firm-radio:focus-visible + .admin-firm-pill {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .admin-firm-logo-wrap {
+        inline-size: 100%;
+        padding: 0.22rem 0.38rem;
+        border-radius: 0.36rem;
+        background: linear-gradient(155deg, #fffef9 0%, #f8f0df 100%);
+        border: 1px solid rgba(191, 149, 63, 0.42);
+        display: grid;
+        place-items: center;
+      }
+
+      .admin-firm-logo-wrap img {
+        display: block;
+        inline-size: 100%;
+        block-size: 1.2rem;
+        object-fit: contain;
+      }
+
+      .admin-firm-meta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.32rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--ink-on-dark);
+        line-height: 1.2;
+      }
+
+      .firm-swatch {
+        inline-size: 0.62rem;
+        block-size: 0.62rem;
+        border-radius: 50%;
+        border: 1px solid rgba(252, 246, 186, 0.78);
+        flex-shrink: 0;
+      }
+
+      .firm-swatch-academy { background-color: #b81828; }
+      .firm-swatch-lawfirm { background-color: #4ea63b; }
+      .firm-swatch-coltd { background-color: #094433; }
+
+      @media (max-width: 440px) {
+        .admin-firm-pills {
+          gap: 0.36rem;
+        }
+        .admin-firm-pill {
+          padding: 0.34rem 0.28rem;
+        }
+        .admin-firm-meta {
+          font-size: 0.66rem;
+        }
+      }
+
       .envelope-scene {
         position: relative;
         inline-size: min(90vw, 28.5rem);
@@ -537,7 +800,7 @@
         z-index: 0;
         background:
           radial-gradient(ellipse 76% 42% at 50% 42%, rgba(0, 0, 0, 0.74) 0%, transparent 72%),
-          radial-gradient(ellipse 98% 72% at 52% 55%, rgba(0, 6, 4, 0.54) 0%, transparent 76%);
+          radial-gradient(ellipse 98% 72% at 52% 55%, var(--env-shadow-tint) 0%, transparent 76%);
         filter: blur(8px);
         transition: transform 0.8s var(--ease-luxury), opacity 0.8s ease;
       }
@@ -559,7 +822,7 @@
         z-index: 1;
         border-radius: inherit;
         overflow: hidden;
-        background: linear-gradient(155deg, #062a20 0%, #031a13 60%, #02110c 100%);
+        background: var(--env-back-grad);
         box-shadow:
           0 26px 56px rgba(0, 0, 0, 0.64),
           0 8px 18px rgba(0, 0, 0, 0.44),
@@ -618,9 +881,18 @@
         pointer-events: none;
       }
 
+      .letter-firm-logo {
+        display: block;
+        inline-size: auto;
+        max-inline-size: 62%;
+        block-size: clamp(1rem, 3vw, 1.35rem);
+        object-fit: contain;
+        margin-block-end: 0.1rem;
+      }
+
       .letter-crest {
-        inline-size: 1.85rem;
-        block-size: 1.05rem;
+        inline-size: 1.55rem;
+        block-size: 0.9rem;
       }
 
       .letter-kicker {
@@ -665,13 +937,14 @@
         position: absolute;
         inset: 0;
         clip-path: polygon(0 0, 51.5% 51%, 0 100%);
-        background-color: #093b2d;
+        background-color: var(--cloth-left-base);
         background-image:
-          var(--cotton-canvas-emerald),
-          linear-gradient(125deg, rgba(22, 108, 82, 0.55) 0%, rgba(8, 52, 39, 0.2) 55%, rgba(2, 18, 13, 0.65) 100%);
+          var(--cotton-canvas-cloth),
+          var(--cloth-left-grad);
         background-size:
-          var(--cotton-canvas-emerald-sizes),
+          var(--cotton-canvas-cloth-sizes),
           100% 100%;
+        transition: background-color 0.38s ease;
       }
 
       /* Right Woven Cotton Duck Wing (deeper shade for natural top-left studio lighting) */
@@ -679,20 +952,21 @@
         position: absolute;
         inset: 0;
         clip-path: polygon(100% 0, 100% 100%, 48.5% 51%);
-        background-color: #062b21;
+        background-color: var(--cloth-right-base);
         background-image:
-          var(--cotton-canvas-emerald),
-          linear-gradient(235deg, rgba(16, 82, 62, 0.42) 0%, rgba(5, 36, 27, 0.25) 55%, rgba(2, 15, 11, 0.72) 100%);
+          var(--cotton-canvas-cloth),
+          var(--cloth-right-grad);
         background-size:
-          var(--cotton-canvas-emerald-sizes),
+          var(--cotton-canvas-cloth-sizes),
           100% 100%;
+        transition: background-color 0.38s ease;
       }
 
       /* Bottom Overlapping Woven Cotton Duck Fold Wrapper (casts soft fabric fold shadow) */
       .pocket-bottom-wrap {
         position: absolute;
         inset: 0;
-        filter: drop-shadow(0 -4px 7px rgba(1, 10, 7, 0.68));
+        filter: drop-shadow(0 -4px 7px var(--env-fold-shadow));
       }
 
       .pocket-bottom-cloth {
@@ -704,13 +978,14 @@
         mask-size: 100% 100%;
         -webkit-mask-repeat: no-repeat;
         mask-repeat: no-repeat;
-        background-color: #083528;
+        background-color: var(--cloth-bottom-base);
         background-image:
-          var(--cotton-canvas-emerald),
-          linear-gradient(172deg, rgba(22, 102, 78, 0.52) 0%, rgba(9, 58, 44, 0.25) 32%, rgba(4, 29, 22, 0.55) 75%, rgba(2, 16, 12, 0.78) 100%);
+          var(--cotton-canvas-cloth),
+          var(--cloth-bottom-grad);
         background-size:
-          var(--cotton-canvas-emerald-sizes),
+          var(--cotton-canvas-cloth-sizes),
           100% 100%;
+        transition: background-color 0.38s ease;
       }
 
       /* Crisp Tailored Gold Stitching & Foil Piping Over Pocket Cloth */
@@ -720,6 +995,55 @@
         display: block;
         inline-size: 100%;
         block-size: 100%;
+      }
+
+      /* Per-Firm Distinct Envelope Trim Styles */
+      .trim-style {
+        display: none;
+      }
+
+      :root[data-firm="coltd"] .trim-coltd,
+      :root:not([data-firm]) .trim-coltd,
+      :root[data-firm="academy"] .trim-academy,
+      :root[data-firm="lawfirm"] .trim-lawfirm {
+        display: inline;
+      }
+
+      /* Embossed Ivory & Gold Stationery Firm Nameplate on Lower Pocket */
+      .envelope-brand-plate {
+        position: absolute;
+        inset-block-end: 5.4%;
+        inset-inline-start: 50%;
+        transform: translateX(-50%);
+        inline-size: min(56%, 14.5rem);
+        padding-block: clamp(0.18rem, 0.7vw, 0.28rem);
+        padding-inline: clamp(0.45rem, 1.8vw, 0.75rem);
+        border-radius: 0.32rem;
+        border: 1px solid rgba(252, 246, 186, 0.85);
+        background: linear-gradient(160deg, #fffef9 0%, #faf3e4 100%);
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        display: grid;
+        place-items: center;
+      }
+
+      :root[data-firm="academy"] .envelope-brand-plate {
+        outline: 1px solid rgba(252, 246, 186, 0.46);
+        outline-offset: 2px;
+        border-radius: 0.18rem;
+      }
+
+      :root[data-firm="lawfirm"] .envelope-brand-plate {
+        border-radius: 999px;
+        border-color: rgba(252, 246, 186, 0.88);
+      }
+
+      .envelope-brand-plate img {
+        display: block;
+        inline-size: 100%;
+        block-size: clamp(0.95rem, 3vw, 1.42rem);
+        object-fit: contain;
       }
 
       /* Dynamic Matte Specular Light Sheen Following Pointer */
@@ -762,7 +1086,7 @@
       .flap-front-shadow {
         position: absolute;
         inset: 0;
-        filter: drop-shadow(0 12px 15px rgba(1, 10, 7, 0.6)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+        filter: drop-shadow(0 12px 15px var(--env-fold-shadow)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
       }
 
       /* Pure CSS Woven Cotton Duck Fabric shaped to the Curved Euro-Flap */
@@ -775,13 +1099,14 @@
         mask-size: 100% 100%;
         -webkit-mask-repeat: no-repeat;
         mask-repeat: no-repeat;
-        background-color: #0b4131;
+        background-color: var(--cloth-flap-base);
         background-image:
-          var(--cotton-canvas-emerald),
-          linear-gradient(156deg, rgba(28, 122, 93, 0.58) 0%, rgba(11, 66, 50, 0.24) 42%, rgba(4, 28, 21, 0.62) 86%, rgba(2, 18, 13, 0.8) 100%);
+          var(--cotton-canvas-cloth),
+          var(--cloth-flap-grad);
         background-size:
-          var(--cotton-canvas-emerald-sizes),
+          var(--cotton-canvas-cloth-sizes),
           100% 100%;
+        transition: background-color 0.38s ease;
       }
 
       .flap-back {
@@ -803,12 +1128,12 @@
       /* Layer 5: Hand-Poured Organic Molten Metallic Gold Wax Seal Button */
       .wax-seal {
         position: absolute;
-        inset-block-start: 56.5%;
+        inset-block-start: 53.5%;
         inset-inline-start: 50%;
         z-index: 6;
         transform: translate(-50%, -50%) scale(1);
-        inline-size: clamp(5.75rem, 16.5vw, 6.85rem);
-        block-size: clamp(5.75rem, 16.5vw, 6.85rem);
+        inline-size: clamp(5.15rem, 15.2vw, 6.55rem);
+        block-size: clamp(5.15rem, 15.2vw, 6.55rem);
         border-radius: 50%;
         display: grid;
         place-items: center;
@@ -956,12 +1281,12 @@
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        min-block-size: 2.65rem;
+        min-block-size: 2.75rem;
         padding-block: 0.55rem;
         padding-inline: 1.35rem;
         border-radius: 999px;
-        border: 1px solid rgba(252, 246, 186, 0.44);
-        background: rgba(5, 38, 29, 0.8);
+        border: 1px solid rgba(252, 246, 186, 0.46);
+        background: var(--surface-pill);
         backdrop-filter: blur(8px);
         color: var(--gold-bright);
         font-size: 0.88rem;
@@ -973,7 +1298,7 @@
       }
 
       .creator-trigger:hover {
-        background: rgba(10, 61, 46, 0.94);
+        background: var(--surface-pill-hover);
         border-color: var(--gold-bright);
         transform: translateY(-2px);
       }
@@ -1070,6 +1395,21 @@
       .corner-tr { inset-block-start: 0.35rem; inset-inline-end: 0.35rem; transform: scaleX(-1); }
       .corner-bl { inset-block-end: 0.35rem; inset-inline-start: 0.35rem; transform: scaleY(-1); }
       .corner-br { inset-block-end: 0.35rem; inset-inline-end: 0.35rem; transform: scale(-1); }
+
+      .poster-brand-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block-end: 0.2rem;
+      }
+
+      .poster-firm-logo {
+        display: block;
+        inline-size: auto;
+        max-inline-size: min(82%, 17.5rem);
+        block-size: clamp(1.85rem, 5.2vw, 2.75rem);
+        object-fit: contain;
+      }
 
       .poster-kicker {
         font-family: var(--font-latin-luxury);
@@ -1255,7 +1595,7 @@
         padding-inline: 1.35rem;
         border-radius: 999px;
         border: 1px solid rgba(252, 246, 186, 0.48);
-        background: rgba(5, 38, 29, 0.84);
+        background: var(--surface-pill);
         backdrop-filter: blur(8px);
         color: var(--gold-bright);
         font-size: 0.9rem;
@@ -1268,7 +1608,7 @@
       }
 
       .action-pill:hover {
-        background: rgba(10, 61, 46, 0.96);
+        background: var(--surface-pill-hover);
         border-color: var(--gold-bright);
         transform: translateY(-2px);
       }
@@ -1302,18 +1642,18 @@
          NATIVE ACCESSIBLE LINK CREATOR MODAL (<dialog>)
          ======================================================= */
       .creator-dialog {
-        inline-size: min(92vw, 31rem);
-        max-block-size: 90dvh;
+        inline-size: min(94vw, 34rem);
+        max-block-size: 92dvh;
         margin: auto;
         padding: 0;
         border: 1.5px solid var(--gold-mid);
         border-radius: 0.9rem;
-        background-color: var(--emerald-900);
+        background-color: var(--bg-900);
         background-image:
-          var(--cotton-canvas-emerald),
-          linear-gradient(165deg, rgba(10, 61, 46, 0.85) 0%, rgba(5, 38, 29, 0.92) 58%, rgba(2, 20, 15, 0.96) 100%);
+          var(--cotton-canvas-cloth),
+          var(--surface-dialog);
         background-size:
-          var(--cotton-canvas-emerald-sizes),
+          var(--cotton-canvas-cloth-sizes),
           100% 100%;
         color: var(--ink-on-dark);
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
@@ -1321,7 +1661,7 @@
       }
 
       .creator-dialog::backdrop {
-        background: rgba(1, 11, 8, 0.76);
+        background: var(--surface-backdrop);
         backdrop-filter: blur(6px);
       }
 
@@ -1398,35 +1738,242 @@
         color: var(--gold-bright);
       }
 
-      .field-input {
+      .field-input,
+      .field-select {
         inline-size: 100%;
-        min-block-size: 2.85rem;
+        min-block-size: 3rem;
         padding-inline: 0.9rem;
         padding-block: 0.55rem;
         border-radius: 0.5rem;
         border: 1px solid rgba(252, 246, 186, 0.36);
-        background: rgba(2, 18, 13, 0.82);
+        background-color: var(--surface-input);
         color: var(--ink-on-dark);
         font-family: var(--font-khmer-body);
-        font-size: 1rem;
+        font-size: max(1rem, 1em);
         line-height: 1.5;
         transition: border-color 0.2s ease, background-color 0.2s ease;
       }
 
       .field-input::placeholder {
-        color: rgba(223, 210, 181, 0.56);
+        color: rgba(235, 224, 198, 0.56);
       }
 
-      .field-input:focus {
+      .field-input:focus,
+      .field-select:focus {
         border-color: var(--gold-bright);
-        background: rgba(3, 24, 18, 0.96);
+        background-color: var(--surface-input-focus);
+      }
+
+      /* Branded Customizable <select> for From (Optional) with Graceful Fallback */
+      .field-select {
+        cursor: pointer;
+        align-items: center;
+      }
+
+      .field-select,
+      .field-select::picker(select) {
+        appearance: base-select;
+      }
+
+      .field-select::picker(select) {
+        border: 1px solid var(--gold-mid);
+        border-radius: 0.55rem;
+        background-color: var(--select-picker-bg);
+        color: var(--ink-on-dark);
+        padding: 0.35rem;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      }
+
+      .field-select::picker-icon {
+        color: var(--gold-bright);
+        transition: transform 0.2s ease;
+      }
+
+      .field-select:open::picker-icon {
+        transform: rotate(180deg);
+      }
+
+      .field-select option {
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.4rem;
+        background-color: var(--select-picker-bg);
+        color: var(--ink-on-dark);
+        font-family: var(--font-khmer-body);
+        cursor: pointer;
+      }
+
+      .field-select option:hover,
+      .field-select option:checked {
+        background-color: var(--select-option-hover);
+        color: var(--gold-bright);
+      }
+
+      .field-select option::checkmark {
+        color: var(--gold-bright);
+      }
+
+      @supports not (appearance: base-select) {
+        .field-select {
+          appearance: none;
+          padding-inline-end: 2.4rem;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 0.85rem center;
+          background-size: 1rem 1rem;
+        }
+      }
+
+      /* 3-Firm Visual Radio Card Selector Inside Admin Modal */
+      .firm-fieldset {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        text-align: start;
+      }
+
+      .firm-option-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .firm-option-item {
+        position: relative;
+        min-inline-size: 0;
+      }
+
+      .firm-option-card {
+        inline-size: 100%;
+        min-block-size: 5.5rem;
+        padding: 0.5rem 0.45rem;
+        border-radius: 0.6rem;
+        border: 1.5px solid rgba(252, 246, 186, 0.28);
+        background: var(--surface-card-idle);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.42rem;
+        cursor: pointer;
+        text-align: center;
+        transition:
+          border-color 0.22s ease,
+          background-color 0.22s ease,
+          transform 0.22s var(--ease-luxury),
+          box-shadow 0.22s ease;
+      }
+
+      .firm-option-card:hover {
+        border-color: rgba(252, 246, 186, 0.72);
+        transform: translateY(-1px);
+      }
+
+      .firm-option-radio:checked + .firm-option-card {
+        border-color: var(--gold-bright);
+        background: var(--surface-card-active);
+        box-shadow:
+          0 6px 18px rgba(0, 0, 0, 0.36),
+          0 0 0 1px rgba(252, 246, 186, 0.48);
+      }
+
+      .firm-option-radio:focus-visible + .firm-option-card {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .firm-option-check {
+        position: absolute;
+        inset-block-start: -0.42rem;
+        inset-inline-end: -0.42rem;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border-radius: 50%;
+        border: 1.5px solid var(--bg-900);
+        background: var(--gold-bright);
+        color: #1a1204;
+        font-size: 0.72rem;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: scale(0.75);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+        pointer-events: none;
+      }
+
+      .firm-option-radio:checked + .firm-option-card .firm-option-check {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .firm-card-logo-box {
+        inline-size: 100%;
+        padding: 0.28rem 0.36rem;
+        border-radius: 0.35rem;
+        background: linear-gradient(155deg, #fffef9 0%, #f8f0df 100%);
+        border: 1px solid rgba(191, 149, 63, 0.45);
+        display: grid;
+        place-items: center;
+      }
+
+      .firm-card-logo-box img {
+        display: block;
+        inline-size: 100%;
+        block-size: 1.35rem;
+        object-fit: contain;
+      }
+
+      .firm-card-caption {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.12rem;
+      }
+
+      .firm-card-color-row {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.2;
+      }
+
+      .firm-card-sub {
+        font-size: 0.68rem;
+        color: var(--ink-on-dark-muted);
+        line-height: 1.25;
+      }
+
+      @media (max-width: 480px) {
+        .firm-option-grid {
+          grid-template-columns: 1fr;
+        }
+        .firm-option-card {
+          min-block-size: 3.6rem;
+          flex-direction: row;
+          justify-content: flex-start;
+          text-align: start;
+          padding: 0.48rem 2rem 0.48rem 0.55rem;
+          gap: 0.65rem;
+        }
+        .firm-card-logo-box {
+          inline-size: 7.4rem;
+          flex-shrink: 0;
+        }
+        .firm-card-caption {
+          align-items: flex-start;
+        }
       }
 
       .generated-box {
         padding: 0.85rem;
         border-radius: 0.55rem;
         border: 1px solid rgba(191, 149, 63, 0.55);
-        background: rgba(2, 16, 12, 0.84);
+        background: var(--surface-generated);
         display: flex;
         flex-direction: column;
         gap: 0.45rem;
@@ -1464,15 +2011,16 @@
       }
 
       .btn-gold {
-        flex: 1 1 9.5rem;
+        flex: 1.35 1 10.5rem;
         min-block-size: 2.85rem;
-        padding-inline: 1.1rem;
+        padding-inline: 1rem;
         padding-block: 0.6rem;
         border-radius: 0.55rem;
         background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
         color: var(--ink-on-gold);
         font-weight: 700;
-        font-size: 0.92rem;
+        font-size: 0.88rem;
+        white-space: nowrap;
         transition: transform 0.2s var(--ease-luxury), filter 0.2s ease;
       }
 
@@ -1482,22 +2030,23 @@
       }
 
       .btn-outline {
-        flex: 1 1 8rem;
+        flex: 1 1 7.5rem;
         min-block-size: 2.85rem;
-        padding-inline: 1rem;
+        padding-inline: 0.85rem;
         padding-block: 0.6rem;
         border-radius: 0.55rem;
         border: 1px solid rgba(252, 246, 186, 0.45);
-        background: rgba(10, 61, 46, 0.45);
+        background: var(--surface-outline-btn);
         color: var(--ink-on-dark);
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: 0.86rem;
+        white-space: nowrap;
         transition: border-color 0.2s ease, background-color 0.2s ease;
       }
 
       .btn-outline:hover {
         border-color: var(--gold-bright);
-        background: rgba(10, 61, 46, 0.82);
+        background: var(--surface-outline-btn-hover);
       }
 
       .btn-outline[hidden] {
@@ -1609,8 +2158,9 @@
 
       @media (forced-colors: active) {
         .site-header,
-        .brand-emblem,
+        .brand-wordmark-badge,
         .envelope-back,
+        .envelope-brand-plate,
         .poster-card,
         .poster-frame-outer,
         .poster-frame-inner,
@@ -1620,6 +2170,9 @@
         .creator-trigger,
         .creator-dialog,
         .field-input,
+        .field-select,
+        .admin-firm-pill,
+        .firm-option-card,
         .btn-gold,
         .btn-outline,
         .motion-control {
@@ -1631,13 +2184,15 @@
         .wax-seal,
         .action-pill,
         .creator-trigger,
+        .admin-firm-pill,
+        .firm-option-card,
         .btn-gold,
         .btn-outline,
         .motion-control {
           color: ButtonText;
         }
 
-        :where(button, input, [tabindex="-1"]):focus-visible {
+        :where(button, input, select, [tabindex="-1"]):focus-visible {
           outline: 3px solid Highlight;
         }
       }
@@ -1670,8 +2225,8 @@
         <stop offset="100%" stop-color="#fcf6ba" stop-opacity="0.18"/>
       </linearGradient>
 
-      <!-- Luxury Bespoke Khmer Gold Lattice Silk Envelope Inner Liner -->
-      <pattern id="khmerSilkLiner" width="28" height="28" patternUnits="userSpaceOnUse">
+      <!-- Luxury Bespoke Khmer Gold Lattice Silk Envelope Inner Liners (3 Distinct Firm Styles) -->
+      <pattern id="khmerSilkLinerColtd" width="28" height="28" patternUnits="userSpaceOnUse">
         <rect width="28" height="28" fill="#173f32"/>
         <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#d9b45a" stroke-opacity="0.44" stroke-width="0.8"/>
         <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.34" stroke-width="0.6"/>
@@ -1680,6 +2235,25 @@
         <circle cx="28" cy="0" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
         <circle cx="0" cy="28" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
         <circle cx="28" cy="28" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
+      </pattern>
+
+      <pattern id="khmerSilkLinerAcademy" width="30" height="30" patternUnits="userSpaceOnUse">
+        <rect width="30" height="30" fill="#7d121e"/>
+        <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#f0d17d" stroke-opacity="0.42" stroke-width="0.85"/>
+        <path d="M15 6 C17 12 18 13 24 15 C18 17 17 18 15 24 C13 18 12 17 6 15 C12 13 13 12 15 6 Z" fill="#fcf6ba" fill-opacity="0.22" stroke="#f5df8c" stroke-opacity="0.46" stroke-width="0.55"/>
+        <circle cx="15" cy="15" r="1.5" fill="#fcf6ba" fill-opacity="0.72"/>
+        <circle cx="0" cy="0" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
+        <circle cx="30" cy="0" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
+        <circle cx="0" cy="30" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
+        <circle cx="30" cy="30" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
+      </pattern>
+
+      <pattern id="khmerSilkLinerLawfirm" width="26" height="26" patternUnits="userSpaceOnUse">
+        <rect width="26" height="26" fill="#458c34"/>
+        <path d="M0 13 L13 0 L26 13 L13 26 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.34" stroke-width="0.75"/>
+        <path d="M13 4 Q18 13 13 22 Q8 13 13 4 Z" fill="none" stroke="#f5e299" stroke-opacity="0.38" stroke-width="0.65"/>
+        <path d="M4 13 Q13 18 22 13 Q13 8 4 13 Z" fill="none" stroke="#f5e299" stroke-opacity="0.3" stroke-width="0.55"/>
+        <circle cx="13" cy="13" r="1.5" fill="#fcf6ba" fill-opacity="0.64"/>
       </pattern>
 
       <!-- Molten Gold Wax Seal 3D Gradients -->
@@ -1728,24 +2302,23 @@
   <!-- Ambient 60fps Gold Dust & Surprise Gold-Leaf Confetti Canvas -->
   <canvas id="gold-dust-canvas" class="gold-canvas" aria-hidden="true"></canvas>
 
-  <!-- Semantic Website Header Featuring annlogo.png -->
+  <!-- Semantic Website Header Featuring Selected Firm PNG Wordmark -->
   <header class="site-header">
     <div class="site-header-inner">
       <div class="brand-lockup">
-        <span class="brand-emblem">
+        <span class="brand-wordmark-badge">
           <img
-            src="./annlogo.png"
-            alt="Ann & Associates"
-            width="400"
-            height="200"
+            src="./logo-co-ltd.png"
+            alt="Ann & Associates Co., Ltd."
+            width="1200"
+            height="260"
             fetchpriority="high"
             class="brand-logo"
+            data-firm-logo
+            data-firm-logo-informative
           >
         </span>
-        <div class="brand-text">
-          <span class="brand-name" lang="en">Ann &amp; Associates</span>
-          <span class="brand-tagline">សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៦ – ២០២៧</span>
-        </div>
+        <span class="brand-tagline">សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៦ – ២០២៧</span>
       </div>
 
       <!-- Accessible Pause/Play Control for Background Motion (WCAG 2.2.2) -->
@@ -1765,6 +2338,53 @@
     <div id="envelope-stage" class="envelope-stage">
       <p class="stage-kicker" lang="en">New Year's Eve • 31 December 2026</p>
 
+      <!-- Admin 3-Option Envelope Firm Switcher (Automatically Hidden on Receiver Links) -->
+      <fieldset id="admin-firm-switcher" class="admin-firm-switcher">
+        <legend class="admin-firm-hint">
+          ជ្រើសរើសសំបុត្រតាមក្រុមហ៊ុន <span aria-hidden="true">•</span> <span class="latin-accent" lang="en">Choose Firm Envelope</span>
+        </legend>
+        <div class="admin-firm-pills">
+          <div class="admin-firm-option">
+            <input type="radio" id="stage-firm-academy" name="stage-firm" value="academy" class="admin-firm-radio visually-hidden">
+            <label for="stage-firm-academy" class="admin-firm-pill">
+              <span class="admin-firm-logo-wrap">
+                <img src="./logo-academy.png" alt="Ann & Associates Academy" width="1200" height="238">
+              </span>
+              <span class="admin-firm-meta" lang="en">
+                <span class="firm-swatch firm-swatch-academy" aria-hidden="true"></span>
+                <span>Red</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="admin-firm-option">
+            <input type="radio" id="stage-firm-lawfirm" name="stage-firm" value="lawfirm" class="admin-firm-radio visually-hidden">
+            <label for="stage-firm-lawfirm" class="admin-firm-pill">
+              <span class="admin-firm-logo-wrap">
+                <img src="./logo-law-firm.png" alt="Ann & Associates Law Firm" width="1200" height="254">
+              </span>
+              <span class="admin-firm-meta" lang="en">
+                <span class="firm-swatch firm-swatch-lawfirm" aria-hidden="true"></span>
+                <span>Slight Green</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="admin-firm-option">
+            <input type="radio" id="stage-firm-coltd" name="stage-firm" value="coltd" class="admin-firm-radio visually-hidden" checked>
+            <label for="stage-firm-coltd" class="admin-firm-pill">
+              <span class="admin-firm-logo-wrap">
+                <img src="./logo-co-ltd.png" alt="Ann & Associates Co., Ltd." width="1200" height="260">
+              </span>
+              <span class="admin-firm-meta" lang="en">
+                <span class="firm-swatch firm-swatch-coltd" aria-hidden="true"></span>
+                <span>Dark Green</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
       <div id="envelope-scene" class="envelope-scene">
         <div class="envelope-shadow" aria-hidden="true"></div>
 
@@ -1772,15 +2392,23 @@
           <!-- Layer 1: Inner Envelope Back & Bespoke Khmer Silk Liner -->
           <div class="envelope-back" aria-hidden="true">
             <svg class="envelope-back-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
-              <rect width="440" height="296" rx="10" fill="#042119"/>
-              <rect x="10" y="10" width="420" height="276" rx="5" fill="url(#khmerSilkLiner)"/>
+              <rect width="440" height="296" rx="10" fill="var(--env-back-fill)"/>
+              <rect id="env-back-liner" x="10" y="10" width="420" height="276" rx="5" fill="url(#khmerSilkLinerColtd)"/>
               <rect x="10" y="10" width="420" height="276" rx="5" fill="none" stroke="url(#goldPiping)" stroke-width="1" opacity="0.65"/>
-              <rect x="0" y="120" width="440" height="176" fill="rgba(1, 10, 7, 0.48)"/>
+              <rect x="0" y="120" width="440" height="176" fill="var(--env-back-shade)"/>
             </svg>
           </div>
 
           <!-- Layer 2: Pure-CSS Woven Cotton Ivory Preview Card (Slides Out on Open) -->
           <div class="envelope-letter" aria-hidden="true">
+            <img
+              class="letter-firm-logo"
+              src="./logo-co-ltd.png"
+              alt=""
+              width="1200"
+              height="260"
+              data-firm-logo
+            >
             <svg class="letter-crest"><use href="#khmer-lotus"/></svg>
             <span class="letter-kicker" lang="en">Happy New Year 2027</span>
             <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
@@ -1795,18 +2423,45 @@
               <div class="pocket-bottom-cloth"></div>
             </div>
 
-            <!-- Fine Tailored Gold Saddle-Stitching, Piping & Woven Crest Overlay -->
+            <!-- Fine Tailored Gold Saddle-Stitching, Piping & Per-Firm Style Trim -->
             <svg class="pocket-trim-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
               <line x1="2" y1="2" x2="218" y2="147" stroke="rgba(0,0,0,0.42)" stroke-width="2.2"/>
               <line x1="438" y1="2" x2="222" y2="147" stroke="rgba(0,0,0,0.44)" stroke-width="2.2"/>
-              <path d="M2 294 L192 141 Q220 120 248 141 L438 294" fill="none" stroke="url(#goldPiping)" stroke-width="1.15" opacity="0.72"/>
-              <path d="M13 293 L195 148 Q220 129 245 148 L427 293" fill="none" stroke="#ecd482" stroke-width="1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.62"/>
-              <g transform="translate(198, 240) scale(0.74)" opacity="0.34">
-                <use href="#khmer-lotus" width="60" height="34"/>
+              <path d="M2 294 L192 141 Q220 120 248 141 L438 294" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.76"/>
+              <rect x="0.75" y="0.75" width="438.5" height="294.5" rx="9.5" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.54"/>
+
+              <!-- Style 1: Co., Ltd. (Dark Green) — Heritage Dashed Saddle-Stitching -->
+              <g class="trim-style trim-coltd">
+                <path d="M13 293 L195 148 Q220 129 245 148 L427 293" fill="none" stroke="#ecd482" stroke-width="1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.64"/>
+                <rect x="5.5" y="5.5" width="429" height="285" rx="6" fill="none" stroke="#d9b45a" stroke-width="0.85" stroke-dasharray="4 3.5" opacity="0.38"/>
               </g>
-              <rect x="0.75" y="0.75" width="438.5" height="294.5" rx="9.5" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.52"/>
-              <rect x="5.5" y="5.5" width="429" height="285" rx="6" fill="none" stroke="#d9b45a" stroke-width="0.8" stroke-dasharray="4 3.5" opacity="0.36"/>
+
+              <!-- Style 2: Academy (Red) — Imperial Double Gold Frame & Corner Diamonds -->
+              <g class="trim-style trim-academy">
+                <path d="M11 294 L194 147 Q220 127 246 147 L429 294" fill="none" stroke="#fcf6ba" stroke-width="1.05" opacity="0.72"/>
+                <path d="M19 294 L197 154 Q220 136 243 154 L421 294" fill="none" stroke="#e5c165" stroke-width="0.8" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.58"/>
+                <rect x="6" y="6" width="428" height="284" rx="5.5" fill="none" stroke="#fcf6ba" stroke-width="0.9" opacity="0.46"/>
+                <path d="M16 280 L21 275 L26 280 L21 285 Z M414 280 L419 275 L424 280 L419 285 Z" fill="#fcf6ba" opacity="0.62"/>
+              </g>
+
+              <!-- Style 3: Law Firm (Slight Green) — Architectural Fine Piping & Micro-Pin Dots -->
+              <g class="trim-style trim-lawfirm">
+                <path d="M12 293 L195 148 Q220 129 245 148 L428 293" fill="none" stroke="#fcf6ba" stroke-width="1.15" stroke-dasharray="1.5 4.2" stroke-linecap="round" opacity="0.76"/>
+                <rect x="6.5" y="6.5" width="427" height="283" rx="6" fill="none" stroke="#fcf6ba" stroke-width="0.85" opacity="0.44"/>
+                <path d="M14 276 V284 H22 M426 276 V284 H418 M14 20 V12 H22 M426 20 V12 H418" fill="none" stroke="#fcf6ba" stroke-width="1.25" opacity="0.68"/>
+              </g>
             </svg>
+
+            <!-- Embossed Warm-Ivory & Gold Firm PNG Stationery Nameplate -->
+            <div class="envelope-brand-plate">
+              <img
+                src="./logo-co-ltd.png"
+                alt=""
+                width="1200"
+                height="260"
+                data-firm-logo
+              >
+            </div>
           </div>
 
           <!-- Dynamic Specular Light Sheen Following Pointer -->
@@ -1819,16 +2474,31 @@
                 <div class="flap-front-cloth"></div>
                 <svg class="flap-svg" viewBox="0 0 440 186" preserveAspectRatio="none">
                   <line x1="8" y1="1.2" x2="432" y2="1.2" stroke="url(#envFlapEdgeHighlight)" stroke-width="1.6"/>
-                  <path d="M4 16 Q4 24 12 30 L193 163 Q220 182 247 163 L428 30 Q436 24 436 16" fill="none" stroke="url(#goldPiping)" stroke-width="1.45" opacity="0.86"/>
-                  <path d="M13 15 Q13 21 19 26 L196 155 Q220 173 244 155 L421 26 Q427 21 427 15" fill="none" stroke="#f0d988" stroke-width="1.1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.76"/>
+                  <path d="M4 16 Q4 24 12 30 L193 163 Q220 182 247 163 L428 30 Q436 24 436 16" fill="none" stroke="url(#goldPiping)" stroke-width="1.5" opacity="0.88"/>
+
+                  <!-- Co., Ltd. Flap Saddle-Stitching -->
+                  <g class="trim-style trim-coltd">
+                    <path d="M13 15 Q13 21 19 26 L196 155 Q220 173 244 155 L421 26 Q427 21 427 15" fill="none" stroke="#f0d988" stroke-width="1.1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.76"/>
+                  </g>
+
+                  <!-- Academy Flap Imperial Double-Line Foil Trim -->
+                  <g class="trim-style trim-academy">
+                    <path d="M12 14 Q12 20 18 25 L196 155 Q220 173 244 155 L422 25 Q428 20 428 14" fill="none" stroke="#fcf6ba" stroke-width="1.1" opacity="0.76"/>
+                    <path d="M21 14 Q21 19 26 23 L199 148 Q220 163 241 148 L414 23 Q419 19 419 14" fill="none" stroke="#f0d988" stroke-width="0.85" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.64"/>
+                  </g>
+
+                  <!-- Law Firm Flap Architectural Micro-Dot Gold Stitch -->
+                  <g class="trim-style trim-lawfirm">
+                    <path d="M13 15 Q13 21 19 26 L196 155 Q220 173 244 155 L421 26 Q427 21 427 15" fill="none" stroke="#fcf6ba" stroke-width="1.25" stroke-dasharray="1.6 4.2" stroke-linecap="round" opacity="0.82"/>
+                  </g>
                 </svg>
               </div>
             </div>
 
             <div class="flap-face flap-back">
               <svg class="flap-svg" viewBox="0 0 440 186" preserveAspectRatio="none">
-                <path d="M0 10 Q0 0 10 0 L430 0 Q440 0 440 10 L440 14 Q440 24 431 31 L248 166 Q220 185 192 166 L9 31 Q0 24 0 14 Z" fill="#062c21"/>
-                <path d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="url(#khmerSilkLiner)"/>
+                <path d="M0 10 Q0 0 10 0 L430 0 Q440 0 440 10 L440 14 Q440 24 431 31 L248 166 Q220 185 192 166 L9 31 Q0 24 0 14 Z" fill="var(--env-flap-back-fill)"/>
+                <path id="env-flap-liner" d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="url(#khmerSilkLinerColtd)"/>
                 <path d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.82"/>
               </svg>
             </div>
@@ -1860,8 +2530,8 @@
               <circle cx="70" cy="70" r="47" fill="none" stroke="url(#waxRimBevel)" stroke-width="5.5"/>
               <circle cx="70" cy="70" r="43" fill="url(#waxRecess)" stroke="rgba(90, 58, 7, 0.55)" stroke-width="1.2"/>
               <circle cx="70" cy="70" r="38" fill="none" stroke="rgba(255, 248, 214, 0.45)" stroke-width="0.9"/>
-              <path d="M70 33 C72.2 37.5 73 40.5 70 44 C67 40.5 67.8 37.5 70 33 Z" fill="#05231a" opacity="0.82"/>
-              <path d="M70 38.5 C75 38.5 78.2 41 81 43.8 C76 44.2 72.8 43.8 70 42 C67.2 43.8 64 44.2 59 43.8 C61.8 41 65 38.5 70 38.5 Z" fill="#05231a" opacity="0.72"/>
+              <path d="M70 33 C72.2 37.5 73 40.5 70 44 C67 40.5 67.8 37.5 70 33 Z" fill="var(--wax-emboss-ink)" opacity="0.82"/>
+              <path d="M70 38.5 C75 38.5 78.2 41 81 43.8 C76 44.2 72.8 43.8 70 42 C67.2 43.8 64 44.2 59 43.8 C61.8 41 65 38.5 70 38.5 Z" fill="var(--wax-emboss-ink)" opacity="0.72"/>
             </svg>
             <span class="wax-seal-text">
               <span class="seal-km">បើក</span>
@@ -1905,13 +2575,26 @@
             <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#khmer-corner"/></svg>
             <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#khmer-corner"/></svg>
 
+            <!-- 0. Official Firm Wordmark Letterhead -->
+            <div class="poster-brand-header reveal-item" style="--stagger: 0">
+              <img
+                class="poster-firm-logo"
+                src="./logo-co-ltd.png"
+                alt="Ann & Associates Co., Ltd."
+                width="1200"
+                height="260"
+                data-firm-logo
+                data-firm-logo-informative
+              >
+            </div>
+
             <!-- 1. Luxury Kicker -->
-            <p class="poster-kicker reveal-item" style="--stagger: 0" lang="en">
+            <p class="poster-kicker reveal-item" style="--stagger: 1" lang="en">
               Season's Greetings • 31 December 2026
             </p>
 
             <!-- 2. Display Title -->
-            <div class="poster-title-group reveal-item" style="--stagger: 1">
+            <div class="poster-title-group reveal-item" style="--stagger: 2">
               <h1 id="poster-heading" class="poster-title-km" tabindex="-1">
                 សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧
               </h1>
@@ -1919,14 +2602,14 @@
             </div>
 
             <!-- 3. Ornate Gold Lotus Divider -->
-            <div class="poster-divider reveal-item" style="--stagger: 2" aria-hidden="true">
+            <div class="poster-divider reveal-item" style="--stagger: 3" aria-hidden="true">
               <span class="divider-line"></span>
               <svg class="divider-crest"><use href="#khmer-lotus"/></svg>
               <span class="divider-line"></span>
             </div>
 
             <!-- 4. Personalized Bilingual Receiver Spotlight -->
-            <div class="poster-recipient-block reveal-item" style="--stagger: 3">
+            <div class="poster-recipient-block reveal-item" style="--stagger: 4">
               <p class="poster-recipient-label">
                 សូមគោរពជូន <span aria-hidden="true">•</span> <span lang="en">Specially For</span>
               </p>
@@ -1937,7 +2620,7 @@
             </div>
 
             <!-- 5. Bilingual End-of-Year 2026 / Welcome 2027 Blessing -->
-            <div class="poster-blessing reveal-item" style="--stagger: 4">
+            <div class="poster-blessing reveal-item" style="--stagger: 5">
               <p class="blessing-km">
                 ក្នុងឱកាសបុណ្យឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ សូមប្រសិទ្ធពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ
                 សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ សុភមង្គលក្នុងក្រុមគ្រួសារ ភាពរីកចម្រើន និងជោគជ័យគ្រប់ភារកិច្ចក្នុងឆ្នាំថ្មីខាងមុខនេះ។
@@ -1949,10 +2632,10 @@
             </div>
 
             <!-- Optional Personalized Sender Signature -->
-            <p id="poster-sender-note" class="poster-sender-note reveal-item" style="--stagger: 5" hidden></p>
+            <p id="poster-sender-note" class="poster-sender-note reveal-item" style="--stagger: 6" hidden></p>
 
             <!-- 6. Royal Year Badge -->
-            <footer class="year-badge reveal-item" style="--stagger: 6">
+            <footer class="year-badge reveal-item" style="--stagger: 7">
               <span>៣១ ធ្នូ ២០២៦ – ២០២៧</span>
               <span aria-hidden="true">•</span>
               <span class="year-latin" lang="en">31 Dec 2026 → 2027</span>
@@ -1994,7 +2677,7 @@
       <div class="dialog-header">
         <div>
           <h2 id="creator-title" class="dialog-title">បង្កើតលីងសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
-          <p class="dialog-subtitle" lang="en">Write the receiver's name in Khmer &amp; English to generate a surprise link</p>
+          <p class="dialog-subtitle" lang="en">Choose a firm envelope style, receiver name, and optional sender</p>
         </div>
         <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Close link creator">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -2005,12 +2688,90 @@
       </div>
 
       <form id="creator-form" class="creator-form">
+        <fieldset class="firm-fieldset">
+          <legend class="field-label">
+            ជ្រើសរើសប្រភេទសំបុត្រ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Envelope Firm Style</span>
+          </legend>
+          <div class="firm-option-grid">
+            <div class="firm-option-item">
+              <input
+                type="radio"
+                id="firm-opt-academy"
+                name="firm"
+                value="academy"
+                class="firm-option-radio visually-hidden"
+              >
+              <label for="firm-opt-academy" class="firm-option-card">
+                <span class="firm-option-check" aria-hidden="true">✓</span>
+                <span class="firm-card-logo-box">
+                  <img src="./logo-academy.png" alt="Ann & Associates Academy" width="1200" height="238">
+                </span>
+                <span class="firm-card-caption">
+                  <span class="firm-card-color-row" lang="en">
+                    <span class="firm-swatch firm-swatch-academy" aria-hidden="true"></span>
+                    <span>Red</span>
+                  </span>
+                  <span class="firm-card-sub">សំបុត្រពណ៌ក្រហម</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="firm-option-item">
+              <input
+                type="radio"
+                id="firm-opt-lawfirm"
+                name="firm"
+                value="lawfirm"
+                class="firm-option-radio visually-hidden"
+              >
+              <label for="firm-opt-lawfirm" class="firm-option-card">
+                <span class="firm-option-check" aria-hidden="true">✓</span>
+                <span class="firm-card-logo-box">
+                  <img src="./logo-law-firm.png" alt="Ann & Associates Law Firm" width="1200" height="254">
+                </span>
+                <span class="firm-card-caption">
+                  <span class="firm-card-color-row" lang="en">
+                    <span class="firm-swatch firm-swatch-lawfirm" aria-hidden="true"></span>
+                    <span>Slight Green</span>
+                  </span>
+                  <span class="firm-card-sub">សំបុត្រពណ៌បៃតងស្រាល</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="firm-option-item">
+              <input
+                type="radio"
+                id="firm-opt-coltd"
+                name="firm"
+                value="coltd"
+                class="firm-option-radio visually-hidden"
+                checked
+              >
+              <label for="firm-opt-coltd" class="firm-option-card">
+                <span class="firm-option-check" aria-hidden="true">✓</span>
+                <span class="firm-card-logo-box">
+                  <img src="./logo-co-ltd.png" alt="Ann & Associates Co., Ltd." width="1200" height="260">
+                </span>
+                <span class="firm-card-caption">
+                  <span class="firm-card-color-row" lang="en">
+                    <span class="firm-swatch firm-swatch-coltd" aria-hidden="true"></span>
+                    <span>Dark Green</span>
+                  </span>
+                  <span class="firm-card-sub">សំបុត្រពណ៌បៃតងចាស់</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
         <div class="field-group">
           <label class="field-label" for="input-km">
             ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Khmer Name</span>
           </label>
           <input
             id="input-km"
+            name="km"
             class="field-input"
             type="text"
             maxlength="64"
@@ -2024,6 +2785,7 @@
           </label>
           <input
             id="input-en"
+            name="en"
             class="field-input"
             type="text"
             maxlength="64"
@@ -2035,13 +2797,12 @@
           <label class="field-label" for="input-from">
             ពី (ស្រេចចិត្ត) <span aria-hidden="true">•</span> <span class="label-en" lang="en">From (Optional)</span>
           </label>
-          <input
-            id="input-from"
-            class="field-input"
-            type="text"
-            maxlength="64"
-            placeholder="ឧ. Ann &amp; Associates"
-          >
+          <select id="input-from" name="from" class="field-select">
+            <option value="">មិនបញ្ជាក់ (ស្រេចចិត្ត) • None (Optional)</option>
+            <option value="Ann &amp; Associates Law Firm">Ann &amp; Associates Law Firm</option>
+            <option value="Ann &amp; Associates Academy">Ann &amp; Associates Academy</option>
+            <option value="Ann &amp; Associates Co., Ltd.">Ann &amp; Associates Co., Ltd.</option>
+          </select>
         </div>
 
         <div class="generated-box">
@@ -2070,14 +2831,99 @@
       "use strict";
 
       /* ===========================================================
-         1. BILINGUAL URL PERSONALIZATION (XSS-SAFE via textContent)
+         1. FIRM REGISTRY & BILINGUAL URL PERSONALIZATION (XSS-SAFE)
          =========================================================== */
       const DEFAULT_KM = "ភ្ញៀវកិត្តិយស";
+      const DEFAULT_FIRM = "coltd";
+
+      const FIRMS = {
+        academy: {
+          key: "academy",
+          name: "Ann & Associates Academy",
+          colorLabel: "Red",
+          logo: "./logo-academy.png",
+          width: 1200,
+          height: 238,
+          linerId: "khmerSilkLinerAcademy",
+          themeColor: "#450810",
+          faviconBg: "#450810",
+          faviconEnv: "#9b1421",
+          particleHues: [
+            [255, 245, 198],
+            [244, 198, 112],
+            [255, 214, 174],
+            [255, 250, 234],
+          ],
+        },
+        lawfirm: {
+          key: "lawfirm",
+          name: "Ann & Associates Law Firm",
+          colorLabel: "Slight Green",
+          logo: "./logo-law-firm.png",
+          width: 1200,
+          height: 254,
+          linerId: "khmerSilkLinerLawfirm",
+          themeColor: "#1e461a",
+          faviconBg: "#1e461a",
+          faviconEnv: "#4c9a39",
+          particleHues: [
+            [255, 250, 204],
+            [232, 196, 98],
+            [205, 166, 72],
+            [255, 253, 236],
+          ],
+        },
+        coltd: {
+          key: "coltd",
+          name: "Ann & Associates Co., Ltd.",
+          colorLabel: "Dark Green",
+          logo: "./logo-co-ltd.png",
+          width: 1200,
+          height: 260,
+          linerId: "khmerSilkLinerColtd",
+          themeColor: "#05261d",
+          faviconBg: "#05261d",
+          faviconEnv: "#0a3d2e",
+          particleHues: [
+            [252, 246, 186],
+            [218, 178, 86],
+            [191, 149, 63],
+            [255, 250, 230],
+          ],
+        },
+      };
+
+      const PRESET_FROM_VALUES = new Set([
+        "Ann & Associates Law Firm",
+        "Ann & Associates Academy",
+        "Ann & Associates Co., Ltd.",
+      ]);
+
+      let activeParticleHues = FIRMS[DEFAULT_FIRM].particleHues;
+      let particles = [];
 
       function cleanParam(raw) {
         if (!raw) return "";
         const cleaned = raw.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
         return cleaned.length > 64 ? `${cleaned.slice(0, 64).trim()}…` : cleaned;
+      }
+
+      function normalizeFirm(rawFirm, fallbackFrom) {
+        const token = (rawFirm || "").toLowerCase().replace(/[^a-z]/g, "");
+        if (token === "academy" || token === "red") return "academy";
+        if (token === "lawfirm" || token === "law" || token === "slightgreen" || token === "lightgreen") return "lawfirm";
+        if (token === "coltd" || token === "co" || token === "ltd" || token === "darkgreen") return "coltd";
+
+        const fromToken = (fallbackFrom || "").toLowerCase();
+        if (fromToken.includes("academy")) return "academy";
+        if (fromToken.includes("law firm") || fromToken.includes("lawfirm")) return "lawfirm";
+        if (fromToken.includes("co., ltd") || fromToken.includes("co ltd") || fromToken.includes("co. ltd")) return "coltd";
+        return DEFAULT_FIRM;
+      }
+
+      function buildFaviconDataUrl(bgHex, envHex) {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='${bgHex}'/><rect x='10' y='16' width='44' height='32' rx='4' fill='${envHex}' stroke='#fcf6ba' stroke-width='2.2'/><path d='M12 18 L32 35 L52 18' fill='none' stroke='#fcf6ba' stroke-width='2.2' stroke-linejoin='round'/><circle cx='32' cy='34' r='6' fill='#bf953f' stroke='#fcf6ba' stroke-width='1.5'/></svg>`;
+        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
       }
 
       function readRecipientFromUrl() {
@@ -2086,12 +2932,14 @@
         const en = cleanParam(params.get("en") ?? "");
         const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "");
         const from = cleanParam(params.get("from") ?? "");
+        const firm = normalizeFirm(params.get("firm") ?? "", from);
 
         const isPersonalized = Boolean(km || en || fallbackSingle);
         const primaryName = km || fallbackSingle || en || DEFAULT_KM;
         const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
         return {
+          firm,
           km: km || fallbackSingle,
           en,
           from,
@@ -2101,13 +2949,69 @@
         };
       }
 
+      const themeColorMeta = document.getElementById("theme-color-meta");
+      const siteFavicon = document.getElementById("site-favicon");
+      const envBackLiner = document.getElementById("env-back-liner");
+      const envFlapLiner = document.getElementById("env-flap-liner");
+      const adminFirmSwitcher = document.getElementById("admin-firm-switcher");
+      const stageFirmRadios = document.querySelectorAll('input[name="stage-firm"]');
+      const modalFirmRadios = document.querySelectorAll('input[name="firm"]');
       const stage1CreateBtn = document.getElementById("stage1-create-btn");
       const stage2CreateBtn = document.getElementById("stage2-create-btn");
       const posterSenderNote = document.getElementById("poster-sender-note");
       let currentProfile = readRecipientFromUrl();
 
+      function updateDocumentTitle(profile) {
+        const firm = FIRMS[profile.firm] || FIRMS[DEFAULT_FIRM];
+        const titleName = profile.secondaryEn
+          ? `${profile.primaryName} (${profile.secondaryEn})`
+          : profile.primaryName;
+        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | ${firm.name}`;
+      }
+
+      function applyFirmTheme(firmKey) {
+        const firm = FIRMS[firmKey] || FIRMS[DEFAULT_FIRM];
+        document.documentElement.dataset.firm = firm.key;
+
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", firm.themeColor);
+        }
+        if (siteFavicon) {
+          siteFavicon.setAttribute("href", buildFaviconDataUrl(firm.faviconBg, firm.faviconEnv));
+        }
+
+        document.querySelectorAll("[data-firm-logo]").forEach((img) => {
+          img.src = firm.logo;
+          img.width = firm.width;
+          img.height = firm.height;
+          if (img.hasAttribute("data-firm-logo-informative")) {
+            img.alt = firm.name;
+          }
+        });
+
+        if (envBackLiner) {
+          envBackLiner.setAttribute("fill", `url(#${firm.linerId})`);
+        }
+        if (envFlapLiner) {
+          envFlapLiner.setAttribute("fill", `url(#${firm.linerId})`);
+        }
+
+        stageFirmRadios.forEach((radio) => {
+          radio.checked = radio.value === firm.key;
+        });
+        modalFirmRadios.forEach((radio) => {
+          radio.checked = radio.value === firm.key;
+        });
+
+        activeParticleHues = firm.particleHues;
+        for (const p of particles) {
+          p.rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
+        }
+      }
+
       function applyPersonalization(profile) {
         currentProfile = profile;
+        applyFirmTheme(profile.firm);
 
         document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
           el.textContent = profile.primaryName;
@@ -2131,13 +3035,11 @@
           posterSenderNote.hidden = true;
         }
 
+        adminFirmSwitcher.hidden = profile.isPersonalized;
         stage1CreateBtn.hidden = profile.isPersonalized;
         stage2CreateBtn.hidden = profile.isPersonalized;
 
-        const titleName = profile.secondaryEn
-          ? `${profile.primaryName} (${profile.secondaryEn})`
-          : profile.primaryName;
-        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | Ann & Associates`;
+        updateDocumentTitle(profile);
       }
 
       applyPersonalization(currentProfile);
@@ -2306,7 +3208,7 @@
       });
 
       /* ===========================================================
-         5. SENDER LINK GENERATOR MODAL (KHMER + ENGLISH PERSONALIZATION)
+         5. ADMIN FIRM SWITCHER & LINK GENERATOR MODAL
          =========================================================== */
       const creatorDialog = document.getElementById("creator-dialog");
       const dialogCloseBtn = document.getElementById("dialog-close-btn");
@@ -2323,13 +3225,63 @@
         nativeShareBtn.hidden = false;
       }
 
+      function getSelectedModalFirm() {
+        const checked = creatorForm.querySelector('input[name="firm"]:checked');
+        return normalizeFirm(checked ? checked.value : currentProfile.firm, "");
+      }
+
+      function syncAdminFirmUrl(firmKey) {
+        if (currentProfile.isPersonalized) return;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("firm", firmKey);
+          window.history.replaceState(null, "", url.toString());
+        } catch {
+          // Ignore replaceState restrictions on opaque origins
+        }
+      }
+
+      stageFirmRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          const firmKey = normalizeFirm(radio.value, "");
+          currentProfile = { ...currentProfile, firm: firmKey };
+          applyFirmTheme(firmKey);
+          updateDocumentTitle(currentProfile);
+          syncAdminFirmUrl(firmKey);
+          const firm = FIRMS[firmKey];
+          srStatus.textContent = `Selected ${firm.name} (${firm.colorLabel} envelope).`;
+        });
+      });
+
+      function setFromSelectValue(value) {
+        const existingCustom = inputFrom.querySelector('option[data-custom-from="true"]');
+        if (existingCustom) existingCustom.remove();
+        if (!value) {
+          inputFrom.value = "";
+          return;
+        }
+        if (PRESET_FROM_VALUES.has(value)) {
+          inputFrom.value = value;
+          return;
+        }
+        const customOpt = document.createElement("option");
+        customOpt.value = value;
+        customOpt.textContent = value;
+        customOpt.dataset.customFrom = "true";
+        inputFrom.appendChild(customOpt);
+        inputFrom.value = value;
+      }
+
       function buildShareUrl() {
         const url = new URL(window.location.href);
         url.search = "";
+        const firm = getSelectedModalFirm();
         const km = cleanParam(inputKm.value);
         const en = cleanParam(inputEn.value);
         const from = cleanParam(inputFrom.value);
 
+        url.searchParams.set("firm", firm);
         if (km) url.searchParams.set("km", km);
         if (en) url.searchParams.set("en", en);
         if (from) url.searchParams.set("from", from);
@@ -2342,9 +3294,12 @@
       }
 
       function openCreatorModal() {
+        modalFirmRadios.forEach((radio) => {
+          radio.checked = radio.value === currentProfile.firm;
+        });
         inputKm.value = currentProfile.isPersonalized ? currentProfile.km : "";
         inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
-        inputFrom.value = currentProfile.from || "";
+        setFromSelectValue(currentProfile.from || "");
         updateGeneratedPreview();
         creatorDialog.showModal();
       }
@@ -2359,9 +3314,25 @@
         }
       });
 
-      [inputKm, inputEn, inputFrom].forEach((input) => {
+      modalFirmRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          const firmKey = normalizeFirm(radio.value, "");
+          applyFirmTheme(firmKey);
+          if (!currentProfile.isPersonalized) {
+            currentProfile = { ...currentProfile, firm: firmKey };
+            updateDocumentTitle(currentProfile);
+            syncAdminFirmUrl(firmKey);
+          }
+          updateGeneratedPreview();
+        });
+      });
+
+      [inputKm, inputEn].forEach((input) => {
         input.addEventListener("input", updateGeneratedPreview);
       });
+      inputFrom.addEventListener("change", updateGeneratedPreview);
+      inputFrom.addEventListener("input", updateGeneratedPreview);
 
       copyLinkBtn.addEventListener("click", async () => {
         const shareUrl = buildShareUrl();
@@ -2384,10 +3355,11 @@
 
       nativeShareBtn.addEventListener("click", async () => {
         const shareUrl = buildShareUrl();
+        const firm = FIRMS[getSelectedModalFirm()] || FIRMS[DEFAULT_FIRM];
         const label = cleanParam(inputKm.value) || cleanParam(inputEn.value) || DEFAULT_KM;
         try {
           await navigator.share({
-            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label}`,
+            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | ${firm.name}`,
             text: `សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ជូន ${label} — Tap to open your New Year 2027 surprise envelope!`,
             url: shareUrl,
           });
@@ -2421,23 +3393,15 @@
       let width = 0;
       let height = 0;
       let dpr = 1;
-      let particles = [];
       let rafId = null;
       let userPaused = reducedMotionQuery.matches;
-
-      const GOLD_HUES = [
-        [252, 246, 186],
-        [218, 178, 86],
-        [191, 149, 63],
-        [255, 250, 230],
-      ];
 
       function updateToggleLabel() {
         motionToggle.textContent = userPaused ? "Play Sparkles" : "Pause Sparkles";
       }
 
       function createAmbientParticle() {
-        const rgb = GOLD_HUES[Math.floor(Math.random() * GOLD_HUES.length)];
+        const rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
         return {
           kind: "dust",
           x: Math.random() * width,
@@ -2454,7 +3418,7 @@
       }
 
       function createSurprisePetal(stage) {
-        const rgb = GOLD_HUES[Math.floor(Math.random() * GOLD_HUES.length)];
+        const rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
         const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * (stage === "poster" ? 2.4 : 1.5);
         const speed = stage === "poster" ? 1.4 + Math.random() * 2.8 : 1.1 + Math.random() * 2.1;
         return {
