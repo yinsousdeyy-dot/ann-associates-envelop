@@ -1,0 +1,22 @@
+# Allow social messaging crawlers to render the luxury envelope link preview
+User-agent: TelegramBot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# Keep private personalized client greeting links out of public search engines
+User-agent: *
+Disallow: /

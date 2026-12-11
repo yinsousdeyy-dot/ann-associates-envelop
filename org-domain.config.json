@@ -1,0 +1,38 @@
+{
+  "organization": "Ann & Associates",
+  "rootDomain": "ann-associates.com",
+  "isolatedPreviewBranch": "main",
+  "isolatedPreviewUrl": "https://ann-associates-envelop.yinsousdeyy.workers.dev/",
+  "activeDomain": "greetings.ann-associates.com",
+  "activeBasePath": "/",
+  "activeUrl": "https://greetings.ann-associates.com/",
+  "cloudflarePagesProject": "ann-associates-greetings",
+  "cloudflareWorkerName": "ann-associates-greetings",
+  "recommendedChoices": [
+    {
+      "id": 1,
+      "domain": "greetings.ann-associates.com",
+      "badge": "Recommended",
+      "summary": "Reusable year-round (International New Year, Khmer New Year, Pchum Ben, client cards) with zero future DNS changes."
+    },
+    {
+      "id": 2,
+      "domain": "newyear.ann-associates.com",
+      "badge": "Seasonal",
+      "summary": "Clear New Year campaign branding for 2026-2027 holiday messages."
+    },
+    {
+      "id": 3,
+      "domain": "2027.ann-associates.com",
+      "badge": "Campaign",
+      "summary": "Short, memorable URL dedicated specifically to the 2027 New Year greeting."
+    },
+    {
+      "id": 4,
+      "domain": "card.ann-associates.com",
+      "badge": "Compact",
+      "summary": "Shortest clean link format for Telegram, WhatsApp, Messenger, and SMS."
+    }
+  ],
+  "lastUpdatedUtc": "2026-12-11T00:43:28Z"
+}

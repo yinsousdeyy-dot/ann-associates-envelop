@@ -6,13 +6,15 @@
   <meta name="theme-color" content="#05261d">
   <title>សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027 | Ann &amp; Associates</title>
   <meta name="description" content="សំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ — Tap the gold wax seal to open your personalized New Year surprise envelope.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://greetings.ann-associates.com/">
 
   <!-- Open Graph / Telegram & Messenger Sharing Preview (Shows Luxury Envelope, NOT Logo) -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/">
+  <meta property="og:url" content="https://greetings.ann-associates.com/">
   <meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027">
   <meta property="og:description" content="សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ — Tap the gold wax seal to open your personalized New Year surprise.">
-  <meta property="og:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
+  <meta property="og:image" content="https://greetings.ann-associates.com/envelope-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027">
   <meta name="twitter:description" content="31 December 2026 — Tap the gold wax seal to reveal your personalized New Year 2027 greeting envelope.">
-  <meta name="twitter:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
+  <meta name="twitter:image" content="https://greetings.ann-associates.com/envelope-preview.jpg">
 
   <!-- Inline Gold Envelope Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305261d'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%230a3d2e' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
@@ -2326,6 +2328,7 @@
       function buildShareUrl() {
         const url = new URL(window.location.href);
         url.search = "";
+        url.hash = "";
         const km = cleanParam(inputKm.value);
         const en = cleanParam(inputEn.value);
         const from = cleanParam(inputFrom.value);

@@ -1,0 +1,74 @@
+================================================================================
+  Ann & Associates - DIGITAL ENVELOPE DNS & DEPLOYMENT SHEET
+================================================================================
+  Generated (UTC)  : 2026-12-11T00:43:28Z
+  Production URL   : https://greetings.ann-associates.com/
+  OG Preview Image : https://greetings.ann-associates.com/envelope-preview.jpg
+  Isolated Scope   : Subdomain/Path only (Main corporate site & email DNS untouched)
+  Public Web Root  : ./public/  (Upload/Publish ONLY this folder)
+
+================================================================================
+OPTION A (RECOMMENDED): CLOUDFLARE PAGES + EXTERNAL OR CLOUDFLARE DNS
+================================================================================
+Works even when ann-associates.com DNS stays on GoDaddy, Namecheap, or another
+registrar. Zero impact on main website (ann-associates.com) or email (MX/SPF/DKIM/DMARC).
+
+1. In the organization's Cloudflare account -> Workers & Pages -> Create -> Pages:
+   - Connect the organization's Git repository (branch: org-domain-ready)
+     OR drag-and-drop ONLY the 'public/' folder using Direct Upload.
+   - Project name           : ann-associates-greetings
+   - Framework preset       : None
+   - Build command          : (leave empty)
+   - Build output directory : public
+2. Open the Pages project -> Custom domains -> Set up a custom domain:
+   - Enter                  : greetings.ann-associates.com
+3. Add this SINGLE DNS record in ann-associates.com's DNS manager:
+
+   Type   : CNAME
+   Name   : greetings
+   Target : ann-associates-greetings.pages.dev
+   TTL    : Auto (or 3600)
+
+   * Do NOT touch existing @, www, MX, TXT (SPF/DMARC), or _domainkey records.
+   * Cloudflare automatically provisions a free HTTPS certificate once CNAME resolves.
+
+================================================================================
+OPTION B: CLOUDFLARE WORKERS CUSTOM DOMAIN (IF DNS IS ALREADY ON CLOUDFLARE)
+================================================================================
+If ann-associates.com nameservers are already managed inside the organization's
+Cloudflare account, wrangler.jsonc is pre-configured for:
+   - Custom Domain : greetings.ann-associates.com
+   - Public Folder : ./public (internal docs/scripts are excluded)
+   - workers.dev   : disabled (isolated strictly to the org domain)
+
+Deploy command (from inside digital_envelope/):
+   npx wrangler deploy
+
+================================================================================
+OPTION C: EXISTING WEB HOSTING / CPANEL / APACHE / NGINX
+================================================================================
+1. Create subdomain 'greetings.ann-associates.com' in cPanel/hosting panel with HTTPS (SSL).
+2. Upload ONLY the files inside 'public/' to that subdomain's document root:
+   - index.html
+   - annlogo.png
+   - envelope-preview.jpg
+   - robots.txt
+3. Copy 'deploy/apache.htaccess' into the subdomain root and rename it to '.htaccess'
+   (or apply 'deploy/nginx-snippet.conf' if using Nginx).
+
+================================================================================
+POST-DEPLOY VERIFICATION & LINK PREVIEW CACHE REFRESH
+================================================================================
+1. Run automated live check (Windows PowerShell):
+   .\scripts\verify_live_domain.ps1
+
+2. Refresh Telegram link preview cache (shows luxury emerald & gold envelope):
+   - Open Telegram -> chat with @WebpageBot
+   - Send: https://greetings.ann-associates.com/
+
+3. Refresh Facebook / Messenger link preview cache:
+   - Open https://developers.facebook.com/tools/debug/
+   - Paste https://greetings.ann-associates.com/ -> Click "Debug" -> "Scrape Again"
+
+4. Sample personalized client link (copy to test on mobile):
+   https://greetings.ann-associates.com/?km=%E1%9E%9B%E1%9F%84%E1%9E%80%20%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%85%E1%9E%93%E1%9F%92%E1%9E%91%E1%9F%92%E1%9E%9A%E1%9E%B6&en=Mr.%20Sok%20Chantrea&from=Ann%20%26%20Associates

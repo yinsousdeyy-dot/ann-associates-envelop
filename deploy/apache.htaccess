@@ -1,0 +1,39 @@
+# ==============================================================================
+# Ann & Associates Digital Envelope - Apache / cPanel Security & Cache Config
+# Optional: ONLY needed if hosting on Apache / cPanel instead of Cloudflare.
+# Instructions: Copy this file into your deployed web folder and rename it
+#               to ".htaccess" alongside index.html.
+# ==============================================================================
+
+Options -Indexes
+
+# Force HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+  # Keep personalized greeting links out of search engines without blocking OG previews
+  <FilesMatch "^(index\.html)?$">
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+
+  <Files "annlogo.png">
+    Header set Cache-Control "public, max-age=2592000"
+  </Files>
+
+  <Files "envelope-preview.jpg">
+    Header set Cache-Control "public, max-age=604800"
+  </Files>
+</IfModule>

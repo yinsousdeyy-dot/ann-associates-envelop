@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers Static Assets configuration for Ann & Associates
+  // Deploys ONLY ./public so handover docs and scripts are never served publicly.
+  "name": "ann-associates-greetings",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "greetings.ann-associates.com",
+      "custom_domain": true
+    }
+  ]
+}
