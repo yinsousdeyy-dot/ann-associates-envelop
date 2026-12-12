@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta id="theme-color-meta" name="theme-color" content="#05261d">
+  <title>សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ • លោក អាន សុវឌ្ឍនា | Ann Sovathana</title>
+  <meta name="description" content="សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year 2027 greeting envelope.">
+
+  <!-- Open Graph / Telegram & Messenger Sharing Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/firmfounder/">
+  <meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
+  <meta property="og:description" content="សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year surprise.">
+  <meta property="og:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luxury woven cotton envelope sealed with a metallic gold wax seal for Happy New Year 2027">
+  <meta property="og:locale" content="km_KH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
+  <meta name="twitter:description" content="Personal New Year 2027 greeting envelope from Ann Sovathana.">
+  <meta name="twitter:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
+
+  <!-- Inline Gold Envelope Favicon & Preloads -->
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305261d'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%230a3d2e' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="./founder-portrait.jpg">
+  <link rel="preload" as="image" href="../paper-pattern.png">
+  <link rel="preload" as="image" href="./corner-ornament.png">
+
+  <!-- Google Fonts: Moul (Display Khmer), Kantumruy Pro (Clean Khmer), Cinzel (Luxury English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+
+  <style>
+    @layer reset, tokens, base, components, states;
+
+    @layer tokens {
+      :root {
+        /* ==============================================================
+           DEFAULT FOUNDER THEME: ROYAL EMERALD & GOLD
+           ============================================================== */
+        --bg-950: #02140f;
+        --bg-900: #05261d;
+        --bg-800: #073226;
+        --bg-700: #0a3d2e;
+        --bg-600: #0f4e3b;
+        --frame-accent: #146c3a;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(16, 86, 65, 0.86) 0%, transparent 62%),
+          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(10, 61, 46, 0.88) 0%, rgba(5, 38, 29, 0.94) 55%, rgba(2, 20, 15, 0.98) 100%);
+        --bg-vignette: rgba(1, 10, 7, 0.66);
+
+        /* Interactive Surfaces */
+        --surface-pill: rgba(4, 30, 23, 0.82);
+        --surface-pill-hover: rgba(10, 61, 46, 0.95);
+        --surface-dialog: linear-gradient(165deg, rgba(10, 61, 46, 0.9) 0%, rgba(5, 38, 29, 0.95) 58%, rgba(2, 20, 15, 0.98) 100%);
+        --surface-backdrop: rgba(1, 11, 8, 0.78);
+        --surface-input: rgba(2, 18, 13, 0.86);
+        --surface-input-focus: rgba(3, 24, 18, 0.96);
+        --surface-generated: rgba(2, 16, 12, 0.88);
+        --surface-outline-btn: rgba(10, 61, 46, 0.45);
+        --surface-outline-btn-hover: rgba(10, 61, 46, 0.84);
+        --surface-card-idle: rgba(2, 22, 16, 0.68);
+        --surface-card-active: rgba(14, 72, 54, 0.92);
+
+        /* Envelope Cloth & Shadows (Royal Emerald) */
+        --env-shadow-tint: rgba(0, 6, 4, 0.54);
+        --env-fold-shadow: rgba(1, 10, 7, 0.68);
+        --env-back-grad: linear-gradient(155deg, #062a20 0%, #031a13 60%, #02110c 100%);
+        --env-back-fill: #042119;
+        --env-flap-back-fill: #062c21;
+        --env-back-shade: rgba(1, 10, 7, 0.48);
+        --cloth-left-base: #093b2d;
+        --cloth-left-grad: linear-gradient(125deg, rgba(22, 108, 82, 0.55) 0%, rgba(8, 52, 39, 0.2) 55%, rgba(2, 18, 13, 0.65) 100%);
+        --cloth-right-base: #062b21;
+        --cloth-right-grad: linear-gradient(235deg, rgba(16, 82, 62, 0.42) 0%, rgba(5, 36, 27, 0.25) 55%, rgba(2, 15, 11, 0.72) 100%);
+        --cloth-bottom-base: #083528;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(22, 102, 78, 0.52) 0%, rgba(9, 58, 44, 0.25) 32%, rgba(4, 29, 22, 0.55) 75%, rgba(2, 16, 12, 0.78) 100%);
+        --cloth-flap-base: #0b4131;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(28, 122, 93, 0.58) 0%, rgba(11, 66, 50, 0.24) 42%, rgba(4, 28, 21, 0.62) 86%, rgba(2, 18, 13, 0.8) 100%);
+        --wax-emboss-ink: #05231a;
+
+        /* Warm Silk Ivory Paper */
+        --ivory-50: #fdfaf2;
+        --ivory-100: #faf3e4;
+        --ivory-200: #f6eedc;
+        --ivory-300: #eadbc0;
+
+        /* Metallic Gold Foil */
+        --gold-bright: #fcf6ba;
+        --gold-mid: #bf953f;
+        --gold-deep: #b38728;
+        --gold-line: linear-gradient(
+          90deg,
+          transparent 0%,
+          #bf953f 18%,
+          #fcf6ba 50%,
+          #bf953f 82%,
+          transparent 100%
+        );
+
+        /* Accessible Ink Tokens */
+        --ink-on-dark: #f7f1e3;
+        --ink-on-dark-muted: #dfd2b5;
+        --ink-on-ivory: #08422b;
+        --ink-on-ivory-body: #183c30;
+        --ink-on-ivory-gold: #6e4f10;
+        --ink-on-gold: #041d15;
+
+        /* Woven Cotton Duck Canvas for Outer Envelope */
+        --cotton-canvas-cloth:
+          repeating-linear-gradient(
+            90deg,
+            rgba(252, 246, 186, 0.036) 0px,
+            rgba(252, 246, 186, 0.036) 2px,
+            transparent 2px,
+            transparent 17px,
+            rgba(0, 0, 0, 0.09) 17px,
+            rgba(0, 0, 0, 0.09) 19px,
+            transparent 19px,
+            transparent 37px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 250, 232, 0.032) 0px,
+            rgba(255, 250, 232, 0.032) 2px,
+            transparent 2px,
+            transparent 23px,
+            rgba(0, 0, 0, 0.095) 23px,
+            rgba(0, 0, 0, 0.095) 25px,
+            transparent 25px,
+            transparent 43px
+          ),
+          repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            rgba(255, 252, 240, 0.075) 0deg 90deg,
+            rgba(0, 0, 0, 0.16) 90deg 180deg,
+            rgba(255, 252, 240, 0.075) 180deg 270deg,
+            rgba(0, 0, 0, 0.16) 270deg 360deg
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 250, 234, 0.095) 0px,
+            rgba(255, 250, 234, 0.095) 1px,
+            rgba(255, 250, 234, 0.03) 1px,
+            rgba(255, 250, 234, 0.03) 2px,
+            rgba(0, 0, 0, 0.24) 2px,
+            rgba(0, 0, 0, 0.24) 3px,
+            rgba(252, 246, 186, 0.055) 3px,
+            rgba(252, 246, 186, 0.055) 4px,
+            rgba(0, 0, 0, 0.13) 4px,
+            rgba(0, 0, 0, 0.13) 5px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 250, 234, 0.085) 0px,
+            rgba(255, 250, 234, 0.085) 1px,
+            rgba(0, 0, 0, 0.045) 1px,
+            rgba(0, 0, 0, 0.045) 2px,
+            rgba(0, 0, 0, 0.26) 2px,
+            rgba(0, 0, 0, 0.26) 3px,
+            rgba(255, 250, 234, 0.04) 3px,
+            rgba(255, 250, 234, 0.04) 5px
+          );
+
+        --cotton-canvas-cloth-sizes:
+          37px 100%,
+          100% 43px,
+          6px 6px,
+          5px 100%,
+          100% 5px;
+
+        /* Bespoke Gold Monogram Watermark Tile for Greeting Card Paper (Pattern.png) */
+        --paper-monogram-pattern: url("../paper-pattern.png");
+        --paper-monogram-opacity: 0.14;
+
+        /* Responsive Curved Envelope Mask Shapes */
+        --mask-bottom-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 296' preserveAspectRatio='none'%3E%3Cpath d='M0 296 L192 140 Q220 119 248 140 L440 296 Z' fill='%23000'/%3E%3C/svg%3E");
+        --mask-euro-flap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 186' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q0 0 10 0 L430 0 Q440 0 440 10 L440 14 Q440 24 431 31 L248 166 Q220 185 192 166 L9 31 Q0 24 0 14 Z' fill='%23000'/%3E%3C/svg%3E");
+
+        /* Typography Families */
+        --font-khmer-display: "Moul", "Kantumruy Pro", serif;
+        --font-khmer-body: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+        --font-latin-luxury: "Cinzel", Georgia, "Times New Roman", serif;
+
+        /* Fluid Typography */
+        --fs-kicker: clamp(0.74rem, 0.68rem + 0.32vw, 0.94rem);
+        --fs-title: clamp(1.32rem, 0.95rem + 1.85vw, 2.35rem);
+        --fs-subtitle: clamp(0.84rem, 0.76rem + 0.4vw, 1.08rem);
+        --fs-recipient-label: clamp(0.84rem, 0.78rem + 0.3vw, 1rem);
+        --fs-recipient-name: clamp(1.26rem, 0.94rem + 1.45vw, 2.1rem);
+        --fs-recipient-en: clamp(0.92rem, 0.82rem + 0.5vw, 1.24rem);
+        --fs-body: clamp(0.94rem, 0.88rem + 0.32vw, 1.08rem);
+
+        /* Motion & Lighting */
+        --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-flap: cubic-bezier(0.42, 0.04, 0.22, 1);
+        --focus-ring: #fcf6ba;
+        --tilt-x: 0deg;
+        --tilt-y: 0deg;
+        --glare-x: 30%;
+        --glare-y: 25%;
+      }
+
+      /* ==============================================================
+         THEME 2: MIDNIGHT NAVY & GOLD (MATCHING HIS ROYAL BLUE SUIT)
+         ============================================================== */
+      :root[data-theme="navy"] {
+        --bg-950: #050d1e;
+        --bg-900: #0a1b3a;
+        --bg-800: #0e2652;
+        --bg-700: #13346e;
+        --bg-600: #1a458f;
+        --frame-accent: #133b7a;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(30, 82, 168, 0.74) 0%, transparent 62%),
+          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(16, 46, 98, 0.88) 0%, rgba(10, 27, 58, 0.95) 55%, rgba(5, 13, 30, 0.98) 100%);
+        --bg-vignette: rgba(3, 8, 20, 0.68);
+
+        --surface-pill: rgba(8, 24, 54, 0.84);
+        --surface-pill-hover: rgba(18, 50, 108, 0.95);
+        --surface-dialog: linear-gradient(165deg, rgba(16, 46, 98, 0.92) 0%, rgba(10, 27, 58, 0.96) 58%, rgba(5, 13, 30, 0.98) 100%);
+        --surface-backdrop: rgba(3, 8, 20, 0.78);
+        --surface-input: rgba(6, 18, 42, 0.86);
+        --surface-input-focus: rgba(10, 28, 62, 0.96);
+        --surface-generated: rgba(5, 16, 38, 0.88);
+        --surface-outline-btn: rgba(18, 52, 110, 0.46);
+        --surface-outline-btn-hover: rgba(18, 52, 110, 0.86);
+        --surface-card-idle: rgba(6, 20, 46, 0.7);
+        --surface-card-active: rgba(20, 58, 122, 0.92);
+
+        --env-shadow-tint: rgba(2, 6, 18, 0.58);
+        --env-fold-shadow: rgba(3, 8, 22, 0.72);
+        --env-back-grad: linear-gradient(155deg, #0c234d 0%, #071632 60%, #040d20 100%);
+        --env-back-fill: #081938;
+        --env-flap-back-fill: #0d2654;
+        --env-back-shade: rgba(3, 8, 20, 0.48);
+        --cloth-left-base: #12336c;
+        --cloth-left-grad: linear-gradient(125deg, rgba(44, 106, 204, 0.5) 0%, rgba(18, 52, 110, 0.24) 55%, rgba(7, 20, 48, 0.68) 100%);
+        --cloth-right-base: #0d2754;
+        --cloth-right-grad: linear-gradient(235deg, rgba(32, 82, 166, 0.42) 0%, rgba(14, 40, 86, 0.26) 55%, rgba(6, 16, 38, 0.74) 100%);
+        --cloth-bottom-base: #102e61;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(40, 98, 192, 0.48) 0%, rgba(18, 52, 108, 0.24) 32%, rgba(9, 28, 62, 0.56) 75%, rgba(5, 16, 38, 0.78) 100%);
+        --cloth-flap-base: #153b7a;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(54, 120, 222, 0.54) 0%, rgba(22, 62, 128, 0.24) 42%, rgba(10, 30, 68, 0.62) 86%, rgba(6, 18, 42, 0.8) 100%);
+        --wax-emboss-ink: #0a1f47;
+
+        --ink-on-ivory: #0c2754;
+        --ink-on-ivory-body: #1d3559;
+        --ink-on-gold: #07193a;
+      }
+
+      /* ==============================================================
+         THEME 3: IMPERIAL BURGUNDY & GOLD (WARM / BELOVED & FAMILY)
+         ============================================================== */
+      :root[data-theme="burgundy"] {
+        --bg-950: #22040a;
+        --bg-900: #450915;
+        --bg-800: #5e0e1e;
+        --bg-700: #7a1428;
+        --bg-600: #991a33;
+        --frame-accent: #7a1428;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(162, 28, 52, 0.72) 0%, transparent 62%),
+          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(104, 16, 34, 0.88) 0%, rgba(64, 9, 20, 0.94) 55%, rgba(30, 4, 10, 0.98) 100%);
+        --bg-vignette: rgba(20, 2, 6, 0.68);
+
+        --surface-pill: rgba(56, 8, 18, 0.84);
+        --surface-pill-hover: rgba(110, 18, 36, 0.95);
+        --surface-dialog: linear-gradient(165deg, rgba(104, 16, 34, 0.92) 0%, rgba(64, 9, 20, 0.96) 58%, rgba(30, 4, 10, 0.98) 100%);
+        --surface-backdrop: rgba(24, 2, 7, 0.78);
+        --surface-input: rgba(40, 5, 13, 0.86);
+        --surface-input-focus: rgba(58, 8, 19, 0.96);
+        --surface-generated: rgba(34, 4, 11, 0.88);
+        --surface-outline-btn: rgba(114, 18, 38, 0.46);
+        --surface-outline-btn-hover: rgba(114, 18, 38, 0.86);
+        --surface-card-idle: rgba(44, 6, 14, 0.7);
+        --surface-card-active: rgba(120, 20, 40, 0.92);
+
+        --env-shadow-tint: rgba(24, 2, 7, 0.58);
+        --env-fold-shadow: rgba(28, 3, 8, 0.72);
+        --env-back-grad: linear-gradient(155deg, #640c1d 0%, #400612 60%, #28030b 100%);
+        --env-back-fill: #4d0816;
+        --env-flap-back-fill: #630c1e;
+        --env-back-shade: rgba(26, 2, 7, 0.48);
+        --cloth-left-base: #8e152c;
+        --cloth-left-grad: linear-gradient(125deg, rgba(208, 42, 72, 0.52) 0%, rgba(130, 18, 40, 0.24) 55%, rgba(62, 6, 18, 0.68) 100%);
+        --cloth-right-base: #700f22;
+        --cloth-right-grad: linear-gradient(235deg, rgba(172, 28, 54, 0.44) 0%, rgba(98, 14, 30, 0.28) 55%, rgba(48, 4, 13, 0.74) 100%);
+        --cloth-bottom-base: #801227;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(196, 38, 66, 0.5) 0%, rgba(118, 16, 36, 0.24) 32%, rgba(72, 9, 22, 0.56) 75%, rgba(44, 5, 13, 0.78) 100%);
+        --cloth-flap-base: #a31833;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(226, 52, 82, 0.54) 0%, rgba(144, 20, 44, 0.24) 42%, rgba(78, 10, 24, 0.62) 86%, rgba(48, 5, 14, 0.8) 100%);
+        --wax-emboss-ink: #4d0715;
+
+        --ink-on-ivory: #5c0b1b;
+        --ink-on-ivory-body: #421821;
+        --ink-on-gold: #3c0510;
+      }
+    }
+
+    @layer reset {
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-inline-size: 0;
+      }
+
+      legend {
+        padding: 0;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+    }
+
+    @layer base {
+      html {
+        color-scheme: dark;
+        background-color: var(--bg-950);
+        overflow-x: clip;
+      }
+
+      body {
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--font-khmer-body);
+        line-height: 1.75;
+        color: var(--ink-on-dark);
+        background-color: var(--bg-900);
+        background-image:
+          var(--bg-spotlight),
+          var(--cotton-canvas-cloth);
+        background-size:
+          100% 100%,
+          100% 100%,
+          var(--cotton-canvas-cloth-sizes);
+        overflow-x: clip;
+        position: relative;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition: background-color 0.45s ease;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 36% 24%, rgba(252, 246, 186, 0.09) 0%, transparent 48%),
+          radial-gradient(circle at 68% 72%, rgba(191, 149, 63, 0.04) 0%, transparent 45%),
+          radial-gradient(circle at 50% 50%, transparent 46%, var(--bg-vignette) 100%);
+      }
+
+      :where(button, input, textarea, [tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 4px;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        inline-size: 1px !important;
+        block-size: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    @layer components {
+      .svg-defs {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .gold-canvas {
+        position: fixed;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .app-stage {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding-block: clamp(1.25rem, 3.2dvh, 2.4rem);
+        padding-inline: clamp(0.85rem, 3.5vw, 2rem);
+      }
+
+      /* =======================================================
+         STAGE 1: FOUNDER PROFILE CREST & 3D ENVELOPE
+         ======================================================= */
+      .envelope-stage {
+        grid-area: 1 / 1;
+        inline-size: 100%;
+        max-inline-size: 36rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(1.2rem, 2.8dvh, 1.95rem);
+        text-align: center;
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        transition:
+          opacity 0.55s var(--ease-luxury),
+          transform 0.65s var(--ease-luxury),
+          display 0.55s;
+        transition-behavior: allow-discrete;
+      }
+
+      @starting-style {
+        .envelope-stage {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0) scale(0.97);
+        }
+      }
+
+      .stage-header-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+
+      /* Compact Luxury Founder Profile Crest Above Envelope */
+      .founder-crest-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.36rem 1.05rem 0.36rem 0.38rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.52);
+        background: var(--surface-pill);
+        backdrop-filter: blur(10px);
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(252, 246, 186, 0.22);
+        max-inline-size: 94vw;
+      }
+
+      .founder-crest-avatar-ring {
+        inline-size: 3.1rem;
+        block-size: 3.1rem;
+        border-radius: 50%;
+        padding: 2.5px;
+        background: linear-gradient(135deg, #fcf6ba 0%, #bf953f 48%, #8f6416 100%);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+        flex-shrink: 0;
+      }
+
+      .founder-crest-avatar {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 12%;
+        background-color: #ffffff;
+      }
+
+      .founder-crest-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: start;
+        line-height: 1.25;
+        min-inline-size: 0;
+      }
+
+      .founder-crest-from {
+        font-size: 0.68rem;
+        font-weight: 500;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.04em;
+      }
+
+      .founder-crest-name {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.88rem, 0.82rem + 0.35vw, 1.04rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        white-space: nowrap;
+      }
+
+      .founder-crest-en {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-on-dark);
+        opacity: 0.9;
+      }
+
+      .stage-kicker {
+        font-family: var(--font-latin-luxury);
+        font-size: var(--fs-kicker);
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+        opacity: 0.92;
+      }
+
+      /* Sender-Only Quick Theme Switcher (Hidden on Receiver Links) */
+      .sender-theme-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .sender-theme-bar[hidden] {
+        display: none;
+      }
+
+      .sender-theme-hint {
+        font-size: 0.76rem;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.03em;
+      }
+
+      .sender-theme-hint .latin-accent {
+        font-family: var(--font-latin-luxury);
+        letter-spacing: 0.1em;
+        color: var(--gold-bright);
+      }
+
+      .theme-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+      }
+
+      .theme-pill-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-block-size: 2.25rem;
+        padding-inline: 0.85rem;
+        padding-block: 0.3rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.3);
+        background: var(--surface-card-idle);
+        backdrop-filter: blur(8px);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-on-dark);
+        cursor: pointer;
+        transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-luxury);
+      }
+
+      .theme-pill-label:hover {
+        border-color: rgba(252, 246, 186, 0.72);
+        transform: translateY(-1px);
+      }
+
+      .theme-radio:checked + .theme-pill-label {
+        border-color: var(--gold-bright);
+        background: var(--surface-card-active);
+        color: var(--gold-bright);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+      }
+
+      .theme-radio:focus-visible + .theme-pill-label {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .theme-swatch {
+        inline-size: 0.65rem;
+        block-size: 0.65rem;
+        border-radius: 50%;
+        border: 1px solid rgba(252, 246, 186, 0.85);
+        flex-shrink: 0;
+      }
+
+      .swatch-emerald { background-color: #094433; }
+      .swatch-navy { background-color: #133b7a; }
+      .swatch-burgundy { background-color: #8f162d; }
+
+      /* 3D Woven Cotton Envelope Scene */
+      .envelope-scene {
+        position: relative;
+        inline-size: min(90vw, 28.5rem);
+        aspect-ratio: 440 / 296;
+        perspective: 1400px;
+        transform: translate3d(0, 0, 0);
+        transition: transform 0.8s var(--ease-luxury);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .envelope-scene:not(.is-opening) {
+          animation: naturalFloat 6.4s ease-in-out infinite;
+        }
+      }
+
+      @keyframes naturalFloat {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -7px, 0); }
+      }
+
+      .envelope-shadow {
+        position: absolute;
+        inset-inline: 3%;
+        inset-block-end: -1.65rem;
+        block-size: 2.4rem;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(ellipse 76% 42% at 50% 42%, rgba(0, 0, 0, 0.74) 0%, transparent 72%),
+          radial-gradient(ellipse 98% 72% at 52% 55%, var(--env-shadow-tint) 0%, transparent 76%);
+        filter: blur(8px);
+        transition: transform 0.8s var(--ease-luxury), opacity 0.8s ease;
+      }
+
+      .envelope-body {
+        position: relative;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 0.65rem;
+        transform-style: preserve-3d;
+        transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+        transition: transform 0.28s var(--ease-luxury);
+      }
+
+      /* Layer 1: Inner Envelope Back & Khmer Silk Liner */
+      .envelope-back {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        overflow: hidden;
+        background: var(--env-back-grad);
+        box-shadow:
+          0 26px 56px rgba(0, 0, 0, 0.64),
+          0 8px 18px rgba(0, 0, 0, 0.44),
+          0 0 0 1px rgba(252, 246, 186, 0.28);
+      }
+
+      .envelope-back-svg {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      /* Layer 2: Bespoke Gold-Patterned Silk Ivory Preview Letter */
+      .envelope-letter {
+        position: absolute;
+        inset-inline: 5.2%;
+        inset-block-start: 6.5%;
+        block-size: 86%;
+        z-index: 2;
+        border-radius: 0.35rem;
+        background-color: var(--ivory-100);
+        background-image:
+          radial-gradient(ellipse 85% 60% at 35% 15%, rgba(255, 254, 251, 0.78) 0%, transparent 62%),
+          linear-gradient(165deg, var(--ivory-50) 0%, var(--ivory-100) 56%, var(--ivory-200) 100%);
+        border: 1px solid rgba(191, 149, 63, 0.8);
+        box-shadow:
+          0 6px 18px rgba(0, 0, 0, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.22rem;
+        padding: 0.8rem 1.2rem;
+        text-align: center;
+        overflow: hidden;
+        transform: translate3d(0, 5%, 0) scale(0.975);
+        transition:
+          transform 0.85s var(--ease-luxury) 0.38s,
+          box-shadow 0.85s var(--ease-luxury) 0.38s;
+      }
+
+      .envelope-letter::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background-image: var(--paper-monogram-pattern);
+        background-repeat: repeat;
+        background-position: center;
+        background-size: clamp(2.25rem, 6.2vw, 3rem) auto;
+        opacity: var(--paper-monogram-opacity);
+        pointer-events: none;
+      }
+
+      .envelope-letter > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .envelope-letter::before {
+        content: "";
+        position: absolute;
+        inset: 0.42rem;
+        z-index: 2;
+        border: 1px solid rgba(179, 135, 40, 0.55);
+        outline: 1px solid rgba(191, 149, 63, 0.25);
+        outline-offset: 2px;
+        border-radius: 0.18rem;
+        pointer-events: none;
+      }
+
+      .letter-portrait-mini {
+        inline-size: clamp(2.4rem, 7vw, 3.1rem);
+        block-size: clamp(2.4rem, 7vw, 3.1rem);
+        border-radius: 50%;
+        padding: 2px;
+        background: linear-gradient(135deg, #fcf6ba 0%, #bf953f 55%, #8f6416 100%);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      }
+
+      .letter-portrait-mini img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 12%;
+      }
+
+      .letter-kicker {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.54rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      .letter-title {
+        font-family: var(--font-khmer-display);
+        font-size: clamp(0.84rem, 2.3vw, 1.12rem);
+        line-height: 1.55;
+        color: var(--ink-on-ivory);
+      }
+
+      .letter-recipient {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.76rem, 2vw, 0.94rem);
+        font-weight: 600;
+        color: var(--ink-on-ivory-gold);
+        max-inline-size: 88%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* Layer 3: Woven Cotton Front Pocket Folds (Clean — No Logo Plate) */
+      .envelope-pocket {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        border-radius: inherit;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .pocket-left-cloth {
+        position: absolute;
+        inset: 0;
+        clip-path: polygon(0 0, 51.5% 51%, 0 100%);
+        background-color: var(--cloth-left-base);
+        background-image:
+          var(--cotton-canvas-cloth),
+          var(--cloth-left-grad);
+        background-size:
+          var(--cotton-canvas-cloth-sizes),
+          100% 100%;
+        transition: background-color 0.38s ease;
+      }
+
+      .pocket-right-cloth {
+        position: absolute;
+        inset: 0;
+        clip-path: polygon(100% 0, 100% 100%, 48.5% 51%);
+        background-color: var(--cloth-right-base);
+        background-image:
+          var(--cotton-canvas-cloth),
+          var(--cloth-right-grad);
+        background-size:
+          var(--cotton-canvas-cloth-sizes),
+          100% 100%;
+        transition: background-color 0.38s ease;
+      }
+
+      .pocket-bottom-wrap {
+        position: absolute;
+        inset: 0;
+        filter: drop-shadow(0 -4px 7px var(--env-fold-shadow));
+      }
+
+      .pocket-bottom-cloth {
+        position: absolute;
+        inset: 0;
+        -webkit-mask-image: var(--mask-bottom-fold);
+        mask-image: var(--mask-bottom-fold);
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        background-color: var(--cloth-bottom-base);
+        background-image:
+          var(--cotton-canvas-cloth),
+          var(--cloth-bottom-grad);
+        background-size:
+          var(--cotton-canvas-cloth-sizes),
+          100% 100%;
+        transition: background-color 0.38s ease;
+      }
+
+      .pocket-trim-svg {
+        position: absolute;
+        inset: 0;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      .envelope-sheen {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(
+          circle 230px at var(--glare-x) var(--glare-y),
+          rgba(252, 246, 186, 0.1) 0%,
+          rgba(255, 255, 255, 0.025) 42%,
+          transparent 72%
+        );
+        mix-blend-mode: screen;
+      }
+
+      /* Layer 4: 3D Woven Cotton Euro-Flap */
+      .envelope-flap {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        block-size: 62.5%;
+        z-index: 5;
+        transform-origin: top center;
+        transform-style: preserve-3d;
+        transform: rotateX(0deg);
+        transition: transform 0.78s var(--ease-flap);
+        pointer-events: none;
+      }
+
+      .flap-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .flap-front-shadow {
+        position: absolute;
+        inset: 0;
+        filter: drop-shadow(0 12px 15px var(--env-fold-shadow)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+      }
+
+      .flap-front-cloth {
+        position: absolute;
+        inset: 0;
+        -webkit-mask-image: var(--mask-euro-flap);
+        mask-image: var(--mask-euro-flap);
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        background-color: var(--cloth-flap-base);
+        background-image:
+          var(--cotton-canvas-cloth),
+          var(--cloth-flap-grad);
+        background-size:
+          var(--cotton-canvas-cloth-sizes),
+          100% 100%;
+        transition: background-color 0.38s ease;
+      }
+
+      .flap-back {
+        transform: rotateY(180deg);
+      }
+
+      .flap-back .flap-svg {
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+      }
+
+      .flap-svg {
+        position: absolute;
+        inset: 0;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      /* Layer 5: Molten Metallic Gold Wax Seal Button */
+      .wax-seal {
+        position: absolute;
+        inset-block-start: 53.5%;
+        inset-inline-start: 50%;
+        z-index: 6;
+        transform: translate(-50%, -50%) scale(1);
+        inline-size: clamp(5.15rem, 15.2vw, 6.55rem);
+        block-size: clamp(5.15rem, 15.2vw, 6.55rem);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--ink-on-gold);
+        filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.62)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+        transition:
+          transform 0.34s var(--ease-luxury),
+          opacity 0.3s ease,
+          filter 0.34s ease;
+      }
+
+      .wax-seal::after {
+        content: "";
+        position: absolute;
+        inset: 0.15rem;
+        border-radius: 50%;
+        border: 1.5px solid rgba(252, 246, 186, 0.72);
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .wax-seal::after {
+          animation: sealAura 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+      }
+
+      @keyframes sealAura {
+        0% { transform: scale(0.92); opacity: 0.72; }
+        78% { transform: scale(1.32); opacity: 0; }
+        100% { transform: scale(1.32); opacity: 0; }
+      }
+
+      .wax-seal:hover:not(:disabled) {
+        transform: translate(-50%, -50%) scale(1.07);
+        filter:
+          drop-shadow(0 14px 20px rgba(0, 0, 0, 0.66))
+          drop-shadow(0 0 18px rgba(252, 246, 186, 0.38));
+      }
+
+      .wax-seal:active:not(:disabled) {
+        transform: translate(-50%, -50%) scale(0.95);
+      }
+
+      .wax-seal-svg {
+        grid-area: 1 / 1;
+        inline-size: 100%;
+        block-size: 100%;
+        pointer-events: none;
+      }
+
+      .wax-seal-text {
+        grid-area: 1 / 1;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-block-start: clamp(0.72rem, 2.1vw, 1.02rem);
+        line-height: 1.15;
+        pointer-events: none;
+      }
+
+      .seal-km {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.88rem, 2.3vw, 1.04rem);
+        font-weight: 700;
+        color: var(--ink-on-gold);
+        text-shadow: 0 1px 0 rgba(255, 248, 214, 0.72);
+      }
+
+      .seal-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.55rem, 1.4vw, 0.64rem);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: var(--ink-on-gold);
+        text-shadow: 0 1px 0 rgba(255, 248, 214, 0.6);
+      }
+
+      /* Receiver Caption & Founder Sender Trigger Beneath Envelope */
+      .envelope-caption {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.28rem;
+        max-inline-size: 100%;
+      }
+
+      .caption-label {
+        font-size: var(--fs-recipient-label);
+        font-weight: 400;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.03em;
+      }
+
+      .caption-label .latin-accent {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.88em;
+        letter-spacing: 0.12em;
+        color: var(--gold-bright);
+      }
+
+      .caption-recipient-km {
+        font-family: var(--font-khmer-body);
+        font-size: var(--fs-recipient-name);
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--gold-bright);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      }
+
+      .caption-recipient-en {
+        font-family: var(--font-latin-luxury);
+        font-size: var(--fs-recipient-en);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--ink-on-dark);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
+      .caption-hint {
+        margin-block-start: 0.2rem;
+        font-size: 0.84rem;
+        color: var(--ink-on-dark-muted);
+        opacity: 0.86;
+      }
+
+      .creator-trigger {
+        margin-block-start: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.52rem;
+        min-block-size: 2.9rem;
+        padding-block: 0.58rem;
+        padding-inline: 1.45rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.72);
+        background: linear-gradient(135deg, rgba(201, 155, 60, 0.24) 0%, var(--surface-pill) 55%, rgba(179, 135, 40, 0.22) 100%);
+        backdrop-filter: blur(8px);
+        color: var(--gold-bright);
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s var(--ease-luxury);
+      }
+
+      .creator-trigger:hover {
+        background: var(--surface-pill-hover);
+        border-color: var(--gold-bright);
+        transform: translateY(-2px);
+      }
+
+      .creator-trigger[hidden] {
+        display: none;
+      }
+
+      .creator-trigger .latin-label {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.8em;
+        letter-spacing: 0.1em;
+      }
+
+      /* =======================================================
+         STAGE 2: FOUNDER PERSONAL GREETING CARD POSTER
+         ======================================================= */
+      .poster-stage {
+        grid-area: 1 / 1;
+        inline-size: 100%;
+        max-inline-size: 46rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        transition:
+          opacity 0.68s var(--ease-luxury),
+          transform 0.78s var(--ease-luxury),
+          display 0.68s;
+        transition-behavior: allow-discrete;
+      }
+
+      @starting-style {
+        .poster-stage {
+          opacity: 0;
+          transform: translate3d(0, 34px, 0) scale(0.95);
+        }
+      }
+
+      .poster-card {
+        position: relative;
+        inline-size: 100%;
+        border-radius: 0.85rem;
+        background-color: var(--ivory-100);
+        background-image:
+          radial-gradient(ellipse 90% 55% at 40% 0%, rgba(255, 254, 251, 0.82) 0%, transparent 58%),
+          linear-gradient(170deg, var(--ivory-50) 0%, var(--ivory-100) 52%, var(--ivory-200) 100%);
+        color: var(--ink-on-ivory);
+        box-shadow:
+          0 34px 76px rgba(0, 0, 0, 0.65),
+          0 8px 24px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.94),
+          0 0 0 1px rgba(252, 246, 186, 0.28);
+        padding: clamp(0.95rem, 2.8vw, 1.75rem);
+        overflow: hidden;
+      }
+
+      .poster-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background-image: var(--paper-monogram-pattern);
+        background-repeat: repeat;
+        background-position: center top;
+        background-size: clamp(3.5rem, 9.5vw, 4.75rem) auto;
+        opacity: var(--paper-monogram-opacity);
+        pointer-events: none;
+      }
+
+      /* Royal Emerald & Gold Double Border Inspired by sampleforasfounderprofile.png */
+      .poster-frame-outer {
+        position: relative;
+        z-index: 1;
+        border: 2.5px solid var(--frame-accent);
+        border-radius: 0.45rem;
+        padding: clamp(0.32rem, 0.9vw, 0.5rem);
+        transition: border-color 0.35s ease;
+      }
+
+      .poster-frame-inner {
+        position: relative;
+        border: 1px solid rgba(179, 135, 40, 0.72);
+        border-radius: 0.25rem;
+        padding-block: clamp(2.3rem, 5.2dvh, 3.35rem);
+        padding-inline: clamp(1.35rem, 5.5vw, 3.45rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: clamp(0.75rem, 1.8dvh, 1.15rem);
+      }
+
+      /* 4 Carved Southeast Asian Gold Corner Ornaments */
+      .carved-corner {
+        position: absolute;
+        inline-size: clamp(3.3rem, 11vw, 5.3rem);
+        block-size: clamp(3.3rem, 11vw, 5.3rem);
+        pointer-events: none;
+        user-select: none;
+        z-index: 3;
+        filter: drop-shadow(0 2px 4px rgba(84, 56, 8, 0.26));
+      }
+
+      .carved-corner-tl { inset-block-start: -0.35rem; inset-inline-start: -0.35rem; }
+      .carved-corner-tr { inset-block-start: -0.35rem; inset-inline-end: -0.35rem; transform: scaleX(-1); }
+      .carved-corner-bl { inset-block-end: -0.35rem; inset-inline-start: -0.35rem; transform: scaleY(-1); }
+      .carved-corner-br { inset-block-end: -0.35rem; inset-inline-end: -0.35rem; transform: scale(-1); }
+
+      /* Card Top Greeting Title */
+      .poster-greeting-type {
+        font-family: var(--font-khmer-display);
+        font-size: clamp(0.86rem, 0.78rem + 0.4vw, 1.08rem);
+        font-weight: 400;
+        color: var(--ink-on-ivory);
+        letter-spacing: 0.02em;
+      }
+
+      .poster-title-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .poster-title-km {
+        font-family: var(--font-khmer-display);
+        font-size: var(--fs-title);
+        font-weight: 400;
+        line-height: 1.68;
+        color: var(--ink-on-ivory);
+        text-wrap: balance;
+      }
+
+      .poster-title-en {
+        font-family: var(--font-latin-luxury);
+        font-size: var(--fs-subtitle);
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      /* Hero Royal Gold Oval Portrait Medallion (Founder) */
+      .founder-profile-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+        padding-block: 0.35rem;
+      }
+
+      .founder-medallion {
+        position: relative;
+        inline-size: clamp(7.4rem, 24vw, 10.2rem);
+        aspect-ratio: 4 / 4.75;
+        border-radius: 50%;
+        padding: 0.42rem;
+        background: conic-gradient(
+          from 25deg,
+          #9e6d14 0deg,
+          #fcf6ba 52deg,
+          #c99b3c 112deg,
+          #fff5c4 165deg,
+          #9a6d16 225deg,
+          #f5df8c 288deg,
+          #bf953f 330deg,
+          #9e6d14 360deg
+        );
+        box-shadow:
+          0 14px 30px rgba(42, 28, 6, 0.28),
+          0 4px 10px rgba(42, 28, 6, 0.18),
+          0 0 0 2px rgba(252, 246, 186, 0.7),
+          0 0 0 5px rgba(191, 149, 63, 0.34);
+      }
+
+      .founder-medallion::before {
+        content: "";
+        position: absolute;
+        inset: -0.35rem;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(191, 149, 63, 0.65);
+        pointer-events: none;
+      }
+
+      .founder-medallion-inner {
+        position: relative;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(255, 250, 232, 0.92);
+        background-color: #ffffff;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.16);
+      }
+
+      .founder-medallion-img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 14%;
+      }
+
+      .founder-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.14rem;
+      }
+
+      .founder-from-kicker {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      .founder-from-kicker span[lang="en"] {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.88em;
+        letter-spacing: 0.1em;
+      }
+
+      .founder-name-km {
+        font-family: var(--font-khmer-display);
+        font-size: clamp(1.12rem, 0.95rem + 0.85vw, 1.52rem);
+        font-weight: 400;
+        line-height: 1.55;
+        color: var(--ink-on-ivory);
+      }
+
+      .founder-name-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.84rem, 0.78rem + 0.32vw, 1.02rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      .founder-corp-meta {
+        margin-block-start: 0.15rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.08rem;
+      }
+
+      .founder-corp-meta[hidden] {
+        display: none;
+      }
+
+      .founder-title-km {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.82rem, 0.76rem + 0.28vw, 0.96rem);
+        font-weight: 700;
+        line-height: 1.55;
+        color: var(--ink-on-ivory);
+        text-wrap: balance;
+      }
+
+      .founder-title-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.68rem, 0.64rem + 0.2vw, 0.78rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      /* Ornate Gold Lotus Divider */
+      .poster-divider {
+        inline-size: min(100%, 20rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .divider-line {
+        flex: 1;
+        block-size: 1px;
+        background: var(--gold-line);
+      }
+
+      .divider-crest {
+        inline-size: 2.3rem;
+        block-size: 1.35rem;
+        flex-shrink: 0;
+      }
+
+      /* Recipient Spotlight */
+      .poster-recipient-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.22rem;
+        max-inline-size: 100%;
+        padding-block: 0.15rem;
+      }
+
+      .poster-recipient-label {
+        font-size: var(--fs-recipient-label);
+        font-weight: 500;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      .poster-recipient-label span[lang="en"] {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.88em;
+        letter-spacing: 0.1em;
+      }
+
+      .poster-recipient-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.18rem;
+        padding-inline: 0.85rem;
+        padding-block-end: 0.42rem;
+        border-block-end: 1.5px solid rgba(179, 135, 40, 0.55);
+      }
+
+      .poster-recipient-km {
+        font-family: var(--font-khmer-body);
+        font-size: var(--fs-recipient-name);
+        font-weight: 700;
+        line-height: 1.45;
+        color: var(--ink-on-ivory);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
+      .poster-recipient-en {
+        font-family: var(--font-latin-luxury);
+        font-size: var(--fs-recipient-en);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        line-height: 1.35;
+        color: var(--ink-on-ivory-gold);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
+      /* Bilingual Blessing & Optional Custom Personal Note */
+      .poster-blessing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.7rem;
+        max-inline-size: 52ch;
+      }
+
+      .blessing-km {
+        font-family: var(--font-khmer-body);
+        font-size: var(--fs-body);
+        font-weight: 400;
+        line-height: 1.95;
+        color: var(--ink-on-ivory-body);
+        text-wrap: pretty;
+      }
+
+      .blessing-en {
+        font-family: var(--font-khmer-body);
+        font-size: calc(var(--fs-body) * 0.92);
+        font-weight: 400;
+        line-height: 1.65;
+        color: var(--ink-on-ivory-gold);
+        text-wrap: pretty;
+      }
+
+      .personal-note-box {
+        max-inline-size: 46ch;
+        padding: 0.72rem 1.1rem;
+        border-radius: 0.5rem;
+        border-inline-start: 3px solid var(--gold-mid);
+        background: rgba(191, 149, 63, 0.1);
+        color: var(--ink-on-ivory);
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.75;
+        text-wrap: pretty;
+        overflow-wrap: anywhere;
+      }
+
+      .personal-note-box[hidden] {
+        display: none;
+      }
+
+      /* Bottom Firm Wordmark Signature (Shown When Corporate Title Enabled) */
+      .poster-firm-footer {
+        margin-block-start: 0.25rem;
+        padding-block-start: 0.6rem;
+        border-block-start: 1px solid rgba(191, 149, 63, 0.34);
+        inline-size: min(100%, 16rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .poster-firm-footer[hidden] {
+        display: none;
+      }
+
+      .poster-firm-logo {
+        display: block;
+        inline-size: auto;
+        max-inline-size: min(85%, 13.5rem);
+        block-size: clamp(1.5rem, 4.2vw, 2.1rem);
+        object-fit: contain;
+      }
+
+      /* Bottom Poster Actions */
+      .poster-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .action-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-block-size: 2.75rem;
+        padding-block: 0.62rem;
+        padding-inline: 1.35rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.48);
+        background: var(--surface-pill);
+        backdrop-filter: blur(8px);
+        color: var(--gold-bright);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s var(--ease-luxury);
+      }
+
+      .action-pill:hover {
+        background: var(--surface-pill-hover);
+        border-color: var(--gold-bright);
+        transform: translateY(-2px);
+      }
+
+      .action-pill:active {
+        transform: translateY(0);
+      }
+
+      .action-pill.is-secondary {
+        border-color: rgba(252, 246, 186, 0.34);
+        color: var(--ink-on-dark);
+      }
+
+      .action-pill[hidden] {
+        display: none;
+      }
+
+      .action-pill .latin-label {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.82em;
+        letter-spacing: 0.1em;
+      }
+
+      .pill-icon {
+        inline-size: 1rem;
+        block-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      /* =======================================================
+         NATIVE ACCESSIBLE FOUNDER SENDER MODAL (<dialog>)
+         ======================================================= */
+      .creator-dialog {
+        inline-size: min(94vw, 35rem);
+        max-block-size: 92dvh;
+        margin: auto;
+        padding: 0;
+        border: 1.5px solid var(--gold-mid);
+        border-radius: 0.9rem;
+        background-color: var(--bg-900);
+        background-image:
+          var(--cotton-canvas-cloth),
+          var(--surface-dialog);
+        background-size:
+          var(--cotton-canvas-cloth-sizes),
+          100% 100%;
+        color: var(--ink-on-dark);
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+        overflow: auto;
+      }
+
+      .creator-dialog::backdrop {
+        background: var(--surface-backdrop);
+        backdrop-filter: blur(6px);
+      }
+
+      .dialog-inner {
+        padding: clamp(1.25rem, 4vw, 1.85rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.05rem;
+      }
+
+      .dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block-end: 0.85rem;
+        border-block-end: 1px solid rgba(252, 246, 186, 0.22);
+      }
+
+      .dialog-founder-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .dialog-founder-avatar {
+        inline-size: 3rem;
+        block-size: 3rem;
+        border-radius: 50%;
+        border: 2px solid var(--gold-bright);
+        object-fit: cover;
+        object-position: center 12%;
+        background-color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .dialog-title {
+        font-family: var(--font-khmer-body);
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--gold-bright);
+      }
+
+      .dialog-subtitle {
+        margin-block-start: 0.15rem;
+        font-size: 0.82rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .dialog-close {
+        min-inline-size: 2.5rem;
+        min-block-size: 2.5rem;
+        border-radius: 999px;
+        border: 1px solid rgba(252, 246, 186, 0.34);
+        display: grid;
+        place-items: center;
+        color: var(--ink-on-dark);
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .dialog-close:hover {
+        background: rgba(252, 246, 186, 0.12);
+        border-color: var(--gold-bright);
+      }
+
+      .creator-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.92rem;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: start;
+      }
+
+      .field-label {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--ink-on-dark);
+      }
+
+      .field-label .label-en {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.82em;
+        letter-spacing: 0.08em;
+        color: var(--gold-bright);
+      }
+
+      .field-input,
+      .field-textarea {
+        inline-size: 100%;
+        min-block-size: 2.95rem;
+        padding-inline: 0.9rem;
+        padding-block: 0.55rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(252, 246, 186, 0.36);
+        background-color: var(--surface-input);
+        color: var(--ink-on-dark);
+        font-family: var(--font-khmer-body);
+        font-size: max(1rem, 1em);
+        line-height: 1.5;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .field-textarea {
+        min-block-size: 4.5rem;
+        resize: vertical;
+      }
+
+      .field-input::placeholder,
+      .field-textarea::placeholder {
+        color: rgba(235, 224, 198, 0.54);
+      }
+
+      .field-input:focus,
+      .field-textarea:focus {
+        border-color: var(--gold-bright);
+        background-color: var(--surface-input-focus);
+      }
+
+      /* Tone & Theme Radio Cards Inside Modal */
+      .choice-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .choice-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .choice-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        min-block-size: 3.45rem;
+        padding: 0.5rem 0.55rem;
+        border-radius: 0.55rem;
+        border: 1.5px solid rgba(252, 246, 186, 0.28);
+        background: var(--surface-card-idle);
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-luxury);
+      }
+
+      .choice-card:hover {
+        border-color: rgba(252, 246, 186, 0.72);
+        transform: translateY(-1px);
+      }
+
+      .choice-radio:checked + .choice-card {
+        border-color: var(--gold-bright);
+        background: var(--surface-card-active);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+      }
+
+      .choice-radio:focus-visible + .choice-card {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .choice-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.25;
+      }
+
+      .choice-sub {
+        font-size: 0.7rem;
+        color: var(--ink-on-dark-muted);
+        line-height: 1.25;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(252, 246, 186, 0.26);
+        background: var(--surface-card-idle);
+        cursor: pointer;
+        font-size: 0.84rem;
+        color: var(--ink-on-dark);
+      }
+
+      .toggle-row input[type="checkbox"] {
+        inline-size: 1.15rem;
+        block-size: 1.15rem;
+        accent-color: #d9b04c;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      @media (max-width: 440px) {
+        .choice-grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .generated-box {
+        padding: 0.85rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(191, 149, 63, 0.55);
+        background: var(--surface-generated);
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+        text-align: start;
+      }
+
+      .generated-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+        letter-spacing: 0.04em;
+      }
+
+      .generated-url {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: var(--ink-on-dark);
+        word-break: break-all;
+        user-select: all;
+      }
+
+      .copy-feedback {
+        min-block-size: 1.25rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+      }
+
+      .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-block-start: 0.15rem;
+      }
+
+      .btn-gold {
+        flex: 1.35 1 10.5rem;
+        min-block-size: 2.85rem;
+        padding-inline: 1rem;
+        padding-block: 0.6rem;
+        border-radius: 0.55rem;
+        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
+        color: var(--ink-on-gold);
+        font-weight: 700;
+        font-size: 0.88rem;
+        white-space: nowrap;
+        transition: transform 0.2s var(--ease-luxury), filter 0.2s ease;
+      }
+
+      .btn-gold:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        flex: 1 1 7.5rem;
+        min-block-size: 2.85rem;
+        padding-inline: 0.85rem;
+        padding-block: 0.6rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(252, 246, 186, 0.45);
+        background: var(--surface-outline-btn);
+        color: var(--ink-on-dark);
+        font-weight: 600;
+        font-size: 0.86rem;
+        white-space: nowrap;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--gold-bright);
+        background: var(--surface-outline-btn-hover);
+      }
+
+      .btn-outline[hidden] {
+        display: none;
+      }
+    }
+
+    @layer states {
+      .envelope-scene.is-opening {
+        transform: translate3d(0, 14%, 0);
+      }
+
+      .envelope-scene.is-opening .envelope-body {
+        transform: rotateX(0deg) rotateY(0deg);
+      }
+
+      .envelope-scene.is-opening .envelope-shadow {
+        transform: scaleX(0.92);
+        opacity: 0.72;
+      }
+
+      .envelope-scene.is-opening .wax-seal {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        pointer-events: none;
+      }
+
+      .envelope-scene.is-opening .envelope-flap {
+        transform: rotateX(-178deg);
+      }
+
+      .envelope-scene.is-flap-open .envelope-flap {
+        z-index: 1;
+      }
+
+      .envelope-scene.is-opening .envelope-letter {
+        z-index: 4;
+        transform: translate3d(0, -58%, 0) scale(1.03);
+        box-shadow:
+          0 24px 48px rgba(0, 0, 0, 0.52),
+          0 4px 12px rgba(0, 0, 0, 0.32);
+      }
+
+      .envelope-stage:where([hidden], [data-closing]) {
+        opacity: 0;
+        transform: translate3d(0, -18px, 0) scale(0.96);
+      }
+
+      .poster-stage:where([hidden], [data-closing]) {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0) scale(0.96);
+      }
+
+      :where(.envelope-stage, .poster-stage)[hidden] {
+        display: none;
+      }
+
+      .caption-recipient-en[hidden],
+      .poster-recipient-en[hidden] {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .poster-stage:not([hidden]):not([data-closing]) .reveal-item {
+          animation: cardFadeRise 0.72s var(--ease-luxury) backwards;
+          animation-delay: calc(var(--stagger, 0) * 85ms + 110ms);
+        }
+      }
+
+      @keyframes cardFadeRise {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .envelope-stage,
+        .poster-stage {
+          transition-duration: 0.2s;
+        }
+
+        .envelope-stage:where([hidden], [data-closing]),
+        .poster-stage:where([hidden], [data-closing]) {
+          transform: none;
+        }
+
+        @starting-style {
+          .envelope-stage,
+          .poster-stage {
+            transform: none;
+          }
+        }
+
+        .envelope-scene,
+        .envelope-body,
+        .envelope-flap,
+        .envelope-letter,
+        .wax-seal,
+        .action-pill,
+        .creator-trigger {
+          transition-duration: 0.15s;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .founder-crest-pill,
+        .envelope-back,
+        .poster-card,
+        .poster-frame-outer,
+        .poster-frame-inner,
+        .wax-seal,
+        .action-pill,
+        .creator-trigger,
+        .creator-dialog,
+        .field-input,
+        .field-textarea,
+        .theme-pill-label,
+        .choice-card,
+        .btn-gold,
+        .btn-outline {
+          border: 2px solid ButtonText;
+          background: Canvas;
+          color: CanvasText;
+        }
+
+        .wax-seal,
+        .action-pill,
+        .creator-trigger,
+        .theme-pill-label,
+        .choice-card,
+        .btn-gold,
+        .btn-outline {
+          color: ButtonText;
+        }
+
+        .poster-card::before,
+        .envelope-letter::after {
+          display: none;
+        }
+
+        :where(button, input, textarea, [tabindex="-1"]):focus-visible {
+          outline: 3px solid Highlight;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Inline SVG Metallic Foil Gradients, Khmer Silk Liners & Lotus Crest -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9e6d14"/>
+        <stop offset="28%" stop-color="#bf953f"/>
+        <stop offset="52%" stop-color="#f5e299"/>
+        <stop offset="76%" stop-color="#b38728"/>
+        <stop offset="100%" stop-color="#855c12"/>
+      </linearGradient>
+
+      <linearGradient id="goldPiping" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a87920" stop-opacity="0.55"/>
+        <stop offset="30%" stop-color="#e8cf7a" stop-opacity="0.9"/>
+        <stop offset="50%" stop-color="#fcf6ba" stop-opacity="0.98"/>
+        <stop offset="70%" stop-color="#e8cf7a" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#a87920" stop-opacity="0.55"/>
+      </linearGradient>
+
+      <linearGradient id="envFlapEdgeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fcf6ba" stop-opacity="0.24"/>
+        <stop offset="50%" stop-color="#fcf6ba" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#fcf6ba" stop-opacity="0.18"/>
+      </linearGradient>
+
+      <!-- Bespoke Khmer Silk Envelope Inner Liners (3 Personal Founder Themes) -->
+      <pattern id="khmerSilkLinerEmerald" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#173f32"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#d9b45a" stroke-opacity="0.44" stroke-width="0.8"/>
+        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.34" stroke-width="0.6"/>
+        <circle cx="14" cy="14" r="1.7" fill="#ecd482" fill-opacity="0.58"/>
+      </pattern>
+
+      <pattern id="khmerSilkLinerNavy" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#133163"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#e5c165" stroke-opacity="0.44" stroke-width="0.8"/>
+        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.32" stroke-width="0.6"/>
+        <circle cx="14" cy="14" r="1.7" fill="#f0d988" fill-opacity="0.6"/>
+      </pattern>
+
+      <pattern id="khmerSilkLinerBurgundy" width="30" height="30" patternUnits="userSpaceOnUse">
+        <rect width="30" height="30" fill="#781326"/>
+        <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#f0d17d" stroke-opacity="0.42" stroke-width="0.85"/>
+        <path d="M15 6 C17 12 18 13 24 15 C18 17 17 18 15 24 C13 18 12 17 6 15 C12 13 13 12 15 6 Z" fill="#fcf6ba" fill-opacity="0.22" stroke="#f5df8c" stroke-opacity="0.46" stroke-width="0.55"/>
+        <circle cx="15" cy="15" r="1.5" fill="#fcf6ba" fill-opacity="0.72"/>
+      </pattern>
+
+      <!-- Molten Gold Wax Seal Gradients -->
+      <radialGradient id="waxOuterBody" cx="34%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff9db"/>
+        <stop offset="18%" stop-color="#f7e59c"/>
+        <stop offset="46%" stop-color="#cfa242"/>
+        <stop offset="76%" stop-color="#9e711a"/>
+        <stop offset="100%" stop-color="#694709"/>
+      </radialGradient>
+
+      <radialGradient id="waxRecess" cx="62%" cy="66%" r="74%">
+        <stop offset="0%" stop-color="#f5df8c"/>
+        <stop offset="45%" stop-color="#c99b3c"/>
+        <stop offset="82%" stop-color="#9a6e19"/>
+        <stop offset="100%" stop-color="#6c490a"/>
+      </radialGradient>
+
+      <linearGradient id="waxRimBevel" x1="15%" y1="12%" x2="85%" y2="88%">
+        <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.92"/>
+        <stop offset="45%" stop-color="#e5c165" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#5c3c06" stop-opacity="0.88"/>
+      </linearGradient>
+
+      <!-- Reusable Khmer Lotus Crest -->
+      <symbol id="khmer-lotus" viewBox="0 0 60 34">
+        <path d="M30 2 C34 11 36 18 30 26 C24 18 26 11 30 2 Z" fill="url(#goldFoil)"/>
+        <path d="M30 12 C40 12 46 18 52 24 C42 25 36 24 30 20 C24 24 18 25 8 24 C14 18 20 12 30 12 Z" fill="url(#goldFoil)" opacity="0.88"/>
+        <circle cx="30" cy="29" r="2.2" fill="url(#goldFoil)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient 60fps Gold Dust & Surprise Gold-Leaf Confetti Canvas -->
+  <canvas id="gold-dust-canvas" class="gold-canvas" aria-hidden="true"></canvas>
+
+  <!-- Screen Reader Live Status Announcer -->
+  <div id="sr-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="app-stage">
+    <!-- ===========================================================
+         STAGE 1: FOUNDER PERSONAL 3D LUXURY ENVELOPE
+         =========================================================== -->
+    <div id="envelope-stage" class="envelope-stage">
+      <div class="stage-header-group">
+        <div class="founder-crest-pill">
+          <span class="founder-crest-avatar-ring">
+            <img
+              src="./founder-portrait.jpg"
+              alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+              width="640"
+              height="800"
+              fetchpriority="high"
+              class="founder-crest-avatar"
+            >
+          </span>
+          <span class="founder-crest-info">
+            <span class="founder-crest-from" data-from-prefix-stage1>គោរពជូនពរពី • From</span>
+            <span class="founder-crest-name">លោក អាន សុវឌ្ឍនា</span>
+            <span class="founder-crest-en" lang="en">Ann Sovathana</span>
+          </span>
+        </div>
+        <p class="stage-kicker" lang="en">New Year's Eve • 31 December 2026</p>
+      </div>
+
+      <!-- Sender-Only Envelope Color Picker (Automatically Hidden on Receiver Links) -->
+      <fieldset id="sender-theme-bar" class="sender-theme-bar">
+        <legend class="sender-theme-hint">
+          ជ្រើសរើសពណ៌សំបុត្រ <span aria-hidden="true">•</span> <span class="latin-accent" lang="en">Envelope Color</span>
+        </legend>
+        <div class="theme-pills">
+          <div>
+            <input type="radio" id="stage-theme-emerald" name="stage-theme" value="emerald" class="theme-radio visually-hidden" checked>
+            <label for="stage-theme-emerald" class="theme-pill-label">
+              <span class="theme-swatch swatch-emerald" aria-hidden="true"></span>
+              <span lang="en">Royal Emerald</span>
+            </label>
+          </div>
+          <div>
+            <input type="radio" id="stage-theme-navy" name="stage-theme" value="navy" class="theme-radio visually-hidden">
+            <label for="stage-theme-navy" class="theme-pill-label">
+              <span class="theme-swatch swatch-navy" aria-hidden="true"></span>
+              <span lang="en">Midnight Navy</span>
+            </label>
+          </div>
+          <div>
+            <input type="radio" id="stage-theme-burgundy" name="stage-theme" value="burgundy" class="theme-radio visually-hidden">
+            <label for="stage-theme-burgundy" class="theme-pill-label">
+              <span class="theme-swatch swatch-burgundy" aria-hidden="true"></span>
+              <span lang="en">Imperial Burgundy</span>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="envelope-scene" class="envelope-scene">
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div id="envelope-body" class="envelope-body">
+          <!-- Layer 1: Inner Envelope Back & Khmer Silk Liner -->
+          <div class="envelope-back" aria-hidden="true">
+            <svg class="envelope-back-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
+              <rect width="440" height="296" rx="10" fill="var(--env-back-fill)"/>
+              <rect id="env-back-liner" x="10" y="10" width="420" height="276" rx="5" fill="url(#khmerSilkLinerEmerald)"/>
+              <rect x="10" y="10" width="420" height="276" rx="5" fill="none" stroke="url(#goldPiping)" stroke-width="1" opacity="0.65"/>
+              <rect x="0" y="120" width="440" height="176" fill="var(--env-back-shade)"/>
+            </svg>
+          </div>
+
+          <!-- Layer 2: Gold-Patterned Silk Ivory Preview Letter -->
+          <div class="envelope-letter" aria-hidden="true">
+            <span class="letter-portrait-mini">
+              <img src="./founder-portrait.jpg" alt="" width="640" height="800">
+            </span>
+            <span class="letter-kicker" lang="en">Happy New Year 2027</span>
+            <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
+            <span class="letter-recipient" data-recipient-primary>ភ្ញៀវកិត្តិយស</span>
+          </div>
+
+          <!-- Layer 3: Woven Cotton Front Pocket Folds -->
+          <div class="envelope-pocket" aria-hidden="true">
+            <div class="pocket-left-cloth"></div>
+            <div class="pocket-right-cloth"></div>
+            <div class="pocket-bottom-wrap">
+              <div class="pocket-bottom-cloth"></div>
+            </div>
+
+            <svg class="pocket-trim-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
+              <line x1="2" y1="2" x2="218" y2="147" stroke="rgba(0,0,0,0.42)" stroke-width="2.2"/>
+              <line x1="438" y1="2" x2="222" y2="147" stroke="rgba(0,0,0,0.44)" stroke-width="2.2"/>
+              <path d="M2 294 L192 141 Q220 120 248 141 L438 294" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.76"/>
+              <rect x="0.75" y="0.75" width="438.5" height="294.5" rx="9.5" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.54"/>
+              <path d="M13 293 L195 148 Q220 129 245 148 L427 293" fill="none" stroke="#ecd482" stroke-width="1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.64"/>
+              <rect x="5.5" y="5.5" width="429" height="285" rx="6" fill="none" stroke="#d9b45a" stroke-width="0.85" stroke-dasharray="4 3.5" opacity="0.38"/>
+            </svg>
+          </div>
+
+          <div class="envelope-sheen" aria-hidden="true"></div>
+
+          <!-- Layer 4: 3D Woven Cotton Euro-Flap -->
+          <div class="envelope-flap" aria-hidden="true">
+            <div class="flap-face flap-front">
+              <div class="flap-front-shadow">
+                <div class="flap-front-cloth"></div>
+                <svg class="flap-svg" viewBox="0 0 440 186" preserveAspectRatio="none">
+                  <line x1="8" y1="1.2" x2="432" y2="1.2" stroke="url(#envFlapEdgeHighlight)" stroke-width="1.6"/>
+                  <path d="M4 16 Q4 24 12 30 L193 163 Q220 182 247 163 L428 30 Q436 24 436 16" fill="none" stroke="url(#goldPiping)" stroke-width="1.5" opacity="0.88"/>
+                  <path d="M13 15 Q13 21 19 26 L196 155 Q220 173 244 155 L421 26 Q427 21 427 15" fill="none" stroke="#f0d988" stroke-width="1.1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.76"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="flap-face flap-back">
+              <svg class="flap-svg" viewBox="0 0 440 186" preserveAspectRatio="none">
+                <path d="M0 10 Q0 0 10 0 L430 0 Q440 0 440 10 L440 14 Q440 24 431 31 L248 166 Q220 185 192 166 L9 31 Q0 24 0 14 Z" fill="var(--env-flap-back-fill)"/>
+                <path id="env-flap-liner" d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="url(#khmerSilkLinerEmerald)"/>
+                <path d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.82"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Layer 5: Hand-Poured Metallic Gold Wax Seal Button -->
+          <button
+            type="button"
+            id="open-btn"
+            class="wax-seal"
+            aria-controls="poster-stage"
+            aria-expanded="false"
+          >
+            <svg class="wax-seal-svg" viewBox="0 0 140 140" aria-hidden="true">
+              <path
+                d="M70 5 C83 4 95 9 105 15 C115 21 124 30 129 42 C135 54 136 67 133 80 C131 92 125 104 116 113 C107 122 95 130 82 133 C69 136 56 134 44 129 C32 124 21 116 14 105 C7 94 5 80 6 66 C7 53 11 40 19 29 C27 19 39 11 52 7 C58 5 64 5 70 5 Z"
+                fill="url(#waxOuterBody)"
+                stroke="rgba(255, 249, 219, 0.55)"
+                stroke-width="1.2"
+              />
+              <path
+                d="M28 40 C36 24 54 15 74 16"
+                fill="none"
+                stroke="#fffdf0"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                opacity="0.52"
+              />
+              <circle cx="70" cy="70" r="47" fill="none" stroke="url(#waxRimBevel)" stroke-width="5.5"/>
+              <circle cx="70" cy="70" r="43" fill="url(#waxRecess)" stroke="rgba(90, 58, 7, 0.55)" stroke-width="1.2"/>
+              <circle cx="70" cy="70" r="38" fill="none" stroke="rgba(255, 248, 214, 0.45)" stroke-width="0.9"/>
+              <path d="M70 33 C72.2 37.5 73 40.5 70 44 C67 40.5 67.8 37.5 70 33 Z" fill="var(--wax-emboss-ink)" opacity="0.82"/>
+              <path d="M70 38.5 C75 38.5 78.2 41 81 43.8 C76 44.2 72.8 43.8 70 42 C67.2 43.8 64 44.2 59 43.8 C61.8 41 65 38.5 70 38.5 Z" fill="var(--wax-emboss-ink)" opacity="0.72"/>
+            </svg>
+            <span class="wax-seal-text">
+              <span class="seal-km">បើក</span>
+              <span class="seal-en" lang="en">OPEN</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Personalized Bilingual Receiver Greeting Beneath Envelope -->
+      <div class="envelope-caption">
+        <p id="envelope-heading" class="caption-label">
+          <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span class="latin-accent" lang="en" data-for-en>Specially For</span>
+        </p>
+        <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
+        <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
+        <p class="caption-hint">ចុចលើត្រាមាសដើម្បីបើកសំបុត្រភ្ញាក់ផ្អើល <span aria-hidden="true">•</span> <span lang="en">Tap the gold wax seal to open</span></p>
+
+        <button type="button" id="stage1-create-btn" class="creator-trigger">
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>សរសេរឈ្មោះអ្នកទទួល</span>
+          <span aria-hidden="true">•</span>
+          <span class="latin-label" lang="en">Write Receiver Name &amp; Send</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===========================================================
+         STAGE 2: FOUNDER PROFILE NEW YEAR 2027 GREETING CARD
+         =========================================================== -->
+    <div id="poster-stage" class="poster-stage" hidden>
+      <article class="poster-card" aria-labelledby="poster-heading">
+        <div class="poster-frame-outer">
+          <!-- 4 Carved Southeast Asian Gold Decorative Corner Ornaments -->
+          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tl" aria-hidden="true">
+          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tr" aria-hidden="true">
+          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-bl" aria-hidden="true">
+          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-br" aria-hidden="true">
+
+          <div class="poster-frame-inner">
+            <!-- 0. Greeting Letter Header & New Year 2027 Title -->
+            <p class="poster-greeting-type reveal-item" style="--stagger: 0">សារលិខិតជូនពរ</p>
+
+            <div class="poster-title-group reveal-item" style="--stagger: 1">
+              <h1 id="poster-heading" class="poster-title-km" tabindex="-1">
+                សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧
+              </h1>
+              <p class="poster-title-en" lang="en">Happy New Year 2027</p>
+            </div>
+
+            <!-- 1. Hero Founder Portrait Medallion & Verified Khmer/English Profile -->
+            <div class="founder-profile-hero reveal-item" style="--stagger: 2">
+              <div class="founder-medallion">
+                <div class="founder-medallion-inner">
+                  <img
+                    src="./founder-portrait.jpg"
+                    alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                    width="640"
+                    height="800"
+                    class="founder-medallion-img"
+                  >
+                </div>
+              </div>
+
+              <div class="founder-identity">
+                <p class="founder-from-kicker">
+                  <span data-from-km>គោរពជូនពរពី</span> <span aria-hidden="true">•</span> <span lang="en" data-from-en>Warm Wishes From</span>
+                </p>
+                <p class="founder-name-km">លោក អាន សុវឌ្ឍនា</p>
+                <p class="founder-name-en" lang="en">Ann Sovathana</p>
+                <div id="founder-corp-meta" class="founder-corp-meta">
+                  <p class="founder-title-km">ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន &amp; អាសូស៊ីអេត ឯ.ក</p>
+                  <p class="founder-title-en" lang="en">Chairman of the Board • Ann &amp; Associates Co., Ltd.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Ornate Gold Lotus Divider -->
+            <div class="poster-divider reveal-item" style="--stagger: 3" aria-hidden="true">
+              <span class="divider-line"></span>
+              <svg class="divider-crest"><use href="#khmer-lotus"/></svg>
+              <span class="divider-line"></span>
+            </div>
+
+            <!-- 3. Personalized Bilingual Receiver Spotlight -->
+            <div class="poster-recipient-block reveal-item" style="--stagger: 4">
+              <p class="poster-recipient-label">
+                <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span lang="en" data-for-en>Specially For</span>
+              </p>
+              <div class="poster-recipient-stack">
+                <h2 class="poster-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</h2>
+                <p class="poster-recipient-en" data-recipient-en lang="en" hidden></p>
+              </div>
+            </div>
+
+            <!-- 4. Bilingual New Year 2027 Wishes (Collaborator or Beloved Tone) -->
+            <div class="poster-blessing reveal-item" style="--stagger: 5">
+              <p id="blessing-km" class="blessing-km"></p>
+              <p id="blessing-en" class="blessing-en" lang="en"></p>
+            </div>
+
+            <!-- Optional Custom Personal Note Written by Founder -->
+            <p id="personal-note-box" class="personal-note-box reveal-item" style="--stagger: 6" hidden></p>
+
+            <!-- 5. Official Firm Wordmark Signature Footer (Shown When Corporate Title Enabled) -->
+            <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 7">
+              <img
+                src="../logo-co-ltd.png"
+                alt="Ann & Associates Co., Ltd."
+                width="1200"
+                height="260"
+                class="poster-firm-logo"
+              >
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Poster Actions -->
+      <div class="poster-actions">
+        <button type="button" id="close-btn" class="action-pill">
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+            <polyline points="22,8 12,14.5 2,8"/>
+          </svg>
+          <span>បិទសំបុត្រវិញ</span>
+          <span aria-hidden="true">/</span>
+          <span class="latin-label" lang="en">Close Envelope</span>
+        </button>
+
+        <button type="button" id="stage2-create-btn" class="action-pill is-secondary">
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>ផ្ញើជូនអ្នកផ្សេង</span>
+          <span aria-hidden="true">/</span>
+          <span class="latin-label" lang="en">Send Another</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===========================================================
+       FOUNDER'S PERSONAL RECEIVER & LINK STUDIO (<dialog>)
+       =========================================================== -->
+  <dialog id="creator-dialog" class="creator-dialog" closedby="any" aria-labelledby="creator-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div class="dialog-founder-row">
+          <img src="./founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
+          <div>
+            <h2 id="creator-title" class="dialog-title">បង្កើតសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
+            <p class="dialog-subtitle" lang="en">From Ann Sovathana — Write the receiver's name &amp; share</p>
+          </div>
+        </div>
+        <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Close link studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="creator-form" class="creator-form">
+        <div class="field-group">
+          <label class="field-label" for="input-km">
+            ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Receiver Name (Khmer)</span>
+          </label>
+          <input
+            id="input-km"
+            name="km"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="ឧ. លោក សុខ ចន្ទ្រា ឬ គ្រួសារជាទីស្រឡាញ់"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-en">
+            ឈ្មោះអ្នកទទួល (អង់គ្លេស • ស្រេចចិត្ត) <span aria-hidden="true">•</span> <span class="label-en" lang="en">English Name (Optional)</span>
+          </label>
+          <input
+            id="input-en"
+            name="en"
+            class="field-input"
+            type="text"
+            maxlength="64"
+            placeholder="e.g. Mr. Sok Chantrea or My Beloved"
+          >
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="field-label">
+            ទម្រង់សារជូនពរ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Greeting Style</span>
+          </legend>
+          <div class="choice-grid-2">
+            <div>
+              <input type="radio" id="tone-collaborator" name="tone" value="collaborator" class="choice-radio visually-hidden" checked>
+              <label for="tone-collaborator" class="choice-card">
+                <span class="choice-title">ដៃគូសហការ • Collaborator</span>
+                <span class="choice-sub">Partners, Clients &amp; Colleagues</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="tone-beloved" name="tone" value="beloved" class="choice-radio visually-hidden">
+              <label for="tone-beloved" class="choice-card">
+                <span class="choice-title">មនុស្សជាទីស្រឡាញ់ • Beloved</span>
+                <span class="choice-sub">Family, Loved Ones &amp; Friends</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">
+            ពណ៌សំបុត្រ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Envelope Color</span>
+          </legend>
+          <div class="choice-grid-3">
+            <div>
+              <input type="radio" id="modal-theme-emerald" name="theme" value="emerald" class="choice-radio visually-hidden" checked>
+              <label for="modal-theme-emerald" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-emerald" aria-hidden="true"></span>Emerald</span>
+                <span class="choice-sub">បៃតងចាស់</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="modal-theme-navy" name="theme" value="navy" class="choice-radio visually-hidden">
+              <label for="modal-theme-navy" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-navy" aria-hidden="true"></span>Navy</span>
+                <span class="choice-sub">ខៀវរាជវង្ស</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="modal-theme-burgundy" name="theme" value="burgundy" class="choice-radio visually-hidden">
+              <label for="modal-theme-burgundy" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-burgundy" aria-hidden="true"></span>Burgundy</span>
+                <span class="choice-sub">ក្រហមស្រាលប្រណីត</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label class="field-label" for="input-msg">
+            សារផ្ទាល់ខ្លួនបន្ថែម (ស្រេចចិត្ត) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Personal Note (Optional)</span>
+          </label>
+          <textarea
+            id="input-msg"
+            name="msg"
+            class="field-textarea"
+            maxlength="220"
+            placeholder="ឧ. អរគុណសម្រាប់ការសហការដ៏ល្អប្រសើរពេញមួយឆ្នាំ ២០២៦! / Thank you for a wonderful year together."
+          ></textarea>
+        </div>
+
+        <label class="toggle-row" for="input-corp">
+          <input type="checkbox" id="input-corp" name="corp" checked>
+          <span>បង្ហាញតួនាទីប្រធានក្រុមប្រឹក្សាភិបាល និងឡូហ្គោក្រុមហ៊ុន • Show Chairman Title &amp; Firm Logo</span>
+        </label>
+
+        <div class="generated-box">
+          <span class="generated-label">លីងផ្ទាល់ខ្លួនសម្រាប់ផ្ញើ • <span lang="en">Personal Surprise Link</span></span>
+          <p id="generated-url" class="generated-url"></p>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" id="copy-link-btn" class="btn-gold">
+            ចម្លងលីង / Copy Link
+          </button>
+          <button type="button" id="native-share-btn" class="btn-outline" hidden>
+            ចែករំលែក / Share
+          </button>
+          <button type="submit" id="preview-link-btn" class="btn-outline">
+            មើលសាកល្បង / Preview
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ===========================================================
+         1. FOUNDER PERSONAL THEMES, TONES & XSS-SAFE PERSONALIZATION
+         =========================================================== */
+      const DEFAULT_KM = "ភ្ញៀវកិត្តិយស";
+      const DEFAULT_THEME = "emerald";
+      const DEFAULT_TONE = "collaborator";
+
+      const THEMES = {
+        emerald: {
+          key: "emerald",
+          label: "Royal Emerald",
+          linerId: "khmerSilkLinerEmerald",
+          themeColor: "#05261d",
+          faviconBg: "#05261d",
+          faviconEnv: "#0a3d2e",
+          particleHues: [
+            [252, 246, 186],
+            [218, 178, 86],
+            [191, 149, 63],
+            [255, 250, 230],
+          ],
+        },
+        navy: {
+          key: "navy",
+          label: "Midnight Navy",
+          linerId: "khmerSilkLinerNavy",
+          themeColor: "#0a1b3a",
+          faviconBg: "#0a1b3a",
+          faviconEnv: "#13346e",
+          particleHues: [
+            [255, 248, 206],
+            [236, 202, 108],
+            [205, 168, 76],
+            [240, 246, 255],
+          ],
+        },
+        burgundy: {
+          key: "burgundy",
+          label: "Imperial Burgundy",
+          linerId: "khmerSilkLinerBurgundy",
+          themeColor: "#450915",
+          faviconBg: "#450915",
+          faviconEnv: "#8e152c",
+          particleHues: [
+            [255, 245, 198],
+            [244, 198, 112],
+            [255, 214, 182],
+            [255, 250, 234],
+          ],
+        },
+      };
+
+      const TONES = {
+        collaborator: {
+          key: "collaborator",
+          stage1FromPrefix: "គោរពជូនពរពី • From",
+          fromKm: "គោរពជូនពរពី",
+          fromEn: "Warm Wishes From",
+          forKm: "សូមគោរពជូន",
+          forEn: "Specially For",
+          blessingKm:
+            "ក្នុងឱកាសបុណ្យឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ ខ្ញុំបាទសូមប្រសិទ្ធពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ ជូនដល់លោក លោកស្រី និងក្រុមគ្រួសារ សូមប្រកបដោយសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ និងជោគជ័យគ្រប់ភារកិច្ចការងារ។",
+          blessingEn:
+            "As we bid farewell to 2026 and welcome 2027, I extend my warmest wishes to you and your family for abundant health, lasting peace, prosperity, and continued success in our collaboration and every endeavor ahead.",
+        },
+        beloved: {
+          key: "beloved",
+          stage1FromPrefix: "ដោយក្តីស្រឡាញ់ពី • With Love From",
+          fromKm: "ដោយក្តីស្រឡាញ់ពី",
+          fromEn: "With Love From",
+          forKm: "ជូនដោយក្តីស្រឡាញ់",
+          forEn: "With Love For",
+          blessingKm:
+            "ក្នុងឱកាសឆ្លងឆ្នាំសកល ឈានចូលឆ្នាំថ្មី ២០២៧ សូមជូនពរដោយអស់ពីដួងចិត្ត សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ សុភមង្គល ភាពកក់ក្តៅ ស្នាមញញឹម និងសំណាងល្អគ្រប់ពេលវេលាក្នុងឆ្នាំថ្មីខាងមុខនេះ។",
+          blessingEn:
+            "As we step into 2027, wishing you from the bottom of my heart radiant health, endless joy, warmth, peace, and every blessing throughout the coming year.",
+        },
+      };
+
+      let activeParticleHues = THEMES[DEFAULT_THEME].particleHues;
+      let particles = [];
+
+      function cleanParam(raw, maxLen = 64) {
+        if (!raw) return "";
+        const cleaned = raw.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
+        return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen).trim()}…` : cleaned;
+      }
+
+      function normalizeTheme(raw) {
+        const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
+        if (token === "navy" || token === "blue") return "navy";
+        if (token === "burgundy" || token === "red" || token === "crimson") return "burgundy";
+        return DEFAULT_THEME;
+      }
+
+      function normalizeTone(raw) {
+        const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
+        if (token === "beloved" || token === "family" || token === "love" || token === "personal") {
+          return "beloved";
+        }
+        return DEFAULT_TONE;
+      }
+
+      function buildFaviconDataUrl(bgHex, envHex) {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='${bgHex}'/><rect x='10' y='16' width='44' height='32' rx='4' fill='${envHex}' stroke='#fcf6ba' stroke-width='2.2'/><path d='M12 18 L32 35 L52 18' fill='none' stroke='#fcf6ba' stroke-width='2.2' stroke-linejoin='round'/><circle cx='32' cy='34' r='6' fill='#bf953f' stroke='#fcf6ba' stroke-width='1.5'/></svg>`;
+        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      }
+
+      function readProfileFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const km = cleanParam(params.get("km") ?? "", 64);
+        const en = cleanParam(params.get("en") ?? "", 64);
+        const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "", 64);
+        const msg = cleanParam(params.get("msg") ?? "", 220);
+        const theme = normalizeTheme(params.get("theme") ?? "");
+        const tone = normalizeTone(params.get("tone") ?? "");
+        const corpParam = params.get("corp");
+        const showCorp = corpParam !== "0" && corpParam !== "false";
+
+        const isPersonalized = Boolean(km || en || fallbackSingle);
+        const primaryName = km || fallbackSingle || en || DEFAULT_KM;
+        const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+
+        return {
+          theme,
+          tone,
+          showCorp,
+          km: km || fallbackSingle,
+          en,
+          msg,
+          primaryName,
+          secondaryEn,
+          isPersonalized,
+        };
+      }
+
+      const themeColorMeta = document.getElementById("theme-color-meta");
+      const siteFavicon = document.getElementById("site-favicon");
+      const envBackLiner = document.getElementById("env-back-liner");
+      const envFlapLiner = document.getElementById("env-flap-liner");
+      const senderThemeBar = document.getElementById("sender-theme-bar");
+      const stageThemeRadios = document.querySelectorAll('input[name="stage-theme"]');
+      const modalThemeRadios = document.querySelectorAll('input[name="theme"]');
+      const modalToneRadios = document.querySelectorAll('input[name="tone"]');
+      const stage1CreateBtn = document.getElementById("stage1-create-btn");
+      const stage2CreateBtn = document.getElementById("stage2-create-btn");
+      const founderCorpMeta = document.getElementById("founder-corp-meta");
+      const posterFirmFooter = document.getElementById("poster-firm-footer");
+      const blessingKmEl = document.getElementById("blessing-km");
+      const blessingEnEl = document.getElementById("blessing-en");
+      const personalNoteBox = document.getElementById("personal-note-box");
+
+      let currentProfile = readProfileFromUrl();
+
+      function updateDocumentTitle(profile) {
+        const titleName = profile.secondaryEn
+          ? `${profile.primaryName} (${profile.secondaryEn})`
+          : profile.primaryName;
+        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | លោក អាន សុវឌ្ឍនា`;
+      }
+
+      function applyTheme(themeKey) {
+        const theme = THEMES[themeKey] || THEMES[DEFAULT_THEME];
+        document.documentElement.dataset.theme = theme.key;
+
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", theme.themeColor);
+        }
+        if (siteFavicon) {
+          siteFavicon.setAttribute("href", buildFaviconDataUrl(theme.faviconBg, theme.faviconEnv));
+        }
+        if (envBackLiner) {
+          envBackLiner.setAttribute("fill", `url(#${theme.linerId})`);
+        }
+        if (envFlapLiner) {
+          envFlapLiner.setAttribute("fill", `url(#${theme.linerId})`);
+        }
+
+        stageThemeRadios.forEach((radio) => {
+          radio.checked = radio.value === theme.key;
+        });
+        modalThemeRadios.forEach((radio) => {
+          radio.checked = radio.value === theme.key;
+        });
+
+        activeParticleHues = theme.particleHues;
+        for (const p of particles) {
+          p.rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
+        }
+      }
+
+      function applyPersonalization(profile) {
+        currentProfile = profile;
+        applyTheme(profile.theme);
+
+        const toneCfg = TONES[profile.tone] || TONES[DEFAULT_TONE];
+
+        document.querySelectorAll("[data-from-prefix-stage1]").forEach((el) => {
+          el.textContent = toneCfg.stage1FromPrefix;
+        });
+        document.querySelectorAll("[data-from-km]").forEach((el) => {
+          el.textContent = toneCfg.fromKm;
+        });
+        document.querySelectorAll("[data-from-en]").forEach((el) => {
+          el.textContent = toneCfg.fromEn;
+        });
+        document.querySelectorAll("[data-for-km]").forEach((el) => {
+          el.textContent = toneCfg.forKm;
+        });
+        document.querySelectorAll("[data-for-en]").forEach((el) => {
+          el.textContent = toneCfg.forEn;
+        });
+
+        document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
+          el.textContent = profile.primaryName;
+        });
+        document.querySelectorAll("[data-recipient-en]").forEach((el) => {
+          if (profile.secondaryEn) {
+            el.textContent = profile.secondaryEn;
+            el.hidden = false;
+          } else {
+            el.textContent = "";
+            el.hidden = true;
+          }
+        });
+
+        blessingKmEl.textContent = toneCfg.blessingKm;
+        blessingEnEl.textContent = toneCfg.blessingEn;
+
+        if (profile.msg) {
+          personalNoteBox.textContent = `“${profile.msg}”`;
+          personalNoteBox.hidden = false;
+        } else {
+          personalNoteBox.textContent = "";
+          personalNoteBox.hidden = true;
+        }
+
+        founderCorpMeta.hidden = !profile.showCorp;
+        posterFirmFooter.hidden = !profile.showCorp;
+
+        senderThemeBar.hidden = profile.isPersonalized;
+        stage1CreateBtn.hidden = profile.isPersonalized;
+        stage2CreateBtn.hidden = profile.isPersonalized;
+
+        updateDocumentTitle(profile);
+      }
+
+      applyPersonalization(currentProfile);
+
+      /* ===========================================================
+         2. DISCRETE DISPLAY TRANSITION PROBE (Firefox-safe fallback)
+         =========================================================== */
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+          supportsDisplayTransition = false;
+          return false;
+        }
+        const probe = document.createElement("div");
+        probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = "none";
+        supportsDisplayTransition = getComputedStyle(probe).display === "block";
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      async function hideStage(el) {
+        if (canTransitionDisplay()) {
+          el.hidden = true;
+        } else {
+          el.setAttribute("data-closing", "");
+        }
+        const anims = el.getAnimations ? el.getAnimations() : [];
+        if (anims.length > 0) {
+          await Promise.race([
+            Promise.allSettled(anims.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 900)),
+          ]);
+        }
+        if (el.hasAttribute("data-closing")) {
+          el.removeAttribute("data-closing");
+          el.hidden = true;
+        }
+      }
+
+      function showStage(el) {
+        el.removeAttribute("data-closing");
+        el.hidden = false;
+      }
+
+      /* ===========================================================
+         3. NATURAL 3D POINTER TILT & SPECULAR SHEEN
+         =========================================================== */
+      const envelopeStage = document.getElementById("envelope-stage");
+      const posterStage = document.getElementById("poster-stage");
+      const envelopeScene = document.getElementById("envelope-scene");
+      const envelopeBody = document.getElementById("envelope-body");
+      const openBtn = document.getElementById("open-btn");
+      const closeBtn = document.getElementById("close-btn");
+      const posterHeading = document.getElementById("poster-heading");
+      const srStatus = document.getElementById("sr-status");
+
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+      let isTransitioning = false;
+      let isOpen = false;
+      let burstCallback = null;
+
+      function resetTilt() {
+        envelopeBody.style.setProperty("--tilt-x", "0deg");
+        envelopeBody.style.setProperty("--tilt-y", "0deg");
+        envelopeBody.style.setProperty("--glare-x", "30%");
+        envelopeBody.style.setProperty("--glare-y", "25%");
+      }
+
+      envelopeScene.addEventListener("pointermove", (event) => {
+        if (reducedMotionQuery.matches || !finePointerQuery.matches || isTransitioning || isOpen) {
+          return;
+        }
+        const rect = envelopeScene.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width;
+        const ny = (event.clientY - rect.top) / rect.height;
+        const tiltY = (nx - 0.5) * 9;
+        const tiltX = (0.5 - ny) * 7;
+        envelopeBody.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+        envelopeBody.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+        envelopeBody.style.setProperty("--glare-x", `${(nx * 100).toFixed(1)}%`);
+        envelopeBody.style.setProperty("--glare-y", `${(ny * 100).toFixed(1)}%`);
+      });
+
+      envelopeScene.addEventListener("pointerleave", resetTilt);
+
+      /* ===========================================================
+         4. 3D SURPRISE ENVELOPE REVEAL & REPLAY CHOREOGRAPHY
+         =========================================================== */
+      function wait(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function openEnvelope() {
+        if (isTransitioning || isOpen) return;
+        isTransitioning = true;
+        openBtn.disabled = true;
+        openBtn.setAttribute("aria-expanded", "true");
+        resetTilt();
+
+        if (!reducedMotionQuery.matches) {
+          envelopeScene.classList.add("is-opening");
+          if (typeof burstCallback === "function") burstCallback("flap");
+
+          await wait(360);
+          envelopeScene.classList.add("is-flap-open");
+
+          await wait(840);
+          if (typeof burstCallback === "function") burstCallback("poster");
+        }
+
+        envelopeStage.inert = true;
+        await hideStage(envelopeStage);
+
+        posterStage.inert = false;
+        showStage(posterStage);
+
+        requestAnimationFrame(() => {
+          posterHeading.focus();
+        });
+
+        srStatus.textContent = `បានបើកសំបុត្រជូនពរឆ្នាំថ្មីជូន ${currentProfile.primaryName}។ Greeting card opened.`;
+        isOpen = true;
+        isTransitioning = false;
+      }
+
+      async function closeEnvelope() {
+        if (isTransitioning || !isOpen) return;
+        isTransitioning = true;
+        closeBtn.disabled = true;
+
+        posterStage.inert = true;
+        await hideStage(posterStage);
+
+        envelopeScene.classList.remove("is-opening", "is-flap-open");
+        resetTilt();
+        openBtn.disabled = false;
+        openBtn.setAttribute("aria-expanded", "false");
+
+        envelopeStage.inert = false;
+        showStage(envelopeStage);
+
+        closeBtn.disabled = false;
+        requestAnimationFrame(() => {
+          openBtn.focus();
+        });
+
+        srStatus.textContent = "បានបិទសំបុត្រវិញ។ Envelope closed.";
+        isOpen = false;
+        isTransitioning = false;
+      }
+
+      openBtn.addEventListener("click", openEnvelope);
+      closeBtn.addEventListener("click", closeEnvelope);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isOpen && !isTransitioning && !creatorDialog.open) {
+          closeEnvelope();
+        }
+      });
+
+      /* ===========================================================
+         5. FOUNDER SENDER THEME BAR & PERSONAL LINK STUDIO
+         =========================================================== */
+      const creatorDialog = document.getElementById("creator-dialog");
+      const dialogCloseBtn = document.getElementById("dialog-close-btn");
+      const creatorForm = document.getElementById("creator-form");
+      const inputKm = document.getElementById("input-km");
+      const inputEn = document.getElementById("input-en");
+      const inputMsg = document.getElementById("input-msg");
+      const inputCorp = document.getElementById("input-corp");
+      const generatedUrlEl = document.getElementById("generated-url");
+      const copyFeedback = document.getElementById("copy-feedback");
+      const copyLinkBtn = document.getElementById("copy-link-btn");
+      const nativeShareBtn = document.getElementById("native-share-btn");
+
+      if (typeof navigator.share === "function") {
+        nativeShareBtn.hidden = false;
+      }
+
+      function getSelectedModalTheme() {
+        const checked = creatorForm.querySelector('input[name="theme"]:checked');
+        return normalizeTheme(checked ? checked.value : currentProfile.theme);
+      }
+
+      function getSelectedModalTone() {
+        const checked = creatorForm.querySelector('input[name="tone"]:checked');
+        return normalizeTone(checked ? checked.value : currentProfile.tone);
+      }
+
+      function syncSenderThemeUrl(themeKey) {
+        if (currentProfile.isPersonalized) return;
+        try {
+          const url = new URL(window.location.href);
+          if (themeKey === DEFAULT_THEME) {
+            url.searchParams.delete("theme");
+          } else {
+            url.searchParams.set("theme", themeKey);
+          }
+          window.history.replaceState(null, "", url.toString());
+        } catch {
+          // Ignore replaceState restrictions on opaque origins
+        }
+      }
+
+      stageThemeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          const themeKey = normalizeTheme(radio.value);
+          currentProfile = { ...currentProfile, theme: themeKey };
+          applyTheme(themeKey);
+          syncSenderThemeUrl(themeKey);
+          srStatus.textContent = `Selected ${THEMES[themeKey].label} envelope.`;
+        });
+      });
+
+      function buildShareUrl() {
+        const url = new URL(window.location.href);
+        url.search = "";
+        const theme = getSelectedModalTheme();
+        const tone = getSelectedModalTone();
+        const km = cleanParam(inputKm.value, 64);
+        const en = cleanParam(inputEn.value, 64);
+        const msg = cleanParam(inputMsg.value, 220);
+
+        if (theme !== DEFAULT_THEME) url.searchParams.set("theme", theme);
+        if (tone !== DEFAULT_TONE) url.searchParams.set("tone", tone);
+        if (!inputCorp.checked) url.searchParams.set("corp", "0");
+        if (km) url.searchParams.set("km", km);
+        if (en) url.searchParams.set("en", en);
+        if (msg) url.searchParams.set("msg", msg);
+        return url.toString();
+      }
+
+      function updateGeneratedPreview() {
+        generatedUrlEl.textContent = buildShareUrl();
+        copyFeedback.textContent = "";
+      }
+
+      function openCreatorModal() {
+        modalThemeRadios.forEach((radio) => {
+          radio.checked = radio.value === currentProfile.theme;
+        });
+        modalToneRadios.forEach((radio) => {
+          radio.checked = radio.value === currentProfile.tone;
+        });
+        inputKm.value = currentProfile.isPersonalized ? currentProfile.km : "";
+        inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
+        inputMsg.value = currentProfile.msg || "";
+        inputCorp.checked = currentProfile.showCorp;
+        updateGeneratedPreview();
+        creatorDialog.showModal();
+        requestAnimationFrame(() => inputKm.focus());
+      }
+
+      stage1CreateBtn.addEventListener("click", openCreatorModal);
+      stage2CreateBtn.addEventListener("click", openCreatorModal);
+      dialogCloseBtn.addEventListener("click", () => creatorDialog.close());
+
+      creatorDialog.addEventListener("click", (event) => {
+        if (event.target === creatorDialog) {
+          creatorDialog.close();
+        }
+      });
+
+      modalThemeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          const themeKey = normalizeTheme(radio.value);
+          applyTheme(themeKey);
+          if (!currentProfile.isPersonalized) {
+            currentProfile = { ...currentProfile, theme: themeKey };
+            syncSenderThemeUrl(themeKey);
+          }
+          updateGeneratedPreview();
+        });
+      });
+
+      modalToneRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateGeneratedPreview();
+        });
+      });
+
+      [inputKm, inputEn, inputMsg].forEach((input) => {
+        input.addEventListener("input", updateGeneratedPreview);
+      });
+      inputCorp.addEventListener("change", updateGeneratedPreview);
+
+      copyLinkBtn.addEventListener("click", async () => {
+        const shareUrl = buildShareUrl();
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copyFeedback.textContent = "បានចម្លងលីងរួចរាល់! ផ្ញើទៅកាន់អ្នកទទួលឥឡូវនេះ • Link copied!";
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = shareUrl;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+          copyFeedback.textContent = "បានចម្លងលីងរួចរាល់! • Link copied!";
+        }
+      });
+
+      nativeShareBtn.addEventListener("click", async () => {
+        const shareUrl = buildShareUrl();
+        const label = cleanParam(inputKm.value, 64) || cleanParam(inputEn.value, 64) || DEFAULT_KM;
+        try {
+          await navigator.share({
+            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | លោក អាន សុវឌ្ឍនា`,
+            text: `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពីលោក អាន សុវឌ្ឍនា ជូន ${label} — Tap to open your personal New Year 2027 surprise envelope!`,
+            url: shareUrl,
+          });
+        } catch {
+          // User cancelled native share sheet
+        }
+      });
+
+      creatorForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const nextUrl = buildShareUrl();
+        try {
+          window.history.replaceState(null, "", nextUrl);
+        } catch {
+          // Ignore replaceState restrictions on opaque origins
+        }
+        applyPersonalization(readProfileFromUrl());
+        creatorDialog.close();
+        if (isOpen) {
+          await closeEnvelope();
+        }
+      });
+
+      /* ===========================================================
+         6. 60FPS HTML5 CANVAS: GOLD DUST + SURPRISE GOLD-LEAF PETALS
+         =========================================================== */
+      const canvas = document.getElementById("gold-dust-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rafId = null;
+      let userPaused = reducedMotionQuery.matches;
+
+      function createAmbientParticle() {
+        const rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
+        return {
+          kind: "dust",
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(0.14 + Math.random() * 0.34),
+          radius: 0.7 + Math.random() * 2.1,
+          baseAlpha: 0.18 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.008 + Math.random() * 0.016,
+          rgb,
+          life: null,
+        };
+      }
+
+      function createSurprisePetal(stage) {
+        const rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
+        const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * (stage === "poster" ? 2.4 : 1.5);
+        const speed = stage === "poster" ? 1.4 + Math.random() * 2.8 : 1.1 + Math.random() * 2.1;
+        return {
+          kind: Math.random() > 0.4 ? "leaf" : "dust",
+          x: width * 0.5 + (Math.random() - 0.5) * Math.min(width * 0.38, 220),
+          y: height * (stage === "poster" ? 0.35 : 0.48) + (Math.random() - 0.5) * 45,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          radius: 2 + Math.random() * 3.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.08,
+          baseAlpha: 0.92,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.04,
+          rgb,
+          life: 1,
+        };
+      }
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.max(28, Math.min(82, Math.floor((width * height) / 18500)));
+        if (particles.length === 0) {
+          particles = Array.from({ length: targetCount }, createAmbientParticle);
+        } else {
+          particles = particles.filter((p) => p.life === null).slice(0, targetCount);
+          while (particles.length < targetCount) {
+            particles.push(createAmbientParticle());
+          }
+          for (const p of particles) {
+            if (p.x > width) p.x = Math.random() * width;
+            if (p.y > height) p.y = Math.random() * height;
+          }
+        }
+
+        if (userPaused) {
+          drawFrame(false);
+        }
+      }
+
+      function drawFrame(advance) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (advance) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += p.twinkleSpeed;
+
+            if (p.life !== null) {
+              p.life -= 0.0085;
+              p.vy += 0.025;
+              p.vx *= 0.99;
+              if (p.kind === "leaf") p.rot += p.vrot;
+              if (p.life <= 0) {
+                particles.splice(i, 1);
+                continue;
+              }
+            } else {
+              if (p.y < -12) {
+                p.y = height + 12;
+                p.x = Math.random() * width;
+              }
+              if (p.x < -12) p.x = width + 12;
+              if (p.x > width + 12) p.x = -12;
+            }
+          }
+
+          const twinkle = 0.62 + 0.38 * Math.sin(p.phase);
+          const alpha = p.baseAlpha * twinkle * (p.life !== null ? p.life : 1);
+          const [r, g, b] = p.rgb;
+
+          if (p.kind === "leaf") {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.phase)));
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(0, -p.radius * 1.4);
+            ctx.quadraticCurveTo(p.radius, 0, 0, p.radius * 1.4);
+            ctx.quadraticCurveTo(-p.radius, 0, 0, -p.radius * 1.4);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 3.4);
+            glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`);
+            glow.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.45).toFixed(3)})`);
+            glow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function tick() {
+        if (userPaused || document.hidden) {
+          rafId = null;
+          return;
+        }
+        drawFrame(true);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startParticles() {
+        if (!rafId && !userPaused && !document.hidden) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function stopParticles() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      burstCallback = (stage) => {
+        if (userPaused) return;
+        const count = stage === "poster" ? 42 : 26;
+        for (let i = 0; i < count; i++) {
+          particles.push(createSurprisePetal(stage));
+        }
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopParticles();
+        } else if (!userPaused) {
+          startParticles();
+        }
+      });
+
+      reducedMotionQuery.addEventListener("change", (event) => {
+        userPaused = event.matches;
+        if (userPaused) {
+          resetTilt();
+          stopParticles();
+          drawFrame(false);
+        } else {
+          startParticles();
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 100);
+      });
+
+      resizeCanvas();
+      if (!userPaused) {
+        startParticles();
+      } else {
+        drawFrame(false);
+      }
+    })();
+  </script>
+</body>
+</html>

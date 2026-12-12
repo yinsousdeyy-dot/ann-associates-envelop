@@ -22,3 +22,9 @@
 
 /paper-pattern.png
   Cache-Control: public, max-age=2592000
+
+/firmfounder/founder-portrait.jpg
+  Cache-Control: public, max-age=2592000
+
+/firmfounder/corner-ornament.png
+  Cache-Control: public, max-age=2592000

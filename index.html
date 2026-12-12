@@ -26,7 +26,6 @@
 
   <!-- Inline Gold Envelope Favicon -->
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305261d'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%230a3d2e' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="./paper-pattern.png">
 
   <!-- Google Fonts: Moul (Display Khmer), Kantumruy Pro (Clean Khmer), Cinzel (Luxury English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,9 +181,61 @@
           5px 100%,
           100% 5px;
 
-        /* Bespoke Gold Monogram Watermark Tile for Greeting Card Paper (Pattern.png) */
-        --paper-monogram-pattern: url("./paper-pattern.png");
-        --paper-monogram-opacity: 0.16;
+        --cotton-canvas-ivory:
+          repeating-linear-gradient(
+            90deg,
+            rgba(138, 106, 46, 0.035) 0px,
+            rgba(138, 106, 46, 0.035) 2px,
+            transparent 2px,
+            transparent 19px,
+            rgba(255, 255, 255, 0.35) 19px,
+            rgba(255, 255, 255, 0.35) 21px,
+            transparent 21px,
+            transparent 37px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(138, 106, 46, 0.032) 0px,
+            rgba(138, 106, 46, 0.032) 2px,
+            transparent 2px,
+            transparent 23px,
+            rgba(255, 255, 255, 0.3) 23px,
+            rgba(255, 255, 255, 0.3) 25px,
+            transparent 25px,
+            transparent 41px
+          ),
+          repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            rgba(255, 255, 255, 0.28) 0deg 90deg,
+            rgba(128, 96, 38, 0.055) 90deg 180deg,
+            rgba(255, 255, 255, 0.28) 180deg 270deg,
+            rgba(128, 96, 38, 0.055) 270deg 360deg
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(128, 96, 38, 0.075) 0px,
+            rgba(128, 96, 38, 0.075) 1px,
+            rgba(255, 255, 255, 0.48) 1px,
+            rgba(255, 255, 255, 0.48) 2px,
+            rgba(128, 96, 38, 0.04) 2px,
+            rgba(128, 96, 38, 0.04) 5px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(128, 96, 38, 0.068) 0px,
+            rgba(128, 96, 38, 0.068) 1px,
+            rgba(255, 255, 255, 0.42) 1px,
+            rgba(255, 255, 255, 0.42) 2px,
+            transparent 2px,
+            transparent 5px
+          );
+
+        --cotton-canvas-ivory-sizes:
+          37px 100%,
+          100% 41px,
+          6px 6px,
+          5px 100%,
+          100% 5px;
 
         /* Responsive Curved Envelope Mask Shapes (scales cleanly 320px to 4K) */
         --mask-bottom-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 296' preserveAspectRatio='none'%3E%3Cpath d='M0 296 L192 140 Q220 119 248 140 L440 296 Z' fill='%23000'/%3E%3C/svg%3E");
@@ -720,7 +771,7 @@
         block-size: 100%;
       }
 
-      /* Layer 2: Bespoke Gold-Patterned Silk Ivory Preview Card */
+      /* Layer 2: Pure-CSS Woven Cotton Ivory Preview Card */
       .envelope-letter {
         position: absolute;
         inset-inline: 5.2%;
@@ -730,8 +781,13 @@
         border-radius: 0.35rem;
         background-color: var(--ivory-100);
         background-image:
-          radial-gradient(ellipse 85% 60% at 35% 15%, rgba(255, 254, 251, 0.78) 0%, transparent 62%),
+          var(--cotton-canvas-ivory),
+          radial-gradient(ellipse 85% 60% at 35% 15%, rgba(255, 254, 251, 0.72) 0%, transparent 62%),
           linear-gradient(165deg, var(--ivory-50) 0%, var(--ivory-100) 56%, var(--ivory-200) 100%);
+        background-size:
+          var(--cotton-canvas-ivory-sizes),
+          100% 100%,
+          100% 100%;
         border: 1px solid rgba(191, 149, 63, 0.78);
         box-shadow:
           0 6px 18px rgba(0, 0, 0, 0.38),
@@ -750,30 +806,10 @@
           box-shadow 0.85s var(--ease-luxury) 0.38s;
       }
 
-      .envelope-letter::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        border-radius: inherit;
-        background-image: var(--paper-monogram-pattern);
-        background-repeat: repeat;
-        background-position: center;
-        background-size: clamp(2.25rem, 6.2vw, 3rem) auto;
-        opacity: var(--paper-monogram-opacity);
-        pointer-events: none;
-      }
-
-      .envelope-letter > * {
-        position: relative;
-        z-index: 1;
-      }
-
       .envelope-letter::before {
         content: "";
         position: absolute;
         inset: 0.42rem;
-        z-index: 2;
         border: 1px solid rgba(179, 135, 40, 0.55);
         outline: 1px solid rgba(191, 149, 63, 0.25);
         outline-offset: 2px;
@@ -1210,8 +1246,13 @@
         border-radius: 0.85rem;
         background-color: var(--ivory-100);
         background-image:
-          radial-gradient(ellipse 90% 55% at 40% 0%, rgba(255, 254, 251, 0.78) 0%, transparent 58%),
+          var(--cotton-canvas-ivory),
+          radial-gradient(ellipse 90% 55% at 40% 0%, rgba(255, 254, 251, 0.74) 0%, transparent 58%),
           linear-gradient(170deg, var(--ivory-50) 0%, var(--ivory-100) 52%, var(--ivory-200) 100%);
+        background-size:
+          var(--cotton-canvas-ivory-sizes),
+          100% 100%,
+          100% 100%;
         color: var(--ink-on-ivory);
         box-shadow:
           0 34px 76px rgba(0, 0, 0, 0.65),
@@ -1222,23 +1263,8 @@
         overflow: hidden;
       }
 
-      .poster-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        border-radius: inherit;
-        background-image: var(--paper-monogram-pattern);
-        background-repeat: repeat;
-        background-position: center top;
-        background-size: clamp(3.5rem, 9.5vw, 4.75rem) auto;
-        opacity: var(--paper-monogram-opacity);
-        pointer-events: none;
-      }
-
       .poster-frame-outer {
         position: relative;
-        z-index: 1;
         border: 1.5px solid var(--gold-mid);
         border-radius: 0.45rem;
         padding: clamp(0.35rem, 1vw, 0.55rem);
@@ -2014,11 +2040,6 @@
         .btn-gold,
         .btn-outline {
           color: ButtonText;
-        }
-
-        .poster-card::before,
-        .envelope-letter::after {
-          display: none;
         }
 
         :where(button, input, select, [tabindex="-1"]):focus-visible {
