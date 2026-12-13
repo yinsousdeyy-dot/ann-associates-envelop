@@ -41,131 +41,132 @@
     @layer tokens {
       :root {
         /* ==============================================================
-           DEFAULT FOUNDER THEME: ROYAL EMERALD & GOLD
+           DEFAULT THEME 1: FOREST EMERALD & CHAMPAGNE GOLD
            ============================================================== */
-        --bg-950: #02140f;
-        --bg-900: #05261d;
-        --bg-800: #073226;
-        --bg-700: #0a3d2e;
-        --bg-600: #0f4e3b;
-        --frame-accent: #146c3a;
+        --bg-950: #03120e;
+        --bg-900: #051c16;
+        --bg-800: #082920;
+        --bg-700: #0c382c;
+        --bg-600: #114a3b;
+        --frame-accent: #0f5638;
 
         --bg-spotlight:
-          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(16, 86, 65, 0.86) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(10, 61, 46, 0.88) 0%, rgba(5, 38, 29, 0.94) 55%, rgba(2, 20, 15, 0.98) 100%);
-        --bg-vignette: rgba(1, 10, 7, 0.66);
+          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(20, 86, 66, 0.48) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(10, 44, 34, 0.85) 0%, rgba(5, 24, 19, 0.96) 58%, rgba(3, 14, 11, 1) 100%);
+        --bg-vignette: rgba(2, 10, 7, 0.56);
 
         /* Interactive Surfaces */
-        --surface-pill: rgba(4, 30, 23, 0.82);
-        --surface-pill-hover: rgba(10, 61, 46, 0.95);
-        --surface-dialog: linear-gradient(165deg, rgba(10, 61, 46, 0.9) 0%, rgba(5, 38, 29, 0.95) 58%, rgba(2, 20, 15, 0.98) 100%);
-        --surface-backdrop: rgba(1, 11, 8, 0.78);
-        --surface-input: rgba(2, 18, 13, 0.86);
-        --surface-input-focus: rgba(3, 24, 18, 0.96);
-        --surface-generated: rgba(2, 16, 12, 0.88);
-        --surface-outline-btn: rgba(10, 61, 46, 0.45);
-        --surface-outline-btn-hover: rgba(10, 61, 46, 0.84);
-        --surface-card-idle: rgba(2, 22, 16, 0.68);
-        --surface-card-active: rgba(14, 72, 54, 0.92);
+        --surface-pill: rgba(6, 28, 22, 0.72);
+        --surface-pill-hover: rgba(12, 52, 40, 0.92);
+        --surface-dock: rgba(4, 20, 15, 0.62);
+        --surface-dialog: linear-gradient(165deg, rgba(10, 44, 34, 0.94) 0%, rgba(6, 26, 20, 0.97) 58%, rgba(3, 15, 11, 0.99) 100%);
+        --surface-backdrop: rgba(2, 10, 8, 0.78);
+        --surface-input: rgba(3, 16, 12, 0.86);
+        --surface-input-focus: rgba(5, 24, 18, 0.96);
+        --surface-generated: rgba(3, 14, 11, 0.88);
+        --surface-outline-btn: rgba(12, 52, 40, 0.42);
+        --surface-outline-btn-hover: rgba(12, 52, 40, 0.82);
+        --surface-card-idle: rgba(4, 20, 15, 0.68);
+        --surface-card-active: rgba(15, 64, 49, 0.92);
 
-        /* Envelope Cloth & Shadows (Royal Emerald) */
-        --env-shadow-tint: rgba(0, 6, 4, 0.54);
-        --env-fold-shadow: rgba(1, 10, 7, 0.68);
-        --env-back-grad: linear-gradient(155deg, #062a20 0%, #031a13 60%, #02110c 100%);
-        --env-back-fill: #042119;
-        --env-flap-back-fill: #062c21;
-        --env-back-shade: rgba(1, 10, 7, 0.48);
-        --cloth-left-base: #093b2d;
-        --cloth-left-grad: linear-gradient(125deg, rgba(22, 108, 82, 0.55) 0%, rgba(8, 52, 39, 0.2) 55%, rgba(2, 18, 13, 0.65) 100%);
-        --cloth-right-base: #062b21;
-        --cloth-right-grad: linear-gradient(235deg, rgba(16, 82, 62, 0.42) 0%, rgba(5, 36, 27, 0.25) 55%, rgba(2, 15, 11, 0.72) 100%);
-        --cloth-bottom-base: #083528;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(22, 102, 78, 0.52) 0%, rgba(9, 58, 44, 0.25) 32%, rgba(4, 29, 22, 0.55) 75%, rgba(2, 16, 12, 0.78) 100%);
-        --cloth-flap-base: #0b4131;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(28, 122, 93, 0.58) 0%, rgba(11, 66, 50, 0.24) 42%, rgba(4, 28, 21, 0.62) 86%, rgba(2, 18, 13, 0.8) 100%);
-        --wax-emboss-ink: #05231a;
+        /* Envelope Cloth & Shadows (Forest Emerald) */
+        --env-shadow-tint: rgba(1, 8, 6, 0.56);
+        --env-fold-shadow: rgba(1, 10, 7, 0.66);
+        --env-back-grad: linear-gradient(155deg, #093227 0%, #051e17 60%, #03130e 100%);
+        --env-back-fill: #06241c;
+        --env-flap-back-fill: #082e23;
+        --env-back-shade: rgba(1, 10, 7, 0.46);
+        --cloth-left-base: #0c4032;
+        --cloth-left-grad: linear-gradient(125deg, rgba(24, 112, 86, 0.48) 0%, rgba(10, 56, 42, 0.2) 55%, rgba(3, 20, 15, 0.62) 100%);
+        --cloth-right-base: #093126;
+        --cloth-right-grad: linear-gradient(235deg, rgba(18, 86, 66, 0.38) 0%, rgba(7, 40, 30, 0.24) 55%, rgba(2, 16, 12, 0.7) 100%);
+        --cloth-bottom-base: #0b3a2d;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(24, 106, 82, 0.46) 0%, rgba(11, 60, 46, 0.22) 34%, rgba(5, 32, 24, 0.54) 76%, rgba(3, 18, 13, 0.76) 100%);
+        --cloth-flap-base: #0e4737;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(30, 124, 96, 0.5) 0%, rgba(13, 68, 52, 0.22) 44%, rgba(5, 30, 22, 0.6) 86%, rgba(3, 18, 13, 0.78) 100%);
+        --wax-emboss-ink: #06241b;
 
         /* Warm Silk Ivory Paper */
-        --ivory-50: #fdfaf2;
-        --ivory-100: #faf3e4;
-        --ivory-200: #f6eedc;
-        --ivory-300: #eadbc0;
+        --ivory-50: #fdfaf3;
+        --ivory-100: #faf4e6;
+        --ivory-200: #f5ecda;
+        --ivory-300: #e9dac0;
 
-        /* Metallic Gold Foil */
-        --gold-bright: #fcf6ba;
-        --gold-mid: #bf953f;
-        --gold-deep: #b38728;
+        /* Refined Metallic Champagne Gold Foil */
+        --gold-bright: #f8efc4;
+        --gold-mid: #c59d45;
+        --gold-deep: #a97f26;
         --gold-line: linear-gradient(
           90deg,
           transparent 0%,
-          #bf953f 18%,
-          #fcf6ba 50%,
-          #bf953f 82%,
+          #c59d45 18%,
+          #f8efc4 50%,
+          #c59d45 82%,
           transparent 100%
         );
 
         /* Accessible Ink Tokens */
-        --ink-on-dark: #f7f1e3;
-        --ink-on-dark-muted: #dfd2b5;
-        --ink-on-ivory: #08422b;
-        --ink-on-ivory-body: #183c30;
-        --ink-on-ivory-gold: #6e4f10;
-        --ink-on-gold: #041d15;
+        --ink-on-dark: #f7f2e7;
+        --ink-on-dark-muted: #d6cab0;
+        --ink-on-ivory: #0a3d2a;
+        --ink-on-ivory-body: #1d3c31;
+        --ink-on-ivory-gold: #735418;
+        --ink-on-gold: #051e16;
 
-        /* Woven Cotton Duck Canvas for Outer Envelope */
+        /* Fine Tailored Italian Cotton Weave (Applied Only to Envelope Cloth) */
         --cotton-canvas-cloth:
           repeating-linear-gradient(
             90deg,
-            rgba(252, 246, 186, 0.036) 0px,
-            rgba(252, 246, 186, 0.036) 2px,
-            transparent 2px,
-            transparent 17px,
-            rgba(0, 0, 0, 0.09) 17px,
-            rgba(0, 0, 0, 0.09) 19px,
+            rgba(252, 246, 186, 0.022) 0px,
+            rgba(252, 246, 186, 0.022) 1px,
+            transparent 1px,
             transparent 19px,
+            rgba(0, 0, 0, 0.05) 19px,
+            rgba(0, 0, 0, 0.05) 20px,
+            transparent 20px,
             transparent 37px
           ),
           repeating-linear-gradient(
             0deg,
-            rgba(255, 250, 232, 0.032) 0px,
-            rgba(255, 250, 232, 0.032) 2px,
-            transparent 2px,
+            rgba(255, 250, 232, 0.02) 0px,
+            rgba(255, 250, 232, 0.02) 1px,
+            transparent 1px,
             transparent 23px,
-            rgba(0, 0, 0, 0.095) 23px,
-            rgba(0, 0, 0, 0.095) 25px,
-            transparent 25px,
+            rgba(0, 0, 0, 0.055) 23px,
+            rgba(0, 0, 0, 0.055) 24px,
+            transparent 24px,
             transparent 43px
           ),
           repeating-conic-gradient(
             from 0deg at 50% 50%,
-            rgba(255, 252, 240, 0.075) 0deg 90deg,
-            rgba(0, 0, 0, 0.16) 90deg 180deg,
-            rgba(255, 252, 240, 0.075) 180deg 270deg,
-            rgba(0, 0, 0, 0.16) 270deg 360deg
+            rgba(255, 252, 240, 0.042) 0deg 90deg,
+            rgba(0, 0, 0, 0.09) 90deg 180deg,
+            rgba(255, 252, 240, 0.042) 180deg 270deg,
+            rgba(0, 0, 0, 0.09) 270deg 360deg
           ),
           repeating-linear-gradient(
             90deg,
-            rgba(255, 250, 234, 0.095) 0px,
-            rgba(255, 250, 234, 0.095) 1px,
-            rgba(255, 250, 234, 0.03) 1px,
-            rgba(255, 250, 234, 0.03) 2px,
-            rgba(0, 0, 0, 0.24) 2px,
-            rgba(0, 0, 0, 0.24) 3px,
-            rgba(252, 246, 186, 0.055) 3px,
-            rgba(252, 246, 186, 0.055) 4px,
-            rgba(0, 0, 0, 0.13) 4px,
-            rgba(0, 0, 0, 0.13) 5px
+            rgba(255, 250, 234, 0.05) 0px,
+            rgba(255, 250, 234, 0.05) 1px,
+            rgba(255, 250, 234, 0.015) 1px,
+            rgba(255, 250, 234, 0.015) 2px,
+            rgba(0, 0, 0, 0.13) 2px,
+            rgba(0, 0, 0, 0.13) 3px,
+            rgba(252, 246, 186, 0.028) 3px,
+            rgba(252, 246, 186, 0.028) 4px,
+            rgba(0, 0, 0, 0.07) 4px,
+            rgba(0, 0, 0, 0.07) 5px
           ),
           repeating-linear-gradient(
             0deg,
-            rgba(255, 250, 234, 0.085) 0px,
-            rgba(255, 250, 234, 0.085) 1px,
-            rgba(0, 0, 0, 0.045) 1px,
-            rgba(0, 0, 0, 0.045) 2px,
-            rgba(0, 0, 0, 0.26) 2px,
-            rgba(0, 0, 0, 0.26) 3px,
-            rgba(255, 250, 234, 0.04) 3px,
-            rgba(255, 250, 234, 0.04) 5px
+            rgba(255, 250, 234, 0.045) 0px,
+            rgba(255, 250, 234, 0.045) 1px,
+            rgba(0, 0, 0, 0.025) 1px,
+            rgba(0, 0, 0, 0.025) 2px,
+            rgba(0, 0, 0, 0.14) 2px,
+            rgba(0, 0, 0, 0.14) 3px,
+            rgba(255, 250, 234, 0.02) 3px,
+            rgba(255, 250, 234, 0.02) 5px
           );
 
         --cotton-canvas-cloth-sizes:
@@ -177,7 +178,7 @@
 
         /* Bespoke Gold Monogram Watermark Tile for Greeting Card Paper (Pattern.png) */
         --paper-monogram-pattern: url("../paper-pattern.png");
-        --paper-monogram-opacity: 0.14;
+        --paper-monogram-opacity: 0.11;
 
         /* Responsive Curved Envelope Mask Shapes */
         --mask-bottom-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 296' preserveAspectRatio='none'%3E%3Cpath d='M0 296 L192 140 Q220 119 248 140 L440 296 Z' fill='%23000'/%3E%3C/svg%3E");
@@ -189,18 +190,18 @@
         --font-latin-luxury: "Cinzel", Georgia, "Times New Roman", serif;
 
         /* Fluid Typography */
-        --fs-kicker: clamp(0.74rem, 0.68rem + 0.32vw, 0.94rem);
-        --fs-title: clamp(1.32rem, 0.95rem + 1.85vw, 2.35rem);
-        --fs-subtitle: clamp(0.84rem, 0.76rem + 0.4vw, 1.08rem);
-        --fs-recipient-label: clamp(0.84rem, 0.78rem + 0.3vw, 1rem);
-        --fs-recipient-name: clamp(1.26rem, 0.94rem + 1.45vw, 2.1rem);
-        --fs-recipient-en: clamp(0.92rem, 0.82rem + 0.5vw, 1.24rem);
-        --fs-body: clamp(0.94rem, 0.88rem + 0.32vw, 1.08rem);
+        --fs-kicker: clamp(0.7rem, 0.65rem + 0.25vw, 0.84rem);
+        --fs-title: clamp(1.32rem, 0.95rem + 1.85vw, 2.3rem);
+        --fs-subtitle: clamp(0.82rem, 0.74rem + 0.38vw, 1.04rem);
+        --fs-recipient-label: clamp(0.82rem, 0.76rem + 0.28vw, 0.96rem);
+        --fs-recipient-name: clamp(1.3rem, 0.98rem + 1.45vw, 2.12rem);
+        --fs-recipient-en: clamp(0.92rem, 0.82rem + 0.48vw, 1.2rem);
+        --fs-body: clamp(0.94rem, 0.88rem + 0.3vw, 1.06rem);
 
         /* Motion & Lighting */
         --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
         --ease-flap: cubic-bezier(0.42, 0.04, 0.22, 1);
-        --focus-ring: #fcf6ba;
+        --focus-ring: #f8efc4;
         --tilt-x: 0deg;
         --tilt-y: 0deg;
         --glare-x: 30%;
@@ -208,101 +209,153 @@
       }
 
       /* ==============================================================
-         THEME 2: MIDNIGHT NAVY & GOLD (MATCHING HIS ROYAL BLUE SUIT)
+         THEME 2: OXFORD NAVY & GOLD (REFINED SLATE MIDNIGHT)
          ============================================================== */
       :root[data-theme="navy"] {
-        --bg-950: #050d1e;
-        --bg-900: #0a1b3a;
-        --bg-800: #0e2652;
-        --bg-700: #13346e;
-        --bg-600: #1a458f;
-        --frame-accent: #133b7a;
+        --bg-950: #060b14;
+        --bg-900: #0b1424;
+        --bg-800: #101e36;
+        --bg-700: #162a4a;
+        --bg-600: #1d3761;
+        --frame-accent: #18345e;
 
         --bg-spotlight:
-          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(30, 82, 168, 0.74) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(16, 46, 98, 0.88) 0%, rgba(10, 27, 58, 0.95) 55%, rgba(5, 13, 30, 0.98) 100%);
-        --bg-vignette: rgba(3, 8, 20, 0.68);
+          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(36, 68, 118, 0.44) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(16, 30, 54, 0.86) 0%, rgba(10, 19, 35, 0.96) 58%, rgba(6, 11, 20, 1) 100%);
+        --bg-vignette: rgba(3, 7, 15, 0.58);
 
-        --surface-pill: rgba(8, 24, 54, 0.84);
-        --surface-pill-hover: rgba(18, 50, 108, 0.95);
-        --surface-dialog: linear-gradient(165deg, rgba(16, 46, 98, 0.92) 0%, rgba(10, 27, 58, 0.96) 58%, rgba(5, 13, 30, 0.98) 100%);
-        --surface-backdrop: rgba(3, 8, 20, 0.78);
-        --surface-input: rgba(6, 18, 42, 0.86);
-        --surface-input-focus: rgba(10, 28, 62, 0.96);
-        --surface-generated: rgba(5, 16, 38, 0.88);
-        --surface-outline-btn: rgba(18, 52, 110, 0.46);
-        --surface-outline-btn-hover: rgba(18, 52, 110, 0.86);
-        --surface-card-idle: rgba(6, 20, 46, 0.7);
-        --surface-card-active: rgba(20, 58, 122, 0.92);
+        --surface-pill: rgba(11, 21, 38, 0.74);
+        --surface-pill-hover: rgba(22, 42, 74, 0.92);
+        --surface-dock: rgba(8, 16, 30, 0.64);
+        --surface-dialog: linear-gradient(165deg, rgba(17, 33, 58, 0.95) 0%, rgba(11, 21, 38, 0.97) 58%, rgba(6, 12, 22, 0.99) 100%);
+        --surface-backdrop: rgba(3, 7, 16, 0.8);
+        --surface-input: rgba(7, 15, 28, 0.88);
+        --surface-input-focus: rgba(11, 22, 42, 0.96);
+        --surface-generated: rgba(6, 13, 25, 0.9);
+        --surface-outline-btn: rgba(22, 42, 74, 0.42);
+        --surface-outline-btn-hover: rgba(22, 42, 74, 0.84);
+        --surface-card-idle: rgba(8, 16, 31, 0.7);
+        --surface-card-active: rgba(24, 46, 82, 0.92);
 
-        --env-shadow-tint: rgba(2, 6, 18, 0.58);
-        --env-fold-shadow: rgba(3, 8, 22, 0.72);
-        --env-back-grad: linear-gradient(155deg, #0c234d 0%, #071632 60%, #040d20 100%);
-        --env-back-fill: #081938;
-        --env-flap-back-fill: #0d2654;
-        --env-back-shade: rgba(3, 8, 20, 0.48);
-        --cloth-left-base: #12336c;
-        --cloth-left-grad: linear-gradient(125deg, rgba(44, 106, 204, 0.5) 0%, rgba(18, 52, 110, 0.24) 55%, rgba(7, 20, 48, 0.68) 100%);
-        --cloth-right-base: #0d2754;
-        --cloth-right-grad: linear-gradient(235deg, rgba(32, 82, 166, 0.42) 0%, rgba(14, 40, 86, 0.26) 55%, rgba(6, 16, 38, 0.74) 100%);
-        --cloth-bottom-base: #102e61;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(40, 98, 192, 0.48) 0%, rgba(18, 52, 108, 0.24) 32%, rgba(9, 28, 62, 0.56) 75%, rgba(5, 16, 38, 0.78) 100%);
-        --cloth-flap-base: #153b7a;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(54, 120, 222, 0.54) 0%, rgba(22, 62, 128, 0.24) 42%, rgba(10, 30, 68, 0.62) 86%, rgba(6, 18, 42, 0.8) 100%);
-        --wax-emboss-ink: #0a1f47;
+        --env-shadow-tint: rgba(2, 6, 14, 0.6);
+        --env-fold-shadow: rgba(3, 7, 18, 0.7);
+        --env-back-grad: linear-gradient(155deg, #122340 0%, #0b162a 60%, #070e1b 100%);
+        --env-back-fill: #0d1a31;
+        --env-flap-back-fill: #122442;
+        --env-back-shade: rgba(3, 7, 16, 0.48);
+        --cloth-left-base: #162b4d;
+        --cloth-left-grad: linear-gradient(125deg, rgba(48, 86, 148, 0.42) 0%, rgba(22, 44, 80, 0.22) 55%, rgba(8, 17, 34, 0.64) 100%);
+        --cloth-right-base: #11223e;
+        --cloth-right-grad: linear-gradient(235deg, rgba(36, 68, 122, 0.36) 0%, rgba(17, 35, 64, 0.24) 55%, rgba(7, 14, 28, 0.72) 100%);
+        --cloth-bottom-base: #142747;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(44, 80, 140, 0.42) 0%, rgba(21, 42, 76, 0.22) 34%, rgba(11, 24, 46, 0.54) 76%, rgba(6, 14, 28, 0.78) 100%);
+        --cloth-flap-base: #193158;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(56, 98, 166, 0.46) 0%, rgba(25, 50, 90, 0.22) 44%, rgba(12, 26, 50, 0.6) 86%, rgba(7, 16, 32, 0.78) 100%);
+        --wax-emboss-ink: #0b1a36;
 
-        --ink-on-ivory: #0c2754;
-        --ink-on-ivory-body: #1d3559;
-        --ink-on-gold: #07193a;
+        --ink-on-ivory: #102546;
+        --ink-on-ivory-body: #223552;
+        --ink-on-gold: #091730;
       }
 
       /* ==============================================================
-         THEME 3: IMPERIAL BURGUNDY & GOLD (WARM / BELOVED & FAMILY)
+         THEME 3: VELVET CLARET & GOLD (WARM BORDEAUX / FAMILY)
          ============================================================== */
       :root[data-theme="burgundy"] {
-        --bg-950: #22040a;
-        --bg-900: #450915;
-        --bg-800: #5e0e1e;
-        --bg-700: #7a1428;
-        --bg-600: #991a33;
-        --frame-accent: #7a1428;
+        --bg-950: #16050a;
+        --bg-900: #280a12;
+        --bg-800: #3a101b;
+        --bg-700: #4f1625;
+        --bg-600: #661d30;
+        --frame-accent: #63182b;
 
         --bg-spotlight:
-          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(162, 28, 52, 0.72) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(104, 16, 34, 0.88) 0%, rgba(64, 9, 20, 0.94) 55%, rgba(30, 4, 10, 0.98) 100%);
-        --bg-vignette: rgba(20, 2, 6, 0.68);
+          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(118, 28, 50, 0.46) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(62, 15, 27, 0.86) 0%, rgba(36, 9, 16, 0.96) 58%, rgba(20, 4, 9, 1) 100%);
+        --bg-vignette: rgba(14, 2, 6, 0.58);
 
-        --surface-pill: rgba(56, 8, 18, 0.84);
-        --surface-pill-hover: rgba(110, 18, 36, 0.95);
-        --surface-dialog: linear-gradient(165deg, rgba(104, 16, 34, 0.92) 0%, rgba(64, 9, 20, 0.96) 58%, rgba(30, 4, 10, 0.98) 100%);
-        --surface-backdrop: rgba(24, 2, 7, 0.78);
-        --surface-input: rgba(40, 5, 13, 0.86);
-        --surface-input-focus: rgba(58, 8, 19, 0.96);
-        --surface-generated: rgba(34, 4, 11, 0.88);
-        --surface-outline-btn: rgba(114, 18, 38, 0.46);
-        --surface-outline-btn-hover: rgba(114, 18, 38, 0.86);
-        --surface-card-idle: rgba(44, 6, 14, 0.7);
-        --surface-card-active: rgba(120, 20, 40, 0.92);
+        --surface-pill: rgba(42, 10, 19, 0.74);
+        --surface-pill-hover: rgba(78, 20, 36, 0.92);
+        --surface-dock: rgba(30, 7, 13, 0.64);
+        --surface-dialog: linear-gradient(165deg, rgba(64, 16, 29, 0.95) 0%, rgba(40, 10, 18, 0.97) 58%, rgba(22, 5, 10, 0.99) 100%);
+        --surface-backdrop: rgba(16, 3, 7, 0.8);
+        --surface-input: rgba(28, 6, 12, 0.88);
+        --surface-input-focus: rgba(42, 10, 19, 0.96);
+        --surface-generated: rgba(24, 5, 10, 0.9);
+        --surface-outline-btn: rgba(82, 20, 36, 0.42);
+        --surface-outline-btn-hover: rgba(82, 20, 36, 0.84);
+        --surface-card-idle: rgba(32, 7, 14, 0.7);
+        --surface-card-active: rgba(86, 22, 39, 0.92);
 
-        --env-shadow-tint: rgba(24, 2, 7, 0.58);
-        --env-fold-shadow: rgba(28, 3, 8, 0.72);
-        --env-back-grad: linear-gradient(155deg, #640c1d 0%, #400612 60%, #28030b 100%);
-        --env-back-fill: #4d0816;
-        --env-flap-back-fill: #630c1e;
-        --env-back-shade: rgba(26, 2, 7, 0.48);
-        --cloth-left-base: #8e152c;
-        --cloth-left-grad: linear-gradient(125deg, rgba(208, 42, 72, 0.52) 0%, rgba(130, 18, 40, 0.24) 55%, rgba(62, 6, 18, 0.68) 100%);
-        --cloth-right-base: #700f22;
-        --cloth-right-grad: linear-gradient(235deg, rgba(172, 28, 54, 0.44) 0%, rgba(98, 14, 30, 0.28) 55%, rgba(48, 4, 13, 0.74) 100%);
-        --cloth-bottom-base: #801227;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(196, 38, 66, 0.5) 0%, rgba(118, 16, 36, 0.24) 32%, rgba(72, 9, 22, 0.56) 75%, rgba(44, 5, 13, 0.78) 100%);
-        --cloth-flap-base: #a31833;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(226, 52, 82, 0.54) 0%, rgba(144, 20, 44, 0.24) 42%, rgba(78, 10, 24, 0.62) 86%, rgba(48, 5, 14, 0.8) 100%);
-        --wax-emboss-ink: #4d0715;
+        --env-shadow-tint: rgba(18, 3, 7, 0.6);
+        --env-fold-shadow: rgba(22, 3, 8, 0.7);
+        --env-back-grad: linear-gradient(155deg, #4b1220 0%, #300a14 60%, #1d050c 100%);
+        --env-back-fill: #390d18;
+        --env-flap-back-fill: #4b1221;
+        --env-back-shade: rgba(18, 3, 7, 0.48);
+        --cloth-left-base: #64192c;
+        --cloth-left-grad: linear-gradient(125deg, rgba(154, 42, 68, 0.42) 0%, rgba(96, 22, 41, 0.22) 55%, rgba(44, 9, 18, 0.64) 100%);
+        --cloth-right-base: #4f1322;
+        --cloth-right-grad: linear-gradient(235deg, rgba(126, 32, 54, 0.36) 0%, rgba(74, 16, 31, 0.24) 55%, rgba(34, 6, 13, 0.72) 100%);
+        --cloth-bottom-base: #5a1627;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(144, 38, 62, 0.42) 0%, rgba(88, 20, 37, 0.22) 34%, rgba(52, 11, 22, 0.54) 76%, rgba(32, 6, 13, 0.78) 100%);
+        --cloth-flap-base: #701c31;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(170, 48, 76, 0.46) 0%, rgba(106, 26, 46, 0.22) 44%, rgba(56, 12, 23, 0.6) 86%, rgba(34, 7, 14, 0.78) 100%);
+        --wax-emboss-ink: #3c0a16;
 
-        --ink-on-ivory: #5c0b1b;
-        --ink-on-ivory-body: #421821;
-        --ink-on-gold: #3c0510;
+        --ink-on-ivory: #581223;
+        --ink-on-ivory-body: #421d26;
+        --ink-on-gold: #300711;
+      }
+
+      /* ==============================================================
+         THEME 4: OBSIDIAN ONYX & GOLD (MINIMALIST BLACK-TIE LUXURY)
+         ============================================================== */
+      :root[data-theme="onyx"] {
+        --bg-950: #090a0d;
+        --bg-900: #111318;
+        --bg-800: #181b22;
+        --bg-700: #21252f;
+        --bg-600: #2b303d;
+        --frame-accent: #272b36;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(62, 68, 84, 0.34) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(25, 28, 36, 0.86) 0%, rgba(15, 17, 22, 0.96) 58%, rgba(9, 10, 13, 1) 100%);
+        --bg-vignette: rgba(4, 5, 7, 0.6);
+
+        --surface-pill: rgba(20, 23, 30, 0.76);
+        --surface-pill-hover: rgba(36, 41, 52, 0.94);
+        --surface-dock: rgba(14, 16, 21, 0.66);
+        --surface-dialog: linear-gradient(165deg, rgba(28, 31, 40, 0.95) 0%, rgba(18, 20, 26, 0.97) 58%, rgba(10, 12, 15, 0.99) 100%);
+        --surface-backdrop: rgba(4, 5, 8, 0.82);
+        --surface-input: rgba(13, 15, 20, 0.88);
+        --surface-input-focus: rgba(20, 23, 30, 0.96);
+        --surface-generated: rgba(11, 13, 17, 0.9);
+        --surface-outline-btn: rgba(38, 43, 54, 0.44);
+        --surface-outline-btn-hover: rgba(38, 43, 54, 0.84);
+        --surface-card-idle: rgba(16, 18, 24, 0.72);
+        --surface-card-active: rgba(40, 45, 56, 0.94);
+
+        --env-shadow-tint: rgba(0, 0, 0, 0.66);
+        --env-fold-shadow: rgba(0, 0, 0, 0.74);
+        --env-back-grad: linear-gradient(155deg, #1d2028 0%, #13151b 60%, #0b0d11 100%);
+        --env-back-fill: #15181f;
+        --env-flap-back-fill: #1c2029;
+        --env-back-shade: rgba(4, 5, 8, 0.5);
+        --cloth-left-base: #222630;
+        --cloth-left-grad: linear-gradient(125deg, rgba(78, 84, 102, 0.36) 0%, rgba(36, 40, 50, 0.22) 55%, rgba(12, 14, 18, 0.68) 100%);
+        --cloth-right-base: #1a1d26;
+        --cloth-right-grad: linear-gradient(235deg, rgba(60, 66, 80, 0.32) 0%, rgba(28, 31, 40, 0.24) 55%, rgba(10, 12, 16, 0.74) 100%);
+        --cloth-bottom-base: #1e222b;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(72, 78, 94, 0.36) 0%, rgba(34, 38, 48, 0.22) 34%, rgba(18, 20, 26, 0.56) 76%, rgba(10, 12, 16, 0.78) 100%);
+        --cloth-flap-base: #262b36;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(88, 95, 114, 0.4) 0%, rgba(40, 45, 56, 0.22) 44%, rgba(20, 22, 29, 0.62) 86%, rgba(11, 13, 17, 0.8) 100%);
+        --wax-emboss-ink: #14171f;
+
+        --ink-on-ivory: #1b1e26;
+        --ink-on-ivory-body: #2c303a;
+        --ink-on-gold: #111318;
       }
     }
 
@@ -361,13 +414,8 @@
         line-height: 1.75;
         color: var(--ink-on-dark);
         background-color: var(--bg-900);
-        background-image:
-          var(--bg-spotlight),
-          var(--cotton-canvas-cloth);
-        background-size:
-          100% 100%,
-          100% 100%,
-          var(--cotton-canvas-cloth-sizes);
+        background-image: var(--bg-spotlight);
+        background-size: 100% 100%;
         overflow-x: clip;
         position: relative;
         -webkit-font-smoothing: antialiased;
@@ -382,14 +430,17 @@
         pointer-events: none;
         z-index: 0;
         background:
-          radial-gradient(circle at 36% 24%, rgba(252, 246, 186, 0.09) 0%, transparent 48%),
-          radial-gradient(circle at 68% 72%, rgba(191, 149, 63, 0.04) 0%, transparent 45%),
-          radial-gradient(circle at 50% 50%, transparent 46%, var(--bg-vignette) 100%);
+          radial-gradient(circle at 50% 18%, rgba(248, 239, 196, 0.06) 0%, transparent 46%),
+          radial-gradient(circle at 50% 50%, transparent 50%, var(--bg-vignette) 100%);
       }
 
-      :where(button, input, textarea, [tabindex="-1"]):focus-visible {
+      :where(button, input, textarea):focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 4px;
+      }
+
+      .poster-title-km:focus {
+        outline: none;
       }
 
       .visually-hidden:where(:not(:focus-within, :active)) {
@@ -467,166 +518,238 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.6rem;
+        gap: 0.72rem;
       }
 
-      /* Compact Luxury Founder Profile Crest Above Envelope */
-      .founder-crest-pill {
-        display: inline-flex;
+      /* Clean Executive Editorial Founder Crest (No Heavy Pill Box) */
+      .founder-editorial {
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.36rem 1.05rem 0.36rem 0.38rem;
-        border-radius: 999px;
-        border: 1px solid rgba(252, 246, 186, 0.52);
-        background: var(--surface-pill);
-        backdrop-filter: blur(10px);
-        box-shadow:
-          0 10px 26px rgba(0, 0, 0, 0.42),
-          inset 0 1px 0 rgba(252, 246, 186, 0.22);
-        max-inline-size: 94vw;
+        gap: 0.52rem;
+        text-align: center;
       }
 
-      .founder-crest-avatar-ring {
-        inline-size: 3.1rem;
-        block-size: 3.1rem;
+      .founder-avatar-frame {
+        position: relative;
+        inline-size: clamp(3.9rem, 11vw, 4.5rem);
+        block-size: clamp(3.9rem, 11vw, 4.5rem);
         border-radius: 50%;
         padding: 2.5px;
-        background: linear-gradient(135deg, #fcf6ba 0%, #bf953f 48%, #8f6416 100%);
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-        flex-shrink: 0;
+        background: linear-gradient(145deg, #f8efc4 0%, #c59d45 52%, #8a641b 100%);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.44),
+          0 0 0 4px rgba(248, 239, 196, 0.08),
+          0 0 0 5px rgba(197, 157, 69, 0.28);
+      }
+
+      .founder-avatar-inner {
+        position: relative;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background-color: #f7f4ec;
+      }
+
+      .founder-avatar-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 252, 242, 0.75), inset 0 -6px 12px rgba(10, 14, 20, 0.14);
+        pointer-events: none;
       }
 
       .founder-crest-avatar {
         display: block;
         inline-size: 100%;
         block-size: 100%;
-        border-radius: 50%;
         object-fit: cover;
         object-position: center 12%;
-        background-color: #ffffff;
       }
 
-      .founder-crest-info {
+      .founder-editorial-meta {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        text-align: start;
-        line-height: 1.25;
-        min-inline-size: 0;
+        align-items: center;
+        gap: 0.1rem;
+        line-height: 1.3;
       }
 
       .founder-crest-from {
-        font-size: 0.68rem;
+        font-size: 0.7rem;
         font-weight: 500;
         color: var(--ink-on-dark-muted);
-        letter-spacing: 0.04em;
+        letter-spacing: 0.08em;
+        opacity: 0.86;
       }
 
       .founder-crest-name {
         font-family: var(--font-khmer-body);
-        font-size: clamp(0.88rem, 0.82rem + 0.35vw, 1.04rem);
+        font-size: clamp(1rem, 0.92rem + 0.42vw, 1.18rem);
         font-weight: 700;
         color: var(--gold-bright);
-        white-space: nowrap;
+        letter-spacing: 0.02em;
       }
 
       .founder-crest-en {
         font-family: var(--font-latin-luxury);
-        font-size: 0.68rem;
+        font-size: 0.7rem;
         font-weight: 600;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--ink-on-dark);
-        opacity: 0.9;
+        opacity: 0.84;
+      }
+
+      .header-hairline {
+        inline-size: min(11rem, 48vw);
+        block-size: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(248, 239, 196, 0.48) 50%, transparent 100%);
       }
 
       .stage-kicker {
         font-family: var(--font-latin-luxury);
         font-size: var(--fs-kicker);
-        font-weight: 600;
-        letter-spacing: 0.24em;
+        font-weight: 500;
+        letter-spacing: 0.26em;
         text-transform: uppercase;
-        color: var(--gold-bright);
-        opacity: 0.92;
+        color: var(--ink-on-dark-muted);
+        opacity: 0.88;
       }
 
-      /* Sender-Only Quick Theme Switcher (Hidden on Receiver Links) */
+      /* Minimalist Luxury Color Swatch Dock (Hidden on Receiver Links) */
       .sender-theme-bar {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.4rem;
       }
 
       .sender-theme-bar[hidden] {
         display: none;
       }
 
-      .sender-theme-hint {
-        font-size: 0.76rem;
-        color: var(--ink-on-dark-muted);
-        letter-spacing: 0.03em;
-      }
-
-      .sender-theme-hint .latin-accent {
-        font-family: var(--font-latin-luxury);
-        letter-spacing: 0.1em;
-        color: var(--gold-bright);
-      }
-
-      .theme-pills {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.45rem;
-      }
-
-      .theme-pill-label {
+      .theme-dock {
         display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        min-block-size: 2.25rem;
-        padding-inline: 0.85rem;
-        padding-block: 0.3rem;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 0.42rem 1rem;
         border-radius: 999px;
-        border: 1px solid rgba(252, 246, 186, 0.3);
-        background: var(--surface-card-idle);
-        backdrop-filter: blur(8px);
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--ink-on-dark);
-        cursor: pointer;
-        transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-luxury);
+        border: 1px solid rgba(248, 239, 196, 0.18);
+        background: var(--surface-dock);
+        backdrop-filter: blur(14px);
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.34),
+          inset 0 1px 0 rgba(248, 239, 196, 0.1);
       }
 
-      .theme-pill-label:hover {
-        border-color: rgba(252, 246, 186, 0.72);
-        transform: translateY(-1px);
+      .theme-dock-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
       }
 
-      .theme-radio:checked + .theme-pill-label {
-        border-color: var(--gold-bright);
-        background: var(--surface-card-active);
-        color: var(--gold-bright);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
-      }
-
-      .theme-radio:focus-visible + .theme-pill-label {
-        outline: 3px solid var(--focus-ring);
-        outline-offset: 3px;
-      }
-
-      .theme-swatch {
-        inline-size: 0.65rem;
-        block-size: 0.65rem;
-        border-radius: 50%;
-        border: 1px solid rgba(252, 246, 186, 0.85);
+      .theme-dock-sep {
+        inline-size: 1px;
+        block-size: 1rem;
+        background: rgba(248, 239, 196, 0.2);
         flex-shrink: 0;
       }
 
-      .swatch-emerald { background-color: #094433; }
-      .swatch-navy { background-color: #133b7a; }
-      .swatch-burgundy { background-color: #8f162d; }
+      .theme-swatch-list {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.62rem;
+      }
+
+      .theme-swatch-btn {
+        position: relative;
+        display: grid;
+        place-items: center;
+        inline-size: 1.9rem;
+        block-size: 1.9rem;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.22s var(--ease-luxury);
+      }
+
+      .theme-swatch-btn:hover {
+        transform: scale(1.12);
+      }
+
+      .theme-swatch-orb {
+        display: block;
+        inline-size: 1.28rem;
+        block-size: 1.28rem;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.28),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.45),
+          0 2px 6px rgba(0, 0, 0, 0.4);
+        transition: transform 0.22s var(--ease-luxury), box-shadow 0.22s ease, border-color 0.22s ease;
+      }
+
+      .theme-radio:checked + .theme-swatch-btn .theme-swatch-orb {
+        border-color: var(--gold-bright);
+        transform: scale(1.08);
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.32),
+          0 0 0 2px var(--bg-900),
+          0 0 0 3.5px var(--gold-bright),
+          0 4px 12px rgba(0, 0, 0, 0.45);
+      }
+
+      .theme-radio:focus-visible + .theme-swatch-btn {
+        outline: 2.5px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .theme-active-name {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+        min-inline-size: 6.8rem;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 520px) {
+        .theme-dock {
+          gap: 0.52rem;
+          padding: 0.36rem 0.78rem;
+          max-inline-size: 100%;
+        }
+        .theme-dock-label,
+        .theme-dock-sep:first-of-type {
+          display: none;
+        }
+        .theme-active-name {
+          min-inline-size: auto;
+          font-size: 0.64rem;
+        }
+      }
+
+      .theme-swatch {
+        inline-size: 0.72rem;
+        block-size: 0.72rem;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 239, 196, 0.78);
+        flex-shrink: 0;
+      }
+
+      .swatch-emerald { background: radial-gradient(circle at 35% 30%, #1c6b54 0%, #0a3b2e 65%, #051e17 100%); }
+      .swatch-navy { background: radial-gradient(circle at 35% 30%, #2b4c80 0%, #142747 65%, #0a1426 100%); }
+      .swatch-burgundy { background: radial-gradient(circle at 35% 30%, #8f2640 0%, #581526 65%, #2d0913 100%); }
+      .swatch-onyx { background: radial-gradient(circle at 35% 30%, #444b5c 0%, #20242e 65%, #0e1015 100%); }
 
       /* 3D Woven Cotton Envelope Scene */
       .envelope-scene {
@@ -1260,46 +1383,61 @@
         color: var(--ink-on-ivory-gold);
       }
 
-      /* Hero Royal Gold Oval Portrait Medallion (Founder) */
-      .founder-profile-hero {
+      /* Clean Executive Founder Signature Section (Placed Below Recipient & Blessing) */
+      .founder-signature-section {
+        inline-size: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 0.9rem;
+        margin-block-start: 0.35rem;
+      }
+
+      .founder-signature-divider {
+        inline-size: min(100%, 16rem);
+        display: flex;
+        align-items: center;
         gap: 0.65rem;
-        padding-block: 0.35rem;
+      }
+
+      .founder-signature-divider::before,
+      .founder-signature-divider::after {
+        content: "";
+        flex: 1;
+        block-size: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(197, 157, 69, 0.55) 50%, transparent 100%);
+      }
+
+      .founder-signature-diamond {
+        inline-size: 0.36rem;
+        block-size: 0.36rem;
+        transform: rotate(45deg);
+        background: var(--gold-mid);
+        flex-shrink: 0;
+        opacity: 0.85;
+      }
+
+      .founder-profile-hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.95rem, 3vw, 1.45rem);
+        padding: 0.55rem 0.75rem;
+        max-inline-size: 100%;
       }
 
       .founder-medallion {
         position: relative;
-        inline-size: clamp(7.4rem, 24vw, 10.2rem);
-        aspect-ratio: 4 / 4.75;
+        inline-size: clamp(5.1rem, 15vw, 6.2rem);
+        block-size: clamp(5.1rem, 15vw, 6.2rem);
         border-radius: 50%;
-        padding: 0.42rem;
-        background: conic-gradient(
-          from 25deg,
-          #9e6d14 0deg,
-          #fcf6ba 52deg,
-          #c99b3c 112deg,
-          #fff5c4 165deg,
-          #9a6d16 225deg,
-          #f5df8c 288deg,
-          #bf953f 330deg,
-          #9e6d14 360deg
-        );
+        padding: 3px;
+        background: linear-gradient(145deg, #f8efc4 0%, #c59d45 50%, #92681a 100%);
         box-shadow:
-          0 14px 30px rgba(42, 28, 6, 0.28),
-          0 4px 10px rgba(42, 28, 6, 0.18),
-          0 0 0 2px rgba(252, 246, 186, 0.7),
-          0 0 0 5px rgba(191, 149, 63, 0.34);
-      }
-
-      .founder-medallion::before {
-        content: "";
-        position: absolute;
-        inset: -0.35rem;
-        border-radius: 50%;
-        border: 1.5px dashed rgba(191, 149, 63, 0.65);
-        pointer-events: none;
+          0 10px 22px rgba(42, 28, 6, 0.2),
+          0 2px 6px rgba(42, 28, 6, 0.12),
+          0 0 0 3px rgba(197, 157, 69, 0.16);
+        flex-shrink: 0;
       }
 
       .founder-medallion-inner {
@@ -1308,9 +1446,17 @@
         block-size: 100%;
         border-radius: 50%;
         overflow: hidden;
-        border: 2px solid rgba(255, 250, 232, 0.92);
-        background-color: #ffffff;
-        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.16);
+        border: 2px solid rgba(253, 250, 243, 0.96);
+        background-color: #faf7f0;
+      }
+
+      .founder-medallion-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 -5px 10px rgba(24, 18, 8, 0.08);
+        pointer-events: none;
       }
 
       .founder-medallion-img {
@@ -1318,51 +1464,62 @@
         inline-size: 100%;
         block-size: 100%;
         object-fit: cover;
-        object-position: center 14%;
+        object-position: center 12%;
+      }
+
+      .founder-signature-rule {
+        inline-size: 1px;
+        align-self: stretch;
+        min-block-size: 4.5rem;
+        background: linear-gradient(180deg, transparent 0%, rgba(197, 157, 69, 0.52) 50%, transparent 100%);
+        flex-shrink: 0;
       }
 
       .founder-identity {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 0.14rem;
+        align-items: flex-start;
+        text-align: start;
+        gap: 0.12rem;
       }
 
       .founder-from-kicker {
-        font-size: 0.82rem;
+        font-size: 0.78rem;
         font-weight: 500;
         color: var(--ink-on-ivory-gold);
+        letter-spacing: 0.02em;
       }
 
       .founder-from-kicker span[lang="en"] {
         font-family: var(--font-latin-luxury);
-        font-size: 0.88em;
-        letter-spacing: 0.1em;
+        font-size: 0.86em;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
       }
 
       .founder-name-km {
         font-family: var(--font-khmer-display);
-        font-size: clamp(1.12rem, 0.95rem + 0.85vw, 1.52rem);
+        font-size: clamp(1.04rem, 0.92rem + 0.65vw, 1.36rem);
         font-weight: 400;
-        line-height: 1.55;
+        line-height: 1.5;
         color: var(--ink-on-ivory);
       }
 
       .founder-name-en {
         font-family: var(--font-latin-luxury);
-        font-size: clamp(0.84rem, 0.78rem + 0.32vw, 1.02rem);
+        font-size: clamp(0.76rem, 0.72rem + 0.24vw, 0.9rem);
         font-weight: 700;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--ink-on-ivory-gold);
       }
 
       .founder-corp-meta {
-        margin-block-start: 0.15rem;
+        margin-block-start: 0.18rem;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 0.08rem;
+        align-items: flex-start;
+        gap: 0.06rem;
       }
 
       .founder-corp-meta[hidden] {
@@ -1371,19 +1528,35 @@
 
       .founder-title-km {
         font-family: var(--font-khmer-body);
-        font-size: clamp(0.82rem, 0.76rem + 0.28vw, 0.96rem);
-        font-weight: 700;
-        line-height: 1.55;
+        font-size: clamp(0.76rem, 0.72rem + 0.22vw, 0.88rem);
+        font-weight: 600;
+        line-height: 1.5;
         color: var(--ink-on-ivory);
         text-wrap: balance;
       }
 
       .founder-title-en {
         font-family: var(--font-latin-luxury);
-        font-size: clamp(0.68rem, 0.64rem + 0.2vw, 0.78rem);
+        font-size: clamp(0.62rem, 0.58rem + 0.18vw, 0.72rem);
         font-weight: 600;
         letter-spacing: 0.08em;
         color: var(--ink-on-ivory-gold);
+      }
+
+      @media (max-width: 540px) {
+        .founder-profile-hero {
+          flex-direction: column;
+          gap: 0.65rem;
+          padding-inline: 0.25rem;
+        }
+        .founder-signature-rule {
+          display: none;
+        }
+        .founder-identity,
+        .founder-corp-meta {
+          align-items: center;
+          text-align: center;
+        }
       }
 
       /* Ornate Gold Lotus Divider */
@@ -1599,15 +1772,11 @@
         max-block-size: 92dvh;
         margin: auto;
         padding: 0;
-        border: 1.5px solid var(--gold-mid);
-        border-radius: 0.9rem;
+        border: 1px solid rgba(248, 239, 196, 0.36);
+        border-radius: 1rem;
         background-color: var(--bg-900);
-        background-image:
-          var(--cotton-canvas-cloth),
-          var(--surface-dialog);
-        background-size:
-          var(--cotton-canvas-cloth-sizes),
-          100% 100%;
+        background-image: var(--surface-dialog);
+        background-size: 100% 100%;
         color: var(--ink-on-dark);
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
         overflow: auto;
@@ -1747,10 +1916,16 @@
         gap: 0.55rem;
       }
 
-      .choice-grid-3 {
+      .choice-grid-4 {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0.5rem;
+      }
+
+      @media (max-width: 480px) {
+        .choice-grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       .choice-card {
@@ -2016,7 +2191,7 @@
       }
 
       @media (forced-colors: active) {
-        .founder-crest-pill,
+        .theme-dock,
         .envelope-back,
         .poster-card,
         .poster-frame-outer,
@@ -2027,7 +2202,7 @@
         .creator-dialog,
         .field-input,
         .field-textarea,
-        .theme-pill-label,
+        .theme-swatch-btn,
         .choice-card,
         .btn-gold,
         .btn-outline {
@@ -2039,7 +2214,7 @@
         .wax-seal,
         .action-pill,
         .creator-trigger,
-        .theme-pill-label,
+        .theme-swatch-btn,
         .choice-card,
         .btn-gold,
         .btn-outline {
@@ -2084,26 +2259,33 @@
         <stop offset="100%" stop-color="#fcf6ba" stop-opacity="0.18"/>
       </linearGradient>
 
-      <!-- Bespoke Khmer Silk Envelope Inner Liners (3 Personal Founder Themes) -->
+      <!-- Bespoke Khmer Silk Envelope Inner Liners (4 Curated Executive Themes) -->
       <pattern id="khmerSilkLinerEmerald" width="28" height="28" patternUnits="userSpaceOnUse">
-        <rect width="28" height="28" fill="#173f32"/>
-        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#d9b45a" stroke-opacity="0.44" stroke-width="0.8"/>
-        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.34" stroke-width="0.6"/>
-        <circle cx="14" cy="14" r="1.7" fill="#ecd482" fill-opacity="0.58"/>
+        <rect width="28" height="28" fill="#10382c"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#d9b45a" stroke-opacity="0.4" stroke-width="0.8"/>
+        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#f8efc4" stroke-opacity="0.3" stroke-width="0.6"/>
+        <circle cx="14" cy="14" r="1.6" fill="#ecd482" fill-opacity="0.54"/>
       </pattern>
 
       <pattern id="khmerSilkLinerNavy" width="28" height="28" patternUnits="userSpaceOnUse">
-        <rect width="28" height="28" fill="#133163"/>
-        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#e5c165" stroke-opacity="0.44" stroke-width="0.8"/>
-        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.32" stroke-width="0.6"/>
-        <circle cx="14" cy="14" r="1.7" fill="#f0d988" fill-opacity="0.6"/>
+        <rect width="28" height="28" fill="#132544"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#e2be68" stroke-opacity="0.38" stroke-width="0.8"/>
+        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#f8efc4" stroke-opacity="0.28" stroke-width="0.6"/>
+        <circle cx="14" cy="14" r="1.6" fill="#efd88a" fill-opacity="0.54"/>
       </pattern>
 
       <pattern id="khmerSilkLinerBurgundy" width="30" height="30" patternUnits="userSpaceOnUse">
-        <rect width="30" height="30" fill="#781326"/>
-        <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#f0d17d" stroke-opacity="0.42" stroke-width="0.85"/>
-        <path d="M15 6 C17 12 18 13 24 15 C18 17 17 18 15 24 C13 18 12 17 6 15 C12 13 13 12 15 6 Z" fill="#fcf6ba" fill-opacity="0.22" stroke="#f5df8c" stroke-opacity="0.46" stroke-width="0.55"/>
-        <circle cx="15" cy="15" r="1.5" fill="#fcf6ba" fill-opacity="0.72"/>
+        <rect width="30" height="30" fill="#521222"/>
+        <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#e8c876" stroke-opacity="0.38" stroke-width="0.85"/>
+        <path d="M15 6 C17 12 18 13 24 15 C18 17 17 18 15 24 C13 18 12 17 6 15 C12 13 13 12 15 6 Z" fill="#f8efc4" fill-opacity="0.18" stroke="#f0d988" stroke-opacity="0.4" stroke-width="0.55"/>
+        <circle cx="15" cy="15" r="1.4" fill="#f8efc4" fill-opacity="0.64"/>
+      </pattern>
+
+      <pattern id="khmerSilkLinerOnyx" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#1b1e26"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#d9b45a" stroke-opacity="0.36" stroke-width="0.75"/>
+        <path d="M14 8 L20 14 L14 20 L8 14 Z" fill="none" stroke="#f8efc4" stroke-opacity="0.26" stroke-width="0.55"/>
+        <circle cx="14" cy="14" r="1.4" fill="#f0d988" fill-opacity="0.55"/>
       </pattern>
 
       <!-- Molten Gold Wax Seal Gradients -->
@@ -2149,53 +2331,67 @@
          =========================================================== -->
     <div id="envelope-stage" class="envelope-stage">
       <div class="stage-header-group">
-        <div class="founder-crest-pill">
-          <span class="founder-crest-avatar-ring">
-            <img
-              src="./founder-portrait.jpg"
-              alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
-              width="640"
-              height="800"
-              fetchpriority="high"
-              class="founder-crest-avatar"
-            >
-          </span>
-          <span class="founder-crest-info">
+        <div class="founder-editorial">
+          <div class="founder-avatar-frame">
+            <span class="founder-avatar-inner">
+              <img
+                src="./founder-portrait.jpg"
+                alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                width="640"
+                height="800"
+                fetchpriority="high"
+                class="founder-crest-avatar"
+              >
+            </span>
+          </div>
+          <div class="founder-editorial-meta">
             <span class="founder-crest-from" data-from-prefix-stage1>គោរពជូនពរពី • From</span>
             <span class="founder-crest-name">លោក អាន សុវឌ្ឍនា</span>
             <span class="founder-crest-en" lang="en">Ann Sovathana</span>
-          </span>
+          </div>
         </div>
+        <span class="header-hairline" aria-hidden="true"></span>
         <p class="stage-kicker" lang="en">New Year's Eve • 31 December 2026</p>
       </div>
 
-      <!-- Sender-Only Envelope Color Picker (Automatically Hidden on Receiver Links) -->
+      <!-- Sender-Only Minimalist Luxury Envelope Swatch Dock (Automatically Hidden on Receiver Links) -->
       <fieldset id="sender-theme-bar" class="sender-theme-bar">
-        <legend class="sender-theme-hint">
-          ជ្រើសរើសពណ៌សំបុត្រ <span aria-hidden="true">•</span> <span class="latin-accent" lang="en">Envelope Color</span>
-        </legend>
-        <div class="theme-pills">
-          <div>
-            <input type="radio" id="stage-theme-emerald" name="stage-theme" value="emerald" class="theme-radio visually-hidden" checked>
-            <label for="stage-theme-emerald" class="theme-pill-label">
-              <span class="theme-swatch swatch-emerald" aria-hidden="true"></span>
-              <span lang="en">Royal Emerald</span>
-            </label>
+        <legend class="visually-hidden">ជ្រើសរើសពណ៌សំបុត្រ • Envelope Color</legend>
+        <div class="theme-dock">
+          <span class="theme-dock-label" aria-hidden="true">ពណ៌សំបុត្រ</span>
+          <span class="theme-dock-sep" aria-hidden="true"></span>
+          <div class="theme-swatch-list">
+            <div>
+              <input type="radio" id="stage-theme-emerald" name="stage-theme" value="emerald" class="theme-radio visually-hidden" checked>
+              <label for="stage-theme-emerald" class="theme-swatch-btn" title="Forest Emerald">
+                <span class="theme-swatch-orb swatch-emerald" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Forest Emerald</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="stage-theme-navy" name="stage-theme" value="navy" class="theme-radio visually-hidden">
+              <label for="stage-theme-navy" class="theme-swatch-btn" title="Oxford Navy">
+                <span class="theme-swatch-orb swatch-navy" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Oxford Navy</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="stage-theme-burgundy" name="stage-theme" value="burgundy" class="theme-radio visually-hidden">
+              <label for="stage-theme-burgundy" class="theme-swatch-btn" title="Velvet Claret">
+                <span class="theme-swatch-orb swatch-burgundy" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Velvet Claret</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="stage-theme-onyx" name="stage-theme" value="onyx" class="theme-radio visually-hidden">
+              <label for="stage-theme-onyx" class="theme-swatch-btn" title="Obsidian Gold">
+                <span class="theme-swatch-orb swatch-onyx" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Obsidian Gold</span>
+              </label>
+            </div>
           </div>
-          <div>
-            <input type="radio" id="stage-theme-navy" name="stage-theme" value="navy" class="theme-radio visually-hidden">
-            <label for="stage-theme-navy" class="theme-pill-label">
-              <span class="theme-swatch swatch-navy" aria-hidden="true"></span>
-              <span lang="en">Midnight Navy</span>
-            </label>
-          </div>
-          <div>
-            <input type="radio" id="stage-theme-burgundy" name="stage-theme" value="burgundy" class="theme-radio visually-hidden">
-            <label for="stage-theme-burgundy" class="theme-pill-label">
-              <span class="theme-swatch swatch-burgundy" aria-hidden="true"></span>
-              <span lang="en">Imperial Burgundy</span>
-            </label>
-          </div>
+          <span class="theme-dock-sep" aria-hidden="true"></span>
+          <span id="active-theme-name" class="theme-active-name" lang="en" aria-hidden="true">Forest Emerald</span>
         </div>
       </fieldset>
 
@@ -2346,42 +2542,15 @@
               <p class="poster-title-en" lang="en">Happy New Year 2027</p>
             </div>
 
-            <!-- 1. Hero Founder Portrait Medallion & Verified Khmer/English Profile -->
-            <div class="founder-profile-hero reveal-item" style="--stagger: 2">
-              <div class="founder-medallion">
-                <div class="founder-medallion-inner">
-                  <img
-                    src="./founder-portrait.jpg"
-                    alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
-                    width="640"
-                    height="800"
-                    class="founder-medallion-img"
-                  >
-                </div>
-              </div>
-
-              <div class="founder-identity">
-                <p class="founder-from-kicker">
-                  <span data-from-km>គោរពជូនពរពី</span> <span aria-hidden="true">•</span> <span lang="en" data-from-en>Warm Wishes From</span>
-                </p>
-                <p class="founder-name-km">លោក អាន សុវឌ្ឍនា</p>
-                <p class="founder-name-en" lang="en">Ann Sovathana</p>
-                <div id="founder-corp-meta" class="founder-corp-meta">
-                  <p class="founder-title-km">ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន &amp; អាសូស៊ីអេត ឯ.ក</p>
-                  <p class="founder-title-en" lang="en">Chairman of the Board • Ann &amp; Associates Co., Ltd.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. Ornate Gold Lotus Divider -->
-            <div class="poster-divider reveal-item" style="--stagger: 3" aria-hidden="true">
+            <!-- 1. Ornate Gold Lotus Divider -->
+            <div class="poster-divider reveal-item" style="--stagger: 2" aria-hidden="true">
               <span class="divider-line"></span>
               <svg class="divider-crest"><use href="#khmer-lotus"/></svg>
               <span class="divider-line"></span>
             </div>
 
-            <!-- 3. Personalized Bilingual Receiver Spotlight -->
-            <div class="poster-recipient-block reveal-item" style="--stagger: 4">
+            <!-- 2. Personalized Bilingual Receiver Spotlight (Honored First) -->
+            <div class="poster-recipient-block reveal-item" style="--stagger: 3">
               <p class="poster-recipient-label">
                 <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span lang="en" data-for-en>Specially For</span>
               </p>
@@ -2391,14 +2560,49 @@
               </div>
             </div>
 
-            <!-- 4. Bilingual New Year 2027 Wishes (Collaborator or Beloved Tone) -->
-            <div class="poster-blessing reveal-item" style="--stagger: 5">
+            <!-- 3. Bilingual New Year 2027 Wishes (Collaborator or Beloved Tone) -->
+            <div class="poster-blessing reveal-item" style="--stagger: 4">
               <p id="blessing-km" class="blessing-km"></p>
               <p id="blessing-en" class="blessing-en" lang="en"></p>
             </div>
 
             <!-- Optional Custom Personal Note Written by Founder -->
-            <p id="personal-note-box" class="personal-note-box reveal-item" style="--stagger: 6" hidden></p>
+            <p id="personal-note-box" class="personal-note-box reveal-item" style="--stagger: 5" hidden></p>
+
+            <!-- 4. Executive Founder Signature Block ("Warm Wishes From" Cleanly Below Recipient & Wishes) -->
+            <div class="founder-signature-section reveal-item" style="--stagger: 6">
+              <div class="founder-signature-divider" aria-hidden="true">
+                <span class="founder-signature-diamond"></span>
+              </div>
+
+              <div class="founder-profile-hero">
+                <div class="founder-medallion">
+                  <div class="founder-medallion-inner">
+                    <img
+                      src="./founder-portrait.jpg"
+                      alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                      width="640"
+                      height="800"
+                      class="founder-medallion-img"
+                    >
+                  </div>
+                </div>
+
+                <span class="founder-signature-rule" aria-hidden="true"></span>
+
+                <div class="founder-identity">
+                  <p class="founder-from-kicker">
+                    <span data-from-km>គោរពជូនពរពី</span> <span aria-hidden="true">•</span> <span lang="en" data-from-en>Warm Wishes From</span>
+                  </p>
+                  <p class="founder-name-km">លោក អាន សុវឌ្ឍនា</p>
+                  <p class="founder-name-en" lang="en">Ann Sovathana</p>
+                  <div id="founder-corp-meta" class="founder-corp-meta">
+                    <p class="founder-title-km">ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន &amp; អាសូស៊ីអេត ឯ.ក</p>
+                    <p class="founder-title-en" lang="en">Chairman of the Board • Ann &amp; Associates Co., Ltd.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <!-- 5. Official Firm Wordmark Signature Footer (Shown When Corporate Title Enabled) -->
             <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 7">
@@ -2515,7 +2719,7 @@
           <legend class="field-label">
             ពណ៌សំបុត្រ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Envelope Color</span>
           </legend>
-          <div class="choice-grid-3">
+          <div class="choice-grid-4">
             <div>
               <input type="radio" id="modal-theme-emerald" name="theme" value="emerald" class="choice-radio visually-hidden" checked>
               <label for="modal-theme-emerald" class="choice-card">
@@ -2527,14 +2731,21 @@
               <input type="radio" id="modal-theme-navy" name="theme" value="navy" class="choice-radio visually-hidden">
               <label for="modal-theme-navy" class="choice-card">
                 <span class="choice-title"><span class="theme-swatch swatch-navy" aria-hidden="true"></span>Navy</span>
-                <span class="choice-sub">ខៀវរាជវង្ស</span>
+                <span class="choice-sub">ខៀវងងឹត</span>
               </label>
             </div>
             <div>
               <input type="radio" id="modal-theme-burgundy" name="theme" value="burgundy" class="choice-radio visually-hidden">
               <label for="modal-theme-burgundy" class="choice-card">
-                <span class="choice-title"><span class="theme-swatch swatch-burgundy" aria-hidden="true"></span>Burgundy</span>
-                <span class="choice-sub">ក្រហមស្រាលប្រណីត</span>
+                <span class="choice-title"><span class="theme-swatch swatch-burgundy" aria-hidden="true"></span>Claret</span>
+                <span class="choice-sub">ក្រហមស្រា</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="modal-theme-onyx" name="theme" value="onyx" class="choice-radio visually-hidden">
+              <label for="modal-theme-onyx" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-onyx" aria-hidden="true"></span>Obsidian</span>
+                <span class="choice-sub">ខ្មៅមាស</span>
               </label>
             </div>
           </div>
@@ -2593,44 +2804,58 @@
       const THEMES = {
         emerald: {
           key: "emerald",
-          label: "Royal Emerald",
+          label: "Forest Emerald",
           linerId: "khmerSilkLinerEmerald",
-          themeColor: "#05261d",
-          faviconBg: "#05261d",
-          faviconEnv: "#0a3d2e",
+          themeColor: "#051c16",
+          faviconBg: "#051c16",
+          faviconEnv: "#0c4032",
           particleHues: [
-            [252, 246, 186],
+            [248, 239, 196],
             [218, 178, 86],
-            [191, 149, 63],
-            [255, 250, 230],
+            [197, 157, 69],
+            [255, 250, 232],
           ],
         },
         navy: {
           key: "navy",
-          label: "Midnight Navy",
+          label: "Oxford Navy",
           linerId: "khmerSilkLinerNavy",
-          themeColor: "#0a1b3a",
-          faviconBg: "#0a1b3a",
-          faviconEnv: "#13346e",
+          themeColor: "#0b1424",
+          faviconBg: "#0b1424",
+          faviconEnv: "#162b4d",
           particleHues: [
-            [255, 248, 206],
-            [236, 202, 108],
-            [205, 168, 76],
-            [240, 246, 255],
+            [250, 242, 204],
+            [232, 196, 108],
+            [197, 157, 69],
+            [236, 242, 252],
           ],
         },
         burgundy: {
           key: "burgundy",
-          label: "Imperial Burgundy",
+          label: "Velvet Claret",
           linerId: "khmerSilkLinerBurgundy",
-          themeColor: "#450915",
-          faviconBg: "#450915",
-          faviconEnv: "#8e152c",
+          themeColor: "#280a12",
+          faviconBg: "#280a12",
+          faviconEnv: "#64192c",
           particleHues: [
-            [255, 245, 198],
-            [244, 198, 112],
-            [255, 214, 182],
-            [255, 250, 234],
+            [250, 240, 198],
+            [238, 192, 110],
+            [250, 214, 186],
+            [255, 250, 236],
+          ],
+        },
+        onyx: {
+          key: "onyx",
+          label: "Obsidian Gold",
+          linerId: "khmerSilkLinerOnyx",
+          themeColor: "#111318",
+          faviconBg: "#111318",
+          faviconEnv: "#222630",
+          particleHues: [
+            [248, 239, 196],
+            [222, 184, 92],
+            [197, 157, 69],
+            [245, 243, 236],
           ],
         },
       };
@@ -2673,8 +2898,9 @@
 
       function normalizeTheme(raw) {
         const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
-        if (token === "navy" || token === "blue") return "navy";
-        if (token === "burgundy" || token === "red" || token === "crimson") return "burgundy";
+        if (token === "navy" || token === "blue" || token === "oxford") return "navy";
+        if (token === "burgundy" || token === "red" || token === "crimson" || token === "claret") return "burgundy";
+        if (token === "onyx" || token === "black" || token === "obsidian" || token === "charcoal") return "onyx";
         return DEFAULT_THEME;
       }
 
@@ -2724,6 +2950,7 @@
       const envBackLiner = document.getElementById("env-back-liner");
       const envFlapLiner = document.getElementById("env-flap-liner");
       const senderThemeBar = document.getElementById("sender-theme-bar");
+      const activeThemeNameEl = document.getElementById("active-theme-name");
       const stageThemeRadios = document.querySelectorAll('input[name="stage-theme"]');
       const modalThemeRadios = document.querySelectorAll('input[name="theme"]');
       const modalToneRadios = document.querySelectorAll('input[name="tone"]');
@@ -2759,6 +2986,10 @@
         }
         if (envFlapLiner) {
           envFlapLiner.setAttribute("fill", `url(#${theme.linerId})`);
+        }
+
+        if (activeThemeNameEl) {
+          activeThemeNameEl.textContent = theme.label;
         }
 
         stageThemeRadios.forEach((radio) => {
