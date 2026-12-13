@@ -55,7 +55,7 @@ test("sanitizeText preserves Khmer Unicode while stripping control & bidi spoofi
 test("validateCreateEnvelopeInput accepts valid founder and normal payloads", () => {
   const founder = validateCreateEnvelopeInput({
     pageType: "founder",
-    theme: "onyx",
+    theme: "coltd",
     tone: "beloved",
     showCorp: false,
     km: "គ្រួសារជាទីស្រឡាញ់",
@@ -64,8 +64,19 @@ test("validateCreateEnvelopeInput accepts valid founder and normal payloads", ()
     expiresInDays: 60,
   });
   assert.equal(founder.ok, true);
-  assert.equal(founder.value.theme, "onyx");
+  assert.equal(founder.value.theme, "coltd");
   assert.equal(founder.value.showCorp, false);
+
+  const founderLeader = validateCreateEnvelopeInput({
+    pageType: "founder",
+    theme: "lawfirm",
+    tone: "leader",
+    km: "ឯកឧត្តម ប្រធាន",
+    en: "H.E. Chairman",
+  });
+  assert.equal(founderLeader.ok, true);
+  assert.equal(founderLeader.value.theme, "lawfirm");
+  assert.equal(founderLeader.value.tone, "leader");
 
   const normal = validateCreateEnvelopeInput({
     pageType: "normal",
@@ -82,6 +93,14 @@ test("validateCreateEnvelopeInput rejects missing names and disallowed enum valu
   assert.equal(validateCreateEnvelopeInput({ pageType: "normal", firm: "coltd" }).ok, false);
   assert.equal(
     validateCreateEnvelopeInput({ pageType: "normal", firm: "hacked", km: "Guest" }).ok,
+    false
+  );
+  assert.equal(
+    validateCreateEnvelopeInput({ pageType: "founder", theme: "onyx", km: "Guest" }).ok,
+    false
+  );
+  assert.equal(
+    validateCreateEnvelopeInput({ pageType: "founder", tone: "unknown", km: "Guest" }).ok,
     false
   );
   assert.equal(

@@ -1,7 +1,7 @@
 export const ALLOWED_PAGE_TYPES = new Set(["normal", "founder"]);
 export const ALLOWED_FIRMS = new Set(["coltd", "academy", "lawfirm"]);
-export const ALLOWED_THEMES = new Set(["emerald", "navy", "burgundy", "onyx"]);
-export const ALLOWED_TONES = new Set(["collaborator", "beloved"]);
+export const ALLOWED_THEMES = new Set(["coltd", "lawfirm", "academy"]);
+export const ALLOWED_TONES = new Set(["collaborator", "leader", "beloved"]);
 export const ALLOWED_NORMAL_FROM = new Set([
   "",
   "Ann & Associates Law Firm",
@@ -51,14 +51,14 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
     return { ok: false, field: "firm", error: "firm must be 'coltd', 'academy', or 'lawfirm'." };
   }
 
-  const theme = typeof body.theme === "string" ? body.theme.trim().toLowerCase() : "emerald";
+  const theme = typeof body.theme === "string" ? body.theme.trim().toLowerCase() : "coltd";
   if (!ALLOWED_THEMES.has(theme)) {
-    return { ok: false, field: "theme", error: "theme must be 'emerald', 'navy', 'burgundy', or 'onyx'." };
+    return { ok: false, field: "theme", error: "theme must be 'coltd', 'lawfirm', or 'academy'." };
   }
 
   const tone = typeof body.tone === "string" ? body.tone.trim().toLowerCase() : "collaborator";
   if (!ALLOWED_TONES.has(tone)) {
-    return { ok: false, field: "tone", error: "tone must be 'collaborator' or 'beloved'." };
+    return { ok: false, field: "tone", error: "tone must be 'collaborator', 'leader', or 'beloved'." };
   }
 
   const showCorp = body.showCorp === undefined ? true : Boolean(body.showCorp);

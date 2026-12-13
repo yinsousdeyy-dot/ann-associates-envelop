@@ -12,8 +12,8 @@ CREATE TABLE IF NOT EXISTS envelopes (
   -- Envelope experience type & styling (strict allowlist enforced in DB + API)
   page_type       VARCHAR(16) NOT NULL CHECK (page_type IN ('normal', 'founder')),
   firm            VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (firm IN ('coltd', 'academy', 'lawfirm')),
-  theme           VARCHAR(16) NOT NULL DEFAULT 'emerald' CHECK (theme IN ('emerald', 'navy', 'burgundy', 'onyx')),
-  tone            VARCHAR(16) NOT NULL DEFAULT 'collaborator' CHECK (tone IN ('collaborator', 'beloved')),
+  theme           VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx')),
+  tone            VARCHAR(16) NOT NULL DEFAULT 'collaborator' CHECK (tone IN ('collaborator', 'leader', 'beloved')),
   show_corp       BOOLEAN NOT NULL DEFAULT TRUE,
 
   -- Sender & Receiver fields (normalized Unicode NFC, length-bounded)
