@@ -456,10 +456,18 @@ async function handleShortLinkPage(token, request, env) {
     });
   }
 
-  // Fetch the corresponding static HTML shell from Cloudflare Workers Assets
-  const assetPath = serialized.pageType === "founder" ? "/firmfounder/index.html" : "/index.html";
+  // Fetch the corresponding static HTML shell from Cloudflare Workers Assets.
+  // Use canonical directory URLs ("/" and "/firmfounder/") because Cloudflare Assets
+  // auto-redirects "/index.html" -> "/" with 307 by default.
+  const assetPath = serialized.pageType === "founder" ? "/firmfounder/" : "/";
   const assetUrl = new URL(assetPath, request.url);
-  const assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
+  let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
+  if (assetResp.status >= 300 && assetResp.status < 400) {
+    const loc = assetResp.headers.get("Location");
+    if (loc) {
+      assetResp = await env.ASSETS.fetch(new Request(new URL(loc, request.url).toString(), { method: "GET" }));
+    }
+  }
   let html = await assetResp.text();
 
   const receiverLabel = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
