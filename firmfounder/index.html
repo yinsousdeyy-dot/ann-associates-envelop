@@ -113,76 +113,66 @@
         --ink-on-ivory-gold: #735418;
         --ink-on-gold: #051e16;
 
-        /* Fine Tailored Italian Cotton Weave (Applied Only to Envelope Cloth) */
+        /* Authentic Heavyweight 350gsm Cotton Paper Fiber Grain + Micro-Weave */
+        --paper-fiber-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+
         --cotton-canvas-cloth:
+          var(--paper-fiber-grain),
           repeating-linear-gradient(
             90deg,
-            rgba(252, 246, 186, 0.022) 0px,
-            rgba(252, 246, 186, 0.022) 1px,
+            rgba(255, 250, 236, 0.022) 0px,
+            rgba(255, 250, 236, 0.022) 1px,
             transparent 1px,
-            transparent 19px,
-            rgba(0, 0, 0, 0.05) 19px,
-            rgba(0, 0, 0, 0.05) 20px,
-            transparent 20px,
+            transparent 17px,
+            rgba(0, 0, 0, 0.04) 17px,
+            rgba(0, 0, 0, 0.04) 18px,
+            transparent 18px,
             transparent 37px
           ),
           repeating-linear-gradient(
             0deg,
-            rgba(255, 250, 232, 0.02) 0px,
-            rgba(255, 250, 232, 0.02) 1px,
+            rgba(255, 250, 236, 0.018) 0px,
+            rgba(255, 250, 236, 0.018) 1px,
             transparent 1px,
             transparent 23px,
-            rgba(0, 0, 0, 0.055) 23px,
-            rgba(0, 0, 0, 0.055) 24px,
+            rgba(0, 0, 0, 0.045) 23px,
+            rgba(0, 0, 0, 0.045) 24px,
             transparent 24px,
             transparent 43px
           ),
-          repeating-conic-gradient(
-            from 0deg at 50% 50%,
-            rgba(255, 252, 240, 0.042) 0deg 90deg,
-            rgba(0, 0, 0, 0.09) 90deg 180deg,
-            rgba(255, 252, 240, 0.042) 180deg 270deg,
-            rgba(0, 0, 0, 0.09) 270deg 360deg
-          ),
           repeating-linear-gradient(
             90deg,
-            rgba(255, 250, 234, 0.05) 0px,
-            rgba(255, 250, 234, 0.05) 1px,
-            rgba(255, 250, 234, 0.015) 1px,
-            rgba(255, 250, 234, 0.015) 2px,
-            rgba(0, 0, 0, 0.13) 2px,
-            rgba(0, 0, 0, 0.13) 3px,
-            rgba(252, 246, 186, 0.028) 3px,
-            rgba(252, 246, 186, 0.028) 4px,
-            rgba(0, 0, 0, 0.07) 4px,
-            rgba(0, 0, 0, 0.07) 5px
+            rgba(255, 252, 240, 0.036) 0px,
+            rgba(255, 252, 240, 0.036) 1px,
+            rgba(0, 0, 0, 0.085) 1px,
+            rgba(0, 0, 0, 0.085) 2px,
+            transparent 2px,
+            transparent 4px
           ),
           repeating-linear-gradient(
             0deg,
-            rgba(255, 250, 234, 0.045) 0px,
-            rgba(255, 250, 234, 0.045) 1px,
-            rgba(0, 0, 0, 0.025) 1px,
-            rgba(0, 0, 0, 0.025) 2px,
-            rgba(0, 0, 0, 0.14) 2px,
-            rgba(0, 0, 0, 0.14) 3px,
-            rgba(255, 250, 234, 0.02) 3px,
-            rgba(255, 250, 234, 0.02) 5px
+            rgba(255, 252, 240, 0.032) 0px,
+            rgba(255, 252, 240, 0.032) 1px,
+            rgba(0, 0, 0, 0.09) 1px,
+            rgba(0, 0, 0, 0.09) 2px,
+            transparent 2px,
+            transparent 4px
           );
 
         --cotton-canvas-cloth-sizes:
+          220px 220px,
           37px 100%,
           100% 43px,
-          6px 6px,
-          5px 100%,
-          100% 5px;
+          4px 100%,
+          100% 4px;
 
         /* Bespoke Gold Monogram Watermark Tile for Greeting Card Paper (Pattern.png) */
         --paper-monogram-pattern: url("../paper-pattern.png");
         --paper-monogram-opacity: 0.11;
 
-        /* Responsive Curved Envelope Mask Shapes */
-        --mask-bottom-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 296' preserveAspectRatio='none'%3E%3Cpath d='M0 296 L192 140 Q220 119 248 140 L440 296 Z' fill='%23000'/%3E%3C/svg%3E");
-        --mask-euro-flap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 186' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q0 0 10 0 L430 0 Q440 0 440 10 L440 14 Q440 24 431 31 L248 166 Q220 185 192 166 L9 31 Q0 24 0 14 Z' fill='%23000'/%3E%3C/svg%3E");
+        /* Responsive Curved Envelope Mask Shapes (Tailored Luxury Stationery Proportions) */
+        --mask-bottom-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 296' preserveAspectRatio='none'%3E%3Cpath d='M0 296 L190 139 Q220 117 250 139 L440 296 Z' fill='%23000'/%3E%3C/svg%3E");
+        --mask-euro-flap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 186' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q0 0 7 0 L433 0 Q440 0 440 7 L440 13 Q440 23 431 30 L248 166 Q220 185 192 166 L9 30 Q0 23 0 13 Z' fill='%23000'/%3E%3C/svg%3E");
 
         /* Typography Families */
         --font-khmer-display: "Moul", "Kantumruy Pro", serif;
@@ -774,15 +764,16 @@
 
       .envelope-shadow {
         position: absolute;
-        inset-inline: 3%;
-        inset-block-end: -1.65rem;
-        block-size: 2.4rem;
+        inset-inline: 1.5%;
+        inset-block-end: -1.75rem;
+        block-size: 2.8rem;
         pointer-events: none;
         z-index: 0;
         background:
-          radial-gradient(ellipse 76% 42% at 50% 42%, rgba(0, 0, 0, 0.74) 0%, transparent 72%),
-          radial-gradient(ellipse 98% 72% at 52% 55%, var(--env-shadow-tint) 0%, transparent 76%);
-        filter: blur(8px);
+          radial-gradient(ellipse 84% 26% at 50% 24%, rgba(0, 0, 0, 0.84) 0%, transparent 72%),
+          radial-gradient(ellipse 96% 62% at 51% 48%, rgba(0, 0, 0, 0.56) 0%, transparent 74%),
+          radial-gradient(ellipse 100% 80% at 52% 58%, var(--env-shadow-tint) 0%, transparent 78%);
+        filter: blur(10px);
         transition: transform 0.8s var(--ease-luxury), opacity 0.8s ease;
       }
 
@@ -790,7 +781,7 @@
         position: relative;
         inline-size: 100%;
         block-size: 100%;
-        border-radius: 0.65rem;
+        border-radius: 0.44rem;
         transform-style: preserve-3d;
         transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
         transition: transform 0.28s var(--ease-luxury);
@@ -805,9 +796,10 @@
         overflow: hidden;
         background: var(--env-back-grad);
         box-shadow:
-          0 26px 56px rgba(0, 0, 0, 0.64),
-          0 8px 18px rgba(0, 0, 0, 0.44),
-          0 0 0 1px rgba(252, 246, 186, 0.28);
+          0 34px 68px -10px rgba(0, 0, 0, 0.72),
+          0 14px 26px -4px rgba(0, 0, 0, 0.52),
+          0 3px 6px rgba(0, 0, 0, 0.42),
+          0 0 0 1px rgba(248, 239, 196, 0.16);
       }
 
       .envelope-back-svg {
@@ -922,13 +914,31 @@
         white-space: nowrap;
       }
 
-      /* Layer 3: Woven Cotton Front Pocket Folds (Clean — No Logo Plate) */
+      /* Layer 3: Heavyweight 350gsm Cotton Cardstock Pocket Folds */
       .envelope-pocket {
         position: absolute;
         inset: 0;
         z-index: 3;
         border-radius: inherit;
         overflow: hidden;
+        pointer-events: none;
+      }
+
+      /* Physical Cardstock Thickness Bevel & Pillowed Fullness Volume */
+      .envelope-pocket::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        border-radius: inherit;
+        background:
+          radial-gradient(ellipse 84% 72% at 42% 38%, rgba(255, 252, 240, 0.06) 0%, transparent 62%),
+          radial-gradient(ellipse 100% 100% at 50% 50%, transparent 66%, rgba(0, 0, 0, 0.26) 100%);
+        box-shadow:
+          inset 0 1px 0.5px rgba(255, 250, 232, 0.22),
+          inset 1px 0 0.5px rgba(255, 250, 232, 0.12),
+          inset 0 -2px 2px rgba(0, 0, 0, 0.44),
+          inset -1.5px 0 2px rgba(0, 0, 0, 0.28);
         pointer-events: none;
       }
 
@@ -939,9 +949,11 @@
         background-color: var(--cloth-left-base);
         background-image:
           var(--cotton-canvas-cloth),
+          linear-gradient(112deg, rgba(255, 250, 234, 0.08) 0%, transparent 42%, rgba(0, 0, 0, 0.24) 100%),
           var(--cloth-left-grad);
         background-size:
           var(--cotton-canvas-cloth-sizes),
+          100% 100%,
           100% 100%;
         transition: background-color 0.38s ease;
       }
@@ -953,9 +965,11 @@
         background-color: var(--cloth-right-base);
         background-image:
           var(--cotton-canvas-cloth),
+          linear-gradient(248deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0.34) 100%),
           var(--cloth-right-grad);
         background-size:
           var(--cotton-canvas-cloth-sizes),
+          100% 100%,
           100% 100%;
         transition: background-color 0.38s ease;
       }
@@ -963,7 +977,9 @@
       .pocket-bottom-wrap {
         position: absolute;
         inset: 0;
-        filter: drop-shadow(0 -4px 7px var(--env-fold-shadow));
+        filter:
+          drop-shadow(0 -1.5px 1.5px rgba(0, 0, 0, 0.54))
+          drop-shadow(0 -7px 14px var(--env-fold-shadow));
       }
 
       .pocket-bottom-cloth {
@@ -978,9 +994,13 @@
         background-color: var(--cloth-bottom-base);
         background-image:
           var(--cotton-canvas-cloth),
+          radial-gradient(ellipse 75% 58% at 48% 72%, rgba(255, 250, 232, 0.075) 0%, transparent 65%),
+          linear-gradient(180deg, rgba(255, 252, 240, 0.06) 0%, transparent 18%, rgba(0, 0, 0, 0.24) 100%),
           var(--cloth-bottom-grad);
         background-size:
           var(--cotton-canvas-cloth-sizes),
+          100% 100%,
+          100% 100%,
           100% 100%;
         transition: background-color 0.38s ease;
       }
@@ -988,6 +1008,7 @@
       .pocket-trim-svg {
         position: absolute;
         inset: 0;
+        z-index: 4;
         display: block;
         inline-size: 100%;
         block-size: 100%;
@@ -999,16 +1020,18 @@
         z-index: 4;
         border-radius: inherit;
         pointer-events: none;
-        background: radial-gradient(
-          circle 230px at var(--glare-x) var(--glare-y),
-          rgba(252, 246, 186, 0.1) 0%,
-          rgba(255, 255, 255, 0.025) 42%,
-          transparent 72%
-        );
+        background:
+          radial-gradient(
+            circle 250px at var(--glare-x) var(--glare-y),
+            rgba(255, 250, 224, 0.13) 0%,
+            rgba(255, 255, 255, 0.03) 42%,
+            transparent 72%
+          ),
+          linear-gradient(135deg, rgba(255, 250, 232, 0.05) 0%, transparent 45%, rgba(0, 0, 0, 0.08) 100%);
         mix-blend-mode: screen;
       }
 
-      /* Layer 4: 3D Woven Cotton Euro-Flap */
+      /* Layer 4: 3D Heavyweight Cotton Euro-Flap with Scored Hinge & Overhang Shadow */
       .envelope-flap {
         position: absolute;
         inset-block-start: 0;
@@ -1032,7 +1055,10 @@
       .flap-front-shadow {
         position: absolute;
         inset: 0;
-        filter: drop-shadow(0 12px 15px var(--env-fold-shadow)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+        filter:
+          drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.62))
+          drop-shadow(0 13px 20px var(--env-fold-shadow))
+          drop-shadow(0 4px 8px rgba(0, 0, 0, 0.36));
       }
 
       .flap-front-cloth {
@@ -1047,9 +1073,13 @@
         background-color: var(--cloth-flap-base);
         background-image:
           var(--cotton-canvas-cloth),
+          linear-gradient(180deg, rgba(255, 252, 240, 0.16) 0%, rgba(255, 252, 240, 0.04) 3.5%, rgba(0, 0, 0, 0.16) 5.5%, transparent 12%),
+          radial-gradient(ellipse 76% 68% at 44% 34%, rgba(255, 250, 232, 0.09) 0%, transparent 66%),
           var(--cloth-flap-grad);
         background-size:
           var(--cotton-canvas-cloth-sizes),
+          100% 100%,
+          100% 100%,
           100% 100%;
         transition: background-color 0.38s ease;
       }
@@ -1070,20 +1100,23 @@
         block-size: 100%;
       }
 
-      /* Layer 5: Molten Metallic Gold Wax Seal Button */
+      /* Layer 5: Studio Macro Hand-Poured Metallic Gold Wax Seal Button */
       .wax-seal {
         position: absolute;
-        inset-block-start: 53.5%;
+        inset-block-start: 54%;
         inset-inline-start: 50%;
         z-index: 6;
         transform: translate(-50%, -50%) scale(1);
-        inline-size: clamp(5.15rem, 15.2vw, 6.55rem);
-        block-size: clamp(5.15rem, 15.2vw, 6.55rem);
+        inline-size: clamp(5.55rem, 16vw, 6.95rem);
+        block-size: clamp(5.55rem, 16vw, 6.95rem);
         border-radius: 50%;
         display: grid;
         place-items: center;
         color: var(--ink-on-gold);
-        filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.62)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+        filter:
+          drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.72))
+          drop-shadow(3px 10px 14px rgba(0, 0, 0, 0.62))
+          drop-shadow(0 18px 24px rgba(0, 0, 0, 0.34));
         transition:
           transform 0.34s var(--ease-luxury),
           opacity 0.3s ease,
@@ -1093,30 +1126,31 @@
       .wax-seal::after {
         content: "";
         position: absolute;
-        inset: 0.15rem;
+        inset: 0.45rem;
         border-radius: 50%;
-        border: 1.5px solid rgba(252, 246, 186, 0.72);
+        border: 1.25px solid rgba(248, 239, 196, 0.62);
         pointer-events: none;
         opacity: 0;
       }
 
       @media (prefers-reduced-motion: no-preference) {
         .wax-seal::after {
-          animation: sealAura 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+          animation: sealAura 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
         }
       }
 
       @keyframes sealAura {
-        0% { transform: scale(0.92); opacity: 0.72; }
-        78% { transform: scale(1.32); opacity: 0; }
-        100% { transform: scale(1.32); opacity: 0; }
+        0% { transform: scale(0.92); opacity: 0.64; }
+        78% { transform: scale(1.3); opacity: 0; }
+        100% { transform: scale(1.3); opacity: 0; }
       }
 
       .wax-seal:hover:not(:disabled) {
-        transform: translate(-50%, -50%) scale(1.07);
+        transform: translate(-50%, -50%) scale(1.06);
         filter:
-          drop-shadow(0 14px 20px rgba(0, 0, 0, 0.66))
-          drop-shadow(0 0 18px rgba(252, 246, 186, 0.38));
+          drop-shadow(0 3px 4px rgba(0, 0, 0, 0.72))
+          drop-shadow(4px 14px 20px rgba(0, 0, 0, 0.64))
+          drop-shadow(0 0 18px rgba(248, 239, 196, 0.32));
       }
 
       .wax-seal:active:not(:disabled) {
@@ -1138,26 +1172,30 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding-block-start: clamp(0.72rem, 2.1vw, 1.02rem);
-        line-height: 1.15;
+        padding-block-start: clamp(0.76rem, 2.2vw, 1.04rem);
+        line-height: 1.12;
         pointer-events: none;
       }
 
       .seal-km {
         font-family: var(--font-khmer-body);
-        font-size: clamp(0.88rem, 2.3vw, 1.04rem);
+        font-size: clamp(0.84rem, 2.15vw, 0.98rem);
         font-weight: 700;
-        color: var(--ink-on-gold);
-        text-shadow: 0 1px 0 rgba(255, 248, 214, 0.72);
+        color: #3f2804;
+        text-shadow:
+          0 1px 0 rgba(255, 249, 222, 0.78),
+          0 -0.6px 0.6px rgba(45, 26, 2, 0.55);
       }
 
       .seal-en {
         font-family: var(--font-latin-luxury);
-        font-size: clamp(0.55rem, 1.4vw, 0.64rem);
+        font-size: clamp(0.5rem, 1.3vw, 0.59rem);
         font-weight: 700;
-        letter-spacing: 0.16em;
-        color: var(--ink-on-gold);
-        text-shadow: 0 1px 0 rgba(255, 248, 214, 0.6);
+        letter-spacing: 0.2em;
+        color: #462d05;
+        text-shadow:
+          0 0.8px 0 rgba(255, 248, 214, 0.72),
+          0 -0.5px 0.5px rgba(45, 26, 2, 0.45);
       }
 
       /* Receiver Caption & Founder Sender Trigger Beneath Envelope */
@@ -2288,27 +2326,52 @@
         <circle cx="14" cy="14" r="1.4" fill="#f0d988" fill-opacity="0.55"/>
       </pattern>
 
-      <!-- Molten Gold Wax Seal Gradients -->
-      <radialGradient id="waxOuterBody" cx="34%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#fff9db"/>
-        <stop offset="18%" stop-color="#f7e59c"/>
-        <stop offset="46%" stop-color="#cfa242"/>
-        <stop offset="76%" stop-color="#9e711a"/>
-        <stop offset="100%" stop-color="#694709"/>
+      <!-- Hand-Poured Molten Gold Wax Seal Optics & Micro-Surface Filter -->
+      <radialGradient id="waxOuterBody" cx="32%" cy="26%" r="74%">
+        <stop offset="0%" stop-color="#fffbe4"/>
+        <stop offset="14%" stop-color="#f6e194"/>
+        <stop offset="38%" stop-color="#d2a442"/>
+        <stop offset="68%" stop-color="#9e6f18"/>
+        <stop offset="88%" stop-color="#764e0b"/>
+        <stop offset="100%" stop-color="#513405"/>
       </radialGradient>
 
-      <radialGradient id="waxRecess" cx="62%" cy="66%" r="74%">
-        <stop offset="0%" stop-color="#f5df8c"/>
-        <stop offset="45%" stop-color="#c99b3c"/>
-        <stop offset="82%" stop-color="#9a6e19"/>
-        <stop offset="100%" stop-color="#6c490a"/>
+      <radialGradient id="waxPouredRidge" cx="36%" cy="30%" r="68%">
+        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.72"/>
+        <stop offset="48%" stop-color="#c9993a" stop-opacity="0.28"/>
+        <stop offset="82%" stop-color="#613f07" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#3e2603" stop-opacity="0.78"/>
       </radialGradient>
 
-      <linearGradient id="waxRimBevel" x1="15%" y1="12%" x2="85%" y2="88%">
-        <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.92"/>
-        <stop offset="45%" stop-color="#e5c165" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#5c3c06" stop-opacity="0.88"/>
+      <radialGradient id="waxRecess" cx="64%" cy="68%" r="76%">
+        <stop offset="0%" stop-color="#f7e397"/>
+        <stop offset="36%" stop-color="#d5a847"/>
+        <stop offset="72%" stop-color="#9e701a"/>
+        <stop offset="100%" stop-color="#5d3c07"/>
+      </radialGradient>
+
+      <linearGradient id="waxRimBevel" x1="16%" y1="12%" x2="84%" y2="88%">
+        <stop offset="0%" stop-color="#fffdf0" stop-opacity="0.96"/>
+        <stop offset="28%" stop-color="#f2d67c" stop-opacity="0.72"/>
+        <stop offset="56%" stop-color="#9b6e19" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="#482c03" stop-opacity="0.94"/>
       </linearGradient>
+
+      <linearGradient id="waxWellShadow" x1="15%" y1="12%" x2="85%" y2="88%">
+        <stop offset="0%" stop-color="#402602" stop-opacity="0.88"/>
+        <stop offset="46%" stop-color="#8a5e10" stop-opacity="0.24"/>
+        <stop offset="100%" stop-color="#fff8d6" stop-opacity="0.88"/>
+      </linearGradient>
+
+      <filter id="waxGrain" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+        <feComponentTransfer in="gray" result="softNoise">
+          <feFuncA type="linear" slope="0.09"/>
+        </feComponentTransfer>
+        <feComposite in="softNoise" in2="SourceAlpha" operator="in" result="clippedNoise"/>
+        <feBlend in="SourceGraphic" in2="clippedNoise" mode="overlay"/>
+      </filter>
 
       <!-- Reusable Khmer Lotus Crest -->
       <symbol id="khmer-lotus" viewBox="0 0 60 34">
@@ -2428,40 +2491,54 @@
             </div>
 
             <svg class="pocket-trim-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
-              <line x1="2" y1="2" x2="218" y2="147" stroke="rgba(0,0,0,0.42)" stroke-width="2.2"/>
-              <line x1="438" y1="2" x2="222" y2="147" stroke="rgba(0,0,0,0.44)" stroke-width="2.2"/>
-              <path d="M2 294 L192 141 Q220 120 248 141 L438 294" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.76"/>
-              <rect x="0.75" y="0.75" width="438.5" height="294.5" rx="9.5" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.54"/>
-              <path d="M13 293 L195 148 Q220 129 245 148 L427 293" fill="none" stroke="#ecd482" stroke-width="1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.64"/>
-              <rect x="5.5" y="5.5" width="429" height="285" rx="6" fill="none" stroke="#d9b45a" stroke-width="0.85" stroke-dasharray="4 3.5" opacity="0.38"/>
+              <!-- Subtle Deep Paper Wing Fold Creases -->
+              <line x1="1" y1="2" x2="218" y2="148" stroke="rgba(0,0,0,0.48)" stroke-width="2.2"/>
+              <line x1="2.5" y1="2" x2="219" y2="147" stroke="rgba(255,250,232,0.12)" stroke-width="0.7"/>
+              <line x1="439" y1="2" x2="222" y2="148" stroke="rgba(0,0,0,0.52)" stroke-width="2.2"/>
+              <!-- Bottom Cardstock Cut-Edge Catchlight + Ultra-Fine Metallic Foil Trim -->
+              <path d="M1 295 L190 139 Q220 117 250 139 L439 295" fill="none" stroke="rgba(255,250,232,0.24)" stroke-width="1.4"/>
+              <path d="M2 295 L190 140 Q220 118.5 250 140 L438 295" fill="none" stroke="url(#goldPiping)" stroke-width="0.9" opacity="0.62"/>
+              <!-- Blind-Debossed Letterpress Inner Groove Along Bottom Fold -->
+              <path d="M14 294 L194 148 Q220 128 246 148 L426 294" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.15"/>
+              <path d="M14 295 L194 149.2 Q220 129.2 246 149.2 L426 295" fill="none" stroke="rgba(255,250,232,0.16)" stroke-width="0.75"/>
+              <!-- Blind-Debossed Outer Stationery Perimeter Frame -->
+              <rect x="7" y="7" width="426" height="282" rx="4" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>
+              <rect x="7.8" y="7.8" width="424.4" height="280.4" rx="3.5" fill="none" stroke="rgba(255,250,232,0.12)" stroke-width="0.65"/>
+              <rect x="0.6" y="0.6" width="438.8" height="294.8" rx="7" fill="none" stroke="url(#goldPiping)" stroke-width="0.85" opacity="0.34"/>
             </svg>
           </div>
 
           <div class="envelope-sheen" aria-hidden="true"></div>
 
-          <!-- Layer 4: 3D Woven Cotton Euro-Flap -->
+          <!-- Layer 4: 3D Heavyweight Cotton Euro-Flap -->
           <div class="envelope-flap" aria-hidden="true">
             <div class="flap-face flap-front">
               <div class="flap-front-shadow">
                 <div class="flap-front-cloth"></div>
                 <svg class="flap-svg" viewBox="0 0 440 186" preserveAspectRatio="none">
-                  <line x1="8" y1="1.2" x2="432" y2="1.2" stroke="url(#envFlapEdgeHighlight)" stroke-width="1.6"/>
-                  <path d="M4 16 Q4 24 12 30 L193 163 Q220 182 247 163 L428 30 Q436 24 436 16" fill="none" stroke="url(#goldPiping)" stroke-width="1.5" opacity="0.88"/>
-                  <path d="M13 15 Q13 21 19 26 L196 155 Q220 173 244 155 L421 26 Q427 21 427 15" fill="none" stroke="#f0d988" stroke-width="1.1" stroke-dasharray="4.5 3.5" stroke-linecap="round" opacity="0.76"/>
+                  <!-- Scored Top Paper Fold Spine Highlight & Crease -->
+                  <line x1="6" y1="1.1" x2="434" y2="1.1" stroke="rgba(255,252,240,0.38)" stroke-width="1.3"/>
+                  <line x1="6" y1="3.4" x2="434" y2="3.4" stroke="rgba(0,0,0,0.32)" stroke-width="1.1"/>
+                  <!-- Cut-Paper Specular Rim + Ultra-Fine Hot-Foil Edge -->
+                  <path d="M2 13 Q2 23 11 30 L192 165.5 Q220 184.5 248 165.5 L429 30 Q438 23 438 13" fill="none" stroke="rgba(255,250,232,0.22)" stroke-width="1.35"/>
+                  <path d="M3.5 14 Q3.5 23 12 29.5 L193 164 Q220 183 247 164 L428 29.5 Q436.5 23 436.5 14" fill="none" stroke="url(#goldPiping)" stroke-width="1.05" opacity="0.78"/>
+                  <!-- Blind-Debossed Letterpress Inner V-Groove -->
+                  <path d="M13 13 Q13 19.5 20 25 L196 155 Q220 172.5 244 155 L420 25 Q427 19.5 427 13" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.1"/>
+                  <path d="M13 14.2 Q13 20.7 20 26.2 L196 156.2 Q220 173.7 244 156.2 L420 26.2 Q427 20.7 427 14.2" fill="none" stroke="rgba(255,250,232,0.18)" stroke-width="0.75"/>
                 </svg>
               </div>
             </div>
 
             <div class="flap-face flap-back">
               <svg class="flap-svg" viewBox="0 0 440 186" preserveAspectRatio="none">
-                <path d="M0 10 Q0 0 10 0 L430 0 Q440 0 440 10 L440 14 Q440 24 431 31 L248 166 Q220 185 192 166 L9 31 Q0 24 0 14 Z" fill="var(--env-flap-back-fill)"/>
-                <path id="env-flap-liner" d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="url(#khmerSilkLinerEmerald)"/>
-                <path d="M14 10 L426 10 L426 16 Q426 23 419 29 L244 156 Q220 172 196 156 L21 29 Q14 23 14 16 Z" fill="none" stroke="url(#goldPiping)" stroke-width="1.2" opacity="0.82"/>
+                <path d="M0 7 Q0 0 7 0 L433 0 Q440 0 440 7 L440 13 Q440 23 431 30 L248 166 Q220 185 192 166 L9 30 Q0 23 0 13 Z" fill="var(--env-flap-back-fill)"/>
+                <path id="env-flap-liner" d="M14 10 L426 10 L426 15 Q426 22 419 28 L244 156 Q220 172 196 156 L21 28 Q14 22 14 15 Z" fill="url(#khmerSilkLinerEmerald)"/>
+                <path d="M14 10 L426 10 L426 15 Q426 22 419 28 L244 156 Q220 172 196 156 L21 28 Q14 22 14 15 Z" fill="none" stroke="url(#goldPiping)" stroke-width="1.1" opacity="0.76"/>
               </svg>
             </div>
           </div>
 
-          <!-- Layer 5: Hand-Poured Metallic Gold Wax Seal Button -->
+          <!-- Layer 5: Studio Macro Hand-Poured Metallic Gold Wax Seal Button -->
           <button
             type="button"
             id="open-btn"
@@ -2469,26 +2546,64 @@
             aria-controls="poster-stage"
             aria-expanded="false"
           >
-            <svg class="wax-seal-svg" viewBox="0 0 140 140" aria-hidden="true">
-              <path
-                d="M70 5 C83 4 95 9 105 15 C115 21 124 30 129 42 C135 54 136 67 133 80 C131 92 125 104 116 113 C107 122 95 130 82 133 C69 136 56 134 44 129 C32 124 21 116 14 105 C7 94 5 80 6 66 C7 53 11 40 19 29 C27 19 39 11 52 7 C58 5 64 5 70 5 Z"
-                fill="url(#waxOuterBody)"
-                stroke="rgba(255, 249, 219, 0.55)"
-                stroke-width="1.2"
-              />
-              <path
-                d="M28 40 C36 24 54 15 74 16"
-                fill="none"
-                stroke="#fffdf0"
-                stroke-width="3.2"
-                stroke-linecap="round"
-                opacity="0.52"
-              />
-              <circle cx="70" cy="70" r="47" fill="none" stroke="url(#waxRimBevel)" stroke-width="5.5"/>
-              <circle cx="70" cy="70" r="43" fill="url(#waxRecess)" stroke="rgba(90, 58, 7, 0.55)" stroke-width="1.2"/>
-              <circle cx="70" cy="70" r="38" fill="none" stroke="rgba(255, 248, 214, 0.45)" stroke-width="0.9"/>
-              <path d="M70 33 C72.2 37.5 73 40.5 70 44 C67 40.5 67.8 37.5 70 33 Z" fill="var(--wax-emboss-ink)" opacity="0.82"/>
-              <path d="M70 38.5 C75 38.5 78.2 41 81 43.8 C76 44.2 72.8 43.8 70 42 C67.2 43.8 64 44.2 59 43.8 C61.8 41 65 38.5 70 38.5 Z" fill="var(--wax-emboss-ink)" opacity="0.72"/>
+            <svg class="wax-seal-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <g filter="url(#waxGrain)">
+                <!-- Organic Hand-Poured Molten Wax Spill Silhouette -->
+                <path
+                  d="M78 10 C92 9 103 14 114 19 C125 24 136 33 143 45 C149 56 151 69 149 82 C148 94 143 107 135 118 C126 129 116 138 103 144 C90 150 76 150 62 148 C48 145 34 140 24 129 C14 119 10 105 9 91 C8 77 10 62 17 49 C23 36 33 25 46 18 C56 13 66 11 78 10 Z"
+                  fill="url(#waxOuterBody)"
+                  stroke="rgba(255, 250, 224, 0.35)"
+                  stroke-width="1"
+                />
+                <!-- Raised Melted Outer Wax Pool Ridge -->
+                <path
+                  d="M79 16 C92 15 104 20 114 26 C124 32 133 41 138 52 C143 63 144 76 142 88 C140 100 134 112 125 121 C116 130 104 138 91 141 C78 144 64 143 52 138 C39 133 28 125 22 114 C16 103 14 89 16 76 C17 63 22 49 30 39 C39 28 51 21 64 18 C69 17 74 16 79 16 Z"
+                  fill="none"
+                  stroke="url(#waxPouredRidge)"
+                  stroke-width="5.5"
+                />
+                <!-- Glossy Top-Left Specular Wax Melt Highlight -->
+                <path
+                  d="M31 53 C39 33 58 21 82 20"
+                  fill="none"
+                  stroke="#fffef4"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  opacity="0.54"
+                />
+                <path
+                  d="M25 71 C24 64 26 58 28 53"
+                  fill="none"
+                  stroke="#fffbe4"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.34"
+                />
+                <!-- Subtle Bottom-Right Molten Gold Rim Bounce Reflection -->
+                <path
+                  d="M134 103 C126 121 108 135 87 139"
+                  fill="none"
+                  stroke="#f4d87c"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.32"
+                />
+                <!-- Raised Brass-Stamped Rim Lip -->
+                <circle cx="80" cy="80" r="51" fill="none" stroke="url(#waxRimBevel)" stroke-width="6.5"/>
+                <!-- Deeply Sunken Stamped Inner Medallion Well -->
+                <circle cx="80" cy="80" r="46.5" fill="url(#waxRecess)"/>
+                <circle cx="80" cy="80" r="46.5" fill="none" stroke="url(#waxWellShadow)" stroke-width="2.6"/>
+                <!-- Fine Antique Micro-Beaded Ring Inside Stamp -->
+                <circle cx="80" cy="80" r="41" fill="none" stroke="rgba(68, 42, 4, 0.42)" stroke-width="1.35" stroke-dasharray="1.4 3.4" stroke-linecap="round"/>
+                <circle cx="80" cy="80.7" r="41" fill="none" stroke="rgba(255, 249, 220, 0.45)" stroke-width="1" stroke-dasharray="1.4 3.4" stroke-linecap="round"/>
+                <!-- Stamped 3D Debossed Khmer Lotus Crest -->
+                <g transform="translate(80 49.5)">
+                  <path d="M0 -8.5 C2.5 -3.5 3.4 -0.3 0 3.5 C-3.4 -0.3 -2.5 -3.5 0 -8.5 Z" fill="rgba(255,249,220,0.58)" transform="translate(0 1)"/>
+                  <path d="M0 -8.5 C2.5 -3.5 3.4 -0.3 0 3.5 C-3.4 -0.3 -2.5 -3.5 0 -8.5 Z" fill="#462d05" opacity="0.86"/>
+                  <path d="M0 -2.5 C5.8 -2.5 9.4 0.3 12.6 3.5 C6.8 3.9 3.2 3.5 0 1.5 C-3.2 3.5 -6.8 3.9 -12.6 3.5 C-9.4 0.3 -5.8 -2.5 0 -2.5 Z" fill="rgba(255,249,220,0.52)" transform="translate(0 1)"/>
+                  <path d="M0 -2.5 C5.8 -2.5 9.4 0.3 12.6 3.5 C6.8 3.9 3.2 3.5 0 1.5 C-3.2 3.5 -6.8 3.9 -12.6 3.5 C-9.4 0.3 -5.8 -2.5 0 -2.5 Z" fill="#462d05" opacity="0.78"/>
+                </g>
+              </g>
             </svg>
             <span class="wax-seal-text">
               <span class="seal-km">បើក</span>
