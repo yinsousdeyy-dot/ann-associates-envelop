@@ -1,0 +1,21 @@
+{
+  "name": "ann-associates-envelop",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ann & Associates New Year 2027 Digital Envelope — Cloudflare Workers (Node.js compat) + Neon PostgreSQL backend with tamper-proof short links",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
