@@ -420,8 +420,10 @@
         outline: none;
       }
 
-      .visually-hidden:where(:not(:focus-within, :active)) {
+      /* Always keep visually-hidden radios/file inputs out of flow so :active/:focus NEVER shifts cards mid-click */
+      .visually-hidden {
         position: absolute !important;
+        inset: 0 !important;
         clip-path: inset(50%) !important;
         overflow: hidden !important;
         inline-size: 1px !important;
@@ -430,6 +432,7 @@
         padding: 0 !important;
         border: 0 !important;
         white-space: nowrap !important;
+        pointer-events: none !important;
       }
     }
 
@@ -647,29 +650,48 @@
       .theme-swatch-list {
         display: inline-flex;
         align-items: center;
-        gap: 0.62rem;
+        gap: 0.35rem;
+      }
+
+      .theme-swatch-list > div {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .theme-swatch-btn {
         position: relative;
         display: grid;
         place-items: center;
-        inline-size: 1.9rem;
-        block-size: 1.9rem;
+        inline-size: 2.4rem;
+        block-size: 2.4rem;
         border-radius: 50%;
         cursor: pointer;
         user-select: none;
         transition: transform 0.16s var(--ease-luxury);
       }
 
+      .theme-swatch-btn::before {
+        content: "";
+        position: absolute;
+        inset: -0.25rem;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .theme-swatch-btn > * {
+        pointer-events: none;
+      }
+
       @media (hover: hover) and (pointer: fine) {
         .theme-swatch-btn:hover {
-          transform: scale(1.12);
+          transform: scale(1.1);
         }
       }
 
       .theme-swatch-btn:active {
-        transform: scale(0.9);
+        transform: scale(0.92);
       }
 
       .theme-swatch-orb {
@@ -1298,22 +1320,28 @@
         font-weight: 600;
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
         user-select: none;
+        position: relative;
         transition:
-          background-color 0.2s ease,
-          border-color 0.2s ease,
-          transform 0.14s var(--ease-luxury);
+          background-color 0.18s ease,
+          border-color 0.18s ease,
+          box-shadow 0.18s ease,
+          transform 0.12s var(--ease-luxury);
+      }
+
+      .creator-trigger > * {
+        pointer-events: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
         .creator-trigger:hover {
           background: var(--surface-pill-hover);
           border-color: var(--gold-bright);
-          transform: translateY(-2px);
+          box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(248, 239, 196, 0.35);
         }
       }
 
       .creator-trigger:active {
-        transform: scale(0.96);
+        transform: scale(0.97);
         background: var(--surface-pill-hover);
       }
 
@@ -1932,22 +1960,28 @@
         font-weight: 500;
         letter-spacing: 0.03em;
         user-select: none;
+        position: relative;
         transition:
-          background-color 0.2s ease,
-          border-color 0.2s ease,
-          transform 0.14s var(--ease-luxury);
+          background-color 0.18s ease,
+          border-color 0.18s ease,
+          box-shadow 0.18s ease,
+          transform 0.12s var(--ease-luxury);
+      }
+
+      .action-pill > * {
+        pointer-events: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
         .action-pill:hover {
           background: var(--surface-pill-hover);
           border-color: var(--gold-bright);
-          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(248, 239, 196, 0.28);
         }
       }
 
       .action-pill:active {
-        transform: scale(0.96);
+        transform: scale(0.97);
         background: var(--surface-pill-hover);
       }
 
@@ -2055,8 +2089,9 @@
       }
 
       .dialog-close {
-        min-inline-size: 2.5rem;
-        min-block-size: 2.5rem;
+        position: relative;
+        min-inline-size: 2.65rem;
+        min-block-size: 2.65rem;
         border-radius: 999px;
         border: 1px solid rgba(252, 246, 186, 0.34);
         display: grid;
@@ -2064,6 +2099,18 @@
         color: var(--ink-on-dark);
         flex-shrink: 0;
         transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease-luxury);
+      }
+
+      .dialog-close::before {
+        content: "";
+        position: absolute;
+        inset: -0.45rem;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .dialog-close > * {
+        pointer-events: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
@@ -2096,9 +2143,11 @@
       }
 
       .field-label {
+        display: inline-block;
         font-size: 0.86rem;
         font-weight: 600;
         color: var(--ink-on-dark);
+        cursor: pointer;
       }
 
       .field-label .label-en {
@@ -2110,10 +2159,12 @@
 
       .field-input,
       .field-textarea {
+        position: relative;
+        z-index: 1;
         inline-size: 100%;
-        min-block-size: 2.95rem;
+        min-block-size: 3rem;
         padding-inline: 0.9rem;
-        padding-block: 0.55rem;
+        padding-block: 0.58rem;
         border-radius: 0.5rem;
         border: 1px solid rgba(252, 246, 186, 0.36);
         background-color: var(--surface-input);
@@ -2121,11 +2172,21 @@
         font-family: var(--font-khmer-body);
         font-size: max(1rem, 1em);
         line-height: 1.5;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+        cursor: text;
+        user-select: text;
+        -webkit-user-select: text;
+        transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .field-input:hover,
+        .field-textarea:hover {
+          border-color: rgba(252, 246, 186, 0.65);
+        }
       }
 
       .field-textarea {
-        min-block-size: 4.5rem;
+        min-block-size: 4.6rem;
         resize: vertical;
       }
 
@@ -2138,19 +2199,26 @@
       .field-textarea:focus {
         border-color: var(--gold-bright);
         background-color: var(--surface-input-focus);
+        box-shadow: 0 0 0 2px rgba(248, 239, 196, 0.18);
       }
 
       /* Tone, Frame, Sender & Theme Radio Cards Inside Modal */
       .choice-grid-2 {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.5rem;
+        gap: 0.55rem;
       }
 
       .choice-grid-3 {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.5rem;
+        gap: 0.55rem;
+      }
+
+      .choice-grid-2 > div,
+      .choice-grid-3 > div {
+        position: relative;
+        display: flex;
       }
 
       @media (max-width: 440px) {
@@ -2160,32 +2228,40 @@
       }
 
       .choice-card {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 0.2rem;
+        inline-size: 100%;
         block-size: 100%;
-        min-block-size: 3.45rem;
-        padding: 0.5rem 0.55rem;
+        min-block-size: 3.6rem;
+        padding: 0.58rem 0.62rem;
         border-radius: 0.55rem;
         border: 1.5px solid rgba(252, 246, 186, 0.28);
         background: var(--surface-card-idle);
         text-align: center;
         cursor: pointer;
         user-select: none;
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s var(--ease-luxury);
+        transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s var(--ease-luxury);
+      }
+
+      .choice-card > *,
+      .choice-title > * {
+        pointer-events: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
         .choice-card:hover {
-          border-color: rgba(252, 246, 186, 0.72);
-          transform: translateY(-1px);
+          border-color: rgba(252, 246, 186, 0.78);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
         }
       }
 
       .choice-card:active {
-        transform: scale(0.97);
+        transform: scale(0.975);
       }
 
       .choice-radio:checked + .choice-card {
@@ -2220,16 +2296,24 @@
       .toggle-row {
         display: flex;
         align-items: center;
-        gap: 0.6rem;
-        padding: 0.55rem 0.75rem;
+        gap: 0.65rem;
+        inline-size: 100%;
+        min-block-size: 2.95rem;
+        padding: 0.6rem 0.8rem;
         border-radius: 0.5rem;
-        border: 1px solid rgba(252, 246, 186, 0.26);
+        border: 1px solid rgba(252, 246, 186, 0.28);
         background: var(--surface-card-idle);
         cursor: pointer;
         font-size: 0.84rem;
         color: var(--ink-on-dark);
         user-select: none;
-        transition: transform 0.12s var(--ease-luxury), border-color 0.16s ease;
+        transition: transform 0.12s var(--ease-luxury), border-color 0.16s ease, background-color 0.16s ease;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .toggle-row:hover {
+          border-color: rgba(252, 246, 186, 0.68);
+        }
       }
 
       .toggle-row:active {
@@ -2328,18 +2412,21 @@
       }
 
       .photo-btn-row {
+        position: relative;
         display: flex;
         flex-wrap: wrap;
         gap: 0.45rem;
       }
 
       .file-upload-btn {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.4rem;
-        min-block-size: 2.35rem;
-        padding: 0.4rem 0.82rem;
+        min-block-size: 2.65rem;
+        padding: 0.48rem 0.88rem;
         border-radius: 0.45rem;
         border: 1px solid rgba(252, 246, 186, 0.52);
         background: rgba(201, 155, 60, 0.22);
@@ -2349,6 +2436,15 @@
         cursor: pointer;
         user-select: none;
         transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease-luxury);
+      }
+
+      .file-upload-btn > * {
+        pointer-events: none;
+      }
+
+      .photo-btn-row:has(input[type="file"]:focus-visible) .file-upload-btn {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
       }
 
       @media (hover: hover) and (pointer: fine) {
@@ -2364,12 +2460,14 @@
       }
 
       .mini-ghost-btn {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.35rem;
-        min-block-size: 2.35rem;
-        padding: 0.4rem 0.72rem;
+        min-block-size: 2.65rem;
+        padding: 0.48rem 0.78rem;
         border-radius: 0.45rem;
         border: 1px solid rgba(252, 246, 186, 0.28);
         background: rgba(255, 255, 255, 0.05);
@@ -2378,6 +2476,10 @@
         font-weight: 500;
         user-select: none;
         transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.12s var(--ease-luxury);
+      }
+
+      .mini-ghost-btn > * {
+        pointer-events: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
@@ -2424,9 +2526,11 @@
       }
 
       .sub-field-label {
+        display: inline-block;
         font-size: 0.76rem;
         font-weight: 600;
         color: var(--ink-on-dark-muted);
+        cursor: pointer;
       }
 
       .sender-panel-footer {
@@ -2498,18 +2602,24 @@
         font-size: 0.88rem;
         white-space: nowrap;
         user-select: none;
-        transition: transform 0.12s var(--ease-luxury), filter 0.16s ease;
+        position: relative;
+        transition: transform 0.12s var(--ease-luxury), filter 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .btn-gold > *,
+      .btn-outline > * {
+        pointer-events: none;
       }
 
       @media (hover: hover) and (pointer: fine) {
         .btn-gold:hover {
-          filter: brightness(1.06);
-          transform: translateY(-1px);
+          filter: brightness(1.07);
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
         }
       }
 
       .btn-gold:active {
-        transform: scale(0.97);
+        transform: scale(0.975);
         filter: brightness(0.98);
       }
 
@@ -2526,18 +2636,20 @@
         font-size: 0.86rem;
         white-space: nowrap;
         user-select: none;
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s var(--ease-luxury);
+        position: relative;
+        transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s var(--ease-luxury);
       }
 
       @media (hover: hover) and (pointer: fine) {
         .btn-outline:hover {
           border-color: var(--gold-bright);
           background: var(--surface-outline-btn-hover);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
         }
       }
 
       .btn-outline:active {
-        transform: scale(0.97);
+        transform: scale(0.975);
         background: var(--surface-outline-btn-hover);
       }
 
@@ -4856,17 +4968,24 @@
         updateGeneratedPreview();
         syncBackendConfig();
         creatorDialog.showModal();
-        requestAnimationFrame(() => inputKm.focus());
+        if (finePointerQuery.matches) {
+          requestAnimationFrame(() => inputKm.focus());
+        }
       }
 
       stage1CreateBtn.addEventListener("click", openCreatorModal);
       stage2CreateBtn.addEventListener("click", openCreatorModal);
       dialogCloseBtn.addEventListener("click", () => creatorDialog.close());
 
+      let backdropPointerDown = false;
+      creatorDialog.addEventListener("pointerdown", (event) => {
+        backdropPointerDown = event.target === creatorDialog;
+      });
       creatorDialog.addEventListener("click", (event) => {
-        if (event.target === creatorDialog) {
+        if (backdropPointerDown && event.target === creatorDialog) {
           creatorDialog.close();
         }
+        backdropPointerDown = false;
       });
 
       modalThemeRadios.forEach((radio) => {

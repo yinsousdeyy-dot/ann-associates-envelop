@@ -111,4 +111,7 @@ test("Vercel ASSETS binding loads the promoted founder HTML shell directly at ro
   assert.match(homeHtml, /id="blessing-km-body"/);
   assert.match(homeHtml, /blessing-km-line/);
   assert.match(homeHtml, /translate3d\(-50%, -50%, 24px\)/);
+  // Ensure visually-hidden never un-hides on :active/:focus-within (prevents radio card jump mid-click)
+  assert.doesNotMatch(homeHtml, /\.visually-hidden:where\(:not\(:focus-within,\s*:active\)\)/);
+  assert.match(homeHtml, /\.choice-card > \*[\s\S]*pointer-events:\s*none/);
 });
