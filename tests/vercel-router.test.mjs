@@ -96,4 +96,12 @@ test("Vercel ASSETS binding loads the promoted founder HTML shell directly at ro
   const homeHtml = await homeResp.text();
   assert.match(homeHtml, /Ann Sovathana/);
   assert.doesNotMatch(homeHtml, /\/firmfounder\//);
+  // Ensure guest frame overlay is strictly deferred (zero eager src download on load) and offers WebP
+  assert.doesNotMatch(homeHtml, /(?<![\w-])src="\/images\/guest-frame\.png"/);
+  assert.match(homeHtml, /data-srcset="\/images\/guest-frame\.webp"/);
+  // Ensure touch responsiveness, modal scroll containment, and animation-scoped will-change exist
+  assert.match(homeHtml, /touch-action:\s*manipulation/);
+  assert.match(homeHtml, /-webkit-tap-highlight-color:\s*transparent/);
+  assert.match(homeHtml, /overscroll-behavior:\s*contain/);
+  assert.match(homeHtml, /\.envelope-scene\.is-animating[\s\S]*will-change:\s*transform,\s*opacity/);
 });

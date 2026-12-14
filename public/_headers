@@ -32,6 +32,9 @@
 /images/guest-frame.png
   Cache-Control: public, max-age=2592000
 
+/images/guest-frame.webp
+  Cache-Control: public, max-age=2592000
+
 /images/founder-portrait.jpg
   Cache-Control: public, max-age=2592000
 

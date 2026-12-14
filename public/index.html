@@ -343,6 +343,17 @@
         border: 0;
         padding: 0;
         cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a,
+      label,
+      input,
+      textarea,
+      summary {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
       }
     }
 
@@ -351,6 +362,7 @@
         color-scheme: dark;
         background-color: var(--bg-950);
         overflow-x: clip;
+        -webkit-tap-highlight-color: transparent;
       }
 
       body {
@@ -628,11 +640,18 @@
         block-size: 1.9rem;
         border-radius: 50%;
         cursor: pointer;
-        transition: transform 0.22s var(--ease-luxury);
+        user-select: none;
+        transition: transform 0.16s var(--ease-luxury);
       }
 
-      .theme-swatch-btn:hover {
-        transform: scale(1.12);
+      @media (hover: hover) and (pointer: fine) {
+        .theme-swatch-btn:hover {
+          transform: scale(1.12);
+        }
+      }
+
+      .theme-swatch-btn:active {
+        transform: scale(0.9);
       }
 
       .theme-swatch-orb {
@@ -1107,16 +1126,19 @@
         100% { transform: scale(1.3); opacity: 0; }
       }
 
-      .wax-seal:hover:not(:disabled) {
-        transform: translate(-50%, -50%) scale(1.06);
-        filter:
-          drop-shadow(0 3px 4px rgba(0, 0, 0, 0.72))
-          drop-shadow(4px 14px 20px rgba(0, 0, 0, 0.64))
-          drop-shadow(0 0 18px rgba(248, 239, 196, 0.32));
+      @media (hover: hover) and (pointer: fine) {
+        .wax-seal:hover:not(:disabled) {
+          transform: translate(-50%, -50%) scale(1.06);
+          filter:
+            drop-shadow(0 3px 4px rgba(0, 0, 0, 0.72))
+            drop-shadow(4px 14px 20px rgba(0, 0, 0, 0.64))
+            drop-shadow(0 0 18px rgba(248, 239, 196, 0.32));
+        }
       }
 
       .wax-seal:active:not(:disabled) {
-        transform: translate(-50%, -50%) scale(0.95);
+        transform: translate(-50%, -50%) scale(0.93);
+        transition-duration: 0.1s;
       }
 
       .wax-seal-svg {
@@ -1228,16 +1250,24 @@
         font-size: 0.9rem;
         font-weight: 600;
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        user-select: none;
         transition:
-          background-color 0.25s ease,
-          border-color 0.25s ease,
-          transform 0.25s var(--ease-luxury);
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.14s var(--ease-luxury);
       }
 
-      .creator-trigger:hover {
+      @media (hover: hover) and (pointer: fine) {
+        .creator-trigger:hover {
+          background: var(--surface-pill-hover);
+          border-color: var(--gold-bright);
+          transform: translateY(-2px);
+        }
+      }
+
+      .creator-trigger:active {
+        transform: scale(0.96);
         background: var(--surface-pill-hover);
-        border-color: var(--gold-bright);
-        transform: translateY(-2px);
       }
 
       .creator-trigger[hidden] {
@@ -1644,6 +1674,15 @@
         display: none;
       }
 
+      .guest-frame-picture {
+        position: relative;
+        z-index: 2;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        pointer-events: none;
+      }
+
       .guest-frame-overlay {
         position: relative;
         z-index: 2;
@@ -1802,20 +1841,24 @@
         font-size: 0.9rem;
         font-weight: 500;
         letter-spacing: 0.03em;
+        user-select: none;
         transition:
-          background-color 0.25s ease,
-          border-color 0.25s ease,
-          transform 0.25s var(--ease-luxury);
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.14s var(--ease-luxury);
       }
 
-      .action-pill:hover {
-        background: var(--surface-pill-hover);
-        border-color: var(--gold-bright);
-        transform: translateY(-2px);
+      @media (hover: hover) and (pointer: fine) {
+        .action-pill:hover {
+          background: var(--surface-pill-hover);
+          border-color: var(--gold-bright);
+          transform: translateY(-2px);
+        }
       }
 
       .action-pill:active {
-        transform: translateY(0);
+        transform: scale(0.96);
+        background: var(--surface-pill-hover);
       }
 
       .action-pill.is-secondary {
@@ -1855,11 +1898,19 @@
         color: var(--ink-on-dark);
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
         overflow: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .creator-dialog:modal {
+        overscroll-behavior: contain;
       }
 
       .creator-dialog::backdrop {
         background: var(--surface-backdrop);
         backdrop-filter: blur(6px);
+        overflow: hidden;
+        overscroll-behavior: contain;
       }
 
       .dialog-inner {
@@ -1922,12 +1973,19 @@
         place-items: center;
         color: var(--ink-on-dark);
         flex-shrink: 0;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease-luxury);
       }
 
-      .dialog-close:hover {
-        background: rgba(252, 246, 186, 0.12);
-        border-color: var(--gold-bright);
+      @media (hover: hover) and (pointer: fine) {
+        .dialog-close:hover {
+          background: rgba(252, 246, 186, 0.12);
+          border-color: var(--gold-bright);
+        }
+      }
+
+      .dialog-close:active {
+        transform: scale(0.92);
+        background: rgba(252, 246, 186, 0.16);
       }
 
       .creator-form {
@@ -2025,12 +2083,19 @@
         background: var(--surface-card-idle);
         text-align: center;
         cursor: pointer;
-        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-luxury);
+        user-select: none;
+        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s var(--ease-luxury);
       }
 
-      .choice-card:hover {
-        border-color: rgba(252, 246, 186, 0.72);
-        transform: translateY(-1px);
+      @media (hover: hover) and (pointer: fine) {
+        .choice-card:hover {
+          border-color: rgba(252, 246, 186, 0.72);
+          transform: translateY(-1px);
+        }
+      }
+
+      .choice-card:active {
+        transform: scale(0.97);
       }
 
       .choice-radio:checked + .choice-card {
@@ -2073,6 +2138,12 @@
         cursor: pointer;
         font-size: 0.84rem;
         color: var(--ink-on-dark);
+        user-select: none;
+        transition: transform 0.12s var(--ease-luxury), border-color 0.16s ease;
+      }
+
+      .toggle-row:active {
+        transform: scale(0.985);
       }
 
       .toggle-row input[type="checkbox"] {
@@ -2186,12 +2257,20 @@
         font-size: 0.8rem;
         font-weight: 600;
         cursor: pointer;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
+        user-select: none;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease-luxury);
       }
 
-      .file-upload-btn:hover {
-        background: rgba(201, 155, 60, 0.36);
-        border-color: var(--gold-bright);
+      @media (hover: hover) and (pointer: fine) {
+        .file-upload-btn:hover {
+          background: rgba(201, 155, 60, 0.36);
+          border-color: var(--gold-bright);
+        }
+      }
+
+      .file-upload-btn:active {
+        transform: scale(0.96);
+        background: rgba(201, 155, 60, 0.38);
       }
 
       .mini-ghost-btn {
@@ -2207,13 +2286,21 @@
         color: var(--ink-on-dark-muted);
         font-size: 0.78rem;
         font-weight: 500;
-        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        user-select: none;
+        transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.12s var(--ease-luxury);
       }
 
-      .mini-ghost-btn:hover {
-        border-color: var(--gold-bright);
-        color: var(--ink-on-dark);
-        background: rgba(255, 255, 255, 0.1);
+      @media (hover: hover) and (pointer: fine) {
+        .mini-ghost-btn:hover {
+          border-color: var(--gold-bright);
+          color: var(--ink-on-dark);
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
+
+      .mini-ghost-btn:active {
+        transform: scale(0.96);
+        background: rgba(255, 255, 255, 0.12);
       }
 
       .mini-ghost-btn[hidden] {
@@ -2320,12 +2407,20 @@
         font-weight: 700;
         font-size: 0.88rem;
         white-space: nowrap;
-        transition: transform 0.2s var(--ease-luxury), filter 0.2s ease;
+        user-select: none;
+        transition: transform 0.12s var(--ease-luxury), filter 0.16s ease;
       }
 
-      .btn-gold:hover {
-        filter: brightness(1.06);
-        transform: translateY(-1px);
+      @media (hover: hover) and (pointer: fine) {
+        .btn-gold:hover {
+          filter: brightness(1.06);
+          transform: translateY(-1px);
+        }
+      }
+
+      .btn-gold:active {
+        transform: scale(0.97);
+        filter: brightness(0.98);
       }
 
       .btn-outline {
@@ -2340,11 +2435,19 @@
         font-weight: 600;
         font-size: 0.86rem;
         white-space: nowrap;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+        user-select: none;
+        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s var(--ease-luxury);
       }
 
-      .btn-outline:hover {
-        border-color: var(--gold-bright);
+      @media (hover: hover) and (pointer: fine) {
+        .btn-outline:hover {
+          border-color: var(--gold-bright);
+          background: var(--surface-outline-btn-hover);
+        }
+      }
+
+      .btn-outline:active {
+        transform: scale(0.97);
         background: var(--surface-outline-btn-hover);
       }
 
@@ -2354,6 +2457,17 @@
     }
 
     @layer states {
+      /* GPU-composited promotion scoped strictly to active open/close animation */
+      .envelope-scene.is-animating,
+      .envelope-scene.is-animating .envelope-body,
+      .envelope-scene.is-animating .envelope-flap,
+      .envelope-scene.is-animating .envelope-letter,
+      .envelope-scene.is-animating .wax-seal,
+      .envelope-stage.is-animating,
+      .poster-stage.is-animating {
+        will-change: transform, opacity;
+      }
+
       .envelope-scene.is-opening {
         transform: translate3d(0, 14%, 0);
       }
@@ -2834,9 +2948,12 @@
         </p>
         <div class="guest-frame-wrap guest-frame-stage1" data-guest-frame hidden>
           <div class="guest-frame-photo-mask">
-            <img class="guest-frame-photo" data-guest-photo alt="">
+            <img class="guest-frame-photo" data-guest-photo alt="" decoding="async">
           </div>
-          <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+          <picture class="guest-frame-picture" data-guest-frame-picture aria-hidden="true">
+            <source type="image/webp" data-srcset="/images/guest-frame.webp">
+            <img class="guest-frame-overlay" data-src="/images/guest-frame.png" alt="" width="800" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </picture>
         </div>
         <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
@@ -2891,9 +3008,12 @@
               </p>
               <div class="guest-frame-wrap guest-frame-stage2" data-guest-frame hidden>
                 <div class="guest-frame-photo-mask">
-                  <img class="guest-frame-photo" data-guest-photo alt="">
+                  <img class="guest-frame-photo" data-guest-photo alt="" decoding="async">
                 </div>
-                <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+                <picture class="guest-frame-picture" data-guest-frame-picture aria-hidden="true">
+                  <source type="image/webp" data-srcset="/images/guest-frame.webp">
+                  <img class="guest-frame-overlay" data-src="/images/guest-frame.png" alt="" width="800" height="800" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
               </div>
               <div class="poster-recipient-stack">
                 <h2 class="poster-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</h2>
@@ -3069,7 +3189,10 @@
                     </svg>
                   </div>
                 </div>
-                <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="">
+                <picture class="guest-frame-picture" data-guest-frame-picture aria-hidden="true">
+                  <source type="image/webp" data-srcset="/images/guest-frame.webp">
+                  <img class="guest-frame-overlay" data-src="/images/guest-frame.png" alt="" width="800" height="800" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
               </div>
 
               <div class="photo-controls-col">
@@ -3627,6 +3750,19 @@
             }
           : readProfileFromUrl();
 
+      function ensureGuestFrameOverlayLoaded(root = document) {
+        root.querySelectorAll("[data-guest-frame-picture]").forEach((picture) => {
+          const source = picture.querySelector("source[data-srcset]");
+          if (source && !source.getAttribute("srcset") && source.dataset.srcset) {
+            source.srcset = source.dataset.srcset;
+          }
+          const img = picture.querySelector("img[data-src]");
+          if (img && !img.getAttribute("src") && img.dataset.src) {
+            img.src = img.dataset.src;
+          }
+        });
+      }
+
       guestPhotoEls.forEach((img) => {
         img.addEventListener("error", () => {
           const wrap = img.closest("[data-guest-frame]");
@@ -3729,8 +3865,11 @@
           }
         });
 
-        /* Guest Photo Frame: show ONLY when a valid guest image is provided */
+        /* Guest Photo Frame: show and load overlay ONLY when a valid guest image is provided */
         const hasGuestPhoto = Boolean(profile.guestImg);
+        if (hasGuestPhoto) {
+          guestFrameWraps.forEach((wrap) => ensureGuestFrameOverlayLoaded(wrap));
+        }
         guestPhotoEls.forEach((img) => {
           if (hasGuestPhoto) {
             img.src = profile.guestImg;
@@ -3948,30 +4087,40 @@
           }).catch(() => {});
         }
 
-        if (!reducedMotionQuery.matches) {
-          envelopeScene.classList.add("is-opening");
-          if (typeof burstCallback === "function") burstCallback("flap");
+        envelopeScene.classList.add("is-animating");
+        envelopeStage.classList.add("is-animating");
+        posterStage.classList.add("is-animating");
 
-          await wait(360);
-          envelopeScene.classList.add("is-flap-open");
+        try {
+          if (!reducedMotionQuery.matches) {
+            envelopeScene.classList.add("is-opening");
+            if (typeof burstCallback === "function") burstCallback("flap");
 
-          await wait(840);
-          if (typeof burstCallback === "function") burstCallback("poster");
+            await wait(360);
+            envelopeScene.classList.add("is-flap-open");
+
+            await wait(840);
+            if (typeof burstCallback === "function") burstCallback("poster");
+          }
+
+          envelopeStage.inert = true;
+          await hideStage(envelopeStage);
+
+          posterStage.inert = false;
+          showStage(posterStage);
+
+          requestAnimationFrame(() => {
+            posterHeading.focus();
+          });
+
+          srStatus.textContent = `បានបើកសំបុត្រជូនពរឆ្នាំថ្មីជូន ${currentProfile.primaryName}។ Greeting card opened.`;
+          isOpen = true;
+        } finally {
+          envelopeScene.classList.remove("is-animating");
+          envelopeStage.classList.remove("is-animating");
+          posterStage.classList.remove("is-animating");
+          isTransitioning = false;
         }
-
-        envelopeStage.inert = true;
-        await hideStage(envelopeStage);
-
-        posterStage.inert = false;
-        showStage(posterStage);
-
-        requestAnimationFrame(() => {
-          posterHeading.focus();
-        });
-
-        srStatus.textContent = `បានបើកសំបុត្រជូនពរឆ្នាំថ្មីជូន ${currentProfile.primaryName}។ Greeting card opened.`;
-        isOpen = true;
-        isTransitioning = false;
       }
 
       async function closeEnvelope() {
@@ -3979,25 +4128,35 @@
         isTransitioning = true;
         closeBtn.disabled = true;
 
-        posterStage.inert = true;
-        await hideStage(posterStage);
+        envelopeScene.classList.add("is-animating");
+        envelopeStage.classList.add("is-animating");
+        posterStage.classList.add("is-animating");
 
-        envelopeScene.classList.remove("is-opening", "is-flap-open");
-        resetTilt();
-        openBtn.disabled = false;
-        openBtn.setAttribute("aria-expanded", "false");
+        try {
+          posterStage.inert = true;
+          await hideStage(posterStage);
 
-        envelopeStage.inert = false;
-        showStage(envelopeStage);
+          envelopeScene.classList.remove("is-opening", "is-flap-open");
+          resetTilt();
+          openBtn.disabled = false;
+          openBtn.setAttribute("aria-expanded", "false");
 
-        closeBtn.disabled = false;
-        requestAnimationFrame(() => {
-          openBtn.focus();
-        });
+          envelopeStage.inert = false;
+          showStage(envelopeStage);
 
-        srStatus.textContent = "បានបិទសំបុត្រវិញ។ Envelope closed.";
-        isOpen = false;
-        isTransitioning = false;
+          requestAnimationFrame(() => {
+            openBtn.focus();
+          });
+
+          srStatus.textContent = "បានបិទសំបុត្រវិញ។ Envelope closed.";
+          isOpen = false;
+        } finally {
+          closeBtn.disabled = false;
+          envelopeScene.classList.remove("is-animating");
+          envelopeStage.classList.remove("is-animating");
+          posterStage.classList.remove("is-animating");
+          isTransitioning = false;
+        }
       }
 
       openBtn.addEventListener("click", openEnvelope);
@@ -4180,6 +4339,9 @@
       function updateGuestPreviewUI() {
         const enabled = isGuestFrameModeEnabled();
         guestPhotoPanel.hidden = !enabled;
+        if (enabled) {
+          ensureGuestFrameOverlayLoaded(guestPhotoPanel);
+        }
         const imgSrc = getActiveGuestImage();
         if (imgSrc) {
           guestPreviewImg.src = imgSrc;
