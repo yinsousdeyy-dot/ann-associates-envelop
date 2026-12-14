@@ -41,7 +41,7 @@
 /images/corner-ornament.png
   Cache-Control: public, max-age=2592000
 
-/fonts/MiSansKhmer-Heavy.ttf
+/fonts/MiSansKhmer-Bold.ttf
   Cache-Control: public, max-age=31536000, immutable
 
 /fonts/MiSansKhmer-Medium.ttf
