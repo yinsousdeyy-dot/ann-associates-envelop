@@ -1,0 +1,13 @@
+.git
+.wrangler
+.dev.vars
+.env
+.env.*
+node_modules
+/firmfounder/
+public/Screenshot*.png
+tests/
+wrangler.jsonc
+README.md
+BACKEND_SETUP.md
+delivery.md

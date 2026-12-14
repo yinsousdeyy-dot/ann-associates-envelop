@@ -1,0 +1,159 @@
+import fs from "node:fs";
+import path from "node:path";
+import worker from "../src/worker.js";
+
+const htmlCache = new Map();
+
+function readPublicHtml(relativePath) {
+  if (htmlCache.has(relativePath)) {
+    return htmlCache.get(relativePath);
+  }
+  const fullPath = path.join(process.cwd(), "public", relativePath);
+  const content = fs.readFileSync(fullPath, "utf8");
+  htmlCache.set(relativePath, content);
+  return content;
+}
+
+function createVercelAssetsBinding(publicOrigin) {
+  return {
+    async fetch(assetRequest) {
+      const reqUrl = new URL(typeof assetRequest === "string" ? assetRequest : assetRequest.url);
+      const pathname = reqUrl.pathname;
+
+      let relativeHtml = null;
+      if (pathname === "/" || pathname === "/index.html") {
+        relativeHtml = "index.html";
+      } else if (
+        pathname === "/firmfounder" ||
+        pathname === "/firmfounder/" ||
+        pathname === "/firmfounder/index.html"
+      ) {
+        relativeHtml = path.join("firmfounder", "index.html");
+      }
+
+      if (relativeHtml) {
+        try {
+          const html = readPublicHtml(relativeHtml);
+          return new Response(html, {
+            status: 200,
+            headers: { "Content-Type": "text/html; charset=utf-8" },
+          });
+        } catch {
+          // Fallback to CDN fetch if local bundled file is unavailable
+          return fetch(new URL(pathname, publicOrigin).toString(), { method: "GET" });
+        }
+      }
+
+      return new Response("Not Found", { status: 404 });
+    },
+  };
+}
+
+export function buildVercelEnv(processEnv = process.env, publicOrigin = "https://localhost") {
+  return {
+    DATABASE_URL: processEnv.DATABASE_URL || "",
+    IP_HASH_SALT: processEnv.IP_HASH_SALT || "",
+    CREATOR_PASSCODE: processEnv.CREATOR_PASSCODE || "",
+    DEFAULT_EXPIRY_DAYS: processEnv.DEFAULT_EXPIRY_DAYS || "90",
+    RATE_LIMIT_CREATE_PER_HOUR: processEnv.RATE_LIMIT_CREATE_PER_HOUR || "40",
+    RATE_LIMIT_AUTH_FAIL_PER_15M: processEnv.RATE_LIMIT_AUTH_FAIL_PER_15M || "8",
+    ALLOW_CF_ACCESS: processEnv.ALLOW_CF_ACCESS ?? "false",
+    ASSETS: createVercelAssetsBinding(publicOrigin),
+  };
+}
+
+function resolveRewrittenPathname(searchParams) {
+  const route = searchParams.get("__route") || "";
+  if (route === "health") return "/api/health";
+  if (route === "config") return "/api/config";
+  if (route === "envelopes") return "/api/envelopes";
+
+  if (route === "envelope-open") {
+    const id = searchParams.get("id") || "";
+    return id ? `/api/envelopes/${encodeURIComponent(id)}/open` : null;
+  }
+
+  if (route === "envelope-get") {
+    const id = searchParams.get("id") || "";
+    return id ? `/api/envelopes/${encodeURIComponent(id)}` : null;
+  }
+
+  if (route === "to") {
+    const param = searchParams.get("param") || "";
+    return param ? `/to/${encodeURIComponent(param)}` : null;
+  }
+
+  if (route === "e") {
+    const param = searchParams.get("param") || "";
+    return param ? `/e/${encodeURIComponent(param)}` : null;
+  }
+
+  return null;
+}
+
+export async function handleVercelRequest(request, processEnv = process.env) {
+  const incomingUrl = new URL(request.url);
+  const targetPathname = resolveRewrittenPathname(incomingUrl.searchParams);
+
+  if (!targetPathname) {
+    return new Response(JSON.stringify({ error: "Not found." }), {
+      status: 404,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
+  const proto = (request.headers.get("x-forwarded-proto") || incomingUrl.protocol.replace(":", "") || "https")
+    .split(",")[0]
+    .trim();
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || incomingUrl.host)
+    .split(",")[0]
+    .trim();
+  const publicOrigin = `${proto}://${host}`;
+
+  // Strip internal rewrite query parameters while preserving any user query parameters
+  const cleanUrl = new URL(targetPathname, publicOrigin);
+  for (const [key, value] of incomingUrl.searchParams.entries()) {
+    if (key === "__route" || key === "id" || key === "param") continue;
+    cleanUrl.searchParams.append(key, value);
+  }
+
+  // Sanitize proxy headers so untrusted clients cannot spoof Cloudflare headers on Vercel
+  const forwardedHeaders = new Headers(request.headers);
+  const allowCfAccess = String(processEnv.ALLOW_CF_ACCESS ?? "false").toLowerCase() === "true";
+  forwardedHeaders.delete("cf-connecting-ip");
+  if (!allowCfAccess) {
+    forwardedHeaders.delete("cf-access-authenticated-user-email");
+    forwardedHeaders.delete("cf-access-jwt-assertion");
+  }
+
+  const trustedVercelIp =
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (trustedVercelIp) {
+    forwardedHeaders.set("x-forwarded-for", trustedVercelIp);
+  }
+
+  const method = request.method.toUpperCase();
+  const init = {
+    method,
+    headers: forwardedHeaders,
+  };
+
+  if (method !== "GET" && method !== "HEAD") {
+    init.body = await request.arrayBuffer();
+  }
+
+  const forwardedRequest = new Request(cleanUrl.toString(), init);
+  const env = buildVercelEnv(processEnv, publicOrigin);
+  return worker.fetch(forwardedRequest, env);
+}
+
+export default {
+  async fetch(request) {
+    return handleVercelRequest(request, process.env);
+  },
+};
