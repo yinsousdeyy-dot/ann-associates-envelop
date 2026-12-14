@@ -41,6 +41,12 @@
 /images/corner-ornament.png
   Cache-Control: public, max-age=2592000
 
+/fonts/MiSansKhmer-Heavy.ttf
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/MiSansKhmer-Medium.ttf
+  Cache-Control: public, max-age=31536000, immutable
+
 /images/logo-coltd-web.png
   Cache-Control: public, max-age=2592000
 

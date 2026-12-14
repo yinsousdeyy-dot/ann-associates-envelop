@@ -104,4 +104,9 @@ test("Vercel ASSETS binding loads the promoted founder HTML shell directly at ro
   assert.match(homeHtml, /-webkit-tap-highlight-color:\s*transparent/);
   assert.match(homeHtml, /overscroll-behavior:\s*contain/);
   assert.match(homeHtml, /\.envelope-scene\.is-animating[\s\S]*will-change:\s*transform,\s*opacity/);
+  // Ensure MiSans Khmer Heavy & Medium fonts and two-part blessing elements exist
+  assert.match(homeHtml, /\/fonts\/MiSansKhmer-Heavy\.ttf/);
+  assert.match(homeHtml, /\/fonts\/MiSansKhmer-Medium\.ttf/);
+  assert.match(homeHtml, /id="blessing-km-lead"/);
+  assert.match(homeHtml, /id="blessing-km-body"/);
 });

@@ -30,6 +30,8 @@
   <link rel="preload" as="image" href="/images/founder-portrait.jpg">
   <link rel="preload" as="image" href="/paper-pattern.png">
   <link rel="preload" as="image" href="/images/corner-ornament.png">
+  <link rel="prefetch" as="font" href="/fonts/MiSansKhmer-Heavy.ttf" type="font/ttf" crossorigin>
+  <link rel="prefetch" as="font" href="/fonts/MiSansKhmer-Medium.ttf" type="font/ttf" crossorigin>
 
   <!-- Google Fonts: Moul (Display Khmer), Kantumruy Pro (Clean Khmer), Cinzel (Luxury English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +39,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&display=swap" rel="stylesheet">
 
   <style>
+    @font-face {
+      font-family: "MiSans Khmer";
+      src: url("/fonts/MiSansKhmer-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "MiSans Khmer";
+      src: url("/fonts/MiSansKhmer-Heavy.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
     @layer reset, tokens, base, components, states;
 
     @layer tokens {
@@ -1751,14 +1769,35 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.7rem;
-        max-inline-size: 52ch;
+        gap: 0.72rem;
+        max-inline-size: 54ch;
       }
 
       .blessing-km {
-        font-family: var(--font-khmer-body);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.34rem;
+        font-family: "MiSans Khmer", var(--font-khmer-body);
+        color: var(--ink-on-ivory-body);
+        font-synthesis: none;
+      }
+
+      .blessing-km-lead {
+        display: block;
+        font-family: "MiSans Khmer", var(--font-khmer-body);
+        font-size: clamp(1.02rem, 0.92rem + 0.42vw, 1.18rem);
+        font-weight: 800;
+        line-height: 1.8;
+        color: var(--ink-on-ivory);
+        text-wrap: balance;
+      }
+
+      .blessing-km-body {
+        display: block;
+        font-family: "MiSans Khmer", var(--font-khmer-body);
         font-size: var(--fs-body);
-        font-weight: 400;
+        font-weight: 500;
         line-height: 1.95;
         color: var(--ink-on-ivory-body);
         text-wrap: pretty;
@@ -3023,7 +3062,10 @@
 
             <!-- 3. Bilingual New Year 2027 Wishes (Collaborator or Beloved Tone) -->
             <div class="poster-blessing reveal-item" style="--stagger: 4">
-              <p id="blessing-km" class="blessing-km"></p>
+              <p id="blessing-km" class="blessing-km">
+                <span id="blessing-km-lead" class="blessing-km-lead"></span>
+                <span id="blessing-km-body" class="blessing-km-body"></span>
+              </p>
               <p id="blessing-en" class="blessing-en" lang="en"></p>
             </div>
 
@@ -3495,8 +3537,9 @@
           fromEn: "Warm Wishes From",
           forKm: "សូមគោរពជូន",
           forEn: "Specially For",
-          blessingKm:
-            "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧ សូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
+          blessingKmLead: "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧",
+          blessingKmBody:
+            "សូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
           blessingEn:
             "Wishing you abundant blessings, prosperity, and happiness.\nMay you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
         },
@@ -3507,8 +3550,9 @@
           fromEn: "With Love From",
           forKm: "ជូនចំពោះ",
           forEn: "With Love For",
-          blessingKm:
-            "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧ ខ្ញុំបាទសូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
+          blessingKmLead: "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧",
+          blessingKmBody:
+            "ខ្ញុំបាទសូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
           blessingEn:
             "Wishing you abundant blessings, prosperity, and happiness.\nMay you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
         },
@@ -3635,7 +3679,8 @@
       const founderTitleEnEl = document.getElementById("founder-title-en");
       const posterFirmFooter = document.getElementById("poster-firm-footer");
       const posterFirmLogo = document.getElementById("poster-firm-logo");
-      const blessingKmEl = document.getElementById("blessing-km");
+      const blessingKmLeadEl = document.getElementById("blessing-km-lead");
+      const blessingKmBodyEl = document.getElementById("blessing-km-body");
       const blessingEnEl = document.getElementById("blessing-en");
       const personalNoteBox = document.getElementById("personal-note-box");
       const guestFrameWraps = document.querySelectorAll("[data-guest-frame]");
@@ -3917,7 +3962,8 @@
 
         applySenderTitlesForTheme(profile);
 
-        blessingKmEl.textContent = toneCfg.blessingKm;
+        blessingKmLeadEl.textContent = toneCfg.blessingKmLead;
+        blessingKmBodyEl.textContent = toneCfg.blessingKmBody;
         blessingEnEl.textContent = toneCfg.blessingEn;
 
         if (profile.msg) {
@@ -4090,6 +4136,11 @@
         envelopeScene.classList.add("is-animating");
         envelopeStage.classList.add("is-animating");
         posterStage.classList.add("is-animating");
+
+        if (document.fonts && typeof document.fonts.load === "function") {
+          document.fonts.load('800 1rem "MiSans Khmer"').catch(() => {});
+          document.fonts.load('500 1rem "MiSans Khmer"').catch(() => {});
+        }
 
         try {
           if (!reducedMotionQuery.matches) {
