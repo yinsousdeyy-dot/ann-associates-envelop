@@ -540,6 +540,12 @@
         letter-spacing: 0.02em;
       }
 
+      .founder-avatar-frame[hidden],
+      .founder-crest-en[hidden],
+      .letter-portrait-mini[hidden] {
+        display: none;
+      }
+
       .founder-crest-en {
         font-family: var(--font-latin-luxury);
         font-size: 0.7rem;
@@ -1536,6 +1542,20 @@
         color: var(--ink-on-ivory-gold);
       }
 
+      .founder-medallion[hidden],
+      .founder-signature-rule[hidden],
+      .founder-name-en[hidden],
+      .founder-title-km[hidden],
+      .founder-title-en[hidden] {
+        display: none;
+      }
+
+      .founder-profile-hero.no-photo .founder-identity,
+      .founder-profile-hero.no-photo .founder-corp-meta {
+        align-items: center;
+        text-align: center;
+      }
+
       @media (max-width: 540px) {
         .founder-profile-hero {
           flex-direction: column;
@@ -1571,6 +1591,66 @@
         inline-size: 2.3rem;
         block-size: 1.35rem;
         flex-shrink: 0;
+      }
+
+      /* Optional Ornate Khmer Gold Oval Guest Portrait Frame (Above Guest Name) */
+      .guest-frame-wrap {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        aspect-ratio: 1 / 1;
+        flex-shrink: 0;
+        user-select: none;
+      }
+
+      .guest-frame-wrap[hidden] {
+        display: none;
+      }
+
+      .guest-frame-stage1 {
+        inline-size: clamp(6.6rem, 21vw, 8.2rem);
+        margin-block: 0.12rem 0.08rem;
+        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      }
+
+      .guest-frame-stage2 {
+        inline-size: clamp(9.2rem, 28vw, 11.8rem);
+        margin-block: 0.15rem 0.05rem;
+        filter: drop-shadow(0 10px 20px rgba(68, 42, 6, 0.22));
+      }
+
+      .guest-frame-photo-mask {
+        position: absolute;
+        inset-inline-start: 19%;
+        inline-size: 61.5%;
+        inset-block-start: 14.5%;
+        block-size: 73.5%;
+        border-radius: 50%;
+        overflow: hidden;
+        z-index: 1;
+        background: radial-gradient(circle at 50% 35%, #fdfaf3 0%, #eadbc2 100%);
+      }
+
+      .guest-frame-photo {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+
+      .guest-frame-photo[hidden] {
+        display: none;
+      }
+
+      .guest-frame-overlay {
+        position: relative;
+        z-index: 2;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+        pointer-events: none;
       }
 
       /* Recipient Spotlight */
@@ -1813,6 +1893,10 @@
         flex-shrink: 0;
       }
 
+      .dialog-founder-avatar[hidden] {
+        display: none;
+      }
+
       .dialog-title {
         font-family: var(--font-khmer-body);
         font-size: 1.08rem;
@@ -1902,15 +1986,21 @@
         background-color: var(--surface-input-focus);
       }
 
-      /* Tone & Theme Radio Cards Inside Modal */
+      /* Tone, Frame, Sender & Theme Radio Cards Inside Modal */
+      .choice-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
       .choice-grid-3 {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.5rem;
       }
 
-      @media (max-width: 520px) {
-        .choice-grid-3.is-tone-grid {
+      @media (max-width: 440px) {
+        .choice-grid-2.is-stack-mobile {
           grid-template-columns: 1fr;
         }
       }
@@ -1987,6 +2077,183 @@
         cursor: pointer;
       }
 
+      /* Sub-panels inside modal for Guest Photo Frame & Custom Sender */
+      .sub-panel {
+        margin-block-start: 0.35rem;
+        padding: 0.8rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(252, 246, 186, 0.24);
+        background: rgba(0, 0, 0, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .sub-panel[hidden] {
+        display: none;
+      }
+
+      .photo-setup-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      @media (max-width: 480px) {
+        .photo-setup-row {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      .guest-preview-frame {
+        position: relative;
+        inline-size: 5.5rem;
+        block-size: 5.5rem;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .guest-preview-placeholder {
+        display: grid;
+        place-items: center;
+        inline-size: 100%;
+        block-size: 100%;
+        color: rgba(122, 82, 18, 0.58);
+      }
+
+      .guest-preview-placeholder[hidden] {
+        display: none;
+      }
+
+      .sender-preview-circle {
+        inline-size: 3.4rem;
+        block-size: 3.4rem;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--gold-bright);
+        background: #faf7f0;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .sender-preview-circle img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .sender-preview-circle[hidden] {
+        display: none;
+      }
+
+      .photo-controls-col {
+        flex: 1;
+        min-inline-size: 0;
+        inline-size: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.48rem;
+      }
+
+      .photo-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .file-upload-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-block-size: 2.35rem;
+        padding: 0.4rem 0.82rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(252, 246, 186, 0.52);
+        background: rgba(201, 155, 60, 0.22);
+        color: var(--gold-bright);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .file-upload-btn:hover {
+        background: rgba(201, 155, 60, 0.36);
+        border-color: var(--gold-bright);
+      }
+
+      .mini-ghost-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-block-size: 2.35rem;
+        padding: 0.4rem 0.72rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(252, 246, 186, 0.28);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink-on-dark-muted);
+        font-size: 0.78rem;
+        font-weight: 500;
+        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .mini-ghost-btn:hover {
+        border-color: var(--gold-bright);
+        color: var(--ink-on-dark);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .mini-ghost-btn[hidden] {
+        display: none;
+      }
+
+      .field-hint {
+        font-size: 0.74rem;
+        line-height: 1.45;
+        color: var(--ink-on-dark-muted);
+        opacity: 0.86;
+      }
+
+      .sender-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      @media (max-width: 520px) {
+        .sender-fields-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field-input-sm {
+        min-block-size: 2.5rem;
+        font-size: 0.88rem;
+        padding-inline: 0.72rem;
+        padding-block: 0.42rem;
+      }
+
+      .sub-field-label {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .sender-panel-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
       @media (max-width: 440px) {
         .choice-grid-3 {
           gap: 0.42rem;
@@ -2018,6 +2285,8 @@
         color: var(--ink-on-dark);
         word-break: break-all;
         user-select: all;
+        max-block-size: 4.8rem;
+        overflow-y: auto;
       }
 
       .copy-feedback {
@@ -2340,7 +2609,7 @@
     <div id="envelope-stage" class="envelope-stage">
       <div class="stage-header-group">
         <div class="founder-editorial">
-          <div class="founder-avatar-frame">
+          <div class="founder-avatar-frame" data-sender-photo-wrap>
             <span class="founder-avatar-inner">
               <img
                 src="./founder-portrait.jpg"
@@ -2349,13 +2618,14 @@
                 height="800"
                 fetchpriority="high"
                 class="founder-crest-avatar"
+                data-sender-photo
               >
             </span>
           </div>
           <div class="founder-editorial-meta">
             <span class="founder-crest-from" data-from-prefix-stage1>គោរពជូនពរពី • From</span>
-            <span class="founder-crest-name">លោក អាន សុវឌ្ឍនា</span>
-            <span class="founder-crest-en" lang="en">Ann Sovathana</span>
+            <span class="founder-crest-name" data-sender-name-km>លោក អាន សុវឌ្ឍនា</span>
+            <span class="founder-crest-en" lang="en" data-sender-name-en>Ann Sovathana</span>
           </div>
         </div>
         <span class="header-hairline" aria-hidden="true"></span>
@@ -2412,8 +2682,8 @@
 
           <!-- Layer 2: Gold-Patterned Silk Ivory Preview Letter -->
           <div class="envelope-letter" aria-hidden="true">
-            <span class="letter-portrait-mini">
-              <img src="./founder-portrait.jpg" alt="" width="640" height="800">
+            <span class="letter-portrait-mini" data-sender-photo-wrap>
+              <img src="./founder-portrait.jpg" alt="" width="640" height="800" data-sender-photo>
             </span>
             <span class="letter-kicker" lang="en">Happy New Year 2027</span>
             <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
@@ -2556,6 +2826,12 @@
         <p id="envelope-heading" class="caption-label">
           <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span class="latin-accent" lang="en" data-for-en>Specially For</span>
         </p>
+        <div class="guest-frame-wrap guest-frame-stage1" data-guest-frame hidden>
+          <div class="guest-frame-photo-mask">
+            <img class="guest-frame-photo" data-guest-photo alt="">
+          </div>
+          <img class="guest-frame-overlay" src="../images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+        </div>
         <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
         <p class="caption-hint">ចុចលើត្រាមាសដើម្បីបើកសំបុត្រភ្ញាក់ផ្អើល <span aria-hidden="true">•</span> <span lang="en">Tap the gold wax seal to open</span></p>
@@ -2607,6 +2883,12 @@
               <p class="poster-recipient-label">
                 <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span lang="en" data-for-en>Specially For</span>
               </p>
+              <div class="guest-frame-wrap guest-frame-stage2" data-guest-frame hidden>
+                <div class="guest-frame-photo-mask">
+                  <img class="guest-frame-photo" data-guest-photo alt="">
+                </div>
+                <img class="guest-frame-overlay" src="../images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+              </div>
               <div class="poster-recipient-stack">
                 <h2 class="poster-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</h2>
                 <p class="poster-recipient-en" data-recipient-en lang="en" hidden></p>
@@ -2628,8 +2910,8 @@
                 <span class="founder-signature-diamond"></span>
               </div>
 
-              <div class="founder-profile-hero">
-                <div class="founder-medallion">
+              <div id="founder-profile-hero" class="founder-profile-hero">
+                <div class="founder-medallion" data-sender-photo-wrap>
                   <div class="founder-medallion-inner">
                     <img
                       src="./founder-portrait.jpg"
@@ -2637,21 +2919,22 @@
                       width="640"
                       height="800"
                       class="founder-medallion-img"
+                      data-sender-photo
                     >
                   </div>
                 </div>
 
-                <span class="founder-signature-rule" aria-hidden="true"></span>
+                <span id="founder-signature-rule" class="founder-signature-rule" aria-hidden="true"></span>
 
                 <div class="founder-identity">
                   <p class="founder-from-kicker">
                     <span data-from-km>គោរពជូនពរពី</span> <span aria-hidden="true">•</span> <span lang="en" data-from-en>Warm Wishes From</span>
                   </p>
-                  <p class="founder-name-km">លោក អាន សុវឌ្ឍនា</p>
-                  <p class="founder-name-en" lang="en">Ann Sovathana</p>
+                  <p class="founder-name-km" data-sender-name-km>លោក អាន សុវឌ្ឍនា</p>
+                  <p class="founder-name-en" lang="en" data-sender-name-en>Ann Sovathana</p>
                   <div id="founder-corp-meta" class="founder-corp-meta">
-                    <p class="founder-title-km">ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន &amp; អាសូស៊ីអេត ឯ.ក</p>
-                    <p class="founder-title-en" lang="en">Chairman of the Board • Ann &amp; Associates Co., Ltd.</p>
+                    <p id="founder-title-km" class="founder-title-km">ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន &amp; អាសូស៊ីអេត ឯ.ក.</p>
+                    <p id="founder-title-en" class="founder-title-en" lang="en">CEO of Ann &amp; Associates Co., Ltd.</p>
                   </div>
                 </div>
               </div>
@@ -2704,10 +2987,10 @@
     <div class="dialog-inner">
       <div class="dialog-header">
         <div class="dialog-founder-row">
-          <img src="./founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
+          <img id="dialog-sender-avatar" src="./founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
           <div>
             <h2 id="creator-title" class="dialog-title">បង្កើតសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
-            <p class="dialog-subtitle" lang="en">From Ann Sovathana — Write the receiver's name &amp; share</p>
+            <p id="dialog-subtitle" class="dialog-subtitle" lang="en">From Ann Sovathana — Write the receiver's name &amp; share</p>
           </div>
         </div>
         <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Close link studio">
@@ -2749,21 +3032,82 @@
 
         <fieldset class="field-group">
           <legend class="field-label">
+            ស៊ុមរូបភាពភ្ញៀវ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Guest Photo Frame</span>
+          </legend>
+          <div class="choice-grid-2 is-stack-mobile">
+            <div>
+              <input type="radio" id="guest-frame-none" name="guest-frame-mode" value="none" class="choice-radio visually-hidden" checked>
+              <label for="guest-frame-none" class="choice-card">
+                <span class="choice-title">គ្មានស៊ុម • No Frame</span>
+                <span class="choice-sub">បង្ហាញតែឈ្មោះភ្ញៀវ • Name Only</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="guest-frame-with" name="guest-frame-mode" value="frame" class="choice-radio visually-hidden">
+              <label for="guest-frame-with" class="choice-card">
+                <span class="choice-title">មានរូបភាព និងស៊ុម • Photo Frame</span>
+                <span class="choice-sub">បង្ហាញស៊ុមមាសលើឈ្មោះភ្ញៀវ • Above Name</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="guest-photo-panel" class="sub-panel" hidden>
+            <div class="photo-setup-row">
+              <div class="guest-preview-frame" aria-hidden="true">
+                <div class="guest-frame-photo-mask">
+                  <img id="guest-preview-img" class="guest-frame-photo" alt="" hidden>
+                  <div id="guest-preview-placeholder" class="guest-preview-placeholder">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <circle cx="12" cy="8.5" r="3.5"/>
+                      <path d="M5.5 19.5c1.5-3.2 4-4.5 6.5-4.5s5 1.3 6.5 4.5"/>
+                    </svg>
+                  </div>
+                </div>
+                <img class="guest-frame-overlay" src="../images/guest-frame.png" alt="">
+              </div>
+
+              <div class="photo-controls-col">
+                <div class="photo-btn-row">
+                  <label class="file-upload-btn" for="input-guest-file">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>ជ្រើសរើសរូបភាពភ្ញៀវ / Upload Photo</span>
+                  </label>
+                  <input id="input-guest-file" type="file" accept="image/*" class="visually-hidden">
+                  <button type="button" id="clear-guest-photo-btn" class="mini-ghost-btn" hidden>
+                    លុបរូបភាព / Remove
+                  </button>
+                </div>
+
+                <input
+                  id="input-guest-url"
+                  name="gimg"
+                  class="field-input field-input-sm"
+                  type="text"
+                  maxlength="500"
+                  placeholder="ឬ បញ្ចូលលីងរូបភាព • Or paste image URL (https://...)"
+                >
+                <p id="guest-photo-status" class="field-hint">
+                  បញ្ចូលរូបភាពភ្ញៀវ ដើម្បីបង្ហាញស៊ុមមាសលើឈ្មោះ (បើគ្មានរូបភាព នឹងបង្ហាញតែឈ្មោះប៉ុណ្ណោះ)។
+                </p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">
             ទម្រង់សារជូនពរ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Greeting Style</span>
           </legend>
-          <div class="choice-grid-3 is-tone-grid">
+          <div class="choice-grid-2 is-stack-mobile">
             <div>
               <input type="radio" id="tone-collaborator" name="tone" value="collaborator" class="choice-radio visually-hidden" checked>
               <label for="tone-collaborator" class="choice-card">
                 <span class="choice-title">ដៃគូសហការ • Collaborator</span>
                 <span class="choice-sub">Partners, Clients &amp; Colleagues</span>
-              </label>
-            </div>
-            <div>
-              <input type="radio" id="tone-leader" name="tone" value="leader" class="choice-radio visually-hidden">
-              <label for="tone-leader" class="choice-card">
-                <span class="choice-title">ថ្នាក់ដឹកនាំ • Leadership</span>
-                <span class="choice-sub">Excellencies &amp; Senior Leaders</span>
               </label>
             </div>
             <div>
@@ -2805,6 +3149,84 @@
           </div>
         </fieldset>
 
+        <fieldset class="field-group">
+          <legend class="field-label">
+            អ្នកផ្ញើ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Sender</span>
+          </legend>
+          <div class="choice-grid-2 is-stack-mobile">
+            <div>
+              <input type="radio" id="sender-mode-default" name="sender-mode" value="default" class="choice-radio visually-hidden" checked>
+              <label for="sender-mode-default" class="choice-card">
+                <span class="choice-title">អ្នកផ្ញើដើម • Default</span>
+                <span class="choice-sub">លោក អាន សុវឌ្ឍនា (Ann Sovathana)</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="sender-mode-custom" name="sender-mode" value="custom" class="choice-radio visually-hidden">
+              <label for="sender-mode-custom" class="choice-card">
+                <span class="choice-title">កែប្រែអ្នកផ្ញើ • Edit Sender</span>
+                <span class="choice-sub">Customize Name, Title &amp; Photo</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="sender-custom-panel" class="sub-panel" hidden>
+            <div class="sender-fields-grid">
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-km">ឈ្មោះអ្នកផ្ញើ (ខ្មែរ) • Sender (Khmer)</label>
+                <input id="input-sender-km" name="skm" class="field-input field-input-sm" type="text" maxlength="64" placeholder="លោក អាន សុវឌ្ឍនា">
+              </div>
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-en">ឈ្មោះអ្នកផ្ញើ (អង់គ្លេស) • Sender (English)</label>
+                <input id="input-sender-en" name="sen" class="field-input field-input-sm" type="text" maxlength="64" placeholder="Ann Sovathana">
+              </div>
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-title-km">តួនាទី (ខ្មែរ) • Title (Khmer)</label>
+                <input id="input-sender-title-km" name="stkm" class="field-input field-input-sm" type="text" maxlength="100" placeholder="តួនាទី និងស្ថាប័ន">
+              </div>
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-title-en">តួនាទី (អង់គ្លេស) • Title (English)</label>
+                <input id="input-sender-title-en" name="sten" class="field-input field-input-sm" type="text" maxlength="100" placeholder="Role &amp; Organization">
+              </div>
+            </div>
+
+            <div class="photo-setup-row">
+              <div id="sender-preview-circle" class="sender-preview-circle">
+                <img id="sender-preview-img" src="./founder-portrait.jpg" alt="">
+              </div>
+              <div class="photo-controls-col">
+                <div class="photo-btn-row">
+                  <label class="file-upload-btn" for="input-sender-file">
+                    <span>រូបភាពអ្នកផ្ញើ / Upload Photo</span>
+                  </label>
+                  <input id="input-sender-file" type="file" accept="image/*" class="visually-hidden">
+                  <button type="button" id="clear-sender-photo-btn" class="mini-ghost-btn" hidden>
+                    ប្រើរូបដើម / Reset Photo
+                  </button>
+                </div>
+                <input
+                  id="input-sender-url"
+                  name="simg"
+                  class="field-input field-input-sm"
+                  type="text"
+                  maxlength="500"
+                  placeholder="ឬ លីងរូបភាពអ្នកផ្ញើ • Or sender image URL"
+                >
+              </div>
+            </div>
+
+            <div class="sender-panel-footer">
+              <label class="toggle-row" for="input-sender-photo" style="flex: 1; padding: 0.42rem 0.65rem;">
+                <input type="checkbox" id="input-sender-photo" name="sphoto" checked>
+                <span>បង្ហាញរូបភាពអ្នកផ្ញើ • Show Sender Photo</span>
+              </label>
+              <button type="button" id="reset-sender-btn" class="mini-ghost-btn">
+                កំណត់ដើមវិញ / Reset Default
+              </button>
+            </div>
+          </div>
+        </fieldset>
+
         <div class="field-group">
           <label class="field-label" for="input-msg">
             សារផ្ទាល់ខ្លួនបន្ថែម <span aria-hidden="true">•</span> <span class="label-en" lang="en">Personal Note (Optional)</span>
@@ -2820,7 +3242,7 @@
 
         <label class="toggle-row" for="input-corp">
           <input type="checkbox" id="input-corp" name="corp" checked>
-          <span>បង្ហាញតួនាទីប្រធានក្រុមប្រឹក្សាភិបាល និងឡូហ្គោក្រុមហ៊ុន • Show Chairman Title &amp; Firm Logo</span>
+          <span>បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុន • Show Sender Title &amp; Firm Logo</span>
         </label>
 
         <div class="generated-box">
@@ -2854,6 +3276,9 @@
       const DEFAULT_KM = "ភ្ញៀវកិត្តិយស";
       const DEFAULT_THEME = "coltd";
       const DEFAULT_TONE = "collaborator";
+      const DEFAULT_SENDER_KM = "លោក អាន សុវឌ្ឍនា";
+      const DEFAULT_SENDER_EN = "Ann Sovathana";
+      const DEFAULT_SENDER_PHOTO = "./founder-portrait.jpg";
 
       const THEMES = {
         coltd: {
@@ -2863,6 +3288,8 @@
           logoAlt: "Ann & Associates Co., Ltd.",
           logoWidth: 1200,
           logoHeight: 232,
+          defaultTitleKm: "ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
+          defaultTitleEn: "CEO of Ann & Associates Co., Ltd.",
           linerId: "khmerSilkLinerColtd",
           themeColor: "#331610",
           faviconBg: "#331610",
@@ -2881,6 +3308,8 @@
           logoAlt: "Ann & Associates Law Firm",
           logoWidth: 1200,
           logoHeight: 254,
+          defaultTitleKm: "ស្ថាបនិកក្រុមហ៊ុនមេធាវី អាន & អាសូស៊ីអេត",
+          defaultTitleEn: "Founding Partner, Attorney-at-Law",
           linerId: "khmerSilkLinerLawfirm",
           themeColor: "#1a3f17",
           faviconBg: "#1a3f17",
@@ -2899,6 +3328,8 @@
           logoAlt: "Ann & Associates Academy",
           logoWidth: 1200,
           logoHeight: 238,
+          defaultTitleKm: "អគ្គនាយក អាន & អាសូស៊ីអេត អាខេដឺមី",
+          defaultTitleEn: "Executive Director of Ann & Associates Academy",
           linerId: "khmerSilkLinerAcademy",
           themeColor: "#450810",
           faviconBg: "#450810",
@@ -2925,24 +3356,12 @@
           blessingEn:
             "As we bid farewell to 2026 and welcome 2027, I extend my warmest wishes to you and your family for abundant health, lasting peace, prosperity, and continued success in our collaboration and every endeavor ahead.",
         },
-        leader: {
-          key: "leader",
-          stage1FromPrefix: "សូមគោរពជូនពរពី • Respectfully From",
-          fromKm: "សូមគោរពជូនពរពី",
-          fromEn: "Respectfully From",
-          forKm: "សូមគោរពជូន",
-          forEn: "With Highest Respect For",
-          blessingKm:
-            "ក្នុងឱកាសបុណ្យឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ ខ្ញុំបាទសូមគោរពប្រសិទ្ធពរជ័យ បវរមហាប្រសើរ សិរីមង្គល វិបុលសុខ ជូនចំពោះថ្នាក់ដឹកនាំ និងក្រុមគ្រួសារ សូមប្រកបដោយសុខភាពល្អបរិបូរណ៍ កម្លាំងពលំមាំមួន ប្រាជ្ញាញាណភ្លឺថ្លា អាយុយឺនយូរ និងទទួលបានជោគជ័យដ៏ត្រចះត្រចង់ក្នុងការដឹកនាំ និងគ្រប់ភារកិច្ចដ៏ឧត្តុង្គឧត្តម ព្រមទាំងប្រកបដោយពុទ្ធពរទាំងបួនប្រការ គឺអាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។",
-          blessingEn:
-            "As we welcome the New Year 2027, I respectfully extend my highest regards and warmest wishes to you and your esteemed family for abundant health, enduring strength, enlightened wisdom, longevity, and continued distinguished success in your leadership and noble endeavors.",
-        },
         beloved: {
           key: "beloved",
-          stage1FromPrefix: "ដោយក្តីស្រឡាញ់ពី • With Love From",
-          fromKm: "ដោយក្តីស្រឡាញ់ពី",
+          stage1FromPrefix: "ពីខ្ញុំបាទ • With Love From",
+          fromKm: "ពីខ្ញុំបាទ",
           fromEn: "With Love From",
-          forKm: "ជូនដោយក្តីស្រឡាញ់",
+          forKm: "ជូនចំពោះ",
           forEn: "With Love For",
           blessingKm:
             "ក្នុងឱកាសឆ្លងឆ្នាំសកល ឈានចូលឆ្នាំថ្មី ២០២៧ សូមជូនពរដោយអស់ពីដួងចិត្ត សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ សុភមង្គល ភាពកក់ក្តៅ ស្នាមញញឹម និងសំណាងល្អគ្រប់ពេលវេលាក្នុងឆ្នាំថ្មីខាងមុខនេះ។",
@@ -2960,6 +3379,20 @@
         return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen).trim()}…` : cleaned;
       }
 
+      function sanitizeImageSrc(raw) {
+        if (!raw) return "";
+        const trimmed = String(raw).trim();
+        if (!trimmed) return "";
+        if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+          return trimmed.length <= 65000 ? trimmed : "";
+        }
+        if (trimmed.length > 600) return "";
+        if (/^(https?:\/\/|\.\.?\/|\/)/i.test(trimmed) && !/[\s"'<>]/.test(trimmed)) {
+          return trimmed;
+        }
+        return "";
+      }
+
       function normalizeTheme(raw) {
         const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
         if (token === "lawfirm" || token === "law" || token === "green" || token === "emerald") return "lawfirm";
@@ -2970,9 +3403,6 @@
 
       function normalizeTone(raw) {
         const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
-        if (token === "leader" || token === "leaders" || token === "leadership" || token === "executive" || token === "vip" || token === "dignitary") {
-          return "leader";
-        }
         if (token === "beloved" || token === "family" || token === "love" || token === "personal") {
           return "beloved";
         }
@@ -2986,6 +3416,7 @@
 
       function readProfileFromUrl() {
         const params = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : "");
         const km = cleanParam(params.get("km") ?? "", 64);
         const en = cleanParam(params.get("en") ?? "", 64);
         const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "", 64);
@@ -2995,7 +3426,26 @@
         const corpParam = params.get("corp");
         const showCorp = corpParam !== "0" && corpParam !== "false";
 
-        const isPersonalized = Boolean(km || en || fallbackSingle);
+        const guestImg = sanitizeImageSrc(hashParams.get("gimg") ?? params.get("gimg") ?? "");
+
+        const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
+        const hasSkm = params.has("skm");
+        const hasSen = params.has("sen");
+        const hasStkm = params.has("stkm");
+        const hasSten = params.has("sten");
+        const senderKm = hasSkm ? cleanParam(params.get("skm") ?? "", 64) : DEFAULT_SENDER_KM;
+        const senderEn = hasSen ? cleanParam(params.get("sen") ?? "", 64) : DEFAULT_SENDER_EN;
+        const senderTitleKm = hasStkm ? cleanParam(params.get("stkm") ?? "", 100) : themeCfg.defaultTitleKm;
+        const senderTitleEn = hasSten ? cleanParam(params.get("sten") ?? "", 100) : themeCfg.defaultTitleEn;
+        const customSenderPhoto = sanitizeImageSrc(hashParams.get("simg") ?? params.get("simg") ?? "");
+        const sphotoParam = params.get("sphoto");
+        const showSenderPhoto = sphotoParam !== "0" && sphotoParam !== "false";
+        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
+        const hasCustomSender = Boolean(
+          hasSkm || hasSen || hasStkm || hasSten || customSenderPhoto || !showSenderPhoto
+        );
+
+        const isPersonalized = Boolean(km || en || fallbackSingle || guestImg);
         const primaryName = km || fallbackSingle || en || DEFAULT_KM;
         const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
@@ -3006,6 +3456,17 @@
           km: km || fallbackSingle,
           en,
           msg,
+          guestImg,
+          senderKm: senderKm || DEFAULT_SENDER_KM,
+          senderEn,
+          senderTitleKm,
+          senderTitleEn,
+          hasCustomTitleKm: hasStkm,
+          hasCustomTitleEn: hasSten,
+          senderPhoto,
+          customSenderPhoto,
+          showSenderPhoto,
+          hasCustomSender,
           primaryName,
           secondaryEn,
           isPersonalized,
@@ -3023,20 +3484,50 @@
       const modalToneRadios = document.querySelectorAll('input[name="tone"]');
       const stage1CreateBtn = document.getElementById("stage1-create-btn");
       const stage2CreateBtn = document.getElementById("stage2-create-btn");
+      const founderProfileHero = document.getElementById("founder-profile-hero");
+      const founderSignatureRule = document.getElementById("founder-signature-rule");
       const founderCorpMeta = document.getElementById("founder-corp-meta");
+      const founderTitleKmEl = document.getElementById("founder-title-km");
+      const founderTitleEnEl = document.getElementById("founder-title-en");
       const posterFirmFooter = document.getElementById("poster-firm-footer");
       const posterFirmLogo = document.getElementById("poster-firm-logo");
       const blessingKmEl = document.getElementById("blessing-km");
       const blessingEnEl = document.getElementById("blessing-en");
       const personalNoteBox = document.getElementById("personal-note-box");
+      const guestFrameWraps = document.querySelectorAll("[data-guest-frame]");
+      const guestPhotoEls = document.querySelectorAll("[data-guest-photo]");
+      const senderPhotoWraps = document.querySelectorAll("[data-sender-photo-wrap]");
+      const senderPhotoEls = document.querySelectorAll("[data-sender-photo]");
+      const senderNameKmEls = document.querySelectorAll("[data-sender-name-km]");
+      const senderNameEnEls = document.querySelectorAll("[data-sender-name-en]");
 
       let currentProfile = readProfileFromUrl();
+
+      guestPhotoEls.forEach((img) => {
+        img.addEventListener("error", () => {
+          const wrap = img.closest("[data-guest-frame]");
+          if (wrap) wrap.hidden = true;
+        });
+      });
 
       function updateDocumentTitle(profile) {
         const titleName = profile.secondaryEn
           ? `${profile.primaryName} (${profile.secondaryEn})`
           : profile.primaryName;
-        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | លោក អាន សុវឌ្ឍនា`;
+        const senderLabel = profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
+        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | ${senderLabel}`;
+      }
+
+      function applySenderTitlesForTheme(profile) {
+        const theme = THEMES[profile.theme] || THEMES[DEFAULT_THEME];
+        const titleKm = profile.hasCustomTitleKm ? profile.senderTitleKm : theme.defaultTitleKm;
+        const titleEn = profile.hasCustomTitleEn ? profile.senderTitleEn : theme.defaultTitleEn;
+
+        founderTitleKmEl.textContent = titleKm;
+        founderTitleKmEl.hidden = !titleKm;
+        founderTitleEnEl.textContent = titleEn;
+        founderTitleEnEl.hidden = !titleEn;
+        founderCorpMeta.hidden = !profile.showCorp || (!titleKm && !titleEn);
       }
 
       function applyTheme(themeKey) {
@@ -3114,6 +3605,55 @@
           }
         });
 
+        /* Guest Photo Frame: show ONLY when a valid guest image is provided */
+        const hasGuestPhoto = Boolean(profile.guestImg);
+        guestPhotoEls.forEach((img) => {
+          if (hasGuestPhoto) {
+            img.src = profile.guestImg;
+            img.alt = profile.primaryName;
+          } else {
+            img.removeAttribute("src");
+            img.alt = "";
+          }
+        });
+        guestFrameWraps.forEach((wrap) => {
+          wrap.hidden = !hasGuestPhoto;
+        });
+
+        /* Sender Identity (Default Founder or Custom Sender) */
+        const senderAlt = profile.senderEn
+          ? `${profile.senderKm} • ${profile.senderEn}`
+          : profile.senderKm;
+        senderNameKmEls.forEach((el) => {
+          el.textContent = profile.senderKm;
+        });
+        senderNameEnEls.forEach((el) => {
+          if (profile.senderEn) {
+            el.textContent = profile.senderEn;
+            el.hidden = false;
+          } else {
+            el.textContent = "";
+            el.hidden = true;
+          }
+        });
+        senderPhotoWraps.forEach((wrap) => {
+          wrap.hidden = !profile.showSenderPhoto;
+        });
+        senderPhotoEls.forEach((img) => {
+          if (profile.showSenderPhoto) {
+            img.src = profile.senderPhoto || DEFAULT_SENDER_PHOTO;
+            img.alt = senderAlt;
+          }
+        });
+        if (founderSignatureRule) {
+          founderSignatureRule.hidden = !profile.showSenderPhoto;
+        }
+        if (founderProfileHero) {
+          founderProfileHero.classList.toggle("no-photo", !profile.showSenderPhoto);
+        }
+
+        applySenderTitlesForTheme(profile);
+
         blessingKmEl.textContent = toneCfg.blessingKm;
         blessingEnEl.textContent = toneCfg.blessingEn;
 
@@ -3125,7 +3665,6 @@
           personalNoteBox.hidden = true;
         }
 
-        founderCorpMeta.hidden = !profile.showCorp;
         posterFirmFooter.hidden = !profile.showCorp;
 
         senderThemeBar.hidden = profile.isPersonalized;
@@ -3303,6 +3842,8 @@
          =========================================================== */
       const creatorDialog = document.getElementById("creator-dialog");
       const dialogCloseBtn = document.getElementById("dialog-close-btn");
+      const dialogSenderAvatar = document.getElementById("dialog-sender-avatar");
+      const dialogSubtitle = document.getElementById("dialog-subtitle");
       const creatorForm = document.getElementById("creator-form");
       const inputKm = document.getElementById("input-km");
       const inputEn = document.getElementById("input-en");
@@ -3313,8 +3854,95 @@
       const copyLinkBtn = document.getElementById("copy-link-btn");
       const nativeShareBtn = document.getElementById("native-share-btn");
 
+      /* Guest Frame & Photo Studio Controls */
+      const guestFrameRadios = document.querySelectorAll('input[name="guest-frame-mode"]');
+      const guestPhotoPanel = document.getElementById("guest-photo-panel");
+      const guestPreviewImg = document.getElementById("guest-preview-img");
+      const guestPreviewPlaceholder = document.getElementById("guest-preview-placeholder");
+      const inputGuestFile = document.getElementById("input-guest-file");
+      const inputGuestUrl = document.getElementById("input-guest-url");
+      const clearGuestPhotoBtn = document.getElementById("clear-guest-photo-btn");
+      const guestPhotoStatus = document.getElementById("guest-photo-status");
+
+      /* Sender Mode & Editable Sender Controls */
+      const senderModeRadios = document.querySelectorAll('input[name="sender-mode"]');
+      const senderCustomPanel = document.getElementById("sender-custom-panel");
+      const inputSenderKm = document.getElementById("input-sender-km");
+      const inputSenderEn = document.getElementById("input-sender-en");
+      const inputSenderTitleKm = document.getElementById("input-sender-title-km");
+      const inputSenderTitleEn = document.getElementById("input-sender-title-en");
+      const inputSenderFile = document.getElementById("input-sender-file");
+      const inputSenderUrl = document.getElementById("input-sender-url");
+      const inputSenderPhoto = document.getElementById("input-sender-photo");
+      const clearSenderPhotoBtn = document.getElementById("clear-sender-photo-btn");
+      const resetSenderBtn = document.getElementById("reset-sender-btn");
+      const senderPreviewCircle = document.getElementById("sender-preview-circle");
+      const senderPreviewImg = document.getElementById("sender-preview-img");
+
+      let uploadedGuestDataUrl = "";
+      let uploadedSenderDataUrl = "";
+      let userEditedSenderTitleKm = false;
+      let userEditedSenderTitleEn = false;
+      let userToggledSenderPhoto = false;
+
       if (typeof navigator.share === "function") {
         nativeShareBtn.hidden = false;
+      }
+
+      function compressPortraitFile(file, targetW = 148, targetH = 180) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Could not read image file."));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image file."));
+            img.onload = () => {
+              const canvasEl = document.createElement("canvas");
+              canvasEl.width = targetW;
+              canvasEl.height = targetH;
+              const c = canvasEl.getContext("2d");
+              const targetRatio = targetW / targetH;
+              const srcRatio = img.width / img.height;
+              let sx = 0;
+              let sy = 0;
+              let sw = img.width;
+              let sh = img.height;
+              if (srcRatio > targetRatio) {
+                sw = img.height * targetRatio;
+                sx = (img.width - sw) / 2;
+              } else {
+                sh = img.width / targetRatio;
+                sy = Math.max(0, (img.height - sh) * 0.22);
+              }
+              c.imageSmoothingEnabled = true;
+              c.imageSmoothingQuality = "high";
+              c.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+              const tryEncode = (mime, quality) => {
+                try {
+                  const out = canvasEl.toDataURL(mime, quality);
+                  return out.startsWith(`data:${mime}`) ? out : "";
+                } catch {
+                  return "";
+                }
+              };
+
+              let dataUrl = tryEncode("image/webp", 0.72);
+              if (dataUrl && dataUrl.length > 7500) {
+                dataUrl = tryEncode("image/webp", 0.56);
+              }
+              if (!dataUrl) {
+                dataUrl = tryEncode("image/jpeg", 0.72);
+                if (dataUrl && dataUrl.length > 8500) {
+                  dataUrl = tryEncode("image/jpeg", 0.54);
+                }
+              }
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
       function getSelectedModalTheme() {
@@ -3325,6 +3953,75 @@
       function getSelectedModalTone() {
         const checked = creatorForm.querySelector('input[name="tone"]:checked');
         return normalizeTone(checked ? checked.value : currentProfile.tone);
+      }
+
+      function isGuestFrameModeEnabled() {
+        const checked = creatorForm.querySelector('input[name="guest-frame-mode"]:checked');
+        return checked ? checked.value === "frame" : false;
+      }
+
+      function isCustomSenderMode() {
+        const checked = creatorForm.querySelector('input[name="sender-mode"]:checked');
+        return checked ? checked.value === "custom" : false;
+      }
+
+      function getActiveGuestImage() {
+        if (!isGuestFrameModeEnabled()) return "";
+        if (uploadedGuestDataUrl) return uploadedGuestDataUrl;
+        return sanitizeImageSrc(inputGuestUrl.value);
+      }
+
+      function getActiveCustomSenderPhoto() {
+        if (uploadedSenderDataUrl) return uploadedSenderDataUrl;
+        return sanitizeImageSrc(inputSenderUrl.value);
+      }
+
+      function updateGuestPreviewUI() {
+        const enabled = isGuestFrameModeEnabled();
+        guestPhotoPanel.hidden = !enabled;
+        const imgSrc = getActiveGuestImage();
+        if (imgSrc) {
+          guestPreviewImg.src = imgSrc;
+          guestPreviewImg.hidden = false;
+          guestPreviewPlaceholder.hidden = true;
+          clearGuestPhotoBtn.hidden = false;
+          guestPhotoStatus.textContent = uploadedGuestDataUrl
+            ? "រួចរាល់! រូបភាពភ្ញៀវនឹងបង្ហាញក្នុងស៊ុមមាសលើឈ្មោះ • Photo ready inside gold frame."
+            : "រួចរាល់! ប្រើលីងរូបភាពភ្ញៀវក្នុងស៊ុមមាស • Image URL ready inside gold frame.";
+        } else {
+          guestPreviewImg.removeAttribute("src");
+          guestPreviewImg.hidden = true;
+          guestPreviewPlaceholder.hidden = false;
+          clearGuestPhotoBtn.hidden = true;
+          guestPhotoStatus.textContent =
+            "បញ្ចូលរូបភាពភ្ញៀវ ដើម្បីបង្ហាញស៊ុមមាសលើឈ្មោះ (បើគ្មានរូបភាព នឹងបង្ហាញតែឈ្មោះប៉ុណ្ណោះ)។";
+        }
+      }
+
+      function updateSenderPreviewUI() {
+        const customMode = isCustomSenderMode();
+        senderCustomPanel.hidden = !customMode;
+
+        const customPhoto = getActiveCustomSenderPhoto();
+        const showPhoto = customMode ? inputSenderPhoto.checked : true;
+        const effectivePhoto = customMode && customPhoto ? customPhoto : DEFAULT_SENDER_PHOTO;
+
+        senderPreviewCircle.hidden = !showPhoto;
+        if (showPhoto) {
+          senderPreviewImg.src = effectivePhoto;
+        }
+        clearSenderPhotoBtn.hidden = !customPhoto;
+
+        if (dialogSenderAvatar) {
+          dialogSenderAvatar.hidden = !showPhoto;
+          if (showPhoto) dialogSenderAvatar.src = effectivePhoto;
+        }
+        if (dialogSubtitle) {
+          const activeEn = customMode ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
+          const activeKm = customMode ? cleanParam(inputSenderKm.value, 64) : DEFAULT_SENDER_KM;
+          const label = activeEn || activeKm || DEFAULT_SENDER_EN;
+          dialogSubtitle.textContent = `From ${label} — Write the receiver's name & share`;
+        }
       }
 
       function syncSenderThemeUrl(themeKey) {
@@ -3348,26 +4045,123 @@
           const themeKey = normalizeTheme(radio.value);
           currentProfile = { ...currentProfile, theme: themeKey };
           applyTheme(themeKey);
+          applySenderTitlesForTheme(currentProfile);
           syncSenderThemeUrl(themeKey);
           srStatus.textContent = `Selected ${THEMES[themeKey].label} envelope.`;
         });
       });
 
-      function buildShareUrl() {
-        const url = new URL(window.location.href);
-        url.search = "";
+      function buildProfileFromForm() {
         const theme = getSelectedModalTheme();
+        const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
         const tone = getSelectedModalTone();
         const km = cleanParam(inputKm.value, 64);
         const en = cleanParam(inputEn.value, 64);
         const msg = cleanParam(inputMsg.value, 220);
+        const showCorp = inputCorp.checked;
+        const guestImg = getActiveGuestImage();
 
-        if (theme !== DEFAULT_THEME) url.searchParams.set("theme", theme);
-        if (tone !== DEFAULT_TONE) url.searchParams.set("tone", tone);
-        if (!inputCorp.checked) url.searchParams.set("corp", "0");
-        if (km) url.searchParams.set("km", km);
-        if (en) url.searchParams.set("en", en);
-        if (msg) url.searchParams.set("msg", msg);
+        const customSender = isCustomSenderMode();
+        const rawSenderKm = customSender ? cleanParam(inputSenderKm.value, 64) : DEFAULT_SENDER_KM;
+        const rawSenderEn = customSender ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
+        const rawTitleKm = customSender ? cleanParam(inputSenderTitleKm.value, 100) : themeCfg.defaultTitleKm;
+        const rawTitleEn = customSender ? cleanParam(inputSenderTitleEn.value, 100) : themeCfg.defaultTitleEn;
+        const senderKm = rawSenderKm || DEFAULT_SENDER_KM;
+        const senderEn = rawSenderEn;
+        const hasCustomTitleKm = customSender && rawTitleKm !== themeCfg.defaultTitleKm;
+        const hasCustomTitleEn = customSender && rawTitleEn !== themeCfg.defaultTitleEn;
+        const customSenderPhoto = customSender ? getActiveCustomSenderPhoto() : "";
+        const showSenderPhoto = customSender ? inputSenderPhoto.checked : true;
+        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
+        const hasCustomSender = Boolean(
+          customSender &&
+          (senderKm !== DEFAULT_SENDER_KM ||
+            senderEn !== DEFAULT_SENDER_EN ||
+            hasCustomTitleKm ||
+            hasCustomTitleEn ||
+            customSenderPhoto ||
+            !showSenderPhoto)
+        );
+
+        const isPersonalized = Boolean(km || en || guestImg);
+        const primaryName = km || en || DEFAULT_KM;
+        const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+
+        return {
+          theme,
+          tone,
+          showCorp,
+          km,
+          en,
+          msg,
+          guestImg,
+          senderKm,
+          senderEn,
+          senderTitleKm: rawTitleKm,
+          senderTitleEn: rawTitleEn,
+          hasCustomTitleKm,
+          hasCustomTitleEn,
+          senderPhoto,
+          customSenderPhoto,
+          showSenderPhoto,
+          hasCustomSender,
+          primaryName,
+          secondaryEn,
+          isPersonalized,
+        };
+      }
+
+      function buildShareUrl() {
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = "";
+        const hashParams = new URLSearchParams();
+        const draft = buildProfileFromForm();
+        const themeCfg = THEMES[draft.theme] || THEMES[DEFAULT_THEME];
+
+        if (draft.theme !== DEFAULT_THEME) url.searchParams.set("theme", draft.theme);
+        if (draft.tone !== DEFAULT_TONE) url.searchParams.set("tone", draft.tone);
+        if (!draft.showCorp) url.searchParams.set("corp", "0");
+        if (draft.km) url.searchParams.set("km", draft.km);
+        if (draft.en) url.searchParams.set("en", draft.en);
+        if (draft.msg) url.searchParams.set("msg", draft.msg);
+
+        if (draft.guestImg) {
+          if (draft.guestImg.startsWith("data:")) {
+            hashParams.set("gimg", draft.guestImg);
+          } else {
+            url.searchParams.set("gimg", draft.guestImg);
+          }
+        }
+
+        if (draft.hasCustomSender) {
+          if (draft.senderKm !== DEFAULT_SENDER_KM) {
+            url.searchParams.set("skm", draft.senderKm);
+          }
+          if (draft.senderEn !== DEFAULT_SENDER_EN) {
+            url.searchParams.set("sen", draft.senderEn);
+          }
+          if (draft.hasCustomTitleKm && draft.senderTitleKm !== themeCfg.defaultTitleKm) {
+            url.searchParams.set("stkm", draft.senderTitleKm);
+          }
+          if (draft.hasCustomTitleEn && draft.senderTitleEn !== themeCfg.defaultTitleEn) {
+            url.searchParams.set("sten", draft.senderTitleEn);
+          }
+          if (!draft.showSenderPhoto) {
+            url.searchParams.set("sphoto", "0");
+          } else if (draft.customSenderPhoto) {
+            if (draft.customSenderPhoto.startsWith("data:")) {
+              hashParams.set("simg", draft.customSenderPhoto);
+            } else {
+              url.searchParams.set("simg", draft.customSenderPhoto);
+            }
+          }
+        }
+
+        const hashStr = hashParams.toString();
+        if (hashStr) {
+          url.hash = hashStr;
+        }
         return url.toString();
       }
 
@@ -3377,6 +4171,7 @@
       }
 
       function openCreatorModal() {
+        const themeCfg = THEMES[currentProfile.theme] || THEMES[DEFAULT_THEME];
         modalThemeRadios.forEach((radio) => {
           radio.checked = radio.value === currentProfile.theme;
         });
@@ -3387,6 +4182,49 @@
         inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
         inputMsg.value = currentProfile.msg || "";
         inputCorp.checked = currentProfile.showCorp;
+
+        /* Hydrate Guest Frame & Photo state */
+        const hasGuestImg = Boolean(currentProfile.guestImg);
+        guestFrameRadios.forEach((radio) => {
+          radio.checked = radio.value === (hasGuestImg ? "frame" : "none");
+        });
+        if (hasGuestImg && currentProfile.guestImg.startsWith("data:")) {
+          uploadedGuestDataUrl = currentProfile.guestImg;
+          inputGuestUrl.value = "";
+        } else {
+          uploadedGuestDataUrl = "";
+          inputGuestUrl.value = currentProfile.guestImg || "";
+        }
+        inputGuestFile.value = "";
+        updateGuestPreviewUI();
+
+        /* Hydrate Sender state */
+        senderModeRadios.forEach((radio) => {
+          radio.checked = radio.value === (currentProfile.hasCustomSender ? "custom" : "default");
+        });
+        inputSenderKm.value = currentProfile.senderKm || DEFAULT_SENDER_KM;
+        inputSenderEn.value = currentProfile.senderEn ?? DEFAULT_SENDER_EN;
+        inputSenderTitleKm.value = currentProfile.hasCustomTitleKm
+          ? currentProfile.senderTitleKm
+          : themeCfg.defaultTitleKm;
+        inputSenderTitleEn.value = currentProfile.hasCustomTitleEn
+          ? currentProfile.senderTitleEn
+          : themeCfg.defaultTitleEn;
+        userEditedSenderTitleKm = currentProfile.hasCustomTitleKm;
+        userEditedSenderTitleEn = currentProfile.hasCustomTitleEn;
+        inputSenderPhoto.checked = currentProfile.showSenderPhoto;
+        userToggledSenderPhoto = !currentProfile.showSenderPhoto;
+
+        if (currentProfile.customSenderPhoto && currentProfile.customSenderPhoto.startsWith("data:")) {
+          uploadedSenderDataUrl = currentProfile.customSenderPhoto;
+          inputSenderUrl.value = "";
+        } else {
+          uploadedSenderDataUrl = "";
+          inputSenderUrl.value = currentProfile.customSenderPhoto || "";
+        }
+        inputSenderFile.value = "";
+        updateSenderPreviewUI();
+
         updateGeneratedPreview();
         creatorDialog.showModal();
         requestAnimationFrame(() => inputKm.focus());
@@ -3406,9 +4244,17 @@
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
           const themeKey = normalizeTheme(radio.value);
+          const nextThemeCfg = THEMES[themeKey] || THEMES[DEFAULT_THEME];
           applyTheme(themeKey);
+          if (!userEditedSenderTitleKm) {
+            inputSenderTitleKm.value = nextThemeCfg.defaultTitleKm;
+          }
+          if (!userEditedSenderTitleEn) {
+            inputSenderTitleEn.value = nextThemeCfg.defaultTitleEn;
+          }
           if (!currentProfile.isPersonalized) {
             currentProfile = { ...currentProfile, theme: themeKey };
+            applySenderTitlesForTheme(currentProfile);
             syncSenderThemeUrl(themeKey);
           }
           updateGeneratedPreview();
@@ -3420,6 +4266,150 @@
           if (!radio.checked) return;
           updateGeneratedPreview();
         });
+      });
+
+      guestFrameRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateGuestPreviewUI();
+          updateGeneratedPreview();
+        });
+      });
+
+      inputGuestFile.addEventListener("change", async () => {
+        const file = inputGuestFile.files && inputGuestFile.files[0];
+        if (!file) return;
+        guestPhotoStatus.textContent = "កំពុងរៀបចំរូបភាពភ្ញៀវ... • Preparing guest photo...";
+        try {
+          const dataUrl = await compressPortraitFile(file, 148, 180);
+          if (dataUrl) {
+            uploadedGuestDataUrl = dataUrl;
+            inputGuestUrl.value = "";
+            updateGuestPreviewUI();
+            updateGeneratedPreview();
+          }
+        } catch {
+          guestPhotoStatus.textContent = "មិនអាចអានឯកសាររូបភាពនេះបានទេ • Could not read image file.";
+        }
+      });
+
+      inputGuestUrl.addEventListener("input", () => {
+        uploadedGuestDataUrl = "";
+        inputGuestFile.value = "";
+        updateGuestPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      clearGuestPhotoBtn.addEventListener("click", () => {
+        uploadedGuestDataUrl = "";
+        inputGuestUrl.value = "";
+        inputGuestFile.value = "";
+        updateGuestPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      senderModeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateSenderPreviewUI();
+          updateGeneratedPreview();
+        });
+      });
+
+      function maybeAutoHideFounderPhoto() {
+        if (userToggledSenderPhoto || getActiveCustomSenderPhoto()) return;
+        const kmVal = cleanParam(inputSenderKm.value, 64);
+        const enVal = cleanParam(inputSenderEn.value, 64);
+        const isDifferentPerson =
+          (kmVal && kmVal !== DEFAULT_SENDER_KM) ||
+          (enVal && enVal.toLowerCase() !== DEFAULT_SENDER_EN.toLowerCase());
+        inputSenderPhoto.checked = !isDifferentPerson;
+      }
+
+      inputSenderKm.addEventListener("input", () => {
+        maybeAutoHideFounderPhoto();
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      inputSenderEn.addEventListener("input", () => {
+        maybeAutoHideFounderPhoto();
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      inputSenderTitleKm.addEventListener("input", () => {
+        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
+        userEditedSenderTitleKm = cleanParam(inputSenderTitleKm.value, 100) !== themeCfg.defaultTitleKm;
+        updateGeneratedPreview();
+      });
+
+      inputSenderTitleEn.addEventListener("input", () => {
+        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
+        userEditedSenderTitleEn = cleanParam(inputSenderTitleEn.value, 100) !== themeCfg.defaultTitleEn;
+        updateGeneratedPreview();
+      });
+
+      inputSenderPhoto.addEventListener("change", () => {
+        userToggledSenderPhoto = true;
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      inputSenderFile.addEventListener("change", async () => {
+        const file = inputSenderFile.files && inputSenderFile.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressPortraitFile(file, 144, 144);
+          if (dataUrl) {
+            uploadedSenderDataUrl = dataUrl;
+            inputSenderUrl.value = "";
+            inputSenderPhoto.checked = true;
+            userToggledSenderPhoto = true;
+            updateSenderPreviewUI();
+            updateGeneratedPreview();
+          }
+        } catch {
+          // Ignore unreadable image
+        }
+      });
+
+      inputSenderUrl.addEventListener("input", () => {
+        uploadedSenderDataUrl = "";
+        inputSenderFile.value = "";
+        if (sanitizeImageSrc(inputSenderUrl.value)) {
+          inputSenderPhoto.checked = true;
+        }
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      clearSenderPhotoBtn.addEventListener("click", () => {
+        uploadedSenderDataUrl = "";
+        inputSenderUrl.value = "";
+        inputSenderFile.value = "";
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      resetSenderBtn.addEventListener("click", () => {
+        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
+        inputSenderKm.value = DEFAULT_SENDER_KM;
+        inputSenderEn.value = DEFAULT_SENDER_EN;
+        inputSenderTitleKm.value = themeCfg.defaultTitleKm;
+        inputSenderTitleEn.value = themeCfg.defaultTitleEn;
+        uploadedSenderDataUrl = "";
+        inputSenderUrl.value = "";
+        inputSenderFile.value = "";
+        inputSenderPhoto.checked = true;
+        userEditedSenderTitleKm = false;
+        userEditedSenderTitleEn = false;
+        userToggledSenderPhoto = false;
+        senderModeRadios.forEach((radio) => {
+          radio.checked = radio.value === "default";
+        });
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
       });
 
       [inputKm, inputEn, inputMsg].forEach((input) => {
@@ -3448,11 +4438,13 @@
 
       nativeShareBtn.addEventListener("click", async () => {
         const shareUrl = buildShareUrl();
-        const label = cleanParam(inputKm.value, 64) || cleanParam(inputEn.value, 64) || DEFAULT_KM;
+        const draft = buildProfileFromForm();
+        const label = draft.km || draft.en || DEFAULT_KM;
+        const senderLabel = draft.senderKm || draft.senderEn || DEFAULT_SENDER_KM;
         try {
           await navigator.share({
-            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | លោក អាន សុវឌ្ឍនា`,
-            text: `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពីលោក អាន សុវឌ្ឍនា ជូន ${label} — Tap to open your personal New Year 2027 surprise envelope!`,
+            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | ${senderLabel}`,
+            text: `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} ជូន ${label} — Tap to open your personal New Year 2027 surprise envelope!`,
             url: shareUrl,
           });
         } catch {
@@ -3463,12 +4455,13 @@
       creatorForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         const nextUrl = buildShareUrl();
+        const nextProfile = buildProfileFromForm();
         try {
           window.history.replaceState(null, "", nextUrl);
         } catch {
           // Ignore replaceState restrictions on opaque origins
         }
-        applyPersonalization(readProfileFromUrl());
+        applyPersonalization(nextProfile);
         creatorDialog.close();
         if (isOpen) {
           await closeEnvelope();
