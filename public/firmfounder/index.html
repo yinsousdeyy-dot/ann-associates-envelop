@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta id="theme-color-meta" name="theme-color" content="#331610">
+  <meta id="theme-color-meta" name="theme-color" content="#421b13">
   <title>សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ • លោក អាន សុវឌ្ឍនា | Ann Sovathana</title>
   <meta name="description" content="សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year 2027 greeting envelope.">
 
   <!-- Open Graph / Telegram & Messenger Sharing Preview -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ann &amp; Associates">
   <meta property="og:url" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/firmfounder/">
   <meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
   <meta property="og:description" content="សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year surprise.">
@@ -25,10 +26,10 @@
   <meta name="twitter:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
 
   <!-- Inline Gold Envelope Favicon & Preloads -->
-  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23331610'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23b8533f' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="./founder-portrait.jpg">
-  <link rel="preload" as="image" href="../paper-pattern.png">
-  <link rel="preload" as="image" href="./corner-ornament.png">
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="/firmfounder/founder-portrait.jpg">
+  <link rel="preload" as="image" href="/paper-pattern.png">
+  <link rel="preload" as="image" href="/firmfounder/corner-ornament.png">
 
   <!-- Google Fonts: Moul (Display Khmer), Kantumruy Pro (Clean Khmer), Cinzel (Luxury English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,50 +42,50 @@
     @layer tokens {
       :root {
         /* ==============================================================
-           DEFAULT THEME 1: ANN & ASSOCIATES CO., LTD. — TERRACOTTA CORAL (#E3725B)
+           DEFAULT THEME 1: ANN & ASSOCIATES CO., LTD. — CARROT TERRACOTTA (#E2725B)
            ============================================================== */
-        --bg-950: #1f0d0a;
-        --bg-900: #331610;
-        --bg-800: #4a2118;
-        --bg-700: #662e21;
-        --bg-600: #853d2c;
-        --frame-accent: #c95d47;
+        --bg-950: #29100b;
+        --bg-900: #421b13;
+        --bg-800: #5c271c;
+        --bg-700: #7c3627;
+        --bg-600: #a14835;
+        --frame-accent: #e2725b;
 
         --bg-spotlight:
-          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(212, 98, 74, 0.44) 0%, transparent 64%),
-          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(112, 46, 33, 0.86) 0%, rgba(56, 22, 16, 0.96) 58%, rgba(28, 11, 8, 1) 100%);
-        --bg-vignette: rgba(18, 7, 5, 0.56);
+          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(226, 114, 91, 0.56) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(138, 59, 43, 0.86) 0%, rgba(68, 28, 20, 0.96) 58%, rgba(36, 14, 10, 1) 100%);
+        --bg-vignette: rgba(24, 9, 6, 0.52);
 
         /* Interactive Surfaces */
-        --surface-pill: rgba(52, 21, 15, 0.76);
-        --surface-pill-hover: rgba(102, 42, 30, 0.92);
-        --surface-dock: rgba(38, 15, 11, 0.68);
-        --surface-dialog: linear-gradient(165deg, rgba(84, 34, 24, 0.95) 0%, rgba(48, 19, 14, 0.97) 58%, rgba(26, 10, 7, 0.99) 100%);
-        --surface-backdrop: rgba(18, 7, 5, 0.78);
-        --surface-input: rgba(32, 13, 9, 0.88);
-        --surface-input-focus: rgba(48, 19, 14, 0.96);
-        --surface-generated: rgba(28, 11, 8, 0.9);
-        --surface-outline-btn: rgba(104, 43, 31, 0.42);
-        --surface-outline-btn-hover: rgba(104, 43, 31, 0.84);
-        --surface-card-idle: rgba(38, 15, 11, 0.7);
-        --surface-card-active: rgba(118, 49, 36, 0.92);
+        --surface-pill: rgba(66, 27, 19, 0.78);
+        --surface-pill-hover: rgba(124, 54, 39, 0.92);
+        --surface-dock: rgba(52, 21, 15, 0.7);
+        --surface-dialog: linear-gradient(165deg, rgba(102, 43, 31, 0.95) 0%, rgba(58, 24, 17, 0.97) 58%, rgba(32, 13, 9, 0.99) 100%);
+        --surface-backdrop: rgba(24, 9, 6, 0.76);
+        --surface-input: rgba(40, 16, 11, 0.88);
+        --surface-input-focus: rgba(62, 26, 18, 0.96);
+        --surface-generated: rgba(34, 14, 10, 0.9);
+        --surface-outline-btn: rgba(126, 54, 39, 0.44);
+        --surface-outline-btn-hover: rgba(126, 54, 39, 0.86);
+        --surface-card-idle: rgba(48, 20, 14, 0.72);
+        --surface-card-active: rgba(142, 62, 46, 0.92);
 
-        /* Envelope Cloth & Shadows (Co., Ltd. Terracotta Coral) */
-        --env-shadow-tint: rgba(22, 8, 5, 0.56);
-        --env-fold-shadow: rgba(28, 10, 7, 0.66);
-        --env-back-grad: linear-gradient(155deg, #753023 0%, #4d1e15 60%, #30120c 100%);
-        --env-back-fill: #59241a;
-        --env-flap-back-fill: #702e21;
-        --env-back-shade: rgba(24, 9, 6, 0.44);
-        --cloth-left-base: #b8533f;
-        --cloth-left-grad: linear-gradient(125deg, rgba(240, 132, 108, 0.5) 0%, rgba(182, 78, 58, 0.22) 55%, rgba(88, 34, 24, 0.58) 100%);
-        --cloth-right-base: #964130;
-        --cloth-right-grad: linear-gradient(235deg, rgba(214, 106, 84, 0.4) 0%, rgba(146, 60, 44, 0.24) 55%, rgba(70, 26, 18, 0.66) 100%);
-        --cloth-bottom-base: #a94b38;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(232, 122, 98, 0.48) 0%, rgba(168, 72, 54, 0.22) 34%, rgba(98, 39, 28, 0.52) 76%, rgba(64, 24, 17, 0.72) 100%);
-        --cloth-flap-base: #cc5f49;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(248, 146, 122, 0.54) 0%, rgba(196, 88, 66, 0.22) 44%, rgba(104, 42, 30, 0.56) 86%, rgba(68, 26, 18, 0.74) 100%);
-        --wax-emboss-ink: #542015;
+        /* Envelope Cloth & Shadows (Co., Ltd. Carrot Terracotta #E2725B) */
+        --env-shadow-tint: rgba(32, 12, 8, 0.52);
+        --env-fold-shadow: rgba(42, 15, 10, 0.58);
+        --env-back-grad: linear-gradient(155deg, #b84f3a 0%, #8e3827 60%, #632418 100%);
+        --env-back-fill: #a84734;
+        --env-flap-back-fill: #c45742;
+        --env-back-shade: rgba(54, 18, 12, 0.32);
+        --cloth-left-base: #d96952;
+        --cloth-left-grad: linear-gradient(125deg, rgba(252, 156, 132, 0.42) 0%, rgba(226, 114, 91, 0.16) 55%, rgba(152, 62, 44, 0.42) 100%);
+        --cloth-right-base: #c65842;
+        --cloth-right-grad: linear-gradient(235deg, rgba(238, 136, 112, 0.34) 0%, rgba(198, 88, 66, 0.2) 55%, rgba(132, 50, 34, 0.48) 100%);
+        --cloth-bottom-base: #d4634c;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(248, 150, 126, 0.4) 0%, rgba(226, 114, 91, 0.16) 34%, rgba(162, 68, 48, 0.36) 76%, rgba(122, 45, 30, 0.5) 100%);
+        --cloth-flap-base: #e2725b;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(255, 174, 150, 0.44) 0%, rgba(226, 114, 91, 0.14) 44%, rgba(164, 68, 48, 0.34) 86%, rgba(126, 48, 32, 0.5) 100%);
+        --wax-emboss-ink: #632418;
 
         /* Warm Silk Ivory Paper */
         --ivory-50: #fdfaf3;
@@ -167,7 +168,7 @@
           100% 4px;
 
         /* Bespoke Gold Monogram Watermark Tile for Greeting Card Paper (Pattern.png) */
-        --paper-monogram-pattern: url("../paper-pattern.png");
+        --paper-monogram-pattern: url("/paper-pattern.png");
         --paper-monogram-opacity: 0.11;
 
         /* Responsive Curved Envelope Mask Shapes (Tailored Luxury Stationery Proportions) */
@@ -698,7 +699,7 @@
         flex-shrink: 0;
       }
 
-      .swatch-coltd { background: radial-gradient(circle at 35% 30%, #f49580 0%, #e3725b 56%, #993f2d 100%); }
+      .swatch-coltd { background: radial-gradient(circle at 35% 30%, #f59c87 0%, #e2725b 56%, #b34935 100%); }
       .swatch-lawfirm { background: radial-gradient(circle at 35% 30%, #66e635 0%, #3cc60e 56%, #237507 100%); }
       .swatch-academy { background: radial-gradient(circle at 35% 30%, #ff5258 0%, #fc1e26 56%, #990c14 100%); }
 
@@ -1730,6 +1731,7 @@
         font-weight: 400;
         line-height: 1.65;
         color: var(--ink-on-ivory-gold);
+        white-space: pre-line;
         text-wrap: pretty;
       }
 
@@ -1939,6 +1941,10 @@
         flex-direction: column;
         gap: 0.3rem;
         text-align: start;
+      }
+
+      .field-group[hidden] {
+        display: none;
       }
 
       .field-label {
@@ -2520,7 +2526,7 @@
 
       <!-- Bespoke Khmer Silk Envelope Inner Liners (3 Logo-Aligned Brand Themes) -->
       <pattern id="khmerSilkLinerColtd" width="28" height="28" patternUnits="userSpaceOnUse">
-        <rect width="28" height="28" fill="#7a3426"/>
+        <rect width="28" height="28" fill="#c45640"/>
         <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#f0c874" stroke-opacity="0.4" stroke-width="0.8"/>
         <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#f8efc4" stroke-opacity="0.3" stroke-width="0.6"/>
         <circle cx="14" cy="14" r="1.6" fill="#f5dc88" fill-opacity="0.56"/>
@@ -2612,7 +2618,7 @@
           <div class="founder-avatar-frame" data-sender-photo-wrap>
             <span class="founder-avatar-inner">
               <img
-                src="./founder-portrait.jpg"
+                src="/firmfounder/founder-portrait.jpg"
                 alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
                 width="640"
                 height="800"
@@ -2683,7 +2689,7 @@
           <!-- Layer 2: Gold-Patterned Silk Ivory Preview Letter -->
           <div class="envelope-letter" aria-hidden="true">
             <span class="letter-portrait-mini" data-sender-photo-wrap>
-              <img src="./founder-portrait.jpg" alt="" width="640" height="800" data-sender-photo>
+              <img src="/firmfounder/founder-portrait.jpg" alt="" width="640" height="800" data-sender-photo>
             </span>
             <span class="letter-kicker" lang="en">Happy New Year 2027</span>
             <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
@@ -2830,7 +2836,7 @@
           <div class="guest-frame-photo-mask">
             <img class="guest-frame-photo" data-guest-photo alt="">
           </div>
-          <img class="guest-frame-overlay" src="../images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+          <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
         </div>
         <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
@@ -2855,10 +2861,10 @@
       <article class="poster-card" aria-labelledby="poster-heading">
         <div class="poster-frame-outer">
           <!-- 4 Carved Southeast Asian Gold Decorative Corner Ornaments -->
-          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tl" aria-hidden="true">
-          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tr" aria-hidden="true">
-          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-bl" aria-hidden="true">
-          <img src="./corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-br" aria-hidden="true">
+          <img src="/firmfounder/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tl" aria-hidden="true">
+          <img src="/firmfounder/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tr" aria-hidden="true">
+          <img src="/firmfounder/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-bl" aria-hidden="true">
+          <img src="/firmfounder/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-br" aria-hidden="true">
 
           <div class="poster-frame-inner">
             <!-- 0. Greeting Letter Header & New Year 2027 Title -->
@@ -2887,7 +2893,7 @@
                 <div class="guest-frame-photo-mask">
                   <img class="guest-frame-photo" data-guest-photo alt="">
                 </div>
-                <img class="guest-frame-overlay" src="../images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+                <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
               </div>
               <div class="poster-recipient-stack">
                 <h2 class="poster-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</h2>
@@ -2914,7 +2920,7 @@
                 <div class="founder-medallion" data-sender-photo-wrap>
                   <div class="founder-medallion-inner">
                     <img
-                      src="./founder-portrait.jpg"
+                      src="/firmfounder/founder-portrait.jpg"
                       alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
                       width="640"
                       height="800"
@@ -2944,7 +2950,7 @@
             <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 7">
               <img
                 id="poster-firm-logo"
-                src="../images/logo-coltd-web.png"
+                src="/images/logo-coltd-web.png"
                 alt="Ann & Associates Co., Ltd."
                 width="1200"
                 height="232"
@@ -2987,7 +2993,7 @@
     <div class="dialog-inner">
       <div class="dialog-header">
         <div class="dialog-founder-row">
-          <img id="dialog-sender-avatar" src="./founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
+          <img id="dialog-sender-avatar" src="/firmfounder/founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
           <div>
             <h2 id="creator-title" class="dialog-title">បង្កើតសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
             <p id="dialog-subtitle" class="dialog-subtitle" lang="en">From Ann Sovathana — Write the receiver's name &amp; share</p>
@@ -3063,7 +3069,7 @@
                     </svg>
                   </div>
                 </div>
-                <img class="guest-frame-overlay" src="../images/guest-frame.png" alt="">
+                <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="">
               </div>
 
               <div class="photo-controls-col">
@@ -3129,7 +3135,7 @@
               <input type="radio" id="modal-theme-coltd" name="theme" value="coltd" class="choice-radio visually-hidden" checked>
               <label for="modal-theme-coltd" class="choice-card">
                 <span class="choice-title"><span class="theme-swatch swatch-coltd" aria-hidden="true"></span>Co., Ltd.</span>
-                <span class="choice-sub">ទឹកក្រូចផ្កាថ្ម</span>
+                <span class="choice-sub">ទឹកក្រូចការ៉ុត</span>
               </label>
             </div>
             <div>
@@ -3192,7 +3198,7 @@
 
             <div class="photo-setup-row">
               <div id="sender-preview-circle" class="sender-preview-circle">
-                <img id="sender-preview-img" src="./founder-portrait.jpg" alt="">
+                <img id="sender-preview-img" src="/firmfounder/founder-portrait.jpg" alt="">
               </div>
               <div class="photo-controls-col">
                 <div class="photo-btn-row">
@@ -3245,15 +3251,30 @@
           <span>បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុន • Show Sender Title &amp; Firm Logo</span>
         </label>
 
+        <div id="passcode-field-group" class="field-group" hidden>
+          <label class="field-label" for="input-passcode">
+            លេខកូដសម្ងាត់អ្នកបង្កើត <span aria-hidden="true">•</span> <span class="label-en" lang="en">Creator Passcode</span>
+          </label>
+          <input
+            id="input-passcode"
+            name="passcode"
+            class="field-input"
+            type="password"
+            autocomplete="off"
+            maxlength="128"
+            placeholder="Enter shared creator passcode"
+          >
+        </div>
+
         <div class="generated-box">
-          <span class="generated-label">លីងផ្ទាល់ខ្លួនសម្រាប់ផ្ញើ • <span lang="en">Personal Surprise Link</span></span>
+          <span class="generated-label">លីងខ្លីផ្ទាល់ខ្លួនសម្រាប់ផ្ញើ • <span lang="en">Clean Personal Short Link</span></span>
           <p id="generated-url" class="generated-url"></p>
           <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
         </div>
 
         <div class="dialog-actions">
           <button type="button" id="copy-link-btn" class="btn-gold">
-            ចម្លងលីង / Copy Link
+            បង្កើត &amp; ចម្លងលីង / Create &amp; Copy Link
           </button>
           <button type="button" id="native-share-btn" class="btn-outline" hidden>
             ចែករំលែក / Share
@@ -3278,33 +3299,33 @@
       const DEFAULT_TONE = "collaborator";
       const DEFAULT_SENDER_KM = "លោក អាន សុវឌ្ឍនា";
       const DEFAULT_SENDER_EN = "Ann Sovathana";
-      const DEFAULT_SENDER_PHOTO = "./founder-portrait.jpg";
+      const DEFAULT_SENDER_PHOTO = "/firmfounder/founder-portrait.jpg";
 
       const THEMES = {
         coltd: {
           key: "coltd",
           label: "Co., Ltd.",
-          logo: "../images/logo-coltd-web.png",
+          logo: "/images/logo-coltd-web.png",
           logoAlt: "Ann & Associates Co., Ltd.",
           logoWidth: 1200,
           logoHeight: 232,
           defaultTitleKm: "ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
           defaultTitleEn: "CEO of Ann & Associates Co., Ltd.",
           linerId: "khmerSilkLinerColtd",
-          themeColor: "#331610",
-          faviconBg: "#331610",
-          faviconEnv: "#b8533f",
+          themeColor: "#421b13",
+          faviconBg: "#421b13",
+          faviconEnv: "#e2725b",
           particleHues: [
             [252, 240, 198],
-            [242, 178, 122],
-            [227, 134, 108],
+            [248, 178, 134],
+            [226, 114, 91],
             [255, 250, 236],
           ],
         },
         lawfirm: {
           key: "lawfirm",
           label: "Law Firm",
-          logo: "../images/logo-law-firm.png",
+          logo: "/images/logo-law-firm.png",
           logoAlt: "Ann & Associates Law Firm",
           logoWidth: 1200,
           logoHeight: 254,
@@ -3324,7 +3345,7 @@
         academy: {
           key: "academy",
           label: "Academy",
-          logo: "../images/logo-academy.png",
+          logo: "/images/logo-academy.png",
           logoAlt: "Ann & Associates Academy",
           logoWidth: 1200,
           logoHeight: 238,
@@ -3352,9 +3373,9 @@
           forKm: "សូមគោរពជូន",
           forEn: "Specially For",
           blessingKm:
-            "ក្នុងឱកាសបុណ្យឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ ខ្ញុំបាទសូមប្រសិទ្ធពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ ជូនដល់លោក លោកស្រី និងក្រុមគ្រួសារ សូមប្រកបដោយសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ និងជោគជ័យគ្រប់ភារកិច្ចការងារ។",
+            "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧ សូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
           blessingEn:
-            "As we bid farewell to 2026 and welcome 2027, I extend my warmest wishes to you and your family for abundant health, lasting peace, prosperity, and continued success in our collaboration and every endeavor ahead.",
+            "Wishing you abundant blessings, prosperity, and happiness.\nMay you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
         },
         beloved: {
           key: "beloved",
@@ -3364,9 +3385,9 @@
           forKm: "ជូនចំពោះ",
           forEn: "With Love For",
           blessingKm:
-            "ក្នុងឱកាសឆ្លងឆ្នាំសកល ឈានចូលឆ្នាំថ្មី ២០២៧ សូមជូនពរដោយអស់ពីដួងចិត្ត សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ សុភមង្គល ភាពកក់ក្តៅ ស្នាមញញឹម និងសំណាងល្អគ្រប់ពេលវេលាក្នុងឆ្នាំថ្មីខាងមុខនេះ។",
+            "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧ ខ្ញុំបាទសូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
           blessingEn:
-            "As we step into 2027, wishing you from the bottom of my heart radiant health, endless joy, warmth, peace, and every blessing throughout the coming year.",
+            "Wishing you abundant blessings, prosperity, and happiness.\nMay you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
         },
       };
 
@@ -3501,7 +3522,110 @@
       const senderNameKmEls = document.querySelectorAll("[data-sender-name-km]");
       const senderNameEnEls = document.querySelectorAll("[data-sender-name-en]");
 
-      let currentProfile = readProfileFromUrl();
+      const SHORT_ROUTE_MATCH = window.location.pathname.match(/^\/(?:to|e)\/([^/]+)\/?$/);
+      const ACTIVE_SHORT_PARAM = SHORT_ROUTE_MATCH ? SHORT_ROUTE_MATCH[1] : null;
+      const ACTIVE_SHORT_TOKEN_MATCH = ACTIVE_SHORT_PARAM
+        ? ACTIVE_SHORT_PARAM.match(/(?:^|-)([0-9A-Za-z]{10,32})$/)
+        : null;
+      let activeShortToken = ACTIVE_SHORT_TOKEN_MATCH ? ACTIVE_SHORT_TOKEN_MATCH[1] : null;
+      let activeEnvelopeLocked = false;
+      let recordedOpenOnce = false;
+
+      function readBootstrapEnvelope() {
+        const el = document.getElementById("envelope-bootstrap");
+        if (!el || !el.textContent) return null;
+        try {
+          return JSON.parse(el.textContent);
+        } catch {
+          return null;
+        }
+      }
+
+      function profileFromApiEnvelope(envData) {
+        const theme = normalizeTheme(envData.theme);
+        const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
+        const tone = normalizeTone(envData.tone);
+        const km = cleanParam(envData.km || "", 64);
+        const en = cleanParam(envData.en || "", 64);
+        const msg = cleanParam(envData.msg || "", 220);
+        const showCorp = envData.showCorp !== false;
+        const guestImg = sanitizeImageSrc(envData.guestImg || "");
+        const hasCustomSender = Boolean(envData.hasCustomSender);
+        const hasCustomTitleKm = hasCustomSender && Boolean(envData.hasCustomTitleKm);
+        const hasCustomTitleEn = hasCustomSender && Boolean(envData.hasCustomTitleEn);
+        const senderKm = hasCustomSender
+          ? cleanParam(envData.senderKm || "", 64) || DEFAULT_SENDER_KM
+          : DEFAULT_SENDER_KM;
+        const senderEn = hasCustomSender
+          ? cleanParam(envData.senderEn || "", 64)
+          : DEFAULT_SENDER_EN;
+        const senderTitleKm = hasCustomTitleKm
+          ? cleanParam(envData.senderTitleKm || "", 100)
+          : themeCfg.defaultTitleKm;
+        const senderTitleEn = hasCustomTitleEn
+          ? cleanParam(envData.senderTitleEn || "", 100)
+          : themeCfg.defaultTitleEn;
+        const customSenderPhoto = hasCustomSender ? sanitizeImageSrc(envData.senderPhoto || "") : "";
+        const showSenderPhoto = hasCustomSender ? envData.showSenderPhoto !== false : true;
+        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
+        const primaryName = km || en || DEFAULT_KM;
+        const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+
+        return {
+          theme,
+          tone,
+          showCorp,
+          km,
+          en,
+          msg,
+          guestImg,
+          senderKm,
+          senderEn,
+          senderTitleKm,
+          senderTitleEn,
+          hasCustomTitleKm,
+          hasCustomTitleEn,
+          senderPhoto,
+          customSenderPhoto,
+          showSenderPhoto,
+          hasCustomSender,
+          primaryName,
+          secondaryEn,
+          isPersonalized: true,
+        };
+      }
+
+      const bootstrapEnvelope = readBootstrapEnvelope();
+      if (bootstrapEnvelope && bootstrapEnvelope.token) {
+        activeShortToken = bootstrapEnvelope.token;
+      }
+
+      let currentProfile = bootstrapEnvelope
+        ? profileFromApiEnvelope(bootstrapEnvelope)
+        : ACTIVE_SHORT_PARAM
+          ? {
+              theme: DEFAULT_THEME,
+              tone: DEFAULT_TONE,
+              showCorp: true,
+              km: "",
+              en: "",
+              msg: "",
+              guestImg: "",
+              senderKm: DEFAULT_SENDER_KM,
+              senderEn: DEFAULT_SENDER_EN,
+              senderTitleKm: THEMES[DEFAULT_THEME].defaultTitleKm,
+              senderTitleEn: THEMES[DEFAULT_THEME].defaultTitleEn,
+              hasCustomTitleKm: false,
+              hasCustomTitleEn: false,
+              senderPhoto: DEFAULT_SENDER_PHOTO,
+              customSenderPhoto: "",
+              showSenderPhoto: true,
+              hasCustomSender: false,
+              primaryName: DEFAULT_KM,
+              secondaryEn: "",
+              isPersonalized: true,
+            }
+          : readProfileFromUrl();
 
       guestPhotoEls.forEach((img) => {
         img.addEventListener("error", () => {
@@ -3676,6 +3800,45 @@
 
       applyPersonalization(currentProfile);
 
+      function applyLockedEnvelopeState(envData) {
+        if (!envData || !envData.isLocked || !envData.unlockAtLocal) return;
+        activeEnvelopeLocked = true;
+        const sealBtn = document.getElementById("open-btn");
+        if (sealBtn) {
+          sealBtn.disabled = true;
+          sealBtn.setAttribute("aria-disabled", "true");
+        }
+        const hint = document.querySelector(".caption-hint");
+        if (hint) {
+          hint.textContent = `សំបុត្រនេះនឹងបើកបាននៅ ${envData.unlockAtLocal} • Unlocks at ${envData.unlockAtLocal}`;
+        }
+      }
+
+      if (bootstrapEnvelope) {
+        applyLockedEnvelopeState(bootstrapEnvelope);
+      }
+
+      async function hydrateShortLinkEnvelope() {
+        const lookupId = activeShortToken || ACTIVE_SHORT_PARAM;
+        if (!lookupId || bootstrapEnvelope) return;
+        try {
+          const resp = await fetch(`/api/envelopes/${encodeURIComponent(lookupId)}`, {
+            headers: { Accept: "application/json" },
+          });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const envData = data && data.envelope;
+          if (!envData) return;
+          if (envData.token) activeShortToken = envData.token;
+          applyPersonalization(profileFromApiEnvelope(envData));
+          applyLockedEnvelopeState(envData);
+        } catch {
+          // Keep default fallback presentation if offline
+        }
+      }
+
+      hydrateShortLinkEnvelope();
+
       /* ===========================================================
          2. DISCRETE DISPLAY TRANSITION PROBE (Firefox-safe fallback)
          =========================================================== */
@@ -3770,11 +3933,20 @@
       }
 
       async function openEnvelope() {
-        if (isTransitioning || isOpen) return;
+        if (isTransitioning || isOpen || activeEnvelopeLocked) return;
         isTransitioning = true;
         openBtn.disabled = true;
         openBtn.setAttribute("aria-expanded", "true");
         resetTilt();
+
+        const openTargetId = activeShortToken || ACTIVE_SHORT_PARAM;
+        if (openTargetId && !recordedOpenOnce) {
+          recordedOpenOnce = true;
+          fetch(`/api/envelopes/${encodeURIComponent(openTargetId)}/open`, {
+            method: "POST",
+            keepalive: true,
+          }).catch(() => {});
+        }
 
         if (!reducedMotionQuery.matches) {
           envelopeScene.classList.add("is-opening");
@@ -3849,10 +4021,39 @@
       const inputEn = document.getElementById("input-en");
       const inputMsg = document.getElementById("input-msg");
       const inputCorp = document.getElementById("input-corp");
+      const passcodeFieldGroup = document.getElementById("passcode-field-group");
+      const inputPasscode = document.getElementById("input-passcode");
       const generatedUrlEl = document.getElementById("generated-url");
       const copyFeedback = document.getElementById("copy-feedback");
       const copyLinkBtn = document.getElementById("copy-link-btn");
       const nativeShareBtn = document.getElementById("native-share-btn");
+
+      const PASSCODE_SESSION_KEY = "ann_envelope_creator_passcode";
+      let lastMintedShortUrl = "";
+      let configLoaded = false;
+
+      if (inputPasscode) {
+        try {
+          inputPasscode.value = sessionStorage.getItem(PASSCODE_SESSION_KEY) || "";
+        } catch {
+          // Ignore sessionStorage restrictions
+        }
+      }
+
+      async function syncBackendConfig() {
+        if (configLoaded) return;
+        configLoaded = true;
+        try {
+          const resp = await fetch("/api/config", { headers: { Accept: "application/json" } });
+          if (!resp.ok) return;
+          const cfg = await resp.json();
+          if (passcodeFieldGroup) {
+            passcodeFieldGroup.hidden = !cfg.passcodeRequired;
+          }
+        } catch {
+          // Ignore config probe failure in offline preview
+        }
+      }
 
       /* Guest Frame & Photo Studio Controls */
       const guestFrameRadios = document.querySelectorAll('input[name="guest-frame-mode"]');
@@ -4165,9 +4366,146 @@
         return url.toString();
       }
 
+      function buildClientReceiverSlug(en, km) {
+        if (en) {
+          const ascii = en
+            .normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[.']/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 36)
+            .replace(/-+$/g, "");
+          if (ascii) return ascii;
+        }
+        if (km) {
+          const kh = km
+            .normalize("NFC")
+            .replace(/[\u17D4-\u17DC\u17F0-\u17F9.']/g, " ")
+            .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+            .replace(/^-+|-+$/g, "");
+          if (kh) {
+            const parts = kh.split("-").filter(Boolean);
+            let acc = "";
+            for (const part of parts) {
+              const next = acc ? `${acc}-${part}` : part;
+              if (next.length > 32 && acc) break;
+              acc = next;
+              if (acc.length >= 24) break;
+            }
+            if (acc) return acc;
+          }
+        }
+        return "";
+      }
+
       function updateGeneratedPreview() {
-        generatedUrlEl.textContent = buildShareUrl();
+        lastMintedShortUrl = "";
+        const km = cleanParam(inputKm.value, 64);
+        const en = cleanParam(inputEn.value, 64);
+        const slug = buildClientReceiverSlug(en, km);
+        const origin =
+          window.location.origin && window.location.origin !== "null"
+            ? window.location.origin
+            : "https://ann-associates-envelop.yinsousdeyy.workers.dev";
+        if (slug) {
+          generatedUrlEl.textContent = `${origin}/to/${slug}-••••••••••••`;
+        } else {
+          generatedUrlEl.textContent =
+            "បញ្ចូលឈ្មោះអ្នកទទួល រួចចុច “បង្កើត & ចម្លងលីង” • Enter receiver name & click Create & Copy";
+        }
         copyFeedback.textContent = "";
+      }
+
+      async function copyTextToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+        }
+      }
+
+      async function mintSecureShortLink() {
+        const draft = buildProfileFromForm();
+        if (!draft.km && !draft.en) {
+          copyFeedback.textContent =
+            "សូមបញ្ចូលឈ្មោះអ្នកទទួលជាមុន • Please enter a Khmer or English receiver name.";
+          inputKm.focus();
+          return null;
+        }
+
+        const passcode = inputPasscode ? inputPasscode.value.trim() : "";
+        if (passcode) {
+          try {
+            sessionStorage.setItem(PASSCODE_SESSION_KEY, passcode);
+          } catch {
+            // Ignore sessionStorage restrictions
+          }
+        }
+
+        const headers = { "Content-Type": "application/json" };
+        if (passcode) {
+          headers["X-Creator-Passcode"] = passcode;
+        }
+
+        copyLinkBtn.disabled = true;
+        copyFeedback.textContent = "កំពុងបង្កើតលីងខ្លី... • Creating clean short link...";
+
+        try {
+          const resp = await fetch("/api/envelopes", {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              pageType: "founder",
+              theme: draft.theme,
+              tone: draft.tone,
+              showCorp: draft.showCorp,
+              km: draft.km,
+              en: draft.en,
+              msg: draft.msg,
+              guestImg: draft.guestImg,
+              hasCustomSender: draft.hasCustomSender,
+              senderKm: draft.hasCustomSender ? draft.senderKm : "",
+              senderEn: draft.hasCustomSender ? draft.senderEn : "",
+              senderTitleKm: draft.hasCustomTitleKm ? draft.senderTitleKm : "",
+              senderTitleEn: draft.hasCustomTitleEn ? draft.senderTitleEn : "",
+              hasCustomTitleKm: draft.hasCustomTitleKm,
+              hasCustomTitleEn: draft.hasCustomTitleEn,
+              senderPhoto: draft.hasCustomSender ? draft.customSenderPhoto : "",
+              showSenderPhoto: draft.showSenderPhoto,
+            }),
+          });
+
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.shortUrl) {
+            if (data.requiresPasscode && passcodeFieldGroup) {
+              passcodeFieldGroup.hidden = false;
+              if (inputPasscode) inputPasscode.focus();
+            }
+            copyFeedback.textContent =
+              data.error || `មិនអាចបង្កើតលីងបានទេ (Error ${resp.status}) • Could not create short link.`;
+            return null;
+          }
+
+          lastMintedShortUrl = data.shortUrl;
+          generatedUrlEl.textContent = data.shortUrl;
+          return data.shortUrl;
+        } catch {
+          copyFeedback.textContent =
+            "មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ • Unable to reach backend URL shortener API.";
+          return null;
+        } finally {
+          copyLinkBtn.disabled = false;
+        }
       }
 
       function openCreatorModal() {
@@ -4226,6 +4564,7 @@
         updateSenderPreviewUI();
 
         updateGeneratedPreview();
+        syncBackendConfig();
         creatorDialog.showModal();
         requestAnimationFrame(() => inputKm.focus());
       }
@@ -4418,26 +4757,16 @@
       inputCorp.addEventListener("change", updateGeneratedPreview);
 
       copyLinkBtn.addEventListener("click", async () => {
-        const shareUrl = buildShareUrl();
-        try {
-          await navigator.clipboard.writeText(shareUrl);
-          copyFeedback.textContent = "បានចម្លងលីងរួចរាល់! ផ្ញើទៅកាន់អ្នកទទួលឥឡូវនេះ • Link copied!";
-        } catch {
-          const temp = document.createElement("textarea");
-          temp.value = shareUrl;
-          temp.setAttribute("readonly", "");
-          temp.style.position = "fixed";
-          temp.style.opacity = "0";
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          temp.remove();
-          copyFeedback.textContent = "បានចម្លងលីងរួចរាល់! • Link copied!";
-        }
+        const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());
+        if (!shareUrl) return;
+        await copyTextToClipboard(shareUrl);
+        copyFeedback.textContent =
+          "បានបង្កើត និងចម្លងលីងខ្លីរួចរាល់! ផ្ញើទៅកាន់អ្នកទទួលឥឡូវនេះ • Clean short link copied!";
       });
 
       nativeShareBtn.addEventListener("click", async () => {
-        const shareUrl = buildShareUrl();
+        const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());
+        if (!shareUrl) return;
         const draft = buildProfileFromForm();
         const label = draft.km || draft.en || DEFAULT_KM;
         const senderLabel = draft.senderKm || draft.senderEn || DEFAULT_SENDER_KM;

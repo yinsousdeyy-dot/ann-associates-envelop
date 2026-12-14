@@ -1,0 +1,14 @@
+# Local secrets for `npx wrangler dev` (NEVER commit `.dev.vars` to Git!)
+# Copy this file to `.dev.vars` and fill in your real values.
+
+# Neon PostgreSQL pooled connection string (sslmode=require)
+DATABASE_URL=postgresql://USER:PASSWORD@ep-your-project-pooler.region.aws.neon.tech/neondb?sslmode=require
+
+# Optional shared secret passcode required to mint short links via POST /api/envelopes
+# Leave unset/empty to allow open link creation (still protected by per-IP rate limiting).
+# Generate a strong random string: openssl rand -base64 24
+CREATOR_PASSCODE=
+
+# Secret salt used to hash client IPs for distributed rate limiting (never stores raw IPs)
+# Generate: openssl rand -hex 32
+IP_HASH_SALT=change-me-to-a-64-char-hex-secret
