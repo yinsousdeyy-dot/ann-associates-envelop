@@ -5,12 +5,19 @@ import test from "node:test";
 
 import { buildVercelEnv, handleVercelRequest } from "../api/router.js";
 
-test("vercel.json is valid JSON with required rewrites, headers, and HTML includeFiles", () => {
+test("vercel.json is valid JSON with required rewrites, redirects, headers, and HTML includeFiles", () => {
   const raw = fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8");
   const cfg = JSON.parse(raw);
 
   assert.equal(cfg.outputDirectory, "public");
-  assert.equal(cfg.functions["api/router.js"].includeFiles, "public/**/*.html");
+  assert.equal(cfg.functions["api/router.js"].includeFiles, "public/index.html");
+
+  const redirectSources = cfg.redirects.map((r) => r.source);
+  assert.deepEqual(redirectSources, ["/firmfounder", "/firmfounder/", "/firmfounder/index.html"]);
+  for (const r of cfg.redirects) {
+    assert.equal(r.destination, "/");
+    assert.equal(r.permanent, true);
+  }
 
   const sources = cfg.rewrites.map((r) => r.source);
   assert.deepEqual(sources, [
@@ -81,16 +88,12 @@ test("handleVercelRequest returns 400 JSON for invalid /api/envelopes/:id token"
   assert.match(body.error, /Invalid envelope token/);
 });
 
-test("Vercel ASSETS binding loads both / and /firmfounder/ HTML shells from public/", async () => {
+test("Vercel ASSETS binding loads the promoted founder HTML shell directly at root /", async () => {
   const env = buildVercelEnv({}, "https://card.ann-associates.com");
 
   const homeResp = await env.ASSETS.fetch(new Request("https://card.ann-associates.com/"));
   assert.equal(homeResp.status, 200);
   const homeHtml = await homeResp.text();
-  assert.match(homeHtml, /Ann &amp; Associates/);
-
-  const founderResp = await env.ASSETS.fetch(new Request("https://card.ann-associates.com/firmfounder/"));
-  assert.equal(founderResp.status, 200);
-  const founderHtml = await founderResp.text();
-  assert.match(founderHtml, /Ann Sovathana/);
+  assert.match(homeHtml, /Ann Sovathana/);
+  assert.doesNotMatch(homeHtml, /\/firmfounder\//);
 });

@@ -4,9 +4,14 @@
   "outputDirectory": "public",
   "functions": {
     "api/router.js": {
-      "includeFiles": "public/**/*.html"
+      "includeFiles": "public/index.html"
     }
   },
+  "redirects": [
+    { "source": "/firmfounder", "destination": "/", "permanent": true },
+    { "source": "/firmfounder/", "destination": "/", "permanent": true },
+    { "source": "/firmfounder/index.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/health", "destination": "/api/router?__route=health" },
     { "source": "/api/config", "destination": "/api/router?__route=config" },

@@ -565,10 +565,9 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
     return Response.redirect(canonicalUrl, 302);
   }
 
-  // Fetch the corresponding static HTML shell from Cloudflare Workers Assets.
-  // Use canonical directory URLs ("/" and "/firmfounder/") because Cloudflare Assets
-  // auto-redirects "/index.html" -> "/" with 307 by default.
-  const assetPath = serialized.pageType === "founder" ? "/firmfounder/" : "/";
+  // Fetch the root static HTML shell ("/") from Cloudflare Workers Assets.
+  // The founder greeting experience now lives directly at "/" (no /firmfounder URL path).
+  const assetPath = "/";
   const assetUrl = new URL(assetPath, reqUrl.origin);
   let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
   if (assetResp.status >= 300 && assetResp.status < 400) {
@@ -658,7 +657,14 @@ export default {
       return handleShortLinkPage(legacyShortMatch[1], request, env, { enforceCanonicalSlug: false });
     }
 
-    // 4. Static assets fallback (/, /firmfounder/, images, logos)
+    // 3b. Permanently redirect legacy /firmfounder path to root "/" (never show /firmfounder in URL)
+    if (pathname === "/firmfounder" || pathname === "/firmfounder/" || pathname === "/firmfounder/index.html") {
+      const target = new URL("/", url.origin);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
+    }
+
+    // 4. Static assets fallback (/, images, logos)
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     applySecurityHeaders(headers, { isPrivateInvite: false, isApi: false });

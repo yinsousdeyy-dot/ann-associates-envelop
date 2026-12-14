@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta id="theme-color-meta" name="theme-color" content="#421b13">
-  <title>សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027 | Ann &amp; Associates</title>
-  <meta name="description" content="សំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ — Tap the gold wax seal to open your personalized New Year surprise envelope.">
+  <title>សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ • លោក អាន សុវឌ្ឍនា | Ann Sovathana</title>
+  <meta name="description" content="សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year 2027 greeting envelope.">
 
-  <!-- Open Graph / Telegram & Messenger Sharing Preview (Shows Luxury Envelope, NOT Logo) -->
+  <!-- Open Graph / Telegram & Messenger Sharing Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ann &amp; Associates">
-  <meta property="og:url" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/">
-  <meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027">
-  <meta property="og:description" content="សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ — Tap the gold wax seal to open your personalized New Year surprise.">
-  <meta property="og:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
+  <meta property="og:url" content="https://ann-associates-new-year-wishing-car.vercel.app/">
+  <meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
+  <meta property="og:description" content="សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year surprise.">
+  <meta property="og:image" content="https://ann-associates-new-year-wishing-car.vercel.app/envelope-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,12 +21,15 @@
   <meta property="og:locale" content="km_KH">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Happy New Year 2027">
-  <meta name="twitter:description" content="31 December 2026 — Tap the gold wax seal to reveal your personalized New Year 2027 greeting envelope.">
-  <meta name="twitter:image" content="https://ann-associates-envelop.yinsousdeyy.workers.dev/envelope-preview.jpg">
+  <meta name="twitter:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
+  <meta name="twitter:description" content="Personal New Year 2027 greeting envelope from Ann Sovathana.">
+  <meta name="twitter:image" content="https://ann-associates-new-year-wishing-car.vercel.app/envelope-preview.jpg">
 
-  <!-- Inline Gold Envelope Favicon -->
+  <!-- Inline Gold Envelope Favicon & Preloads -->
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="/images/founder-portrait.jpg">
+  <link rel="preload" as="image" href="/paper-pattern.png">
+  <link rel="preload" as="image" href="/images/corner-ornament.png">
 
   <!-- Google Fonts: Moul (Display Khmer), Kantumruy Pro (Clean Khmer), Cinzel (Luxury English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,36 +42,35 @@
     @layer tokens {
       :root {
         /* ==============================================================
-           DEFAULT THEME: ANN & ASSOCIATES CO., LTD. — CARROT TERRACOTTA (#E2725B)
+           DEFAULT THEME 1: ANN & ASSOCIATES CO., LTD. — CARROT TERRACOTTA (#E2725B)
            ============================================================== */
         --bg-950: #29100b;
         --bg-900: #421b13;
         --bg-800: #5c271c;
         --bg-700: #7c3627;
         --bg-600: #a14835;
-        --firm-accent: #e2725b;
+        --frame-accent: #e2725b;
 
         --bg-spotlight:
-          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(226, 114, 91, 0.58) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(138, 59, 43, 0.88) 0%, rgba(68, 28, 20, 0.94) 55%, rgba(36, 14, 10, 0.98) 100%);
-        --bg-vignette: rgba(24, 9, 6, 0.54);
+          radial-gradient(ellipse 68% 52% at 50% 24%, rgba(226, 114, 91, 0.56) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(138, 59, 43, 0.86) 0%, rgba(68, 28, 20, 0.96) 58%, rgba(36, 14, 10, 1) 100%);
+        --bg-vignette: rgba(24, 9, 6, 0.52);
 
         /* Interactive Surfaces */
-        --surface-pill: rgba(66, 27, 19, 0.82);
-        --surface-pill-hover: rgba(124, 54, 39, 0.95);
-        --surface-dialog: linear-gradient(165deg, rgba(102, 43, 31, 0.9) 0%, rgba(58, 24, 17, 0.95) 58%, rgba(32, 13, 9, 0.98) 100%);
+        --surface-pill: rgba(66, 27, 19, 0.78);
+        --surface-pill-hover: rgba(124, 54, 39, 0.92);
+        --surface-dock: rgba(52, 21, 15, 0.7);
+        --surface-dialog: linear-gradient(165deg, rgba(102, 43, 31, 0.95) 0%, rgba(58, 24, 17, 0.97) 58%, rgba(32, 13, 9, 0.99) 100%);
         --surface-backdrop: rgba(24, 9, 6, 0.76);
-        --surface-input: rgba(40, 16, 11, 0.86);
+        --surface-input: rgba(40, 16, 11, 0.88);
         --surface-input-focus: rgba(62, 26, 18, 0.96);
-        --surface-generated: rgba(34, 14, 10, 0.88);
-        --surface-outline-btn: rgba(126, 54, 39, 0.45);
+        --surface-generated: rgba(34, 14, 10, 0.9);
+        --surface-outline-btn: rgba(126, 54, 39, 0.44);
         --surface-outline-btn-hover: rgba(126, 54, 39, 0.86);
-        --surface-card-idle: rgba(48, 20, 14, 0.68);
-        --surface-card-active: rgba(142, 62, 46, 0.9);
-        --select-picker-bg: #3b1810;
-        --select-option-hover: #7c3627;
+        --surface-card-idle: rgba(48, 20, 14, 0.72);
+        --surface-card-active: rgba(142, 62, 46, 0.92);
 
-        /* Envelope Cloth & Shadows (Carrot Terracotta #E2725B) */
+        /* Envelope Cloth & Shadows (Co., Ltd. Carrot Terracotta #E2725B) */
         --env-shadow-tint: rgba(32, 12, 8, 0.52);
         --env-fold-shadow: rgba(42, 15, 10, 0.58);
         --env-back-grad: linear-gradient(155deg, #b84f3a 0%, #8e3827 60%, #632418 100%);
@@ -80,31 +82,31 @@
         --cloth-right-base: #c65842;
         --cloth-right-grad: linear-gradient(235deg, rgba(238, 136, 112, 0.34) 0%, rgba(198, 88, 66, 0.2) 55%, rgba(132, 50, 34, 0.48) 100%);
         --cloth-bottom-base: #d4634c;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(248, 150, 126, 0.4) 0%, rgba(226, 114, 91, 0.16) 32%, rgba(162, 68, 48, 0.36) 75%, rgba(122, 45, 30, 0.5) 100%);
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(248, 150, 126, 0.4) 0%, rgba(226, 114, 91, 0.16) 34%, rgba(162, 68, 48, 0.36) 76%, rgba(122, 45, 30, 0.5) 100%);
         --cloth-flap-base: #e2725b;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(255, 174, 150, 0.44) 0%, rgba(226, 114, 91, 0.14) 42%, rgba(164, 68, 48, 0.34) 86%, rgba(126, 48, 32, 0.5) 100%);
+        --cloth-flap-grad: linear-gradient(156deg, rgba(255, 174, 150, 0.44) 0%, rgba(226, 114, 91, 0.14) 44%, rgba(164, 68, 48, 0.34) 86%, rgba(126, 48, 32, 0.5) 100%);
         --wax-emboss-ink: #632418;
 
-        /* 30% Warm Silk Ivory */
-        --ivory-50: #fdfaf2;
-        --ivory-100: #faf3e4;
-        --ivory-200: #f6eedc;
-        --ivory-300: #eadbc0;
+        /* Warm Silk Ivory Paper */
+        --ivory-50: #fdfaf3;
+        --ivory-100: #faf4e6;
+        --ivory-200: #f5ecda;
+        --ivory-300: #e9dac0;
 
-        /* 10% Metallic Gold Foil */
-        --gold-bright: #fcf6ba;
-        --gold-mid: #bf953f;
-        --gold-deep: #b38728;
+        /* Refined Metallic Champagne Gold Foil */
+        --gold-bright: #f8efc4;
+        --gold-mid: #c59d45;
+        --gold-deep: #a97f26;
         --gold-line: linear-gradient(
           90deg,
           transparent 0%,
-          #bf953f 18%,
-          #fcf6ba 50%,
-          #bf953f 82%,
+          #c59d45 18%,
+          #f8efc4 50%,
+          #c59d45 82%,
           transparent 100%
         );
 
-        /* Accessible Ink Tokens (WCAG AA/AAA Verified) */
+        /* Accessible Ink Tokens */
         --ink-on-dark: #fbf4e9;
         --ink-on-dark-muted: #e8d5c2;
         --ink-on-ivory: #752e1f;
@@ -165,61 +167,9 @@
           4px 100%,
           100% 4px;
 
-        --cotton-canvas-ivory:
-          repeating-linear-gradient(
-            90deg,
-            rgba(138, 106, 46, 0.035) 0px,
-            rgba(138, 106, 46, 0.035) 2px,
-            transparent 2px,
-            transparent 19px,
-            rgba(255, 255, 255, 0.35) 19px,
-            rgba(255, 255, 255, 0.35) 21px,
-            transparent 21px,
-            transparent 37px
-          ),
-          repeating-linear-gradient(
-            0deg,
-            rgba(138, 106, 46, 0.032) 0px,
-            rgba(138, 106, 46, 0.032) 2px,
-            transparent 2px,
-            transparent 23px,
-            rgba(255, 255, 255, 0.3) 23px,
-            rgba(255, 255, 255, 0.3) 25px,
-            transparent 25px,
-            transparent 41px
-          ),
-          repeating-conic-gradient(
-            from 0deg at 50% 50%,
-            rgba(255, 255, 255, 0.28) 0deg 90deg,
-            rgba(128, 96, 38, 0.055) 90deg 180deg,
-            rgba(255, 255, 255, 0.28) 180deg 270deg,
-            rgba(128, 96, 38, 0.055) 270deg 360deg
-          ),
-          repeating-linear-gradient(
-            90deg,
-            rgba(128, 96, 38, 0.075) 0px,
-            rgba(128, 96, 38, 0.075) 1px,
-            rgba(255, 255, 255, 0.48) 1px,
-            rgba(255, 255, 255, 0.48) 2px,
-            rgba(128, 96, 38, 0.04) 2px,
-            rgba(128, 96, 38, 0.04) 5px
-          ),
-          repeating-linear-gradient(
-            0deg,
-            rgba(128, 96, 38, 0.068) 0px,
-            rgba(128, 96, 38, 0.068) 1px,
-            rgba(255, 255, 255, 0.42) 1px,
-            rgba(255, 255, 255, 0.42) 2px,
-            transparent 2px,
-            transparent 5px
-          );
-
-        --cotton-canvas-ivory-sizes:
-          37px 100%,
-          100% 41px,
-          6px 6px,
-          5px 100%,
-          100% 5px;
+        /* Bespoke Gold Monogram Watermark Tile for Greeting Card Paper (Pattern.png) */
+        --paper-monogram-pattern: url("/paper-pattern.png");
+        --paper-monogram-opacity: 0.11;
 
         /* Responsive Curved Envelope Mask Shapes (Tailored Luxury Stationery Proportions) */
         --mask-bottom-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 296' preserveAspectRatio='none'%3E%3Cpath d='M0 296 L190 139 Q220 117 250 139 L440 296 Z' fill='%23000'/%3E%3C/svg%3E");
@@ -230,19 +180,19 @@
         --font-khmer-body: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
         --font-latin-luxury: "Cinzel", Georgia, "Times New Roman", serif;
 
-        /* Fluid Typography (WCAG 1.4.4 compliant: max <= 2.5x min, rem units) */
-        --fs-kicker: clamp(0.75rem, 0.68rem + 0.35vw, 0.98rem);
-        --fs-title: clamp(1.38rem, 0.95rem + 2.1vw, 2.75rem);
-        --fs-subtitle: clamp(0.88rem, 0.78rem + 0.45vw, 1.15rem);
-        --fs-recipient-label: clamp(0.85rem, 0.78rem + 0.35vw, 1.05rem);
-        --fs-recipient-name: clamp(1.3rem, 0.95rem + 1.65vw, 2.35rem);
-        --fs-recipient-en: clamp(0.95rem, 0.82rem + 0.6vw, 1.35rem);
-        --fs-body: clamp(0.95rem, 0.88rem + 0.35vw, 1.12rem);
+        /* Fluid Typography */
+        --fs-kicker: clamp(0.7rem, 0.65rem + 0.25vw, 0.84rem);
+        --fs-title: clamp(1.32rem, 0.95rem + 1.85vw, 2.3rem);
+        --fs-subtitle: clamp(0.82rem, 0.74rem + 0.38vw, 1.04rem);
+        --fs-recipient-label: clamp(0.82rem, 0.76rem + 0.28vw, 0.96rem);
+        --fs-recipient-name: clamp(1.3rem, 0.98rem + 1.45vw, 2.12rem);
+        --fs-recipient-en: clamp(0.92rem, 0.82rem + 0.48vw, 1.2rem);
+        --fs-body: clamp(0.94rem, 0.88rem + 0.3vw, 1.06rem);
 
-        /* Motion & Interactive Lighting */
+        /* Motion & Lighting */
         --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
         --ease-flap: cubic-bezier(0.42, 0.04, 0.22, 1);
-        --focus-ring: #fcf6ba;
+        --focus-ring: #f8efc4;
         --tilt-x: 0deg;
         --tilt-y: 0deg;
         --glare-x: 30%;
@@ -250,34 +200,86 @@
       }
 
       /* ==============================================================
-         THEME 2: ANN & ASSOCIATES ACADEMY — IMPERIAL RED
+         THEME 2: ANN & ASSOCIATES LAW FIRM — LEAF GREEN (#3CC60E)
          ============================================================== */
-      :root[data-firm="academy"] {
+      :root[data-theme="lawfirm"] {
+        --bg-950: #10260f;
+        --bg-900: #1a3f17;
+        --bg-800: #255820;
+        --bg-700: #327229;
+        --bg-600: #428f34;
+        --frame-accent: #2f8c16;
+
+        --bg-spotlight:
+          radial-gradient(ellipse 72% 56% at 50% 24%, rgba(86, 178, 52, 0.52) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(46, 108, 35, 0.86) 0%, rgba(27, 64, 22, 0.96) 58%, rgba(15, 38, 13, 1) 100%);
+        --bg-vignette: rgba(10, 24, 9, 0.56);
+
+        --surface-pill: rgba(24, 58, 20, 0.76);
+        --surface-pill-hover: rgba(46, 106, 36, 0.92);
+        --surface-dock: rgba(18, 46, 15, 0.68);
+        --surface-dialog: linear-gradient(165deg, rgba(44, 102, 34, 0.95) 0%, rgba(26, 62, 22, 0.97) 58%, rgba(15, 38, 13, 0.99) 100%);
+        --surface-backdrop: rgba(10, 26, 9, 0.78);
+        --surface-input: rgba(17, 42, 14, 0.88);
+        --surface-input-focus: rgba(26, 62, 21, 0.96);
+        --surface-generated: rgba(15, 38, 13, 0.9);
+        --surface-outline-btn: rgba(48, 112, 38, 0.42);
+        --surface-outline-btn-hover: rgba(48, 112, 38, 0.84);
+        --surface-card-idle: rgba(20, 48, 17, 0.7);
+        --surface-card-active: rgba(52, 120, 40, 0.92);
+
+        --env-shadow-tint: rgba(10, 26, 9, 0.52);
+        --env-fold-shadow: rgba(13, 34, 11, 0.64);
+        --env-back-grad: linear-gradient(155deg, #2e6924 0%, #1f4a19 60%, #163612 100%);
+        --env-back-fill: #27591f;
+        --env-flap-back-fill: #327027;
+        --env-back-shade: rgba(12, 34, 11, 0.42);
+        --cloth-left-base: #4c9a39;
+        --cloth-left-grad: linear-gradient(125deg, rgba(138, 224, 88, 0.48) 0%, rgba(78, 160, 54, 0.22) 55%, rgba(38, 90, 28, 0.54) 100%);
+        --cloth-right-base: #3d822d;
+        --cloth-right-grad: linear-gradient(235deg, rgba(116, 204, 74, 0.4) 0%, rgba(62, 134, 44, 0.24) 55%, rgba(30, 74, 22, 0.62) 100%);
+        --cloth-bottom-base: #458f33;
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(128, 216, 84, 0.46) 0%, rgba(70, 148, 50, 0.22) 34%, rgba(42, 100, 32, 0.5) 76%, rgba(28, 70, 21, 0.66) 100%);
+        --cloth-flap-base: #56aa41;
+        --cloth-flap-grad: linear-gradient(156deg, rgba(152, 232, 102, 0.54) 0%, rgba(86, 174, 60, 0.22) 44%, rgba(44, 102, 33, 0.54) 86%, rgba(30, 76, 23, 0.7) 100%);
+        --wax-emboss-ink: #1a4714;
+
+        --ink-on-dark: #f8f5e9;
+        --ink-on-dark-muted: #e4e8cc;
+        --ink-on-ivory: #1a4f14;
+        --ink-on-ivory-body: #254d1f;
+        --ink-on-ivory-gold: #6e4f10;
+        --ink-on-gold: #153810;
+      }
+
+      /* ==============================================================
+         THEME 3: ANN & ASSOCIATES ACADEMY — IMPERIAL RED (#FC1E26)
+         ============================================================== */
+      :root[data-theme="academy"] {
         --bg-950: #220307;
         --bg-900: #450810;
         --bg-800: #600d17;
         --bg-700: #7c111e;
         --bg-600: #9d1626;
-        --firm-accent: #fc1e26;
+        --frame-accent: #b81520;
 
         --bg-spotlight:
-          radial-gradient(ellipse 72% 58% at 44% 34%, rgba(164, 24, 38, 0.74) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(108, 15, 25, 0.88) 0%, rgba(64, 8, 15, 0.94) 55%, rgba(30, 3, 7, 0.98) 100%);
-        --bg-vignette: rgba(20, 2, 4, 0.68);
+          radial-gradient(ellipse 72% 56% at 50% 24%, rgba(176, 24, 38, 0.62) 0%, transparent 64%),
+          radial-gradient(ellipse 100% 85% at 50% 50%, rgba(108, 15, 25, 0.88) 0%, rgba(64, 8, 15, 0.96) 58%, rgba(30, 3, 7, 1) 100%);
+        --bg-vignette: rgba(20, 2, 4, 0.64);
 
-        --surface-pill: rgba(58, 7, 13, 0.84);
-        --surface-pill-hover: rgba(112, 16, 28, 0.95);
-        --surface-dialog: linear-gradient(165deg, rgba(108, 15, 26, 0.9) 0%, rgba(66, 9, 16, 0.95) 58%, rgba(32, 4, 8, 0.98) 100%);
-        --surface-backdrop: rgba(24, 2, 5, 0.78);
-        --surface-input: rgba(40, 5, 9, 0.86);
+        --surface-pill: rgba(58, 7, 13, 0.78);
+        --surface-pill-hover: rgba(112, 16, 28, 0.94);
+        --surface-dock: rgba(46, 5, 10, 0.68);
+        --surface-dialog: linear-gradient(165deg, rgba(108, 15, 26, 0.95) 0%, rgba(66, 9, 16, 0.97) 58%, rgba(32, 4, 8, 0.99) 100%);
+        --surface-backdrop: rgba(24, 2, 5, 0.8);
+        --surface-input: rgba(40, 5, 9, 0.88);
         --surface-input-focus: rgba(58, 7, 14, 0.96);
-        --surface-generated: rgba(34, 4, 8, 0.88);
-        --surface-outline-btn: rgba(118, 17, 29, 0.45);
+        --surface-generated: rgba(34, 4, 8, 0.9);
+        --surface-outline-btn: rgba(118, 17, 29, 0.44);
         --surface-outline-btn-hover: rgba(118, 17, 29, 0.86);
-        --surface-card-idle: rgba(44, 5, 10, 0.68);
-        --surface-card-active: rgba(124, 18, 30, 0.9);
-        --select-picker-bg: #3d070e;
-        --select-option-hover: #7c111e;
+        --surface-card-idle: rgba(44, 5, 10, 0.7);
+        --surface-card-active: rgba(124, 18, 30, 0.92);
 
         --env-shadow-tint: rgba(24, 2, 5, 0.58);
         --env-fold-shadow: rgba(28, 2, 5, 0.72);
@@ -290,9 +292,9 @@
         --cloth-right-base: #7a0f19;
         --cloth-right-grad: linear-gradient(235deg, rgba(182, 26, 40, 0.44) 0%, rgba(104, 12, 22, 0.28) 55%, rgba(52, 4, 10, 0.74) 100%);
         --cloth-bottom-base: #8c121e;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(208, 36, 48, 0.52) 0%, rgba(126, 15, 26, 0.24) 32%, rgba(76, 8, 16, 0.56) 75%, rgba(46, 4, 9, 0.78) 100%);
+        --cloth-bottom-grad: linear-gradient(172deg, rgba(208, 36, 48, 0.52) 0%, rgba(126, 15, 26, 0.24) 34%, rgba(76, 8, 16, 0.56) 76%, rgba(46, 4, 9, 0.78) 100%);
         --cloth-flap-base: #b21827;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(238, 48, 58, 0.56) 0%, rgba(152, 19, 32, 0.24) 42%, rgba(82, 9, 17, 0.62) 86%, rgba(50, 4, 10, 0.8) 100%);
+        --cloth-flap-grad: linear-gradient(156deg, rgba(238, 48, 58, 0.56) 0%, rgba(152, 19, 32, 0.24) 44%, rgba(82, 9, 17, 0.62) 86%, rgba(50, 4, 10, 0.8) 100%);
         --wax-emboss-ink: #4f060f;
 
         --ink-on-dark: #fdf5e8;
@@ -301,60 +303,6 @@
         --ink-on-ivory-body: #42171c;
         --ink-on-ivory-gold: #7a520c;
         --ink-on-gold: #3c040b;
-      }
-
-      /* ==============================================================
-         THEME 3: ANN & ASSOCIATES LAW FIRM — SLIGHT GREEN
-         ============================================================== */
-      :root[data-firm="lawfirm"] {
-        --bg-950: #122b11;
-        --bg-900: #1e461a;
-        --bg-800: #295f23;
-        --bg-700: #36782d;
-        --bg-600: #469438;
-        --firm-accent: #3cc60e;
-
-        --bg-spotlight:
-          radial-gradient(ellipse 74% 60% at 44% 34%, rgba(92, 178, 58, 0.62) 0%, transparent 62%),
-          radial-gradient(ellipse 95% 80% at 50% 48%, rgba(50, 114, 38, 0.86) 0%, rgba(30, 70, 25, 0.94) 55%, rgba(17, 42, 15, 0.98) 100%);
-        --bg-vignette: rgba(11, 26, 10, 0.56);
-
-        --surface-pill: rgba(26, 62, 22, 0.84);
-        --surface-pill-hover: rgba(48, 110, 38, 0.95);
-        --surface-dialog: linear-gradient(165deg, rgba(48, 110, 38, 0.9) 0%, rgba(30, 70, 25, 0.95) 58%, rgba(17, 42, 15, 0.98) 100%);
-        --surface-backdrop: rgba(11, 28, 10, 0.75);
-        --surface-input: rgba(19, 46, 16, 0.86);
-        --surface-input-focus: rgba(28, 66, 23, 0.96);
-        --surface-generated: rgba(17, 42, 15, 0.88);
-        --surface-outline-btn: rgba(52, 118, 40, 0.45);
-        --surface-outline-btn-hover: rgba(52, 118, 40, 0.86);
-        --surface-card-idle: rgba(21, 52, 18, 0.68);
-        --surface-card-active: rgba(54, 126, 42, 0.9);
-        --select-picker-bg: #1d4419;
-        --select-option-hover: #36782d;
-
-        --env-shadow-tint: rgba(10, 26, 9, 0.5);
-        --env-fold-shadow: rgba(13, 34, 11, 0.62);
-        --env-back-grad: linear-gradient(155deg, #2e6924 0%, #1f4a19 60%, #163612 100%);
-        --env-back-fill: #27591f;
-        --env-flap-back-fill: #327027;
-        --env-back-shade: rgba(12, 34, 11, 0.42);
-        --cloth-left-base: #4c9a39;
-        --cloth-left-grad: linear-gradient(125deg, rgba(138, 224, 88, 0.48) 0%, rgba(78, 160, 54, 0.22) 55%, rgba(38, 90, 28, 0.54) 100%);
-        --cloth-right-base: #3d822d;
-        --cloth-right-grad: linear-gradient(235deg, rgba(116, 204, 74, 0.4) 0%, rgba(62, 134, 44, 0.24) 55%, rgba(30, 74, 22, 0.62) 100%);
-        --cloth-bottom-base: #458f33;
-        --cloth-bottom-grad: linear-gradient(172deg, rgba(128, 216, 84, 0.46) 0%, rgba(70, 148, 50, 0.22) 32%, rgba(42, 100, 32, 0.5) 75%, rgba(28, 70, 21, 0.66) 100%);
-        --cloth-flap-base: #56aa41;
-        --cloth-flap-grad: linear-gradient(156deg, rgba(152, 232, 102, 0.54) 0%, rgba(86, 174, 60, 0.22) 42%, rgba(44, 102, 33, 0.54) 86%, rgba(30, 76, 23, 0.7) 100%);
-        --wax-emboss-ink: #1a4714;
-
-        --ink-on-dark: #f8f5e9;
-        --ink-on-dark-muted: #e4e8cc;
-        --ink-on-ivory: #1a4f14;
-        --ink-on-ivory-body: #254d1f;
-        --ink-on-ivory-gold: #6e4f10;
-        --ink-on-gold: #153810;
       }
     }
 
@@ -422,7 +370,6 @@
         transition: background-color 0.45s ease;
       }
 
-      /* Natural warm studio spotlight + deep velvet vignette */
       body::before {
         content: "";
         position: fixed;
@@ -430,13 +377,17 @@
         pointer-events: none;
         z-index: 0;
         background:
-          radial-gradient(circle at 50% 20%, rgba(252, 246, 186, 0.065) 0%, transparent 48%),
-          radial-gradient(circle at 50% 50%, transparent 48%, var(--bg-vignette) 100%);
+          radial-gradient(circle at 50% 18%, rgba(248, 239, 196, 0.06) 0%, transparent 46%),
+          radial-gradient(circle at 50% 50%, transparent 50%, var(--bg-vignette) 100%);
       }
 
-      :where(button, input, select, [tabindex="-1"]):focus-visible {
+      :where(button, input, textarea):focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 4px;
+      }
+
+      .poster-title-km:focus {
+        outline: none;
       }
 
       .visually-hidden:where(:not(:focus-within, :active)) {
@@ -470,53 +421,18 @@
         z-index: 1;
       }
 
-      /* =======================================================
-         CENTERED STAGE 1 FIRM WORDMARK & KICKER HEADER GROUP
-         ======================================================= */
-      .stage-header-group {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(0.65rem, 1.8dvh, 0.95rem);
-      }
-
-      .brand-wordmark-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding-block: clamp(0.36rem, 1vw, 0.48rem);
-        padding-inline: clamp(0.85rem, 2.8vw, 1.35rem);
-        border-radius: 0.65rem;
-        border: 1px solid rgba(252, 246, 186, 0.72);
-        background: linear-gradient(155deg, #fffef9 0%, #f9f2e1 100%);
-        box-shadow:
-          0 8px 24px rgba(0, 0, 0, 0.36),
-          inset 0 1px 0 rgba(255, 255, 255, 0.96);
-        flex-shrink: 0;
-      }
-
-      .brand-logo {
-        display: block;
-        block-size: clamp(1.7rem, 4.4vw, 2.4rem);
-        inline-size: auto;
-        max-inline-size: min(76vw, 17rem);
-        object-fit: contain;
-      }
-
-      /* Main App Stage (fills 100dvh cleanly centered) */
       .app-stage {
         position: relative;
         z-index: 2;
         flex: 1;
         display: grid;
         place-items: center;
-        padding-block: clamp(1.25rem, 3dvh, 2.4rem);
+        padding-block: clamp(1.25rem, 3.2dvh, 2.4rem);
         padding-inline: clamp(0.85rem, 3.5vw, 2rem);
       }
 
       /* =======================================================
-         STAGE 1: PURE CSS WOVEN COTTON DUCK CANVAS 3D ENVELOPE
+         STAGE 1: FOUNDER PROFILE CREST & 3D ENVELOPE
          ======================================================= */
       .envelope-stage {
         grid-area: 1 / 1;
@@ -526,7 +442,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: clamp(1.35rem, 3.2dvh, 2.2rem);
+        gap: clamp(1.2rem, 2.8dvh, 1.95rem);
         text-align: center;
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
@@ -544,147 +460,250 @@
         }
       }
 
-      .stage-kicker {
-        font-family: var(--font-latin-luxury);
-        font-size: var(--fs-kicker);
-        font-weight: 600;
-        letter-spacing: 0.26em;
-        text-transform: uppercase;
-        color: var(--gold-bright);
-        opacity: 0.92;
-      }
-
-      /* =======================================================
-         ADMIN QUICK 3-FIRM ENVELOPE SWITCHER (HIDDEN FOR RECEIVERS)
-         ======================================================= */
-      .admin-firm-switcher {
-        inline-size: min(94vw, 34rem);
+      .stage-header-group {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.45rem;
+        justify-content: center;
+        gap: 0.72rem;
       }
 
-      .admin-firm-switcher[hidden] {
+      /* Clean Executive Editorial Founder Crest (No Heavy Pill Box) */
+      .founder-editorial {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.52rem;
+        text-align: center;
+      }
+
+      .founder-avatar-frame {
+        position: relative;
+        inline-size: clamp(3.9rem, 11vw, 4.5rem);
+        block-size: clamp(3.9rem, 11vw, 4.5rem);
+        border-radius: 50%;
+        padding: 2.5px;
+        background: linear-gradient(145deg, #f8efc4 0%, #c59d45 52%, #8a641b 100%);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.44),
+          0 0 0 4px rgba(248, 239, 196, 0.08),
+          0 0 0 5px rgba(197, 157, 69, 0.28);
+      }
+
+      .founder-avatar-inner {
+        position: relative;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background-color: #f7f4ec;
+      }
+
+      .founder-avatar-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 252, 242, 0.75), inset 0 -6px 12px rgba(10, 14, 20, 0.14);
+        pointer-events: none;
+      }
+
+      .founder-crest-avatar {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 12%;
+      }
+
+      .founder-editorial-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.1rem;
+        line-height: 1.3;
+      }
+
+      .founder-crest-from {
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.08em;
+        opacity: 0.86;
+      }
+
+      .founder-crest-name {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(1rem, 0.92rem + 0.42vw, 1.18rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        letter-spacing: 0.02em;
+      }
+
+      .founder-avatar-frame[hidden],
+      .founder-crest-en[hidden],
+      .letter-portrait-mini[hidden] {
         display: none;
       }
 
-      .admin-firm-hint {
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: var(--ink-on-dark-muted);
-        letter-spacing: 0.04em;
-      }
-
-      .admin-firm-hint .latin-accent {
+      .founder-crest-en {
         font-family: var(--font-latin-luxury);
-        letter-spacing: 0.1em;
-        color: var(--gold-bright);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-on-dark);
+        opacity: 0.84;
       }
 
-      .admin-firm-pills {
-        inline-size: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.5rem;
+      .header-hairline {
+        inline-size: min(11rem, 48vw);
+        block-size: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(248, 239, 196, 0.48) 50%, transparent 100%);
       }
 
-      .admin-firm-option {
-        position: relative;
-        min-inline-size: 0;
+      .stage-kicker {
+        font-family: var(--font-latin-luxury);
+        font-size: var(--fs-kicker);
+        font-weight: 500;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--ink-on-dark-muted);
+        opacity: 0.88;
       }
 
-      .admin-firm-pill {
-        inline-size: 100%;
-        min-block-size: 3.6rem;
-        padding: 0.42rem 0.45rem;
-        border-radius: 0.65rem;
-        border: 1px solid rgba(252, 246, 186, 0.28);
-        background: var(--surface-card-idle);
-        backdrop-filter: blur(8px);
+      /* Minimalist Luxury Color Swatch Dock (Hidden on Receiver Links) */
+      .sender-theme-bar {
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 0.3rem;
-        cursor: pointer;
-        transition:
-          border-color 0.24s ease,
-          background-color 0.24s ease,
-          transform 0.24s var(--ease-luxury),
-          box-shadow 0.24s ease;
       }
 
-      .admin-firm-pill:hover {
-        border-color: rgba(252, 246, 186, 0.68);
-        transform: translateY(-2px);
+      .sender-theme-bar[hidden] {
+        display: none;
       }
 
-      .admin-firm-radio:checked + .admin-firm-pill {
-        border-color: var(--gold-bright);
-        background: var(--surface-card-active);
-        box-shadow:
-          0 8px 22px rgba(0, 0, 0, 0.38),
-          0 0 0 1px rgba(252, 246, 186, 0.42);
-      }
-
-      .admin-firm-radio:focus-visible + .admin-firm-pill {
-        outline: 3px solid var(--focus-ring);
-        outline-offset: 3px;
-      }
-
-      .admin-firm-logo-wrap {
-        inline-size: 100%;
-        padding: 0.22rem 0.38rem;
-        border-radius: 0.36rem;
-        background: linear-gradient(155deg, #fffef9 0%, #f8f0df 100%);
-        border: 1px solid rgba(191, 149, 63, 0.42);
-        display: grid;
-        place-items: center;
-      }
-
-      .admin-firm-logo-wrap img {
-        display: block;
-        inline-size: 100%;
-        block-size: 1.2rem;
-        object-fit: contain;
-      }
-
-      .admin-firm-meta {
+      .theme-dock {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.32rem;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: var(--ink-on-dark);
-        line-height: 1.2;
+        gap: 0.75rem;
+        padding: 0.42rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(248, 239, 196, 0.18);
+        background: var(--surface-dock);
+        backdrop-filter: blur(14px);
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.34),
+          inset 0 1px 0 rgba(248, 239, 196, 0.1);
       }
 
-      .firm-swatch {
-        inline-size: 0.62rem;
-        block-size: 0.62rem;
-        border-radius: 50%;
-        border: 1px solid rgba(252, 246, 186, 0.78);
+      .theme-dock-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--ink-on-dark-muted);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .theme-dock-sep {
+        inline-size: 1px;
+        block-size: 1rem;
+        background: rgba(248, 239, 196, 0.2);
         flex-shrink: 0;
       }
 
-      .firm-swatch-academy { background-color: #fc1e26; }
-      .firm-swatch-lawfirm { background-color: #3cc60e; }
-      .firm-swatch-coltd { background-color: #e2725b; }
+      .theme-swatch-list {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.62rem;
+      }
 
-      @media (max-width: 440px) {
-        .admin-firm-pills {
-          gap: 0.36rem;
+      .theme-swatch-btn {
+        position: relative;
+        display: grid;
+        place-items: center;
+        inline-size: 1.9rem;
+        block-size: 1.9rem;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.22s var(--ease-luxury);
+      }
+
+      .theme-swatch-btn:hover {
+        transform: scale(1.12);
+      }
+
+      .theme-swatch-orb {
+        display: block;
+        inline-size: 1.28rem;
+        block-size: 1.28rem;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.28),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.45),
+          0 2px 6px rgba(0, 0, 0, 0.4);
+        transition: transform 0.22s var(--ease-luxury), box-shadow 0.22s ease, border-color 0.22s ease;
+      }
+
+      .theme-radio:checked + .theme-swatch-btn .theme-swatch-orb {
+        border-color: var(--gold-bright);
+        transform: scale(1.08);
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.32),
+          0 0 0 2px var(--bg-900),
+          0 0 0 3.5px var(--gold-bright),
+          0 4px 12px rgba(0, 0, 0, 0.45);
+      }
+
+      .theme-radio:focus-visible + .theme-swatch-btn {
+        outline: 2.5px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .theme-active-name {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+        min-inline-size: 6.8rem;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 520px) {
+        .theme-dock {
+          gap: 0.52rem;
+          padding: 0.36rem 0.78rem;
+          max-inline-size: 100%;
         }
-        .admin-firm-pill {
-          padding: 0.34rem 0.28rem;
+        .theme-dock-label,
+        .theme-dock-label + .theme-dock-sep {
+          display: none;
         }
-        .admin-firm-meta {
-          font-size: 0.66rem;
+        .theme-active-name {
+          min-inline-size: auto;
+          font-size: 0.64rem;
         }
       }
 
+      .theme-swatch {
+        inline-size: 0.72rem;
+        block-size: 0.72rem;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 239, 196, 0.78);
+        flex-shrink: 0;
+      }
+
+      .swatch-coltd { background: radial-gradient(circle at 35% 30%, #f59c87 0%, #e2725b 56%, #b34935 100%); }
+      .swatch-lawfirm { background: radial-gradient(circle at 35% 30%, #66e635 0%, #3cc60e 56%, #237507 100%); }
+      .swatch-academy { background: radial-gradient(circle at 35% 30%, #ff5258 0%, #fc1e26 56%, #990c14 100%); }
+
+      /* 3D Woven Cotton Envelope Scene */
       .envelope-scene {
         position: relative;
         inline-size: min(90vw, 28.5rem);
@@ -730,7 +749,7 @@
         transition: transform 0.28s var(--ease-luxury);
       }
 
-      /* Layer 1: Inner Envelope Back & Bespoke Khmer Silk Liner */
+      /* Layer 1: Inner Envelope Back & Khmer Silk Liner */
       .envelope-back {
         position: absolute;
         inset: 0;
@@ -751,7 +770,7 @@
         block-size: 100%;
       }
 
-      /* Layer 2: Pure-CSS Woven Cotton Ivory Preview Card */
+      /* Layer 2: Bespoke Gold-Patterned Silk Ivory Preview Letter */
       .envelope-letter {
         position: absolute;
         inset-inline: 5.2%;
@@ -761,14 +780,9 @@
         border-radius: 0.35rem;
         background-color: var(--ivory-100);
         background-image:
-          var(--cotton-canvas-ivory),
-          radial-gradient(ellipse 85% 60% at 35% 15%, rgba(255, 254, 251, 0.72) 0%, transparent 62%),
+          radial-gradient(ellipse 85% 60% at 35% 15%, rgba(255, 254, 251, 0.78) 0%, transparent 62%),
           linear-gradient(165deg, var(--ivory-50) 0%, var(--ivory-100) 56%, var(--ivory-200) 100%);
-        background-size:
-          var(--cotton-canvas-ivory-sizes),
-          100% 100%,
-          100% 100%;
-        border: 1px solid rgba(191, 149, 63, 0.78);
+        border: 1px solid rgba(191, 149, 63, 0.8);
         box-shadow:
           0 6px 18px rgba(0, 0, 0, 0.38),
           inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -776,8 +790,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.25rem;
-        padding: 0.9rem 1.2rem;
+        gap: 0.22rem;
+        padding: 0.8rem 1.2rem;
         text-align: center;
         overflow: hidden;
         transform: translate3d(0, 5%, 0) scale(0.975);
@@ -786,10 +800,30 @@
           box-shadow 0.85s var(--ease-luxury) 0.38s;
       }
 
+      .envelope-letter::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background-image: var(--paper-monogram-pattern);
+        background-repeat: repeat;
+        background-position: center;
+        background-size: clamp(2.25rem, 6.2vw, 3rem) auto;
+        opacity: var(--paper-monogram-opacity);
+        pointer-events: none;
+      }
+
+      .envelope-letter > * {
+        position: relative;
+        z-index: 1;
+      }
+
       .envelope-letter::before {
         content: "";
         position: absolute;
         inset: 0.42rem;
+        z-index: 2;
         border: 1px solid rgba(179, 135, 40, 0.55);
         outline: 1px solid rgba(191, 149, 63, 0.25);
         outline-offset: 2px;
@@ -797,39 +831,43 @@
         pointer-events: none;
       }
 
-      .letter-firm-logo {
-        display: block;
-        inline-size: auto;
-        max-inline-size: 62%;
-        block-size: clamp(1rem, 3vw, 1.35rem);
-        object-fit: contain;
-        margin-block-end: 0.1rem;
+      .letter-portrait-mini {
+        inline-size: clamp(2.4rem, 7vw, 3.1rem);
+        block-size: clamp(2.4rem, 7vw, 3.1rem);
+        border-radius: 50%;
+        padding: 2px;
+        background: linear-gradient(135deg, #fcf6ba 0%, #bf953f 55%, #8f6416 100%);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
       }
 
-      .letter-crest {
-        inline-size: 1.55rem;
-        block-size: 0.9rem;
+      .letter-portrait-mini img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 12%;
       }
 
       .letter-kicker {
         font-family: var(--font-latin-luxury);
-        font-size: 0.56rem;
+        font-size: 0.54rem;
         font-weight: 700;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--ink-on-ivory-gold);
       }
 
       .letter-title {
         font-family: var(--font-khmer-display);
-        font-size: clamp(0.86rem, 2.4vw, 1.15rem);
-        line-height: 1.6;
+        font-size: clamp(0.84rem, 2.3vw, 1.12rem);
+        line-height: 1.55;
         color: var(--ink-on-ivory);
       }
 
       .letter-recipient {
         font-family: var(--font-khmer-body);
-        font-size: clamp(0.78rem, 2.1vw, 0.96rem);
+        font-size: clamp(0.76rem, 2vw, 0.94rem);
         font-weight: 600;
         color: var(--ink-on-ivory-gold);
         max-inline-size: 88%;
@@ -866,7 +904,6 @@
         pointer-events: none;
       }
 
-      /* Left Heavyweight Cotton Wing */
       .pocket-left-cloth {
         position: absolute;
         inset: 0;
@@ -883,7 +920,6 @@
         transition: background-color 0.38s ease;
       }
 
-      /* Right Heavyweight Cotton Wing (deeper shade for natural top-left studio lighting) */
       .pocket-right-cloth {
         position: absolute;
         inset: 0;
@@ -900,7 +936,6 @@
         transition: background-color 0.38s ease;
       }
 
-      /* Bottom Overlapping Fold Wrapper (casts tight AO + soft fold shadow) */
       .pocket-bottom-wrap {
         position: absolute;
         inset: 0;
@@ -932,7 +967,6 @@
         transition: background-color 0.38s ease;
       }
 
-      /* Crisp Tailored Blind-Debossing & Foil Piping Over Pocket Cloth */
       .pocket-trim-svg {
         position: absolute;
         inset: 0;
@@ -942,19 +976,6 @@
         block-size: 100%;
       }
 
-      /* Per-Firm Distinct Envelope Trim Styles */
-      .trim-style {
-        display: none;
-      }
-
-      :root[data-firm="coltd"] .trim-coltd,
-      :root:not([data-firm]) .trim-coltd,
-      :root[data-firm="academy"] .trim-academy,
-      :root[data-firm="lawfirm"] .trim-lawfirm {
-        display: inline;
-      }
-
-      /* Dynamic Silk-Cotton Specular Light Sheen Following Pointer */
       .envelope-sheen {
         position: absolute;
         inset: 0;
@@ -1002,7 +1023,6 @@
           drop-shadow(0 4px 8px rgba(0, 0, 0, 0.36));
       }
 
-      /* Heavyweight 350gsm Cotton Fabric shaped to the Curved Euro-Flap */
       .flap-front-cloth {
         position: absolute;
         inset: 0;
@@ -1082,18 +1102,9 @@
       }
 
       @keyframes sealAura {
-        0% {
-          transform: scale(0.92);
-          opacity: 0.64;
-        }
-        78% {
-          transform: scale(1.3);
-          opacity: 0;
-        }
-        100% {
-          transform: scale(1.3);
-          opacity: 0;
-        }
+        0% { transform: scale(0.92); opacity: 0.64; }
+        78% { transform: scale(1.3); opacity: 0; }
+        100% { transform: scale(1.3); opacity: 0; }
       }
 
       .wax-seal:hover:not(:disabled) {
@@ -1149,7 +1160,7 @@
           0 -0.5px 0.5px rgba(45, 26, 2, 0.45);
       }
 
-      /* Bilingual Receiver Caption Beneath Sealed Envelope */
+      /* Receiver Caption & Founder Sender Trigger Beneath Envelope */
       .envelope-caption {
         display: flex;
         flex-direction: column;
@@ -1194,28 +1205,29 @@
       }
 
       .caption-hint {
-        margin-block-start: 0.25rem;
-        font-size: 0.85rem;
+        margin-block-start: 0.2rem;
+        font-size: 0.84rem;
         color: var(--ink-on-dark-muted);
-        opacity: 0.85;
+        opacity: 0.86;
       }
 
       .creator-trigger {
-        margin-block-start: 0.35rem;
+        margin-block-start: 0.5rem;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
-        min-block-size: 2.75rem;
-        padding-block: 0.55rem;
-        padding-inline: 1.35rem;
+        gap: 0.52rem;
+        min-block-size: 2.9rem;
+        padding-block: 0.58rem;
+        padding-inline: 1.45rem;
         border-radius: 999px;
-        border: 1px solid rgba(252, 246, 186, 0.46);
-        background: var(--surface-pill);
+        border: 1px solid rgba(252, 246, 186, 0.72);
+        background: linear-gradient(135deg, rgba(201, 155, 60, 0.24) 0%, var(--surface-pill) 55%, rgba(179, 135, 40, 0.22) 100%);
         backdrop-filter: blur(8px);
         color: var(--gold-bright);
-        font-size: 0.88rem;
-        font-weight: 500;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
         transition:
           background-color 0.25s ease,
           border-color 0.25s ease,
@@ -1234,12 +1246,12 @@
 
       .creator-trigger .latin-label {
         font-family: var(--font-latin-luxury);
-        font-size: 0.82em;
+        font-size: 0.8em;
         letter-spacing: 0.1em;
       }
 
       /* =======================================================
-         STAGE 2: FULL-SCREEN PURE-CSS COTTON IVORY SURPRISE POSTER
+         STAGE 2: FOUNDER PERSONAL GREETING CARD POSTER
          ======================================================= */
       .poster-stage {
         grid-area: 1 / 1;
@@ -1272,70 +1284,92 @@
         border-radius: 0.85rem;
         background-color: var(--ivory-100);
         background-image:
-          var(--cotton-canvas-ivory),
-          radial-gradient(ellipse 90% 55% at 40% 0%, rgba(255, 254, 251, 0.74) 0%, transparent 58%),
+          radial-gradient(ellipse 90% 55% at 40% 0%, rgba(255, 254, 251, 0.82) 0%, transparent 58%),
           linear-gradient(170deg, var(--ivory-50) 0%, var(--ivory-100) 52%, var(--ivory-200) 100%);
-        background-size:
-          var(--cotton-canvas-ivory-sizes),
-          100% 100%,
-          100% 100%;
         color: var(--ink-on-ivory);
         box-shadow:
           0 34px 76px rgba(0, 0, 0, 0.65),
           0 8px 24px rgba(0, 0, 0, 0.4),
-          inset 0 1px 0 rgba(255, 255, 255, 0.92),
-          0 0 0 1px rgba(252, 246, 186, 0.26);
-        padding: clamp(1rem, 3vw, 1.85rem);
+          inset 0 1px 0 rgba(255, 255, 255, 0.94),
+          0 0 0 1px rgba(252, 246, 186, 0.28);
+        padding: clamp(0.95rem, 2.8vw, 1.75rem);
         overflow: hidden;
       }
 
+      .poster-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background-image: var(--paper-monogram-pattern);
+        background-repeat: repeat;
+        background-position: center top;
+        background-size: clamp(3.5rem, 9.5vw, 4.75rem) auto;
+        opacity: var(--paper-monogram-opacity);
+        pointer-events: none;
+      }
+
+      /* Royal Emerald & Gold Double Border Inspired by sampleforasfounderprofile.png */
       .poster-frame-outer {
         position: relative;
-        border: 1.5px solid var(--gold-mid);
+        z-index: 1;
+        border: 2.5px solid var(--frame-accent);
         border-radius: 0.45rem;
-        padding: clamp(0.35rem, 1vw, 0.55rem);
+        padding: clamp(0.32rem, 0.9vw, 0.5rem);
+        transition: border-color 0.35s ease;
       }
 
       .poster-frame-inner {
         position: relative;
-        border: 1px solid rgba(179, 135, 40, 0.62);
+        border: 1px solid rgba(179, 135, 40, 0.72);
         border-radius: 0.25rem;
-        padding-block: clamp(2rem, 5dvh, 3.3rem);
-        padding-inline: clamp(1.25rem, 5vw, 3.4rem);
+        padding-block: clamp(2.3rem, 5.2dvh, 3.35rem);
+        padding-inline: clamp(1.35rem, 5.5vw, 3.45rem);
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: clamp(0.85rem, 2dvh, 1.35rem);
+        gap: clamp(0.75rem, 1.8dvh, 1.15rem);
       }
 
-      .poster-brand-header {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding-block-end: 0.2rem;
+      /* 4 Carved Southeast Asian Gold Corner Ornaments */
+      .carved-corner {
+        position: absolute;
+        inline-size: clamp(3.3rem, 11vw, 5.3rem);
+        block-size: clamp(3.3rem, 11vw, 5.3rem);
+        pointer-events: none;
+        user-select: none;
+        z-index: 3;
+        filter: drop-shadow(0 2px 4px rgba(84, 56, 8, 0.26));
       }
 
-      .poster-firm-logo {
-        display: block;
-        inline-size: auto;
-        max-inline-size: min(82%, 17.5rem);
-        block-size: clamp(1.85rem, 5.2vw, 2.75rem);
-        object-fit: contain;
+      .carved-corner-tl { inset-block-start: -0.35rem; inset-inline-start: -0.35rem; }
+      .carved-corner-tr { inset-block-start: -0.35rem; inset-inline-end: -0.35rem; transform: scaleX(-1); }
+      .carved-corner-bl { inset-block-end: -0.35rem; inset-inline-start: -0.35rem; transform: scaleY(-1); }
+      .carved-corner-br { inset-block-end: -0.35rem; inset-inline-end: -0.35rem; transform: scale(-1); }
+
+      /* Card Top Greeting Title */
+      .poster-greeting-type {
+        font-family: var(--font-khmer-display);
+        font-size: clamp(0.86rem, 0.78rem + 0.4vw, 1.08rem);
+        font-weight: 400;
+        color: var(--ink-on-ivory);
+        letter-spacing: 0.02em;
       }
 
       .poster-title-group {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.4rem;
+        gap: 0.25rem;
       }
 
       .poster-title-km {
         font-family: var(--font-khmer-display);
         font-size: var(--fs-title);
         font-weight: 400;
-        line-height: 1.72;
+        line-height: 1.68;
         color: var(--ink-on-ivory);
         text-wrap: balance;
       }
@@ -1349,6 +1383,197 @@
         color: var(--ink-on-ivory-gold);
       }
 
+      /* Clean Executive Founder Signature Section (Placed Below Recipient & Blessing) */
+      .founder-signature-section {
+        inline-size: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.9rem;
+        margin-block-start: 0.35rem;
+      }
+
+      .founder-signature-divider {
+        inline-size: min(100%, 16rem);
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .founder-signature-divider::before,
+      .founder-signature-divider::after {
+        content: "";
+        flex: 1;
+        block-size: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(197, 157, 69, 0.55) 50%, transparent 100%);
+      }
+
+      .founder-signature-diamond {
+        inline-size: 0.36rem;
+        block-size: 0.36rem;
+        transform: rotate(45deg);
+        background: var(--gold-mid);
+        flex-shrink: 0;
+        opacity: 0.85;
+      }
+
+      .founder-profile-hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.95rem, 3vw, 1.45rem);
+        padding: 0.55rem 0.75rem;
+        max-inline-size: 100%;
+      }
+
+      .founder-medallion {
+        position: relative;
+        inline-size: clamp(5.1rem, 15vw, 6.2rem);
+        block-size: clamp(5.1rem, 15vw, 6.2rem);
+        border-radius: 50%;
+        padding: 3px;
+        background: linear-gradient(145deg, #f8efc4 0%, #c59d45 50%, #92681a 100%);
+        box-shadow:
+          0 10px 22px rgba(42, 28, 6, 0.2),
+          0 2px 6px rgba(42, 28, 6, 0.12),
+          0 0 0 3px rgba(197, 157, 69, 0.16);
+        flex-shrink: 0;
+      }
+
+      .founder-medallion-inner {
+        position: relative;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(253, 250, 243, 0.96);
+        background-color: #faf7f0;
+      }
+
+      .founder-medallion-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 -5px 10px rgba(24, 18, 8, 0.08);
+        pointer-events: none;
+      }
+
+      .founder-medallion-img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 12%;
+      }
+
+      .founder-signature-rule {
+        inline-size: 1px;
+        align-self: stretch;
+        min-block-size: 4.5rem;
+        background: linear-gradient(180deg, transparent 0%, rgba(197, 157, 69, 0.52) 50%, transparent 100%);
+        flex-shrink: 0;
+      }
+
+      .founder-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: start;
+        gap: 0.12rem;
+      }
+
+      .founder-from-kicker {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--ink-on-ivory-gold);
+        letter-spacing: 0.02em;
+      }
+
+      .founder-from-kicker span[lang="en"] {
+        font-family: var(--font-latin-luxury);
+        font-size: 0.86em;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .founder-name-km {
+        font-family: var(--font-khmer-display);
+        font-size: clamp(1.04rem, 0.92rem + 0.65vw, 1.36rem);
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--ink-on-ivory);
+      }
+
+      .founder-name-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.76rem, 0.72rem + 0.24vw, 0.9rem);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      .founder-corp-meta {
+        margin-block-start: 0.18rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.06rem;
+      }
+
+      .founder-corp-meta[hidden] {
+        display: none;
+      }
+
+      .founder-title-km {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.76rem, 0.72rem + 0.22vw, 0.88rem);
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--ink-on-ivory);
+        text-wrap: balance;
+      }
+
+      .founder-title-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.62rem, 0.58rem + 0.18vw, 0.72rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--ink-on-ivory-gold);
+      }
+
+      .founder-medallion[hidden],
+      .founder-signature-rule[hidden],
+      .founder-name-en[hidden],
+      .founder-title-km[hidden],
+      .founder-title-en[hidden] {
+        display: none;
+      }
+
+      .founder-profile-hero.no-photo .founder-identity,
+      .founder-profile-hero.no-photo .founder-corp-meta {
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (max-width: 540px) {
+        .founder-profile-hero {
+          flex-direction: column;
+          gap: 0.65rem;
+          padding-inline: 0.25rem;
+        }
+        .founder-signature-rule {
+          display: none;
+        }
+        .founder-identity,
+        .founder-corp-meta {
+          align-items: center;
+          text-align: center;
+        }
+      }
+
+      /* Ornate Gold Lotus Divider */
       .poster-divider {
         inline-size: min(100%, 20rem);
         display: flex;
@@ -1369,13 +1594,74 @@
         flex-shrink: 0;
       }
 
+      /* Optional Ornate Khmer Gold Oval Guest Portrait Frame (Above Guest Name) */
+      .guest-frame-wrap {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        aspect-ratio: 1 / 1;
+        flex-shrink: 0;
+        user-select: none;
+      }
+
+      .guest-frame-wrap[hidden] {
+        display: none;
+      }
+
+      .guest-frame-stage1 {
+        inline-size: clamp(6.6rem, 21vw, 8.2rem);
+        margin-block: 0.12rem 0.08rem;
+        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      }
+
+      .guest-frame-stage2 {
+        inline-size: clamp(9.2rem, 28vw, 11.8rem);
+        margin-block: 0.15rem 0.05rem;
+        filter: drop-shadow(0 10px 20px rgba(68, 42, 6, 0.22));
+      }
+
+      .guest-frame-photo-mask {
+        position: absolute;
+        inset-inline-start: 19%;
+        inline-size: 61.5%;
+        inset-block-start: 14.5%;
+        block-size: 73.5%;
+        border-radius: 50%;
+        overflow: hidden;
+        z-index: 1;
+        background: radial-gradient(circle at 50% 35%, #fdfaf3 0%, #eadbc2 100%);
+      }
+
+      .guest-frame-photo {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+
+      .guest-frame-photo[hidden] {
+        display: none;
+      }
+
+      .guest-frame-overlay {
+        position: relative;
+        z-index: 2;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+        pointer-events: none;
+      }
+
+      /* Recipient Spotlight */
       .poster-recipient-block {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.25rem;
+        gap: 0.22rem;
         max-inline-size: 100%;
-        padding-block: 0.3rem;
+        padding-block: 0.15rem;
       }
 
       .poster-recipient-label {
@@ -1394,9 +1680,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.2rem;
+        gap: 0.18rem;
         padding-inline: 0.85rem;
-        padding-block-end: 0.45rem;
+        padding-block-end: 0.42rem;
         border-block-end: 1.5px solid rgba(179, 135, 40, 0.55);
       }
 
@@ -1421,11 +1707,12 @@
         overflow-wrap: anywhere;
       }
 
+      /* Bilingual Blessing & Optional Custom Personal Note */
       .poster-blessing {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.8rem;
+        gap: 0.7rem;
         max-inline-size: 52ch;
       }
 
@@ -1444,20 +1731,53 @@
         font-weight: 400;
         line-height: 1.65;
         color: var(--ink-on-ivory-gold);
+        white-space: pre-line;
         text-wrap: pretty;
       }
 
-      .poster-sender-note {
-        font-size: 0.92rem;
-        font-weight: 600;
+      .personal-note-box {
+        max-inline-size: 46ch;
+        padding: 0.72rem 1.1rem;
+        border-radius: 0.5rem;
+        border-inline-start: 3px solid var(--gold-mid);
+        background: rgba(191, 149, 63, 0.1);
         color: var(--ink-on-ivory);
-        text-wrap: balance;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.75;
+        text-wrap: pretty;
+        overflow-wrap: anywhere;
       }
 
-      .poster-sender-note[hidden] {
+      .personal-note-box[hidden] {
         display: none;
       }
 
+      /* Bottom Firm Wordmark Signature (Shown When Corporate Title Enabled) */
+      .poster-firm-footer {
+        margin-block-start: 0.25rem;
+        padding-block-start: 0.6rem;
+        border-block-start: 1px solid rgba(191, 149, 63, 0.34);
+        inline-size: min(100%, 16rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .poster-firm-footer[hidden] {
+        display: none;
+      }
+
+      .poster-firm-logo {
+        display: block;
+        inline-size: auto;
+        max-inline-size: min(85%, 13.5rem);
+        block-size: clamp(1.5rem, 4.2vw, 2.1rem);
+        object-fit: contain;
+      }
+
+      /* Bottom Poster Actions */
       .poster-actions {
         display: flex;
         flex-wrap: wrap;
@@ -1499,7 +1819,7 @@
       }
 
       .action-pill.is-secondary {
-        border-color: rgba(252, 246, 186, 0.3);
+        border-color: rgba(252, 246, 186, 0.34);
         color: var(--ink-on-dark);
       }
 
@@ -1520,22 +1840,18 @@
       }
 
       /* =======================================================
-         NATIVE ACCESSIBLE LINK CREATOR MODAL (<dialog>)
+         NATIVE ACCESSIBLE FOUNDER SENDER MODAL (<dialog>)
          ======================================================= */
       .creator-dialog {
-        inline-size: min(94vw, 34rem);
+        inline-size: min(94vw, 35rem);
         max-block-size: 92dvh;
         margin: auto;
         padding: 0;
-        border: 1.5px solid var(--gold-mid);
-        border-radius: 0.9rem;
+        border: 1px solid rgba(248, 239, 196, 0.36);
+        border-radius: 1rem;
         background-color: var(--bg-900);
-        background-image:
-          var(--cotton-canvas-cloth),
-          var(--surface-dialog);
-        background-size:
-          var(--cotton-canvas-cloth-sizes),
-          100% 100%;
+        background-image: var(--surface-dialog);
+        background-size: 100% 100%;
         color: var(--ink-on-dark);
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
         overflow: auto;
@@ -1550,7 +1866,7 @@
         padding: clamp(1.25rem, 4vw, 1.85rem);
         display: flex;
         flex-direction: column;
-        gap: 1.1rem;
+        gap: 1.05rem;
       }
 
       .dialog-header {
@@ -1562,17 +1878,38 @@
         border-block-end: 1px solid rgba(252, 246, 186, 0.22);
       }
 
+      .dialog-founder-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .dialog-founder-avatar {
+        inline-size: 3rem;
+        block-size: 3rem;
+        border-radius: 50%;
+        border: 2px solid var(--gold-bright);
+        object-fit: cover;
+        object-position: center 12%;
+        background-color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .dialog-founder-avatar[hidden] {
+        display: none;
+      }
+
       .dialog-title {
         font-family: var(--font-khmer-body);
-        font-size: 1.15rem;
+        font-size: 1.08rem;
         font-weight: 700;
         line-height: 1.4;
         color: var(--gold-bright);
       }
 
       .dialog-subtitle {
-        margin-block-start: 0.2rem;
-        font-size: 0.86rem;
+        margin-block-start: 0.15rem;
+        font-size: 0.82rem;
         color: var(--ink-on-dark-muted);
       }
 
@@ -1596,13 +1933,13 @@
       .creator-form {
         display: flex;
         flex-direction: column;
-        gap: 0.95rem;
+        gap: 0.92rem;
       }
 
       .field-group {
         display: flex;
         flex-direction: column;
-        gap: 0.32rem;
+        gap: 0.3rem;
         text-align: start;
       }
 
@@ -1611,7 +1948,7 @@
       }
 
       .field-label {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         font-weight: 600;
         color: var(--ink-on-dark);
       }
@@ -1624,9 +1961,9 @@
       }
 
       .field-input,
-      .field-select {
+      .field-textarea {
         inline-size: 100%;
-        min-block-size: 3rem;
+        min-block-size: 2.95rem;
         padding-inline: 0.9rem;
         padding-block: 0.55rem;
         border-radius: 0.5rem;
@@ -1639,218 +1976,293 @@
         transition: border-color 0.2s ease, background-color 0.2s ease;
       }
 
-      .field-input::placeholder {
-        color: rgba(235, 224, 198, 0.56);
+      .field-textarea {
+        min-block-size: 4.5rem;
+        resize: vertical;
+      }
+
+      .field-input::placeholder,
+      .field-textarea::placeholder {
+        color: rgba(235, 224, 198, 0.54);
       }
 
       .field-input:focus,
-      .field-select:focus {
+      .field-textarea:focus {
         border-color: var(--gold-bright);
         background-color: var(--surface-input-focus);
       }
 
-      /* Branded Customizable <select> for From (Optional) with Graceful Fallback */
-      .field-select {
-        cursor: pointer;
-        align-items: center;
+      /* Tone, Frame, Sender & Theme Radio Cards Inside Modal */
+      .choice-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
       }
 
-      .field-select,
-      .field-select::picker(select) {
-        appearance: base-select;
+      .choice-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
       }
 
-      .field-select::picker(select) {
-        border: 1px solid var(--gold-mid);
-        border-radius: 0.55rem;
-        background-color: var(--select-picker-bg);
-        color: var(--ink-on-dark);
-        padding: 0.35rem;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-      }
-
-      .field-select::picker-icon {
-        color: var(--gold-bright);
-        transition: transform 0.2s ease;
-      }
-
-      .field-select:open::picker-icon {
-        transform: rotate(180deg);
-      }
-
-      .field-select option {
-        padding: 0.6rem 0.75rem;
-        border-radius: 0.4rem;
-        background-color: var(--select-picker-bg);
-        color: var(--ink-on-dark);
-        font-family: var(--font-khmer-body);
-        cursor: pointer;
-      }
-
-      .field-select option:hover,
-      .field-select option:checked {
-        background-color: var(--select-option-hover);
-        color: var(--gold-bright);
-      }
-
-      .field-select option::checkmark {
-        color: var(--gold-bright);
-      }
-
-      @supports not (appearance: base-select) {
-        .field-select {
-          appearance: none;
-          padding-inline-end: 2.4rem;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-          background-repeat: no-repeat;
-          background-position: right 0.85rem center;
-          background-size: 1rem 1rem;
+      @media (max-width: 440px) {
+        .choice-grid-2.is-stack-mobile {
+          grid-template-columns: 1fr;
         }
       }
 
-      /* 3-Firm Visual Radio Card Selector Inside Admin Modal */
-      .firm-fieldset {
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-        text-align: start;
-      }
-
-      .firm-option-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.55rem;
-      }
-
-      .firm-option-item {
-        position: relative;
-        min-inline-size: 0;
-      }
-
-      .firm-option-card {
-        inline-size: 100%;
-        min-block-size: 5.5rem;
-        padding: 0.5rem 0.45rem;
-        border-radius: 0.6rem;
-        border: 1.5px solid rgba(252, 246, 186, 0.28);
-        background: var(--surface-card-idle);
+      .choice-card {
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.42rem;
-        cursor: pointer;
+        justify-content: center;
+        gap: 0.2rem;
+        block-size: 100%;
+        min-block-size: 3.45rem;
+        padding: 0.5rem 0.55rem;
+        border-radius: 0.55rem;
+        border: 1.5px solid rgba(252, 246, 186, 0.28);
+        background: var(--surface-card-idle);
         text-align: center;
-        transition:
-          border-color 0.22s ease,
-          background-color 0.22s ease,
-          transform 0.22s var(--ease-luxury),
-          box-shadow 0.22s ease;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-luxury);
       }
 
-      .firm-option-card:hover {
+      .choice-card:hover {
         border-color: rgba(252, 246, 186, 0.72);
         transform: translateY(-1px);
       }
 
-      .firm-option-radio:checked + .firm-option-card {
+      .choice-radio:checked + .choice-card {
         border-color: var(--gold-bright);
         background: var(--surface-card-active);
-        box-shadow:
-          0 6px 18px rgba(0, 0, 0, 0.36),
-          0 0 0 1px rgba(252, 246, 186, 0.48);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
       }
 
-      .firm-option-radio:focus-visible + .firm-option-card {
+      .choice-radio:focus-visible + .choice-card {
         outline: 3px solid var(--focus-ring);
         outline-offset: 3px;
       }
 
-      .firm-option-check {
-        position: absolute;
-        inset-block-start: -0.42rem;
-        inset-inline-end: -0.42rem;
-        inline-size: 1.25rem;
-        block-size: 1.25rem;
-        border-radius: 50%;
-        border: 1.5px solid var(--bg-900);
-        background: var(--gold-bright);
-        color: #1a1204;
-        font-size: 0.72rem;
-        font-weight: 800;
-        display: grid;
-        place-items: center;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-        opacity: 0;
-        transform: scale(0.75);
-        transition: opacity 0.18s ease, transform 0.18s ease;
-        pointer-events: none;
-      }
-
-      .firm-option-radio:checked + .firm-option-card .firm-option-check {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .firm-card-logo-box {
-        inline-size: 100%;
-        padding: 0.28rem 0.36rem;
-        border-radius: 0.35rem;
-        background: linear-gradient(155deg, #fffef9 0%, #f8f0df 100%);
-        border: 1px solid rgba(191, 149, 63, 0.45);
-        display: grid;
-        place-items: center;
-      }
-
-      .firm-card-logo-box img {
-        display: block;
-        inline-size: 100%;
-        block-size: 1.35rem;
-        object-fit: contain;
-      }
-
-      .firm-card-caption {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.12rem;
-      }
-
-      .firm-card-color-row {
+      .choice-title {
         display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
         gap: 0.3rem;
-        font-size: 0.74rem;
+        font-size: 0.8rem;
         font-weight: 700;
         color: var(--gold-bright);
-        line-height: 1.2;
+        line-height: 1.3;
       }
 
-      .firm-card-sub {
-        font-size: 0.68rem;
+      .choice-sub {
+        font-size: 0.7rem;
         color: var(--ink-on-dark-muted);
         line-height: 1.25;
       }
 
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(252, 246, 186, 0.26);
+        background: var(--surface-card-idle);
+        cursor: pointer;
+        font-size: 0.84rem;
+        color: var(--ink-on-dark);
+      }
+
+      .toggle-row input[type="checkbox"] {
+        inline-size: 1.15rem;
+        block-size: 1.15rem;
+        accent-color: #d9b04c;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      /* Sub-panels inside modal for Guest Photo Frame & Custom Sender */
+      .sub-panel {
+        margin-block-start: 0.35rem;
+        padding: 0.8rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(252, 246, 186, 0.24);
+        background: rgba(0, 0, 0, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .sub-panel[hidden] {
+        display: none;
+      }
+
+      .photo-setup-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
       @media (max-width: 480px) {
-        .firm-option-grid {
+        .photo-setup-row {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      .guest-preview-frame {
+        position: relative;
+        inline-size: 5.5rem;
+        block-size: 5.5rem;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .guest-preview-placeholder {
+        display: grid;
+        place-items: center;
+        inline-size: 100%;
+        block-size: 100%;
+        color: rgba(122, 82, 18, 0.58);
+      }
+
+      .guest-preview-placeholder[hidden] {
+        display: none;
+      }
+
+      .sender-preview-circle {
+        inline-size: 3.4rem;
+        block-size: 3.4rem;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--gold-bright);
+        background: #faf7f0;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .sender-preview-circle img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .sender-preview-circle[hidden] {
+        display: none;
+      }
+
+      .photo-controls-col {
+        flex: 1;
+        min-inline-size: 0;
+        inline-size: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.48rem;
+      }
+
+      .photo-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .file-upload-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-block-size: 2.35rem;
+        padding: 0.4rem 0.82rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(252, 246, 186, 0.52);
+        background: rgba(201, 155, 60, 0.22);
+        color: var(--gold-bright);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .file-upload-btn:hover {
+        background: rgba(201, 155, 60, 0.36);
+        border-color: var(--gold-bright);
+      }
+
+      .mini-ghost-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-block-size: 2.35rem;
+        padding: 0.4rem 0.72rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(252, 246, 186, 0.28);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink-on-dark-muted);
+        font-size: 0.78rem;
+        font-weight: 500;
+        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .mini-ghost-btn:hover {
+        border-color: var(--gold-bright);
+        color: var(--ink-on-dark);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .mini-ghost-btn[hidden] {
+        display: none;
+      }
+
+      .field-hint {
+        font-size: 0.74rem;
+        line-height: 1.45;
+        color: var(--ink-on-dark-muted);
+        opacity: 0.86;
+      }
+
+      .sender-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      @media (max-width: 520px) {
+        .sender-fields-grid {
           grid-template-columns: 1fr;
         }
-        .firm-option-card {
-          min-block-size: 3.6rem;
-          flex-direction: row;
-          justify-content: flex-start;
-          text-align: start;
-          padding: 0.48rem 2rem 0.48rem 0.55rem;
-          gap: 0.65rem;
-        }
-        .firm-card-logo-box {
-          inline-size: 7.4rem;
-          flex-shrink: 0;
-        }
-        .firm-card-caption {
-          align-items: flex-start;
+      }
+
+      .field-input-sm {
+        min-block-size: 2.5rem;
+        font-size: 0.88rem;
+        padding-inline: 0.72rem;
+        padding-block: 0.42rem;
+      }
+
+      .sub-field-label {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .sender-panel-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      @media (max-width: 440px) {
+        .choice-grid-3 {
+          gap: 0.42rem;
         }
       }
 
@@ -1861,7 +2273,7 @@
         background: var(--surface-generated);
         display: flex;
         flex-direction: column;
-        gap: 0.45rem;
+        gap: 0.42rem;
         text-align: start;
       }
 
@@ -1874,11 +2286,13 @@
 
       .generated-url {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         line-height: 1.45;
         color: var(--ink-on-dark);
         word-break: break-all;
         user-select: all;
+        max-block-size: 4.8rem;
+        overflow-y: auto;
       }
 
       .copy-feedback {
@@ -1892,7 +2306,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.65rem;
-        margin-block-start: 0.2rem;
+        margin-block-start: 0.15rem;
       }
 
       .btn-gold {
@@ -1997,7 +2411,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .poster-stage:not([hidden]):not([data-closing]) .reveal-item {
           animation: cardFadeRise 0.72s var(--ease-luxury) backwards;
-          animation-delay: calc(var(--stagger, 0) * 90ms + 120ms);
+          animation-delay: calc(var(--stagger, 0) * 85ms + 110ms);
         }
       }
 
@@ -2042,7 +2456,7 @@
       }
 
       @media (forced-colors: active) {
-        .brand-wordmark-badge,
+        .theme-dock,
         .envelope-back,
         .poster-card,
         .poster-frame-outer,
@@ -2052,9 +2466,9 @@
         .creator-trigger,
         .creator-dialog,
         .field-input,
-        .field-select,
-        .admin-firm-pill,
-        .firm-option-card,
+        .field-textarea,
+        .theme-swatch-btn,
+        .choice-card,
         .btn-gold,
         .btn-outline {
           border: 2px solid ButtonText;
@@ -2065,14 +2479,19 @@
         .wax-seal,
         .action-pill,
         .creator-trigger,
-        .admin-firm-pill,
-        .firm-option-card,
+        .theme-swatch-btn,
+        .choice-card,
         .btn-gold,
         .btn-outline {
           color: ButtonText;
         }
 
-        :where(button, input, select, [tabindex="-1"]):focus-visible {
+        .poster-card::before,
+        .envelope-letter::after {
+          display: none;
+        }
+
+        :where(button, input, textarea, [tabindex="-1"]):focus-visible {
           outline: 3px solid Highlight;
         }
       }
@@ -2080,7 +2499,7 @@
   </style>
 </head>
 <body>
-  <!-- Shared Inline SVG Metallic Foil Gradients, Khmer Silk Liner & Fine Ornaments -->
+  <!-- Shared Inline SVG Metallic Foil Gradients, Khmer Silk Liners & Lotus Crest -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
       <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2105,35 +2524,26 @@
         <stop offset="100%" stop-color="#fcf6ba" stop-opacity="0.18"/>
       </linearGradient>
 
-      <!-- Luxury Bespoke Khmer Gold Lattice Silk Envelope Inner Liners (3 Distinct Firm Styles) -->
+      <!-- Bespoke Khmer Silk Envelope Inner Liners (3 Logo-Aligned Brand Themes) -->
       <pattern id="khmerSilkLinerColtd" width="28" height="28" patternUnits="userSpaceOnUse">
         <rect width="28" height="28" fill="#c45640"/>
-        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#d9b45a" stroke-opacity="0.44" stroke-width="0.8"/>
-        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.34" stroke-width="0.6"/>
-        <circle cx="14" cy="14" r="1.7" fill="#ecd482" fill-opacity="0.58"/>
-        <circle cx="0" cy="0" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
-        <circle cx="28" cy="0" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
-        <circle cx="0" cy="28" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
-        <circle cx="28" cy="28" r="1.2" fill="#bf953f" fill-opacity="0.45"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#f0c874" stroke-opacity="0.4" stroke-width="0.8"/>
+        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#f8efc4" stroke-opacity="0.3" stroke-width="0.6"/>
+        <circle cx="14" cy="14" r="1.6" fill="#f5dc88" fill-opacity="0.56"/>
+      </pattern>
+
+      <pattern id="khmerSilkLinerLawfirm" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#265c1d"/>
+        <path d="M14 2 L26 14 L14 26 L2 14 Z" fill="none" stroke="#e2be68" stroke-opacity="0.4" stroke-width="0.8"/>
+        <path d="M14 7 L21 14 L14 21 L7 14 Z" fill="none" stroke="#f8efc4" stroke-opacity="0.3" stroke-width="0.6"/>
+        <circle cx="14" cy="14" r="1.6" fill="#efd88a" fill-opacity="0.56"/>
       </pattern>
 
       <pattern id="khmerSilkLinerAcademy" width="30" height="30" patternUnits="userSpaceOnUse">
-        <rect width="30" height="30" fill="#7d121e"/>
-        <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#f0d17d" stroke-opacity="0.42" stroke-width="0.85"/>
-        <path d="M15 6 C17 12 18 13 24 15 C18 17 17 18 15 24 C13 18 12 17 6 15 C12 13 13 12 15 6 Z" fill="#fcf6ba" fill-opacity="0.22" stroke="#f5df8c" stroke-opacity="0.46" stroke-width="0.55"/>
-        <circle cx="15" cy="15" r="1.5" fill="#fcf6ba" fill-opacity="0.72"/>
-        <circle cx="0" cy="0" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
-        <circle cx="30" cy="0" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
-        <circle cx="0" cy="30" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
-        <circle cx="30" cy="30" r="1.4" fill="#e5c165" fill-opacity="0.5"/>
-      </pattern>
-
-      <pattern id="khmerSilkLinerLawfirm" width="26" height="26" patternUnits="userSpaceOnUse">
-        <rect width="26" height="26" fill="#458c34"/>
-        <path d="M0 13 L13 0 L26 13 L13 26 Z" fill="none" stroke="#fcf6ba" stroke-opacity="0.34" stroke-width="0.75"/>
-        <path d="M13 4 Q18 13 13 22 Q8 13 13 4 Z" fill="none" stroke="#f5e299" stroke-opacity="0.38" stroke-width="0.65"/>
-        <path d="M4 13 Q13 18 22 13 Q13 8 4 13 Z" fill="none" stroke="#f5e299" stroke-opacity="0.3" stroke-width="0.55"/>
-        <circle cx="13" cy="13" r="1.5" fill="#fcf6ba" fill-opacity="0.64"/>
+        <rect width="30" height="30" fill="#660c16"/>
+        <path d="M15 1 L29 15 L15 29 L1 15 Z" fill="none" stroke="#e8c876" stroke-opacity="0.38" stroke-width="0.85"/>
+        <path d="M15 6 C17 12 18 13 24 15 C18 17 17 18 15 24 C13 18 12 17 6 15 C12 13 13 12 15 6 Z" fill="#f8efc4" fill-opacity="0.18" stroke="#f0d988" stroke-opacity="0.4" stroke-width="0.55"/>
+        <circle cx="15" cy="15" r="1.4" fill="#f8efc4" fill-opacity="0.64"/>
       </pattern>
 
       <!-- Hand-Poured Molten Gold Wax Seal Optics & Micro-Surface Filter -->
@@ -2200,69 +2610,65 @@
 
   <main class="app-stage">
     <!-- ===========================================================
-         STAGE 1: PURE-CSS WOVEN COTTON DUCK CANVAS 3D ENVELOPE
+         STAGE 1: FOUNDER PERSONAL 3D LUXURY ENVELOPE
          =========================================================== -->
     <div id="envelope-stage" class="envelope-stage">
       <div class="stage-header-group">
-        <span class="brand-wordmark-badge">
-          <img
-            src="/images/logo-coltd-web.png"
-            alt="Ann & Associates Co., Ltd."
-            width="1200"
-            height="232"
-            fetchpriority="high"
-            class="brand-logo"
-            data-firm-logo
-            data-firm-logo-informative
-          >
-        </span>
+        <div class="founder-editorial">
+          <div class="founder-avatar-frame" data-sender-photo-wrap>
+            <span class="founder-avatar-inner">
+              <img
+                src="/images/founder-portrait.jpg"
+                alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                width="640"
+                height="800"
+                fetchpriority="high"
+                class="founder-crest-avatar"
+                data-sender-photo
+              >
+            </span>
+          </div>
+          <div class="founder-editorial-meta">
+            <span class="founder-crest-from" data-from-prefix-stage1>គោរពជូនពរពី • From</span>
+            <span class="founder-crest-name" data-sender-name-km>លោក អាន សុវឌ្ឍនា</span>
+            <span class="founder-crest-en" lang="en" data-sender-name-en>Ann Sovathana</span>
+          </div>
+        </div>
+        <span class="header-hairline" aria-hidden="true"></span>
         <p class="stage-kicker" lang="en">New Year's Eve • 31 December 2026</p>
       </div>
 
-      <!-- Admin 3-Option Envelope Firm Switcher (Automatically Hidden on Receiver Links) -->
-      <fieldset id="admin-firm-switcher" class="admin-firm-switcher">
-        <legend class="admin-firm-hint">
-          ជ្រើសរើសសំបុត្រតាមក្រុមហ៊ុន <span aria-hidden="true">•</span> <span class="latin-accent" lang="en">Choose Firm Envelope</span>
-        </legend>
-        <div class="admin-firm-pills">
-          <div class="admin-firm-option">
-            <input type="radio" id="stage-firm-academy" name="stage-firm" value="academy" class="admin-firm-radio visually-hidden">
-            <label for="stage-firm-academy" class="admin-firm-pill">
-              <span class="admin-firm-logo-wrap">
-                <img src="/images/logo-academy.png" alt="Ann & Associates Academy" width="1200" height="238">
-              </span>
-              <span class="admin-firm-meta" lang="en">
-                <span class="firm-swatch firm-swatch-academy" aria-hidden="true"></span>
-                <span>Red</span>
-              </span>
-            </label>
+      <!-- Sender-Only Minimalist Luxury Envelope Swatch Dock (Automatically Hidden on Receiver Links) -->
+      <fieldset id="sender-theme-bar" class="sender-theme-bar">
+        <legend class="visually-hidden">ជ្រើសរើសពណ៌សំបុត្រ • Envelope Color</legend>
+        <div class="theme-dock">
+          <span class="theme-dock-label" aria-hidden="true">ពណ៌សំបុត្រ</span>
+          <span class="theme-dock-sep" aria-hidden="true"></span>
+          <div class="theme-swatch-list">
+            <div>
+              <input type="radio" id="stage-theme-coltd" name="stage-theme" value="coltd" class="theme-radio visually-hidden" checked>
+              <label for="stage-theme-coltd" class="theme-swatch-btn" title="Ann &amp; Associates Co., Ltd.">
+                <span class="theme-swatch-orb swatch-coltd" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Co., Ltd.</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="stage-theme-lawfirm" name="stage-theme" value="lawfirm" class="theme-radio visually-hidden">
+              <label for="stage-theme-lawfirm" class="theme-swatch-btn" title="Ann &amp; Associates Law Firm">
+                <span class="theme-swatch-orb swatch-lawfirm" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Law Firm</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="stage-theme-academy" name="stage-theme" value="academy" class="theme-radio visually-hidden">
+              <label for="stage-theme-academy" class="theme-swatch-btn" title="Ann &amp; Associates Academy">
+                <span class="theme-swatch-orb swatch-academy" aria-hidden="true"></span>
+                <span class="visually-hidden" lang="en">Academy</span>
+              </label>
+            </div>
           </div>
-
-          <div class="admin-firm-option">
-            <input type="radio" id="stage-firm-lawfirm" name="stage-firm" value="lawfirm" class="admin-firm-radio visually-hidden">
-            <label for="stage-firm-lawfirm" class="admin-firm-pill">
-              <span class="admin-firm-logo-wrap">
-                <img src="/images/logo-law-firm.png" alt="Ann & Associates Law Firm" width="1200" height="254">
-              </span>
-              <span class="admin-firm-meta" lang="en">
-                <span class="firm-swatch firm-swatch-lawfirm" aria-hidden="true"></span>
-                <span>Slight Green</span>
-              </span>
-            </label>
-          </div>
-
-          <div class="admin-firm-option">
-            <input type="radio" id="stage-firm-coltd" name="stage-firm" value="coltd" class="admin-firm-radio visually-hidden" checked>
-            <label for="stage-firm-coltd" class="admin-firm-pill">
-              <span class="admin-firm-logo-wrap">
-                <img src="/images/logo-coltd-web.png" alt="Ann & Associates Co., Ltd." width="1200" height="232">
-              </span>
-              <span class="admin-firm-meta" lang="en">
-                <span class="firm-swatch firm-swatch-coltd" aria-hidden="true"></span>
-                <span>Carrot</span>
-              </span>
-            </label>
-          </div>
+          <span class="theme-dock-sep" aria-hidden="true"></span>
+          <span id="active-theme-name" class="theme-active-name" lang="en" aria-hidden="true">Co., Ltd.</span>
         </div>
       </fieldset>
 
@@ -2270,7 +2676,7 @@
         <div class="envelope-shadow" aria-hidden="true"></div>
 
         <div id="envelope-body" class="envelope-body">
-          <!-- Layer 1: Inner Envelope Back & Bespoke Khmer Silk Liner -->
+          <!-- Layer 1: Inner Envelope Back & Khmer Silk Liner -->
           <div class="envelope-back" aria-hidden="true">
             <svg class="envelope-back-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
               <rect width="440" height="296" rx="10" fill="var(--env-back-fill)"/>
@@ -2280,23 +2686,17 @@
             </svg>
           </div>
 
-          <!-- Layer 2: Pure-CSS Woven Cotton Ivory Preview Card (Slides Out on Open) -->
+          <!-- Layer 2: Gold-Patterned Silk Ivory Preview Letter -->
           <div class="envelope-letter" aria-hidden="true">
-            <img
-              class="letter-firm-logo"
-              src="/images/logo-coltd-web.png"
-              alt=""
-              width="1200"
-              height="232"
-              data-firm-logo
-            >
-            <svg class="letter-crest"><use href="#khmer-lotus"/></svg>
+            <span class="letter-portrait-mini" data-sender-photo-wrap>
+              <img src="/images/founder-portrait.jpg" alt="" width="640" height="800" data-sender-photo>
+            </span>
             <span class="letter-kicker" lang="en">Happy New Year 2027</span>
             <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
             <span class="letter-recipient" data-recipient-primary>ភ្ញៀវកិត្តិយស</span>
           </div>
 
-          <!-- Layer 3: Pure-CSS Woven Cotton Duck Canvas Front Pocket Folds -->
+          <!-- Layer 3: Woven Cotton Front Pocket Folds -->
           <div class="envelope-pocket" aria-hidden="true">
             <div class="pocket-left-cloth"></div>
             <div class="pocket-right-cloth"></div>
@@ -2304,45 +2704,27 @@
               <div class="pocket-bottom-cloth"></div>
             </div>
 
-            <!-- Authentic Paper Fold Creases, Blind-Debossing & Per-Firm Foil Trim -->
             <svg class="pocket-trim-svg" viewBox="0 0 440 296" preserveAspectRatio="none">
+              <!-- Subtle Deep Paper Wing Fold Creases -->
               <line x1="1" y1="2" x2="218" y2="148" stroke="rgba(0,0,0,0.48)" stroke-width="2.2"/>
               <line x1="2.5" y1="2" x2="219" y2="147" stroke="rgba(255,250,232,0.12)" stroke-width="0.7"/>
               <line x1="439" y1="2" x2="222" y2="148" stroke="rgba(0,0,0,0.52)" stroke-width="2.2"/>
+              <!-- Bottom Cardstock Cut-Edge Catchlight + Ultra-Fine Metallic Foil Trim -->
               <path d="M1 295 L190 139 Q220 117 250 139 L439 295" fill="none" stroke="rgba(255,250,232,0.24)" stroke-width="1.4"/>
               <path d="M2 295 L190 140 Q220 118.5 250 140 L438 295" fill="none" stroke="url(#goldPiping)" stroke-width="0.9" opacity="0.62"/>
+              <!-- Blind-Debossed Letterpress Inner Groove Along Bottom Fold -->
+              <path d="M14 294 L194 148 Q220 128 246 148 L426 294" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.15"/>
+              <path d="M14 295 L194 149.2 Q220 129.2 246 149.2 L426 295" fill="none" stroke="rgba(255,250,232,0.16)" stroke-width="0.75"/>
+              <!-- Blind-Debossed Outer Stationery Perimeter Frame -->
+              <rect x="7" y="7" width="426" height="282" rx="4" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>
+              <rect x="7.8" y="7.8" width="424.4" height="280.4" rx="3.5" fill="none" stroke="rgba(255,250,232,0.12)" stroke-width="0.65"/>
               <rect x="0.6" y="0.6" width="438.8" height="294.8" rx="7" fill="none" stroke="url(#goldPiping)" stroke-width="0.85" opacity="0.34"/>
-
-              <!-- Style 1: Co., Ltd. (Dark Green) — Heritage Blind-Debossed Groove -->
-              <g class="trim-style trim-coltd">
-                <path d="M14 294 L194 148 Q220 128 246 148 L426 294" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.15"/>
-                <path d="M14 295 L194 149.2 Q220 129.2 246 149.2 L426 295" fill="none" stroke="rgba(255,250,232,0.16)" stroke-width="0.75"/>
-                <rect x="7" y="7" width="426" height="282" rx="4" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>
-                <rect x="7.8" y="7.8" width="424.4" height="280.4" rx="3.5" fill="none" stroke="rgba(255,250,232,0.12)" stroke-width="0.65"/>
-              </g>
-
-              <!-- Style 2: Academy (Red) — Imperial Fine Double Foil & Corner Diamonds -->
-              <g class="trim-style trim-academy">
-                <path d="M12 294 L193 147 Q220 127 247 147 L428 294" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.1"/>
-                <path d="M12 295 L193 148.2 Q220 128.2 247 148.2 L428 295" fill="none" stroke="#f8efc4" stroke-width="0.75" opacity="0.48"/>
-                <rect x="7" y="7" width="426" height="282" rx="4" fill="none" stroke="#f8efc4" stroke-width="0.7" opacity="0.34"/>
-                <path d="M16 280 L20.5 275.5 L25 280 L20.5 284.5 Z M415 280 L419.5 275.5 L424 280 L419.5 284.5 Z" fill="#f8efc4" opacity="0.54"/>
-              </g>
-
-              <!-- Style 3: Law Firm (Slight Green) — Architectural Corner Brackets & Letterpress Groove -->
-              <g class="trim-style trim-lawfirm">
-                <path d="M13 294 L194 148 Q220 128 246 148 L427 294" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1.1"/>
-                <path d="M13 295 L194 149.2 Q220 129.2 246 149.2 L427 295" fill="none" stroke="rgba(255,250,232,0.22)" stroke-width="0.75"/>
-                <rect x="7" y="7" width="426" height="282" rx="4" fill="none" stroke="rgba(255,250,232,0.2)" stroke-width="0.75"/>
-                <path d="M14 276 V284 H22 M426 276 V284 H418 M14 20 V12 H22 M426 20 V12 H418" fill="none" stroke="#f8efc4" stroke-width="1.1" opacity="0.62"/>
-              </g>
             </svg>
           </div>
 
-          <!-- Dynamic Specular Light Sheen Following Pointer -->
           <div class="envelope-sheen" aria-hidden="true"></div>
 
-          <!-- Layer 4: 3D Heavyweight Cotton Euro-Flap + Khmer Silk Inner Liner -->
+          <!-- Layer 4: 3D Heavyweight Cotton Euro-Flap -->
           <div class="envelope-flap" aria-hidden="true">
             <div class="flap-face flap-front">
               <div class="flap-front-shadow">
@@ -2354,24 +2736,9 @@
                   <!-- Cut-Paper Specular Rim + Ultra-Fine Hot-Foil Edge -->
                   <path d="M2 13 Q2 23 11 30 L192 165.5 Q220 184.5 248 165.5 L429 30 Q438 23 438 13" fill="none" stroke="rgba(255,250,232,0.22)" stroke-width="1.35"/>
                   <path d="M3.5 14 Q3.5 23 12 29.5 L193 164 Q220 183 247 164 L428 29.5 Q436.5 23 436.5 14" fill="none" stroke="url(#goldPiping)" stroke-width="1.05" opacity="0.78"/>
-
-                  <!-- Co., Ltd. Flap Blind-Debossed Letterpress Groove -->
-                  <g class="trim-style trim-coltd">
-                    <path d="M13 13 Q13 19.5 20 25 L196 155 Q220 172.5 244 155 L420 25 Q427 19.5 427 13" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.1"/>
-                    <path d="M13 14.2 Q13 20.7 20 26.2 L196 156.2 Q220 173.7 244 156.2 L420 26.2 Q427 20.7 427 14.2" fill="none" stroke="rgba(255,250,232,0.18)" stroke-width="0.75"/>
-                  </g>
-
-                  <!-- Academy Flap Imperial Fine Double Foil -->
-                  <g class="trim-style trim-academy">
-                    <path d="M13 13 Q13 19.5 20 25 L196 155 Q220 172.5 244 155 L420 25 Q427 19.5 427 13" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.05"/>
-                    <path d="M13 14.2 Q13 20.7 20 26.2 L196 156.2 Q220 173.7 244 156.2 L420 26.2 Q427 20.7 427 14.2" fill="none" stroke="#f8efc4" stroke-width="0.8" opacity="0.54"/>
-                  </g>
-
-                  <!-- Law Firm Flap Architectural Letterpress Groove -->
-                  <g class="trim-style trim-lawfirm">
-                    <path d="M13 13 Q13 19.5 20 25 L196 155 Q220 172.5 244 155 L420 25 Q427 19.5 427 13" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1.1"/>
-                    <path d="M13 14.2 Q13 20.7 20 26.2 L196 156.2 Q220 173.7 244 156.2 L420 26.2 Q427 20.7 427 14.2" fill="none" stroke="rgba(255,250,232,0.24)" stroke-width="0.8"/>
-                  </g>
+                  <!-- Blind-Debossed Letterpress Inner V-Groove -->
+                  <path d="M13 13 Q13 19.5 20 25 L196 155 Q220 172.5 244 155 L420 25 Q427 19.5 427 13" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="1.1"/>
+                  <path d="M13 14.2 Q13 20.7 20 26.2 L196 156.2 Q220 173.7 244 156.2 L420 26.2 Q427 20.7 427 14.2" fill="none" stroke="rgba(255,250,232,0.18)" stroke-width="0.75"/>
                 </svg>
               </div>
             </div>
@@ -2463,45 +2830,46 @@
       <!-- Personalized Bilingual Receiver Greeting Beneath Envelope -->
       <div class="envelope-caption">
         <p id="envelope-heading" class="caption-label">
-          សូមគោរពជូន <span aria-hidden="true">•</span> <span class="latin-accent" lang="en">Specially For</span>
+          <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span class="latin-accent" lang="en" data-for-en>Specially For</span>
         </p>
+        <div class="guest-frame-wrap guest-frame-stage1" data-guest-frame hidden>
+          <div class="guest-frame-photo-mask">
+            <img class="guest-frame-photo" data-guest-photo alt="">
+          </div>
+          <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+        </div>
         <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
         <p class="caption-hint">ចុចលើត្រាមាសដើម្បីបើកសំបុត្រភ្ញាក់ផ្អើល <span aria-hidden="true">•</span> <span lang="en">Tap the gold wax seal to open</span></p>
 
         <button type="button" id="stage1-create-btn" class="creator-trigger">
-          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
           </svg>
-          <span>បង្កើតលីងជូនពរ</span>
+          <span>សរសេរឈ្មោះអ្នកទទួល</span>
           <span aria-hidden="true">•</span>
-          <span class="latin-label" lang="en">Create Personal Link</span>
+          <span class="latin-label" lang="en">Write Receiver Name &amp; Send</span>
         </button>
       </div>
     </div>
 
     <!-- ===========================================================
-         STAGE 2: FULL-SCREEN PURE-CSS COTTON IVORY SURPRISE POSTER
+         STAGE 2: FOUNDER PROFILE NEW YEAR 2027 GREETING CARD
          =========================================================== -->
     <div id="poster-stage" class="poster-stage" hidden>
       <article class="poster-card" aria-labelledby="poster-heading">
         <div class="poster-frame-outer">
-          <div class="poster-frame-inner">
-            <!-- 0. Official Firm Wordmark Letterhead -->
-            <div class="poster-brand-header reveal-item" style="--stagger: 0">
-              <img
-                class="poster-firm-logo"
-                src="/images/logo-coltd-web.png"
-                alt="Ann & Associates Co., Ltd."
-                width="1200"
-                height="232"
-                data-firm-logo
-                data-firm-logo-informative
-              >
-            </div>
+          <!-- 4 Carved Southeast Asian Gold Decorative Corner Ornaments -->
+          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tl" aria-hidden="true">
+          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tr" aria-hidden="true">
+          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-bl" aria-hidden="true">
+          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-br" aria-hidden="true">
 
-            <!-- 1. Display Title -->
+          <div class="poster-frame-inner">
+            <!-- 0. Greeting Letter Header & New Year 2027 Title -->
+            <p class="poster-greeting-type reveal-item" style="--stagger: 0">សារលិខិតជូនពរ</p>
+
             <div class="poster-title-group reveal-item" style="--stagger: 1">
               <h1 id="poster-heading" class="poster-title-km" tabindex="-1">
                 សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧
@@ -2509,38 +2877,86 @@
               <p class="poster-title-en" lang="en">Happy New Year 2027</p>
             </div>
 
-            <!-- 2. Ornate Gold Lotus Divider -->
+            <!-- 1. Ornate Gold Lotus Divider -->
             <div class="poster-divider reveal-item" style="--stagger: 2" aria-hidden="true">
               <span class="divider-line"></span>
               <svg class="divider-crest"><use href="#khmer-lotus"/></svg>
               <span class="divider-line"></span>
             </div>
 
-            <!-- 3. Personalized Bilingual Receiver Spotlight -->
+            <!-- 2. Personalized Bilingual Receiver Spotlight (Honored First) -->
             <div class="poster-recipient-block reveal-item" style="--stagger: 3">
               <p class="poster-recipient-label">
-                សូមគោរពជូន <span aria-hidden="true">•</span> <span lang="en">Specially For</span>
+                <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span lang="en" data-for-en>Specially For</span>
               </p>
+              <div class="guest-frame-wrap guest-frame-stage2" data-guest-frame hidden>
+                <div class="guest-frame-photo-mask">
+                  <img class="guest-frame-photo" data-guest-photo alt="">
+                </div>
+                <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="" loading="lazy" aria-hidden="true">
+              </div>
               <div class="poster-recipient-stack">
                 <h2 class="poster-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</h2>
                 <p class="poster-recipient-en" data-recipient-en lang="en" hidden></p>
               </div>
             </div>
 
-            <!-- 4. Bilingual End-of-Year 2026 / Welcome 2027 Blessing -->
+            <!-- 3. Bilingual New Year 2027 Wishes (Collaborator or Beloved Tone) -->
             <div class="poster-blessing reveal-item" style="--stagger: 4">
-              <p class="blessing-km">
-                ក្នុងឱកាសបុណ្យឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ឈានចូលឆ្នាំថ្មី ២០២៧ សូមប្រសិទ្ធពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ
-                សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ សុភមង្គលក្នុងក្រុមគ្រួសារ ភាពរីកចម្រើន និងជោគជ័យគ្រប់ភារកិច្ចក្នុងឆ្នាំថ្មីខាងមុខនេះ។
-              </p>
-              <p class="blessing-en" lang="en">
-                As we bid farewell to 2026 on this New Year's Eve (31 December 2026) and welcome 2027,
-                may the coming year bring you radiant health, lasting peace, prosperity, and remarkable success in every endeavor.
-              </p>
+              <p id="blessing-km" class="blessing-km"></p>
+              <p id="blessing-en" class="blessing-en" lang="en"></p>
             </div>
 
-            <!-- Optional Personalized Sender Signature -->
-            <p id="poster-sender-note" class="poster-sender-note reveal-item" style="--stagger: 5" hidden></p>
+            <!-- Optional Custom Personal Note Written by Founder -->
+            <p id="personal-note-box" class="personal-note-box reveal-item" style="--stagger: 5" hidden></p>
+
+            <!-- 4. Executive Founder Signature Block ("Warm Wishes From" Cleanly Below Recipient & Wishes) -->
+            <div class="founder-signature-section reveal-item" style="--stagger: 6">
+              <div class="founder-signature-divider" aria-hidden="true">
+                <span class="founder-signature-diamond"></span>
+              </div>
+
+              <div id="founder-profile-hero" class="founder-profile-hero">
+                <div class="founder-medallion" data-sender-photo-wrap>
+                  <div class="founder-medallion-inner">
+                    <img
+                      src="/images/founder-portrait.jpg"
+                      alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                      width="640"
+                      height="800"
+                      class="founder-medallion-img"
+                      data-sender-photo
+                    >
+                  </div>
+                </div>
+
+                <span id="founder-signature-rule" class="founder-signature-rule" aria-hidden="true"></span>
+
+                <div class="founder-identity">
+                  <p class="founder-from-kicker">
+                    <span data-from-km>គោរពជូនពរពី</span> <span aria-hidden="true">•</span> <span lang="en" data-from-en>Warm Wishes From</span>
+                  </p>
+                  <p class="founder-name-km" data-sender-name-km>លោក អាន សុវឌ្ឍនា</p>
+                  <p class="founder-name-en" lang="en" data-sender-name-en>Ann Sovathana</p>
+                  <div id="founder-corp-meta" class="founder-corp-meta">
+                    <p id="founder-title-km" class="founder-title-km">ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន &amp; អាសូស៊ីអេត ឯ.ក.</p>
+                    <p id="founder-title-en" class="founder-title-en" lang="en">CEO of Ann &amp; Associates Co., Ltd.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Official Firm Wordmark Signature Footer (Shown When Corporate Title Enabled) -->
+            <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 7">
+              <img
+                id="poster-firm-logo"
+                src="/images/logo-coltd-web.png"
+                alt="Ann & Associates Co., Ltd."
+                width="1200"
+                height="232"
+                class="poster-firm-logo"
+              >
+            </div>
           </div>
         </div>
       </article>
@@ -2559,28 +2975,31 @@
 
         <button type="button" id="stage2-create-btn" class="action-pill is-secondary">
           <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
           </svg>
           <span>ផ្ញើជូនអ្នកផ្សេង</span>
           <span aria-hidden="true">/</span>
-          <span class="latin-label" lang="en">Send a Link</span>
+          <span class="latin-label" lang="en">Send Another</span>
         </button>
       </div>
     </div>
   </main>
 
   <!-- ===========================================================
-       NATIVE ACCESSIBLE SENDER LINK GENERATOR DIALOG
+       FOUNDER'S PERSONAL RECEIVER & LINK STUDIO (<dialog>)
        =========================================================== -->
   <dialog id="creator-dialog" class="creator-dialog" closedby="any" aria-labelledby="creator-title">
     <div class="dialog-inner">
       <div class="dialog-header">
-        <div>
-          <h2 id="creator-title" class="dialog-title">បង្កើតលីងសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
-          <p class="dialog-subtitle" lang="en">Choose a firm envelope style, receiver name, and optional sender</p>
+        <div class="dialog-founder-row">
+          <img id="dialog-sender-avatar" src="/images/founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
+          <div>
+            <h2 id="creator-title" class="dialog-title">បង្កើតសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
+            <p id="dialog-subtitle" class="dialog-subtitle" lang="en">From Ann Sovathana — Write the receiver's name &amp; share</p>
+          </div>
         </div>
-        <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Close link creator">
+        <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Close link studio">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
@@ -2589,86 +3008,9 @@
       </div>
 
       <form id="creator-form" class="creator-form">
-        <fieldset class="firm-fieldset">
-          <legend class="field-label">
-            ជ្រើសរើសប្រភេទសំបុត្រ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Envelope Firm Style</span>
-          </legend>
-          <div class="firm-option-grid">
-            <div class="firm-option-item">
-              <input
-                type="radio"
-                id="firm-opt-academy"
-                name="firm"
-                value="academy"
-                class="firm-option-radio visually-hidden"
-              >
-              <label for="firm-opt-academy" class="firm-option-card">
-                <span class="firm-option-check" aria-hidden="true">✓</span>
-                <span class="firm-card-logo-box">
-                  <img src="/images/logo-academy.png" alt="Ann & Associates Academy" width="1200" height="238">
-                </span>
-                <span class="firm-card-caption">
-                  <span class="firm-card-color-row" lang="en">
-                    <span class="firm-swatch firm-swatch-academy" aria-hidden="true"></span>
-                    <span>Red</span>
-                  </span>
-                  <span class="firm-card-sub">សំបុត្រពណ៌ក្រហម</span>
-                </span>
-              </label>
-            </div>
-
-            <div class="firm-option-item">
-              <input
-                type="radio"
-                id="firm-opt-lawfirm"
-                name="firm"
-                value="lawfirm"
-                class="firm-option-radio visually-hidden"
-              >
-              <label for="firm-opt-lawfirm" class="firm-option-card">
-                <span class="firm-option-check" aria-hidden="true">✓</span>
-                <span class="firm-card-logo-box">
-                  <img src="/images/logo-law-firm.png" alt="Ann & Associates Law Firm" width="1200" height="254">
-                </span>
-                <span class="firm-card-caption">
-                  <span class="firm-card-color-row" lang="en">
-                    <span class="firm-swatch firm-swatch-lawfirm" aria-hidden="true"></span>
-                    <span>Slight Green</span>
-                  </span>
-                  <span class="firm-card-sub">សំបុត្រពណ៌បៃតងស្រាល</span>
-                </span>
-              </label>
-            </div>
-
-            <div class="firm-option-item">
-              <input
-                type="radio"
-                id="firm-opt-coltd"
-                name="firm"
-                value="coltd"
-                class="firm-option-radio visually-hidden"
-                checked
-              >
-              <label for="firm-opt-coltd" class="firm-option-card">
-                <span class="firm-option-check" aria-hidden="true">✓</span>
-                <span class="firm-card-logo-box">
-                  <img src="/images/logo-coltd-web.png" alt="Ann & Associates Co., Ltd." width="1200" height="232">
-                </span>
-                <span class="firm-card-caption">
-                  <span class="firm-card-color-row" lang="en">
-                    <span class="firm-swatch firm-swatch-coltd" aria-hidden="true"></span>
-                    <span>Carrot</span>
-                  </span>
-                  <span class="firm-card-sub">សំបុត្រពណ៌ទឹកក្រូចការ៉ុត</span>
-                </span>
-              </label>
-            </div>
-          </div>
-        </fieldset>
-
         <div class="field-group">
           <label class="field-label" for="input-km">
-            ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Khmer Name</span>
+            ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Receiver Name (Khmer)</span>
           </label>
           <input
             id="input-km"
@@ -2676,13 +3018,13 @@
             class="field-input"
             type="text"
             maxlength="64"
-            placeholder="ឧ. លោក សុខ ចន្ទ្រា ឬ អ្នកនាង លីណា"
+            placeholder="ឧ. លោក សុខ ចន្ទ្រា ឬ គ្រួសារជាទីស្រឡាញ់"
           >
         </div>
 
         <div class="field-group">
           <label class="field-label" for="input-en">
-            ឈ្មោះអ្នកទទួល (អង់គ្លេស) <span aria-hidden="true">•</span> <span class="label-en" lang="en">English Name</span>
+            ឈ្មោះអ្នកទទួល (អង់គ្លេស) <span aria-hidden="true">•</span> <span class="label-en" lang="en">English Name (Optional)</span>
           </label>
           <input
             id="input-en"
@@ -2690,21 +3032,224 @@
             class="field-input"
             type="text"
             maxlength="64"
-            placeholder="e.g. Mr. Sok Chantrea or Ms. Lina"
+            placeholder="e.g. Mr. Sok Chantrea or My Beloved"
           >
         </div>
 
+        <fieldset class="field-group">
+          <legend class="field-label">
+            ស៊ុមរូបភាពភ្ញៀវ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Guest Photo Frame</span>
+          </legend>
+          <div class="choice-grid-2 is-stack-mobile">
+            <div>
+              <input type="radio" id="guest-frame-none" name="guest-frame-mode" value="none" class="choice-radio visually-hidden" checked>
+              <label for="guest-frame-none" class="choice-card">
+                <span class="choice-title">គ្មានស៊ុម • No Frame</span>
+                <span class="choice-sub">បង្ហាញតែឈ្មោះភ្ញៀវ • Name Only</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="guest-frame-with" name="guest-frame-mode" value="frame" class="choice-radio visually-hidden">
+              <label for="guest-frame-with" class="choice-card">
+                <span class="choice-title">មានរូបភាព និងស៊ុម • Photo Frame</span>
+                <span class="choice-sub">បង្ហាញស៊ុមមាសលើឈ្មោះភ្ញៀវ • Above Name</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="guest-photo-panel" class="sub-panel" hidden>
+            <div class="photo-setup-row">
+              <div class="guest-preview-frame" aria-hidden="true">
+                <div class="guest-frame-photo-mask">
+                  <img id="guest-preview-img" class="guest-frame-photo" alt="" hidden>
+                  <div id="guest-preview-placeholder" class="guest-preview-placeholder">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <circle cx="12" cy="8.5" r="3.5"/>
+                      <path d="M5.5 19.5c1.5-3.2 4-4.5 6.5-4.5s5 1.3 6.5 4.5"/>
+                    </svg>
+                  </div>
+                </div>
+                <img class="guest-frame-overlay" src="/images/guest-frame.png" alt="">
+              </div>
+
+              <div class="photo-controls-col">
+                <div class="photo-btn-row">
+                  <label class="file-upload-btn" for="input-guest-file">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>ជ្រើសរើសរូបភាពភ្ញៀវ / Upload Photo</span>
+                  </label>
+                  <input id="input-guest-file" type="file" accept="image/*" class="visually-hidden">
+                  <button type="button" id="clear-guest-photo-btn" class="mini-ghost-btn" hidden>
+                    លុបរូបភាព / Remove
+                  </button>
+                </div>
+
+                <input
+                  id="input-guest-url"
+                  name="gimg"
+                  class="field-input field-input-sm"
+                  type="text"
+                  maxlength="500"
+                  placeholder="ឬ បញ្ចូលលីងរូបភាព • Or paste image URL (https://...)"
+                >
+                <p id="guest-photo-status" class="field-hint">
+                  បញ្ចូលរូបភាពភ្ញៀវ ដើម្បីបង្ហាញស៊ុមមាសលើឈ្មោះ (បើគ្មានរូបភាព នឹងបង្ហាញតែឈ្មោះប៉ុណ្ណោះ)។
+                </p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">
+            ទម្រង់សារជូនពរ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Greeting Style</span>
+          </legend>
+          <div class="choice-grid-2 is-stack-mobile">
+            <div>
+              <input type="radio" id="tone-collaborator" name="tone" value="collaborator" class="choice-radio visually-hidden" checked>
+              <label for="tone-collaborator" class="choice-card">
+                <span class="choice-title">ដៃគូសហការ • Collaborator</span>
+                <span class="choice-sub">Partners, Clients &amp; Colleagues</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="tone-beloved" name="tone" value="beloved" class="choice-radio visually-hidden">
+              <label for="tone-beloved" class="choice-card">
+                <span class="choice-title">មនុស្សជាទីស្រឡាញ់ • Beloved</span>
+                <span class="choice-sub">Family, Loved Ones &amp; Friends</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">
+            ពណ៌សំបុត្រ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Envelope Color</span>
+          </legend>
+          <div class="choice-grid-3">
+            <div>
+              <input type="radio" id="modal-theme-coltd" name="theme" value="coltd" class="choice-radio visually-hidden" checked>
+              <label for="modal-theme-coltd" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-coltd" aria-hidden="true"></span>Co., Ltd.</span>
+                <span class="choice-sub">ទឹកក្រូចការ៉ុត</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="modal-theme-lawfirm" name="theme" value="lawfirm" class="choice-radio visually-hidden">
+              <label for="modal-theme-lawfirm" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-lawfirm" aria-hidden="true"></span>Law Firm</span>
+                <span class="choice-sub">បៃតង</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="modal-theme-academy" name="theme" value="academy" class="choice-radio visually-hidden">
+              <label for="modal-theme-academy" class="choice-card">
+                <span class="choice-title"><span class="theme-swatch swatch-academy" aria-hidden="true"></span>Academy</span>
+                <span class="choice-sub">ក្រហម</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">
+            អ្នកផ្ញើ <span aria-hidden="true">•</span> <span class="label-en" lang="en">Sender</span>
+          </legend>
+          <div class="choice-grid-2 is-stack-mobile">
+            <div>
+              <input type="radio" id="sender-mode-default" name="sender-mode" value="default" class="choice-radio visually-hidden" checked>
+              <label for="sender-mode-default" class="choice-card">
+                <span class="choice-title">អ្នកផ្ញើដើម • Default</span>
+                <span class="choice-sub">លោក អាន សុវឌ្ឍនា (Ann Sovathana)</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="sender-mode-custom" name="sender-mode" value="custom" class="choice-radio visually-hidden">
+              <label for="sender-mode-custom" class="choice-card">
+                <span class="choice-title">កែប្រែអ្នកផ្ញើ • Edit Sender</span>
+                <span class="choice-sub">Customize Name, Title &amp; Photo</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="sender-custom-panel" class="sub-panel" hidden>
+            <div class="sender-fields-grid">
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-km">ឈ្មោះអ្នកផ្ញើ (ខ្មែរ) • Sender (Khmer)</label>
+                <input id="input-sender-km" name="skm" class="field-input field-input-sm" type="text" maxlength="64" placeholder="លោក អាន សុវឌ្ឍនា">
+              </div>
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-en">ឈ្មោះអ្នកផ្ញើ (អង់គ្លេស) • Sender (English)</label>
+                <input id="input-sender-en" name="sen" class="field-input field-input-sm" type="text" maxlength="64" placeholder="Ann Sovathana">
+              </div>
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-title-km">តួនាទី (ខ្មែរ) • Title (Khmer)</label>
+                <input id="input-sender-title-km" name="stkm" class="field-input field-input-sm" type="text" maxlength="100" placeholder="តួនាទី និងស្ថាប័ន">
+              </div>
+              <div class="field-group">
+                <label class="sub-field-label" for="input-sender-title-en">តួនាទី (អង់គ្លេស) • Title (English)</label>
+                <input id="input-sender-title-en" name="sten" class="field-input field-input-sm" type="text" maxlength="100" placeholder="Role &amp; Organization">
+              </div>
+            </div>
+
+            <div class="photo-setup-row">
+              <div id="sender-preview-circle" class="sender-preview-circle">
+                <img id="sender-preview-img" src="/images/founder-portrait.jpg" alt="">
+              </div>
+              <div class="photo-controls-col">
+                <div class="photo-btn-row">
+                  <label class="file-upload-btn" for="input-sender-file">
+                    <span>រូបភាពអ្នកផ្ញើ / Upload Photo</span>
+                  </label>
+                  <input id="input-sender-file" type="file" accept="image/*" class="visually-hidden">
+                  <button type="button" id="clear-sender-photo-btn" class="mini-ghost-btn" hidden>
+                    ប្រើរូបដើម / Reset Photo
+                  </button>
+                </div>
+                <input
+                  id="input-sender-url"
+                  name="simg"
+                  class="field-input field-input-sm"
+                  type="text"
+                  maxlength="500"
+                  placeholder="ឬ លីងរូបភាពអ្នកផ្ញើ • Or sender image URL"
+                >
+              </div>
+            </div>
+
+            <div class="sender-panel-footer">
+              <label class="toggle-row" for="input-sender-photo" style="flex: 1; padding: 0.42rem 0.65rem;">
+                <input type="checkbox" id="input-sender-photo" name="sphoto" checked>
+                <span>បង្ហាញរូបភាពអ្នកផ្ញើ • Show Sender Photo</span>
+              </label>
+              <button type="button" id="reset-sender-btn" class="mini-ghost-btn">
+                កំណត់ដើមវិញ / Reset Default
+              </button>
+            </div>
+          </div>
+        </fieldset>
+
         <div class="field-group">
-          <label class="field-label" for="input-from">
-            ពី <span aria-hidden="true">•</span> <span class="label-en" lang="en">From (Optional)</span>
+          <label class="field-label" for="input-msg">
+            សារផ្ទាល់ខ្លួនបន្ថែម <span aria-hidden="true">•</span> <span class="label-en" lang="en">Personal Note (Optional)</span>
           </label>
-          <select id="input-from" name="from" class="field-select">
-            <option value="">មិនបញ្ជាក់ • None (Optional)</option>
-            <option value="Ann &amp; Associates Law Firm">Ann &amp; Associates Law Firm</option>
-            <option value="Ann &amp; Associates Academy">Ann &amp; Associates Academy</option>
-            <option value="Ann &amp; Associates Co., Ltd.">Ann &amp; Associates Co., Ltd.</option>
-          </select>
+          <textarea
+            id="input-msg"
+            name="msg"
+            class="field-textarea"
+            maxlength="220"
+            placeholder="ឧ. អរគុណសម្រាប់ការសហការដ៏ល្អប្រសើរពេញមួយឆ្នាំ ២០២៦! / Thank you for a wonderful year together."
+          ></textarea>
         </div>
+
+        <label class="toggle-row" for="input-corp">
+          <input type="checkbox" id="input-corp" name="corp" checked>
+          <span>បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុន • Show Sender Title &amp; Firm Logo</span>
+        </label>
 
         <div id="passcode-field-group" class="field-group" hidden>
           <label class="field-label" for="input-passcode">
@@ -2747,55 +3292,25 @@
       "use strict";
 
       /* ===========================================================
-         1. FIRM REGISTRY & BILINGUAL URL PERSONALIZATION (XSS-SAFE)
+         1. FOUNDER PERSONAL THEMES, TONES & XSS-SAFE PERSONALIZATION
          =========================================================== */
       const DEFAULT_KM = "ភ្ញៀវកិត្តិយស";
-      const DEFAULT_FIRM = "coltd";
+      const DEFAULT_THEME = "coltd";
+      const DEFAULT_TONE = "collaborator";
+      const DEFAULT_SENDER_KM = "លោក អាន សុវឌ្ឍនា";
+      const DEFAULT_SENDER_EN = "Ann Sovathana";
+      const DEFAULT_SENDER_PHOTO = "/images/founder-portrait.jpg";
 
-      const FIRMS = {
-        academy: {
-          key: "academy",
-          name: "Ann & Associates Academy",
-          colorLabel: "Red",
-          logo: "/images/logo-academy.png",
-          width: 1200,
-          height: 238,
-          linerId: "khmerSilkLinerAcademy",
-          themeColor: "#450810",
-          faviconBg: "#450810",
-          faviconEnv: "#9b1421",
-          particleHues: [
-            [255, 245, 198],
-            [244, 198, 112],
-            [255, 214, 174],
-            [255, 250, 234],
-          ],
-        },
-        lawfirm: {
-          key: "lawfirm",
-          name: "Ann & Associates Law Firm",
-          colorLabel: "Slight Green",
-          logo: "/images/logo-law-firm.png",
-          width: 1200,
-          height: 254,
-          linerId: "khmerSilkLinerLawfirm",
-          themeColor: "#1e461a",
-          faviconBg: "#1e461a",
-          faviconEnv: "#4c9a39",
-          particleHues: [
-            [255, 250, 204],
-            [232, 196, 98],
-            [205, 166, 72],
-            [255, 253, 236],
-          ],
-        },
+      const THEMES = {
         coltd: {
           key: "coltd",
-          name: "Ann & Associates Co., Ltd.",
-          colorLabel: "Carrot",
+          label: "Co., Ltd.",
           logo: "/images/logo-coltd-web.png",
-          width: 1200,
-          height: 232,
+          logoAlt: "Ann & Associates Co., Ltd.",
+          logoWidth: 1200,
+          logoHeight: 232,
+          defaultTitleKm: "ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
+          defaultTitleEn: "CEO of Ann & Associates Co., Ltd.",
           linerId: "khmerSilkLinerColtd",
           themeColor: "#421b13",
           faviconBg: "#421b13",
@@ -2807,34 +3322,112 @@
             [255, 250, 236],
           ],
         },
+        lawfirm: {
+          key: "lawfirm",
+          label: "Law Firm",
+          logo: "/images/logo-law-firm.png",
+          logoAlt: "Ann & Associates Law Firm",
+          logoWidth: 1200,
+          logoHeight: 254,
+          defaultTitleKm: "ស្ថាបនិកក្រុមហ៊ុនមេធាវី អាន & អាសូស៊ីអេត",
+          defaultTitleEn: "Founding Partner, Attorney-at-Law",
+          linerId: "khmerSilkLinerLawfirm",
+          themeColor: "#1a3f17",
+          faviconBg: "#1a3f17",
+          faviconEnv: "#4c9a39",
+          particleHues: [
+            [255, 250, 204],
+            [232, 196, 98],
+            [205, 166, 72],
+            [255, 253, 236],
+          ],
+        },
+        academy: {
+          key: "academy",
+          label: "Academy",
+          logo: "/images/logo-academy.png",
+          logoAlt: "Ann & Associates Academy",
+          logoWidth: 1200,
+          logoHeight: 238,
+          defaultTitleKm: "អគ្គនាយក អាន & អាសូស៊ីអេត អាខេដឺមី",
+          defaultTitleEn: "Executive Director of Ann & Associates Academy",
+          linerId: "khmerSilkLinerAcademy",
+          themeColor: "#450810",
+          faviconBg: "#450810",
+          faviconEnv: "#9b1421",
+          particleHues: [
+            [255, 245, 198],
+            [244, 198, 112],
+            [255, 214, 174],
+            [255, 250, 234],
+          ],
+        },
       };
 
-      const PRESET_FROM_VALUES = new Set([
-        "Ann & Associates Law Firm",
-        "Ann & Associates Academy",
-        "Ann & Associates Co., Ltd.",
-      ]);
+      const TONES = {
+        collaborator: {
+          key: "collaborator",
+          stage1FromPrefix: "គោរពជូនពរពី • From",
+          fromKm: "គោរពជូនពរពី",
+          fromEn: "Warm Wishes From",
+          forKm: "សូមគោរពជូន",
+          forEn: "Specially For",
+          blessingKm:
+            "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧ សូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
+          blessingEn:
+            "Wishing you abundant blessings, prosperity, and happiness.\nMay you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
+        },
+        beloved: {
+          key: "beloved",
+          stage1FromPrefix: "ពីខ្ញុំបាទ • With Love From",
+          fromKm: "ពីខ្ញុំបាទ",
+          fromEn: "With Love From",
+          forKm: "ជូនចំពោះ",
+          forEn: "With Love For",
+          blessingKm:
+            "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧ ខ្ញុំបាទសូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
+          blessingEn:
+            "Wishing you abundant blessings, prosperity, and happiness.\nMay you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
+        },
+      };
 
-      let activeParticleHues = FIRMS[DEFAULT_FIRM].particleHues;
+      let activeParticleHues = THEMES[DEFAULT_THEME].particleHues;
       let particles = [];
 
-      function cleanParam(raw) {
+      function cleanParam(raw, maxLen = 64) {
         if (!raw) return "";
         const cleaned = raw.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
-        return cleaned.length > 64 ? `${cleaned.slice(0, 64).trim()}…` : cleaned;
+        return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen).trim()}…` : cleaned;
       }
 
-      function normalizeFirm(rawFirm, fallbackFrom) {
-        const token = (rawFirm || "").toLowerCase().replace(/[^a-z]/g, "");
-        if (token === "academy" || token === "red") return "academy";
-        if (token === "lawfirm" || token === "law" || token === "slightgreen" || token === "lightgreen") return "lawfirm";
-        if (token === "coltd" || token === "co" || token === "ltd" || token === "darkgreen") return "coltd";
+      function sanitizeImageSrc(raw) {
+        if (!raw) return "";
+        const trimmed = String(raw).trim();
+        if (!trimmed) return "";
+        if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+          return trimmed.length <= 65000 ? trimmed : "";
+        }
+        if (trimmed.length > 600) return "";
+        if (/^(https?:\/\/|\.\.?\/|\/)/i.test(trimmed) && !/[\s"'<>]/.test(trimmed)) {
+          return trimmed;
+        }
+        return "";
+      }
 
-        const fromToken = (fallbackFrom || "").toLowerCase();
-        if (fromToken.includes("academy")) return "academy";
-        if (fromToken.includes("law firm") || fromToken.includes("lawfirm")) return "lawfirm";
-        if (fromToken.includes("co., ltd") || fromToken.includes("co ltd") || fromToken.includes("co. ltd")) return "coltd";
-        return DEFAULT_FIRM;
+      function normalizeTheme(raw) {
+        const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
+        if (token === "lawfirm" || token === "law" || token === "green" || token === "emerald") return "lawfirm";
+        if (token === "academy" || token === "red" || token === "burgundy" || token === "crimson" || token === "claret") return "academy";
+        if (token === "coltd" || token === "co" || token === "ltd" || token === "coral" || token === "terracotta") return "coltd";
+        return DEFAULT_THEME;
+      }
+
+      function normalizeTone(raw) {
+        const token = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
+        if (token === "beloved" || token === "family" || token === "love" || token === "personal") {
+          return "beloved";
+        }
+        return DEFAULT_TONE;
       }
 
       function buildFaviconDataUrl(bgHex, envHex) {
@@ -2842,23 +3435,59 @@
         return `data:image/svg+xml,${encodeURIComponent(svg)}`;
       }
 
-      function readRecipientFromUrl() {
+      function readProfileFromUrl() {
         const params = new URLSearchParams(window.location.search);
-        const km = cleanParam(params.get("km") ?? "");
-        const en = cleanParam(params.get("en") ?? "");
-        const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "");
-        const from = cleanParam(params.get("from") ?? "");
-        const firm = normalizeFirm(params.get("firm") ?? "", from);
+        const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : "");
+        const km = cleanParam(params.get("km") ?? "", 64);
+        const en = cleanParam(params.get("en") ?? "", 64);
+        const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "", 64);
+        const msg = cleanParam(params.get("msg") ?? "", 220);
+        const theme = normalizeTheme(params.get("theme") ?? "");
+        const tone = normalizeTone(params.get("tone") ?? "");
+        const corpParam = params.get("corp");
+        const showCorp = corpParam !== "0" && corpParam !== "false";
 
-        const isPersonalized = Boolean(km || en || fallbackSingle);
+        const guestImg = sanitizeImageSrc(hashParams.get("gimg") ?? params.get("gimg") ?? "");
+
+        const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
+        const hasSkm = params.has("skm");
+        const hasSen = params.has("sen");
+        const hasStkm = params.has("stkm");
+        const hasSten = params.has("sten");
+        const senderKm = hasSkm ? cleanParam(params.get("skm") ?? "", 64) : DEFAULT_SENDER_KM;
+        const senderEn = hasSen ? cleanParam(params.get("sen") ?? "", 64) : DEFAULT_SENDER_EN;
+        const senderTitleKm = hasStkm ? cleanParam(params.get("stkm") ?? "", 100) : themeCfg.defaultTitleKm;
+        const senderTitleEn = hasSten ? cleanParam(params.get("sten") ?? "", 100) : themeCfg.defaultTitleEn;
+        const customSenderPhoto = sanitizeImageSrc(hashParams.get("simg") ?? params.get("simg") ?? "");
+        const sphotoParam = params.get("sphoto");
+        const showSenderPhoto = sphotoParam !== "0" && sphotoParam !== "false";
+        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
+        const hasCustomSender = Boolean(
+          hasSkm || hasSen || hasStkm || hasSten || customSenderPhoto || !showSenderPhoto
+        );
+
+        const isPersonalized = Boolean(km || en || fallbackSingle || guestImg);
         const primaryName = km || fallbackSingle || en || DEFAULT_KM;
         const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
         return {
-          firm,
+          theme,
+          tone,
+          showCorp,
           km: km || fallbackSingle,
           en,
-          from,
+          msg,
+          guestImg,
+          senderKm: senderKm || DEFAULT_SENDER_KM,
+          senderEn,
+          senderTitleKm,
+          senderTitleEn,
+          hasCustomTitleKm: hasStkm,
+          hasCustomTitleEn: hasSten,
+          senderPhoto,
+          customSenderPhoto,
+          showSenderPhoto,
+          hasCustomSender,
           primaryName,
           secondaryEn,
           isPersonalized,
@@ -2869,12 +3498,29 @@
       const siteFavicon = document.getElementById("site-favicon");
       const envBackLiner = document.getElementById("env-back-liner");
       const envFlapLiner = document.getElementById("env-flap-liner");
-      const adminFirmSwitcher = document.getElementById("admin-firm-switcher");
-      const stageFirmRadios = document.querySelectorAll('input[name="stage-firm"]');
-      const modalFirmRadios = document.querySelectorAll('input[name="firm"]');
+      const senderThemeBar = document.getElementById("sender-theme-bar");
+      const activeThemeNameEl = document.getElementById("active-theme-name");
+      const stageThemeRadios = document.querySelectorAll('input[name="stage-theme"]');
+      const modalThemeRadios = document.querySelectorAll('input[name="theme"]');
+      const modalToneRadios = document.querySelectorAll('input[name="tone"]');
       const stage1CreateBtn = document.getElementById("stage1-create-btn");
       const stage2CreateBtn = document.getElementById("stage2-create-btn");
-      const posterSenderNote = document.getElementById("poster-sender-note");
+      const founderProfileHero = document.getElementById("founder-profile-hero");
+      const founderSignatureRule = document.getElementById("founder-signature-rule");
+      const founderCorpMeta = document.getElementById("founder-corp-meta");
+      const founderTitleKmEl = document.getElementById("founder-title-km");
+      const founderTitleEnEl = document.getElementById("founder-title-en");
+      const posterFirmFooter = document.getElementById("poster-firm-footer");
+      const posterFirmLogo = document.getElementById("poster-firm-logo");
+      const blessingKmEl = document.getElementById("blessing-km");
+      const blessingEnEl = document.getElementById("blessing-en");
+      const personalNoteBox = document.getElementById("personal-note-box");
+      const guestFrameWraps = document.querySelectorAll("[data-guest-frame]");
+      const guestPhotoEls = document.querySelectorAll("[data-guest-photo]");
+      const senderPhotoWraps = document.querySelectorAll("[data-sender-photo-wrap]");
+      const senderPhotoEls = document.querySelectorAll("[data-sender-photo]");
+      const senderNameKmEls = document.querySelectorAll("[data-sender-name-km]");
+      const senderNameEnEls = document.querySelectorAll("[data-sender-name-en]");
 
       const SHORT_ROUTE_MATCH = window.location.pathname.match(/^\/(?:to|e)\/([^/]+)\/?$/);
       const ACTIVE_SHORT_PARAM = SHORT_ROUTE_MATCH ? SHORT_ROUTE_MATCH[1] : null;
@@ -2896,18 +3542,53 @@
       }
 
       function profileFromApiEnvelope(envData) {
-        const km = cleanParam(envData.km || "");
-        const en = cleanParam(envData.en || "");
-        const from = cleanParam(envData.from || "");
-        const firm = normalizeFirm(envData.firm || "", from);
+        const theme = normalizeTheme(envData.theme);
+        const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
+        const tone = normalizeTone(envData.tone);
+        const km = cleanParam(envData.km || "", 64);
+        const en = cleanParam(envData.en || "", 64);
+        const msg = cleanParam(envData.msg || "", 220);
+        const showCorp = envData.showCorp !== false;
+        const guestImg = sanitizeImageSrc(envData.guestImg || "");
+        const hasCustomSender = Boolean(envData.hasCustomSender);
+        const hasCustomTitleKm = hasCustomSender && Boolean(envData.hasCustomTitleKm);
+        const hasCustomTitleEn = hasCustomSender && Boolean(envData.hasCustomTitleEn);
+        const senderKm = hasCustomSender
+          ? cleanParam(envData.senderKm || "", 64) || DEFAULT_SENDER_KM
+          : DEFAULT_SENDER_KM;
+        const senderEn = hasCustomSender
+          ? cleanParam(envData.senderEn || "", 64)
+          : DEFAULT_SENDER_EN;
+        const senderTitleKm = hasCustomTitleKm
+          ? cleanParam(envData.senderTitleKm || "", 100)
+          : themeCfg.defaultTitleKm;
+        const senderTitleEn = hasCustomTitleEn
+          ? cleanParam(envData.senderTitleEn || "", 100)
+          : themeCfg.defaultTitleEn;
+        const customSenderPhoto = hasCustomSender ? sanitizeImageSrc(envData.senderPhoto || "") : "";
+        const showSenderPhoto = hasCustomSender ? envData.showSenderPhoto !== false : true;
+        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
         const primaryName = km || en || DEFAULT_KM;
         const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
         return {
-          firm,
+          theme,
+          tone,
+          showCorp,
           km,
           en,
-          from,
+          msg,
+          guestImg,
+          senderKm,
+          senderEn,
+          senderTitleKm,
+          senderTitleEn,
+          hasCustomTitleKm,
+          hasCustomTitleEn,
+          senderPhoto,
+          customSenderPhoto,
+          showSenderPhoto,
+          hasCustomSender,
           primaryName,
           secondaryEn,
           isPersonalized: true,
@@ -2923,59 +3604,91 @@
         ? profileFromApiEnvelope(bootstrapEnvelope)
         : ACTIVE_SHORT_PARAM
           ? {
-              firm: DEFAULT_FIRM,
+              theme: DEFAULT_THEME,
+              tone: DEFAULT_TONE,
+              showCorp: true,
               km: "",
               en: "",
-              from: "",
+              msg: "",
+              guestImg: "",
+              senderKm: DEFAULT_SENDER_KM,
+              senderEn: DEFAULT_SENDER_EN,
+              senderTitleKm: THEMES[DEFAULT_THEME].defaultTitleKm,
+              senderTitleEn: THEMES[DEFAULT_THEME].defaultTitleEn,
+              hasCustomTitleKm: false,
+              hasCustomTitleEn: false,
+              senderPhoto: DEFAULT_SENDER_PHOTO,
+              customSenderPhoto: "",
+              showSenderPhoto: true,
+              hasCustomSender: false,
               primaryName: DEFAULT_KM,
               secondaryEn: "",
               isPersonalized: true,
             }
-          : readRecipientFromUrl();
+          : readProfileFromUrl();
+
+      guestPhotoEls.forEach((img) => {
+        img.addEventListener("error", () => {
+          const wrap = img.closest("[data-guest-frame]");
+          if (wrap) wrap.hidden = true;
+        });
+      });
 
       function updateDocumentTitle(profile) {
-        const firm = FIRMS[profile.firm] || FIRMS[DEFAULT_FIRM];
         const titleName = profile.secondaryEn
           ? `${profile.primaryName} (${profile.secondaryEn})`
           : profile.primaryName;
-        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | ${firm.name}`;
+        const senderLabel = profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
+        document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | ${senderLabel}`;
       }
 
-      function applyFirmTheme(firmKey) {
-        const firm = FIRMS[firmKey] || FIRMS[DEFAULT_FIRM];
-        document.documentElement.dataset.firm = firm.key;
+      function applySenderTitlesForTheme(profile) {
+        const theme = THEMES[profile.theme] || THEMES[DEFAULT_THEME];
+        const titleKm = profile.hasCustomTitleKm ? profile.senderTitleKm : theme.defaultTitleKm;
+        const titleEn = profile.hasCustomTitleEn ? profile.senderTitleEn : theme.defaultTitleEn;
+
+        founderTitleKmEl.textContent = titleKm;
+        founderTitleKmEl.hidden = !titleKm;
+        founderTitleEnEl.textContent = titleEn;
+        founderTitleEnEl.hidden = !titleEn;
+        founderCorpMeta.hidden = !profile.showCorp || (!titleKm && !titleEn);
+      }
+
+      function applyTheme(themeKey) {
+        const theme = THEMES[themeKey] || THEMES[DEFAULT_THEME];
+        document.documentElement.dataset.theme = theme.key;
 
         if (themeColorMeta) {
-          themeColorMeta.setAttribute("content", firm.themeColor);
+          themeColorMeta.setAttribute("content", theme.themeColor);
         }
         if (siteFavicon) {
-          siteFavicon.setAttribute("href", buildFaviconDataUrl(firm.faviconBg, firm.faviconEnv));
+          siteFavicon.setAttribute("href", buildFaviconDataUrl(theme.faviconBg, theme.faviconEnv));
         }
-
-        document.querySelectorAll("[data-firm-logo]").forEach((img) => {
-          img.src = firm.logo;
-          img.width = firm.width;
-          img.height = firm.height;
-          if (img.hasAttribute("data-firm-logo-informative")) {
-            img.alt = firm.name;
-          }
-        });
-
         if (envBackLiner) {
-          envBackLiner.setAttribute("fill", `url(#${firm.linerId})`);
+          envBackLiner.setAttribute("fill", `url(#${theme.linerId})`);
         }
         if (envFlapLiner) {
-          envFlapLiner.setAttribute("fill", `url(#${firm.linerId})`);
+          envFlapLiner.setAttribute("fill", `url(#${theme.linerId})`);
         }
 
-        stageFirmRadios.forEach((radio) => {
-          radio.checked = radio.value === firm.key;
+        if (activeThemeNameEl) {
+          activeThemeNameEl.textContent = theme.label;
+        }
+        if (posterFirmLogo && theme.logo) {
+          posterFirmLogo.src = theme.logo;
+          posterFirmLogo.alt = theme.logoAlt;
+          posterFirmLogo.width = theme.logoWidth;
+          posterFirmLogo.height = theme.logoHeight;
+        }
+
+        stageThemeRadios.forEach((radio) => {
+          radio.checked = radio.value === theme.key;
         });
-        modalFirmRadios.forEach((radio) => {
-          radio.checked = radio.value === firm.key;
+        modalThemeRadios.forEach((radio) => {
+          radio.checked = radio.value === theme.key;
         });
 
-        activeParticleHues = firm.particleHues;
+        activeParticleHues = theme.particleHues;
         for (const p of particles) {
           p.rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
         }
@@ -2983,12 +3696,29 @@
 
       function applyPersonalization(profile) {
         currentProfile = profile;
-        applyFirmTheme(profile.firm);
+        applyTheme(profile.theme);
+
+        const toneCfg = TONES[profile.tone] || TONES[DEFAULT_TONE];
+
+        document.querySelectorAll("[data-from-prefix-stage1]").forEach((el) => {
+          el.textContent = toneCfg.stage1FromPrefix;
+        });
+        document.querySelectorAll("[data-from-km]").forEach((el) => {
+          el.textContent = toneCfg.fromKm;
+        });
+        document.querySelectorAll("[data-from-en]").forEach((el) => {
+          el.textContent = toneCfg.fromEn;
+        });
+        document.querySelectorAll("[data-for-km]").forEach((el) => {
+          el.textContent = toneCfg.forKm;
+        });
+        document.querySelectorAll("[data-for-en]").forEach((el) => {
+          el.textContent = toneCfg.forEn;
+        });
 
         document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
           el.textContent = profile.primaryName;
         });
-
         document.querySelectorAll("[data-recipient-en]").forEach((el) => {
           if (profile.secondaryEn) {
             el.textContent = profile.secondaryEn;
@@ -2999,15 +3729,69 @@
           }
         });
 
-        if (profile.from) {
-          posterSenderNote.textContent = `ដោយសេចក្តីគោរពពី ${profile.from} • Warmly from ${profile.from}`;
-          posterSenderNote.hidden = false;
-        } else {
-          posterSenderNote.textContent = "";
-          posterSenderNote.hidden = true;
+        /* Guest Photo Frame: show ONLY when a valid guest image is provided */
+        const hasGuestPhoto = Boolean(profile.guestImg);
+        guestPhotoEls.forEach((img) => {
+          if (hasGuestPhoto) {
+            img.src = profile.guestImg;
+            img.alt = profile.primaryName;
+          } else {
+            img.removeAttribute("src");
+            img.alt = "";
+          }
+        });
+        guestFrameWraps.forEach((wrap) => {
+          wrap.hidden = !hasGuestPhoto;
+        });
+
+        /* Sender Identity (Default Founder or Custom Sender) */
+        const senderAlt = profile.senderEn
+          ? `${profile.senderKm} • ${profile.senderEn}`
+          : profile.senderKm;
+        senderNameKmEls.forEach((el) => {
+          el.textContent = profile.senderKm;
+        });
+        senderNameEnEls.forEach((el) => {
+          if (profile.senderEn) {
+            el.textContent = profile.senderEn;
+            el.hidden = false;
+          } else {
+            el.textContent = "";
+            el.hidden = true;
+          }
+        });
+        senderPhotoWraps.forEach((wrap) => {
+          wrap.hidden = !profile.showSenderPhoto;
+        });
+        senderPhotoEls.forEach((img) => {
+          if (profile.showSenderPhoto) {
+            img.src = profile.senderPhoto || DEFAULT_SENDER_PHOTO;
+            img.alt = senderAlt;
+          }
+        });
+        if (founderSignatureRule) {
+          founderSignatureRule.hidden = !profile.showSenderPhoto;
+        }
+        if (founderProfileHero) {
+          founderProfileHero.classList.toggle("no-photo", !profile.showSenderPhoto);
         }
 
-        adminFirmSwitcher.hidden = profile.isPersonalized;
+        applySenderTitlesForTheme(profile);
+
+        blessingKmEl.textContent = toneCfg.blessingKm;
+        blessingEnEl.textContent = toneCfg.blessingEn;
+
+        if (profile.msg) {
+          personalNoteBox.textContent = `“${profile.msg}”`;
+          personalNoteBox.hidden = false;
+        } else {
+          personalNoteBox.textContent = "";
+          personalNoteBox.hidden = true;
+        }
+
+        posterFirmFooter.hidden = !profile.showCorp;
+
+        senderThemeBar.hidden = profile.isPersonalized;
         stage1CreateBtn.hidden = profile.isPersonalized;
         stage2CreateBtn.hidden = profile.isPersonalized;
 
@@ -3164,9 +3948,7 @@
           }).catch(() => {});
         }
 
-        const reduceMotion = reducedMotionQuery.matches;
-
-        if (!reduceMotion) {
+        if (!reducedMotionQuery.matches) {
           envelopeScene.classList.add("is-opening");
           if (typeof burstCallback === "function") burstCallback("flap");
 
@@ -3228,14 +4010,17 @@
       });
 
       /* ===========================================================
-         5. ADMIN FIRM SWITCHER & LINK GENERATOR MODAL
+         5. FOUNDER SENDER THEME BAR & PERSONAL LINK STUDIO
          =========================================================== */
       const creatorDialog = document.getElementById("creator-dialog");
       const dialogCloseBtn = document.getElementById("dialog-close-btn");
+      const dialogSenderAvatar = document.getElementById("dialog-sender-avatar");
+      const dialogSubtitle = document.getElementById("dialog-subtitle");
       const creatorForm = document.getElementById("creator-form");
       const inputKm = document.getElementById("input-km");
       const inputEn = document.getElementById("input-en");
-      const inputFrom = document.getElementById("input-from");
+      const inputMsg = document.getElementById("input-msg");
+      const inputCorp = document.getElementById("input-corp");
       const passcodeFieldGroup = document.getElementById("passcode-field-group");
       const inputPasscode = document.getElementById("input-passcode");
       const generatedUrlEl = document.getElementById("generated-url");
@@ -3270,70 +4055,314 @@
         }
       }
 
+      /* Guest Frame & Photo Studio Controls */
+      const guestFrameRadios = document.querySelectorAll('input[name="guest-frame-mode"]');
+      const guestPhotoPanel = document.getElementById("guest-photo-panel");
+      const guestPreviewImg = document.getElementById("guest-preview-img");
+      const guestPreviewPlaceholder = document.getElementById("guest-preview-placeholder");
+      const inputGuestFile = document.getElementById("input-guest-file");
+      const inputGuestUrl = document.getElementById("input-guest-url");
+      const clearGuestPhotoBtn = document.getElementById("clear-guest-photo-btn");
+      const guestPhotoStatus = document.getElementById("guest-photo-status");
+
+      /* Sender Mode & Editable Sender Controls */
+      const senderModeRadios = document.querySelectorAll('input[name="sender-mode"]');
+      const senderCustomPanel = document.getElementById("sender-custom-panel");
+      const inputSenderKm = document.getElementById("input-sender-km");
+      const inputSenderEn = document.getElementById("input-sender-en");
+      const inputSenderTitleKm = document.getElementById("input-sender-title-km");
+      const inputSenderTitleEn = document.getElementById("input-sender-title-en");
+      const inputSenderFile = document.getElementById("input-sender-file");
+      const inputSenderUrl = document.getElementById("input-sender-url");
+      const inputSenderPhoto = document.getElementById("input-sender-photo");
+      const clearSenderPhotoBtn = document.getElementById("clear-sender-photo-btn");
+      const resetSenderBtn = document.getElementById("reset-sender-btn");
+      const senderPreviewCircle = document.getElementById("sender-preview-circle");
+      const senderPreviewImg = document.getElementById("sender-preview-img");
+
+      let uploadedGuestDataUrl = "";
+      let uploadedSenderDataUrl = "";
+      let userEditedSenderTitleKm = false;
+      let userEditedSenderTitleEn = false;
+      let userToggledSenderPhoto = false;
+
       if (typeof navigator.share === "function") {
         nativeShareBtn.hidden = false;
       }
 
-      function getSelectedModalFirm() {
-        const checked = creatorForm.querySelector('input[name="firm"]:checked');
-        return normalizeFirm(checked ? checked.value : currentProfile.firm, "");
+      function compressPortraitFile(file, targetW = 148, targetH = 180) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Could not read image file."));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image file."));
+            img.onload = () => {
+              const canvasEl = document.createElement("canvas");
+              canvasEl.width = targetW;
+              canvasEl.height = targetH;
+              const c = canvasEl.getContext("2d");
+              const targetRatio = targetW / targetH;
+              const srcRatio = img.width / img.height;
+              let sx = 0;
+              let sy = 0;
+              let sw = img.width;
+              let sh = img.height;
+              if (srcRatio > targetRatio) {
+                sw = img.height * targetRatio;
+                sx = (img.width - sw) / 2;
+              } else {
+                sh = img.width / targetRatio;
+                sy = Math.max(0, (img.height - sh) * 0.22);
+              }
+              c.imageSmoothingEnabled = true;
+              c.imageSmoothingQuality = "high";
+              c.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+              const tryEncode = (mime, quality) => {
+                try {
+                  const out = canvasEl.toDataURL(mime, quality);
+                  return out.startsWith(`data:${mime}`) ? out : "";
+                } catch {
+                  return "";
+                }
+              };
+
+              let dataUrl = tryEncode("image/webp", 0.72);
+              if (dataUrl && dataUrl.length > 7500) {
+                dataUrl = tryEncode("image/webp", 0.56);
+              }
+              if (!dataUrl) {
+                dataUrl = tryEncode("image/jpeg", 0.72);
+                if (dataUrl && dataUrl.length > 8500) {
+                  dataUrl = tryEncode("image/jpeg", 0.54);
+                }
+              }
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
-      function syncAdminFirmUrl(firmKey) {
+      function getSelectedModalTheme() {
+        const checked = creatorForm.querySelector('input[name="theme"]:checked');
+        return normalizeTheme(checked ? checked.value : currentProfile.theme);
+      }
+
+      function getSelectedModalTone() {
+        const checked = creatorForm.querySelector('input[name="tone"]:checked');
+        return normalizeTone(checked ? checked.value : currentProfile.tone);
+      }
+
+      function isGuestFrameModeEnabled() {
+        const checked = creatorForm.querySelector('input[name="guest-frame-mode"]:checked');
+        return checked ? checked.value === "frame" : false;
+      }
+
+      function isCustomSenderMode() {
+        const checked = creatorForm.querySelector('input[name="sender-mode"]:checked');
+        return checked ? checked.value === "custom" : false;
+      }
+
+      function getActiveGuestImage() {
+        if (!isGuestFrameModeEnabled()) return "";
+        if (uploadedGuestDataUrl) return uploadedGuestDataUrl;
+        return sanitizeImageSrc(inputGuestUrl.value);
+      }
+
+      function getActiveCustomSenderPhoto() {
+        if (uploadedSenderDataUrl) return uploadedSenderDataUrl;
+        return sanitizeImageSrc(inputSenderUrl.value);
+      }
+
+      function updateGuestPreviewUI() {
+        const enabled = isGuestFrameModeEnabled();
+        guestPhotoPanel.hidden = !enabled;
+        const imgSrc = getActiveGuestImage();
+        if (imgSrc) {
+          guestPreviewImg.src = imgSrc;
+          guestPreviewImg.hidden = false;
+          guestPreviewPlaceholder.hidden = true;
+          clearGuestPhotoBtn.hidden = false;
+          guestPhotoStatus.textContent = uploadedGuestDataUrl
+            ? "រួចរាល់! រូបភាពភ្ញៀវនឹងបង្ហាញក្នុងស៊ុមមាសលើឈ្មោះ • Photo ready inside gold frame."
+            : "រួចរាល់! ប្រើលីងរូបភាពភ្ញៀវក្នុងស៊ុមមាស • Image URL ready inside gold frame.";
+        } else {
+          guestPreviewImg.removeAttribute("src");
+          guestPreviewImg.hidden = true;
+          guestPreviewPlaceholder.hidden = false;
+          clearGuestPhotoBtn.hidden = true;
+          guestPhotoStatus.textContent =
+            "បញ្ចូលរូបភាពភ្ញៀវ ដើម្បីបង្ហាញស៊ុមមាសលើឈ្មោះ (បើគ្មានរូបភាព នឹងបង្ហាញតែឈ្មោះប៉ុណ្ណោះ)។";
+        }
+      }
+
+      function updateSenderPreviewUI() {
+        const customMode = isCustomSenderMode();
+        senderCustomPanel.hidden = !customMode;
+
+        const customPhoto = getActiveCustomSenderPhoto();
+        const showPhoto = customMode ? inputSenderPhoto.checked : true;
+        const effectivePhoto = customMode && customPhoto ? customPhoto : DEFAULT_SENDER_PHOTO;
+
+        senderPreviewCircle.hidden = !showPhoto;
+        if (showPhoto) {
+          senderPreviewImg.src = effectivePhoto;
+        }
+        clearSenderPhotoBtn.hidden = !customPhoto;
+
+        if (dialogSenderAvatar) {
+          dialogSenderAvatar.hidden = !showPhoto;
+          if (showPhoto) dialogSenderAvatar.src = effectivePhoto;
+        }
+        if (dialogSubtitle) {
+          const activeEn = customMode ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
+          const activeKm = customMode ? cleanParam(inputSenderKm.value, 64) : DEFAULT_SENDER_KM;
+          const label = activeEn || activeKm || DEFAULT_SENDER_EN;
+          dialogSubtitle.textContent = `From ${label} — Write the receiver's name & share`;
+        }
+      }
+
+      function syncSenderThemeUrl(themeKey) {
         if (currentProfile.isPersonalized) return;
         try {
           const url = new URL(window.location.href);
-          url.searchParams.set("firm", firmKey);
+          if (themeKey === DEFAULT_THEME) {
+            url.searchParams.delete("theme");
+          } else {
+            url.searchParams.set("theme", themeKey);
+          }
           window.history.replaceState(null, "", url.toString());
         } catch {
           // Ignore replaceState restrictions on opaque origins
         }
       }
 
-      stageFirmRadios.forEach((radio) => {
+      stageThemeRadios.forEach((radio) => {
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
-          const firmKey = normalizeFirm(radio.value, "");
-          currentProfile = { ...currentProfile, firm: firmKey };
-          applyFirmTheme(firmKey);
-          updateDocumentTitle(currentProfile);
-          syncAdminFirmUrl(firmKey);
-          const firm = FIRMS[firmKey];
-          srStatus.textContent = `Selected ${firm.name} (${firm.colorLabel} envelope).`;
+          const themeKey = normalizeTheme(radio.value);
+          currentProfile = { ...currentProfile, theme: themeKey };
+          applyTheme(themeKey);
+          applySenderTitlesForTheme(currentProfile);
+          syncSenderThemeUrl(themeKey);
+          srStatus.textContent = `Selected ${THEMES[themeKey].label} envelope.`;
         });
       });
 
-      function setFromSelectValue(value) {
-        const existingCustom = inputFrom.querySelector('option[data-custom-from="true"]');
-        if (existingCustom) existingCustom.remove();
-        if (!value) {
-          inputFrom.value = "";
-          return;
-        }
-        if (PRESET_FROM_VALUES.has(value)) {
-          inputFrom.value = value;
-          return;
-        }
-        const customOpt = document.createElement("option");
-        customOpt.value = value;
-        customOpt.textContent = value;
-        customOpt.dataset.customFrom = "true";
-        inputFrom.appendChild(customOpt);
-        inputFrom.value = value;
+      function buildProfileFromForm() {
+        const theme = getSelectedModalTheme();
+        const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
+        const tone = getSelectedModalTone();
+        const km = cleanParam(inputKm.value, 64);
+        const en = cleanParam(inputEn.value, 64);
+        const msg = cleanParam(inputMsg.value, 220);
+        const showCorp = inputCorp.checked;
+        const guestImg = getActiveGuestImage();
+
+        const customSender = isCustomSenderMode();
+        const rawSenderKm = customSender ? cleanParam(inputSenderKm.value, 64) : DEFAULT_SENDER_KM;
+        const rawSenderEn = customSender ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
+        const rawTitleKm = customSender ? cleanParam(inputSenderTitleKm.value, 100) : themeCfg.defaultTitleKm;
+        const rawTitleEn = customSender ? cleanParam(inputSenderTitleEn.value, 100) : themeCfg.defaultTitleEn;
+        const senderKm = rawSenderKm || DEFAULT_SENDER_KM;
+        const senderEn = rawSenderEn;
+        const hasCustomTitleKm = customSender && rawTitleKm !== themeCfg.defaultTitleKm;
+        const hasCustomTitleEn = customSender && rawTitleEn !== themeCfg.defaultTitleEn;
+        const customSenderPhoto = customSender ? getActiveCustomSenderPhoto() : "";
+        const showSenderPhoto = customSender ? inputSenderPhoto.checked : true;
+        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
+        const hasCustomSender = Boolean(
+          customSender &&
+          (senderKm !== DEFAULT_SENDER_KM ||
+            senderEn !== DEFAULT_SENDER_EN ||
+            hasCustomTitleKm ||
+            hasCustomTitleEn ||
+            customSenderPhoto ||
+            !showSenderPhoto)
+        );
+
+        const isPersonalized = Boolean(km || en || guestImg);
+        const primaryName = km || en || DEFAULT_KM;
+        const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+
+        return {
+          theme,
+          tone,
+          showCorp,
+          km,
+          en,
+          msg,
+          guestImg,
+          senderKm,
+          senderEn,
+          senderTitleKm: rawTitleKm,
+          senderTitleEn: rawTitleEn,
+          hasCustomTitleKm,
+          hasCustomTitleEn,
+          senderPhoto,
+          customSenderPhoto,
+          showSenderPhoto,
+          hasCustomSender,
+          primaryName,
+          secondaryEn,
+          isPersonalized,
+        };
       }
 
       function buildShareUrl() {
         const url = new URL(window.location.href);
         url.search = "";
-        const firm = getSelectedModalFirm();
-        const km = cleanParam(inputKm.value);
-        const en = cleanParam(inputEn.value);
-        const from = cleanParam(inputFrom.value);
+        url.hash = "";
+        const hashParams = new URLSearchParams();
+        const draft = buildProfileFromForm();
+        const themeCfg = THEMES[draft.theme] || THEMES[DEFAULT_THEME];
 
-        url.searchParams.set("firm", firm);
-        if (km) url.searchParams.set("km", km);
-        if (en) url.searchParams.set("en", en);
-        if (from) url.searchParams.set("from", from);
+        if (draft.theme !== DEFAULT_THEME) url.searchParams.set("theme", draft.theme);
+        if (draft.tone !== DEFAULT_TONE) url.searchParams.set("tone", draft.tone);
+        if (!draft.showCorp) url.searchParams.set("corp", "0");
+        if (draft.km) url.searchParams.set("km", draft.km);
+        if (draft.en) url.searchParams.set("en", draft.en);
+        if (draft.msg) url.searchParams.set("msg", draft.msg);
+
+        if (draft.guestImg) {
+          if (draft.guestImg.startsWith("data:")) {
+            hashParams.set("gimg", draft.guestImg);
+          } else {
+            url.searchParams.set("gimg", draft.guestImg);
+          }
+        }
+
+        if (draft.hasCustomSender) {
+          if (draft.senderKm !== DEFAULT_SENDER_KM) {
+            url.searchParams.set("skm", draft.senderKm);
+          }
+          if (draft.senderEn !== DEFAULT_SENDER_EN) {
+            url.searchParams.set("sen", draft.senderEn);
+          }
+          if (draft.hasCustomTitleKm && draft.senderTitleKm !== themeCfg.defaultTitleKm) {
+            url.searchParams.set("stkm", draft.senderTitleKm);
+          }
+          if (draft.hasCustomTitleEn && draft.senderTitleEn !== themeCfg.defaultTitleEn) {
+            url.searchParams.set("sten", draft.senderTitleEn);
+          }
+          if (!draft.showSenderPhoto) {
+            url.searchParams.set("sphoto", "0");
+          } else if (draft.customSenderPhoto) {
+            if (draft.customSenderPhoto.startsWith("data:")) {
+              hashParams.set("simg", draft.customSenderPhoto);
+            } else {
+              url.searchParams.set("simg", draft.customSenderPhoto);
+            }
+          }
+        }
+
+        const hashStr = hashParams.toString();
+        if (hashStr) {
+          url.hash = hashStr;
+        }
         return url.toString();
       }
 
@@ -3373,13 +4402,13 @@
 
       function updateGeneratedPreview() {
         lastMintedShortUrl = "";
-        const km = cleanParam(inputKm.value);
-        const en = cleanParam(inputEn.value);
+        const km = cleanParam(inputKm.value, 64);
+        const en = cleanParam(inputEn.value, 64);
         const slug = buildClientReceiverSlug(en, km);
         const origin =
           window.location.origin && window.location.origin !== "null"
             ? window.location.origin
-            : "https://ann-associates-envelop.yinsousdeyy.workers.dev";
+            : "https://ann-associates-new-year-wishing-car.vercel.app";
         if (slug) {
           generatedUrlEl.textContent = `${origin}/to/${slug}-••••••••••••`;
         } else {
@@ -3406,9 +4435,8 @@
       }
 
       async function mintSecureShortLink() {
-        const km = cleanParam(inputKm.value);
-        const en = cleanParam(inputEn.value);
-        if (!km && !en) {
+        const draft = buildProfileFromForm();
+        if (!draft.km && !draft.en) {
           copyFeedback.textContent =
             "សូមបញ្ចូលឈ្មោះអ្នកទទួលជាមុន • Please enter a Khmer or English receiver name.";
           inputKm.focus();
@@ -3437,11 +4465,23 @@
             method: "POST",
             headers,
             body: JSON.stringify({
-              pageType: "normal",
-              firm: getSelectedModalFirm(),
-              km,
-              en,
-              from: cleanParam(inputFrom.value),
+              pageType: "founder",
+              theme: draft.theme,
+              tone: draft.tone,
+              showCorp: draft.showCorp,
+              km: draft.km,
+              en: draft.en,
+              msg: draft.msg,
+              guestImg: draft.guestImg,
+              hasCustomSender: draft.hasCustomSender,
+              senderKm: draft.hasCustomSender ? draft.senderKm : "",
+              senderEn: draft.hasCustomSender ? draft.senderEn : "",
+              senderTitleKm: draft.hasCustomTitleKm ? draft.senderTitleKm : "",
+              senderTitleEn: draft.hasCustomTitleEn ? draft.senderTitleEn : "",
+              hasCustomTitleKm: draft.hasCustomTitleKm,
+              hasCustomTitleEn: draft.hasCustomTitleEn,
+              senderPhoto: draft.hasCustomSender ? draft.customSenderPhoto : "",
+              showSenderPhoto: draft.showSenderPhoto,
             }),
           });
 
@@ -3469,15 +4509,64 @@
       }
 
       function openCreatorModal() {
-        modalFirmRadios.forEach((radio) => {
-          radio.checked = radio.value === currentProfile.firm;
+        const themeCfg = THEMES[currentProfile.theme] || THEMES[DEFAULT_THEME];
+        modalThemeRadios.forEach((radio) => {
+          radio.checked = radio.value === currentProfile.theme;
+        });
+        modalToneRadios.forEach((radio) => {
+          radio.checked = radio.value === currentProfile.tone;
         });
         inputKm.value = currentProfile.isPersonalized ? currentProfile.km : "";
         inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
-        setFromSelectValue(currentProfile.from || "");
+        inputMsg.value = currentProfile.msg || "";
+        inputCorp.checked = currentProfile.showCorp;
+
+        /* Hydrate Guest Frame & Photo state */
+        const hasGuestImg = Boolean(currentProfile.guestImg);
+        guestFrameRadios.forEach((radio) => {
+          radio.checked = radio.value === (hasGuestImg ? "frame" : "none");
+        });
+        if (hasGuestImg && currentProfile.guestImg.startsWith("data:")) {
+          uploadedGuestDataUrl = currentProfile.guestImg;
+          inputGuestUrl.value = "";
+        } else {
+          uploadedGuestDataUrl = "";
+          inputGuestUrl.value = currentProfile.guestImg || "";
+        }
+        inputGuestFile.value = "";
+        updateGuestPreviewUI();
+
+        /* Hydrate Sender state */
+        senderModeRadios.forEach((radio) => {
+          radio.checked = radio.value === (currentProfile.hasCustomSender ? "custom" : "default");
+        });
+        inputSenderKm.value = currentProfile.senderKm || DEFAULT_SENDER_KM;
+        inputSenderEn.value = currentProfile.senderEn ?? DEFAULT_SENDER_EN;
+        inputSenderTitleKm.value = currentProfile.hasCustomTitleKm
+          ? currentProfile.senderTitleKm
+          : themeCfg.defaultTitleKm;
+        inputSenderTitleEn.value = currentProfile.hasCustomTitleEn
+          ? currentProfile.senderTitleEn
+          : themeCfg.defaultTitleEn;
+        userEditedSenderTitleKm = currentProfile.hasCustomTitleKm;
+        userEditedSenderTitleEn = currentProfile.hasCustomTitleEn;
+        inputSenderPhoto.checked = currentProfile.showSenderPhoto;
+        userToggledSenderPhoto = !currentProfile.showSenderPhoto;
+
+        if (currentProfile.customSenderPhoto && currentProfile.customSenderPhoto.startsWith("data:")) {
+          uploadedSenderDataUrl = currentProfile.customSenderPhoto;
+          inputSenderUrl.value = "";
+        } else {
+          uploadedSenderDataUrl = "";
+          inputSenderUrl.value = currentProfile.customSenderPhoto || "";
+        }
+        inputSenderFile.value = "";
+        updateSenderPreviewUI();
+
         updateGeneratedPreview();
         syncBackendConfig();
         creatorDialog.showModal();
+        requestAnimationFrame(() => inputKm.focus());
       }
 
       stage1CreateBtn.addEventListener("click", openCreatorModal);
@@ -3490,25 +4579,182 @@
         }
       });
 
-      modalFirmRadios.forEach((radio) => {
+      modalThemeRadios.forEach((radio) => {
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
-          const firmKey = normalizeFirm(radio.value, "");
-          applyFirmTheme(firmKey);
+          const themeKey = normalizeTheme(radio.value);
+          const nextThemeCfg = THEMES[themeKey] || THEMES[DEFAULT_THEME];
+          applyTheme(themeKey);
+          if (!userEditedSenderTitleKm) {
+            inputSenderTitleKm.value = nextThemeCfg.defaultTitleKm;
+          }
+          if (!userEditedSenderTitleEn) {
+            inputSenderTitleEn.value = nextThemeCfg.defaultTitleEn;
+          }
           if (!currentProfile.isPersonalized) {
-            currentProfile = { ...currentProfile, firm: firmKey };
-            updateDocumentTitle(currentProfile);
-            syncAdminFirmUrl(firmKey);
+            currentProfile = { ...currentProfile, theme: themeKey };
+            applySenderTitlesForTheme(currentProfile);
+            syncSenderThemeUrl(themeKey);
           }
           updateGeneratedPreview();
         });
       });
 
-      [inputKm, inputEn].forEach((input) => {
+      modalToneRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateGeneratedPreview();
+        });
+      });
+
+      guestFrameRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateGuestPreviewUI();
+          updateGeneratedPreview();
+        });
+      });
+
+      inputGuestFile.addEventListener("change", async () => {
+        const file = inputGuestFile.files && inputGuestFile.files[0];
+        if (!file) return;
+        guestPhotoStatus.textContent = "កំពុងរៀបចំរូបភាពភ្ញៀវ... • Preparing guest photo...";
+        try {
+          const dataUrl = await compressPortraitFile(file, 148, 180);
+          if (dataUrl) {
+            uploadedGuestDataUrl = dataUrl;
+            inputGuestUrl.value = "";
+            updateGuestPreviewUI();
+            updateGeneratedPreview();
+          }
+        } catch {
+          guestPhotoStatus.textContent = "មិនអាចអានឯកសាររូបភាពនេះបានទេ • Could not read image file.";
+        }
+      });
+
+      inputGuestUrl.addEventListener("input", () => {
+        uploadedGuestDataUrl = "";
+        inputGuestFile.value = "";
+        updateGuestPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      clearGuestPhotoBtn.addEventListener("click", () => {
+        uploadedGuestDataUrl = "";
+        inputGuestUrl.value = "";
+        inputGuestFile.value = "";
+        updateGuestPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      senderModeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateSenderPreviewUI();
+          updateGeneratedPreview();
+        });
+      });
+
+      function maybeAutoHideFounderPhoto() {
+        if (userToggledSenderPhoto || getActiveCustomSenderPhoto()) return;
+        const kmVal = cleanParam(inputSenderKm.value, 64);
+        const enVal = cleanParam(inputSenderEn.value, 64);
+        const isDifferentPerson =
+          (kmVal && kmVal !== DEFAULT_SENDER_KM) ||
+          (enVal && enVal.toLowerCase() !== DEFAULT_SENDER_EN.toLowerCase());
+        inputSenderPhoto.checked = !isDifferentPerson;
+      }
+
+      inputSenderKm.addEventListener("input", () => {
+        maybeAutoHideFounderPhoto();
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      inputSenderEn.addEventListener("input", () => {
+        maybeAutoHideFounderPhoto();
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      inputSenderTitleKm.addEventListener("input", () => {
+        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
+        userEditedSenderTitleKm = cleanParam(inputSenderTitleKm.value, 100) !== themeCfg.defaultTitleKm;
+        updateGeneratedPreview();
+      });
+
+      inputSenderTitleEn.addEventListener("input", () => {
+        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
+        userEditedSenderTitleEn = cleanParam(inputSenderTitleEn.value, 100) !== themeCfg.defaultTitleEn;
+        updateGeneratedPreview();
+      });
+
+      inputSenderPhoto.addEventListener("change", () => {
+        userToggledSenderPhoto = true;
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      inputSenderFile.addEventListener("change", async () => {
+        const file = inputSenderFile.files && inputSenderFile.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressPortraitFile(file, 144, 144);
+          if (dataUrl) {
+            uploadedSenderDataUrl = dataUrl;
+            inputSenderUrl.value = "";
+            inputSenderPhoto.checked = true;
+            userToggledSenderPhoto = true;
+            updateSenderPreviewUI();
+            updateGeneratedPreview();
+          }
+        } catch {
+          // Ignore unreadable image
+        }
+      });
+
+      inputSenderUrl.addEventListener("input", () => {
+        uploadedSenderDataUrl = "";
+        inputSenderFile.value = "";
+        if (sanitizeImageSrc(inputSenderUrl.value)) {
+          inputSenderPhoto.checked = true;
+        }
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      clearSenderPhotoBtn.addEventListener("click", () => {
+        uploadedSenderDataUrl = "";
+        inputSenderUrl.value = "";
+        inputSenderFile.value = "";
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      resetSenderBtn.addEventListener("click", () => {
+        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
+        inputSenderKm.value = DEFAULT_SENDER_KM;
+        inputSenderEn.value = DEFAULT_SENDER_EN;
+        inputSenderTitleKm.value = themeCfg.defaultTitleKm;
+        inputSenderTitleEn.value = themeCfg.defaultTitleEn;
+        uploadedSenderDataUrl = "";
+        inputSenderUrl.value = "";
+        inputSenderFile.value = "";
+        inputSenderPhoto.checked = true;
+        userEditedSenderTitleKm = false;
+        userEditedSenderTitleEn = false;
+        userToggledSenderPhoto = false;
+        senderModeRadios.forEach((radio) => {
+          radio.checked = radio.value === "default";
+        });
+        updateSenderPreviewUI();
+        updateGeneratedPreview();
+      });
+
+      [inputKm, inputEn, inputMsg].forEach((input) => {
         input.addEventListener("input", updateGeneratedPreview);
       });
-      inputFrom.addEventListener("change", updateGeneratedPreview);
-      inputFrom.addEventListener("input", updateGeneratedPreview);
+      inputCorp.addEventListener("change", updateGeneratedPreview);
 
       copyLinkBtn.addEventListener("click", async () => {
         const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());
@@ -3521,12 +4767,13 @@
       nativeShareBtn.addEventListener("click", async () => {
         const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());
         if (!shareUrl) return;
-        const firm = FIRMS[getSelectedModalFirm()] || FIRMS[DEFAULT_FIRM];
-        const label = cleanParam(inputKm.value) || cleanParam(inputEn.value) || DEFAULT_KM;
+        const draft = buildProfileFromForm();
+        const label = draft.km || draft.en || DEFAULT_KM;
+        const senderLabel = draft.senderKm || draft.senderEn || DEFAULT_SENDER_KM;
         try {
           await navigator.share({
-            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | ${firm.name}`,
-            text: `សូមគោរពជូនសំបុត្រជូនពរឆ្លងឆ្នាំសកល ៣១ ធ្នូ ២០២៦ ជូន ${label} — Tap to open your New Year 2027 surprise envelope!`,
+            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | ${senderLabel}`,
+            text: `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} ជូន ${label} — Tap to open your personal New Year 2027 surprise envelope!`,
             url: shareUrl,
           });
         } catch {
@@ -3537,12 +4784,13 @@
       creatorForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         const nextUrl = buildShareUrl();
+        const nextProfile = buildProfileFromForm();
         try {
           window.history.replaceState(null, "", nextUrl);
         } catch {
           // Ignore replaceState restrictions on opaque origins
         }
-        applyPersonalization(readRecipientFromUrl());
+        applyPersonalization(nextProfile);
         creatorDialog.close();
         if (isOpen) {
           await closeEnvelope();

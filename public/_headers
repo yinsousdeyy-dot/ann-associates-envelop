@@ -32,6 +32,12 @@
 /images/guest-frame.png
   Cache-Control: public, max-age=2592000
 
+/images/founder-portrait.jpg
+  Cache-Control: public, max-age=2592000
+
+/images/corner-ornament.png
+  Cache-Control: public, max-age=2592000
+
 /images/logo-coltd-web.png
   Cache-Control: public, max-age=2592000
 

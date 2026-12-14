@@ -21,14 +21,14 @@ function createVercelAssetsBinding(publicOrigin) {
       const pathname = reqUrl.pathname;
 
       let relativeHtml = null;
-      if (pathname === "/" || pathname === "/index.html") {
-        relativeHtml = "index.html";
-      } else if (
+      if (
+        pathname === "/" ||
+        pathname === "/index.html" ||
         pathname === "/firmfounder" ||
         pathname === "/firmfounder/" ||
         pathname === "/firmfounder/index.html"
       ) {
-        relativeHtml = path.join("firmfounder", "index.html");
+        relativeHtml = "index.html";
       }
 
       if (relativeHtml) {
