@@ -2,13 +2,60 @@ import { neon } from "@neondatabase/serverless";
 
 let schemaReadyPromise = null;
 
+const localEnvelopeStore = new Map();
+const localRateLimitStore = new Map();
+let localSeqId = 1;
+
+function toLocalRow(data, existing = null) {
+  const nowIso = new Date().toISOString();
+  return {
+    id: existing ? existing.id : localSeqId++,
+    token: existing ? existing.token : data.token,
+    slug: data.slug || "",
+    page_type: data.pageType || "founder",
+    is_general: Boolean(data.isGeneral),
+    firm: data.firm || "coltd",
+    theme: data.theme || "coltd",
+    tone: data.tone || "collaborator",
+    show_corp: data.showCorp !== false,
+    from_label: data.fromLabel || "",
+    recipient_km: data.km || "",
+    recipient_en: data.en || "",
+    recipient_role_km: data.roleKm || "",
+    recipient_role_en: data.roleEn || "",
+    company_name: data.companyName || "",
+    personal_note: data.msg || "",
+    guest_img: data.guestImg || "",
+    sender_km: data.senderKm || "",
+    sender_en: data.senderEn || "",
+    sender_title_km: data.senderTitleKm || "",
+    sender_title_en: data.senderTitleEn || "",
+    has_custom_title_km: Boolean(data.hasCustomTitleKm),
+    has_custom_title_en: Boolean(data.hasCustomTitleEn),
+    sender_photo: data.senderPhoto || "",
+    show_sender_photo: data.showSenderPhoto !== false,
+    has_custom_sender: Boolean(data.hasCustomSender),
+    created_at: existing ? existing.created_at : nowIso,
+    updated_at: nowIso,
+    unlock_at: data.unlockAt || null,
+    expires_at: existing ? existing.expires_at : data.expiresAt || new Date(Date.now() + 90 * 86400 * 1000).toISOString(),
+    first_opened_at: existing ? existing.first_opened_at : null,
+    last_opened_at: existing ? existing.last_opened_at : null,
+    open_count: existing ? existing.open_count : 0,
+    server_now: nowIso,
+  };
+}
+
 /**
- * Creates a stateless HTTP Neon SQL executor for Cloudflare Workers.
- * Uses Neon's serverless HTTP transport to avoid TCP connection-pool exhaustion
- * across Cloudflare edge isolates.
+ * Creates a stateless HTTP Neon SQL executor for Cloudflare Workers / Vercel.
+ * In local zero-credential dev mode (`LOCAL_DEV_STORE === "true"` without `DATABASE_URL`),
+ * returns an in-memory local store so `npm run dev` runs with zero secrets.
  */
 export function createDb(env) {
   if (!env.DATABASE_URL) {
+    if (String(env.LOCAL_DEV_STORE || "").toLowerCase() === "true") {
+      return { __isLocalStore: true };
+    }
     throw new Error("Missing DATABASE_URL secret in Cloudflare Worker environment.");
   }
   return neon(env.DATABASE_URL);
@@ -110,6 +157,7 @@ export async function ensureSchema(sql) {
 }
 
 export async function pingDatabase(sql) {
+  if (sql?.__isLocalStore) return new Date().toISOString();
   await ensureSchema(sql);
   const rows = await sql`SELECT NOW() AS server_now`;
   return rows[0]?.server_now ?? new Date().toISOString();
@@ -120,10 +168,19 @@ export async function pingDatabase(sql) {
  * Returns { allowed, count, remaining, retryAfterSeconds }.
  */
 export async function checkAndIncrementRateLimit(sql, bucketKey, windowSeconds, maxHits) {
-  await ensureSchema(sql);
   const nowMs = Date.now();
   const windowMs = windowSeconds * 1000;
   const windowStartMs = Math.floor(nowMs / windowMs) * windowMs;
+  const retryAfterSeconds = Math.max(1, Math.ceil((windowStartMs + windowMs - nowMs) / 1000));
+
+  if (sql?.__isLocalStore) {
+    const key = `${bucketKey}:${windowStartMs}`;
+    const count = (localRateLimitStore.get(key) || 0) + 1;
+    localRateLimitStore.set(key, count);
+    return { allowed: count <= maxHits, count, remaining: Math.max(0, maxHits - count), retryAfterSeconds };
+  }
+
+  await ensureSchema(sql);
   const windowStartIso = new Date(windowStartMs).toISOString();
 
   const rows = await sql`
@@ -140,7 +197,6 @@ export async function checkAndIncrementRateLimit(sql, bucketKey, windowSeconds, 
   }
 
   const count = Number(rows[0]?.hit_count ?? 1);
-  const retryAfterSeconds = Math.max(1, Math.ceil((windowStartMs + windowMs - nowMs) / 1000));
 
   return {
     allowed: count <= maxHits,
@@ -256,6 +312,11 @@ function buildInsertEnvelopeQuery(sql, data) {
  * Inserts a new envelope row with server-authoritative UTC timestamps.
  */
 export async function createEnvelope(sql, data) {
+  if (sql?.__isLocalStore) {
+    const row = toLocalRow(data);
+    localEnvelopeStore.set(row.token, row);
+    return row;
+  }
   await ensureSchema(sql);
   const rows = await buildInsertEnvelopeQuery(sql, data);
   return rows[0] ?? null;
@@ -265,8 +326,15 @@ export async function createEnvelope(sql, data) {
  * Inserts multiple envelopes in a single atomic Neon transaction (for CSV bulk generation).
  */
 export async function createEnvelopesBulk(sql, items) {
-  await ensureSchema(sql);
   if (!Array.isArray(items) || items.length === 0) return [];
+  if (sql?.__isLocalStore) {
+    return items.map((item) => {
+      const row = toLocalRow(item);
+      localEnvelopeStore.set(row.token, row);
+      return row;
+    });
+  }
+  await ensureSchema(sql);
   const queries = items.map((item) => buildInsertEnvelopeQuery(sql, item));
   const results = await sql.transaction(queries);
   return results.map((rows) => rows[0]).filter(Boolean);
@@ -276,9 +344,38 @@ export async function createEnvelopesBulk(sql, items) {
  * Lists saved envelopes for the admin table (omits heavy raw image blobs for speed).
  */
 export async function listEnvelopes(sql, { q = "", filterType = "all", filterTheme = "all", limit = 250, offset = 0 } = {}) {
-  await ensureSchema(sql);
   const safeLimit = Math.max(1, Math.min(500, Number(limit) || 250));
   const safeOffset = Math.max(0, Number(offset) || 0);
+  if (sql?.__isLocalStore) {
+    const all = Array.from(localEnvelopeStore.values()).sort((a, b) => b.id - a.id);
+    const needle = String(q || "").trim().toLowerCase();
+    const filtered = all.filter((r) => {
+      if (filterType === "general" && !r.is_general) return false;
+      if (filterType === "personal" && r.is_general) return false;
+      if (["coltd", "lawfirm", "academy"].includes(filterTheme) && r.theme !== filterTheme) return false;
+      if (needle) {
+        const hay = `${r.recipient_km} ${r.recipient_en} ${r.recipient_role_km} ${r.recipient_role_en} ${r.company_name} ${r.slug} ${r.token}`.toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    });
+    const nowIso = new Date().toISOString();
+    const rows = filtered.slice(safeOffset, safeOffset + safeLimit).map((r) => ({
+      ...r,
+      has_guest_img: Boolean(r.guest_img),
+      has_custom_sender_photo: Boolean(r.sender_photo),
+      server_now: nowIso,
+    }));
+    const stats = {
+      total: all.length,
+      general_count: all.filter((r) => r.is_general).length,
+      personal_count: all.filter((r) => !r.is_general).length,
+      total_opens: all.reduce((sum, r) => sum + Number(r.open_count || 0), 0),
+      opened_envelopes: all.filter((r) => Number(r.open_count || 0) > 0).length,
+    };
+    return { rows, stats };
+  }
+  await ensureSchema(sql);
   const searchPattern = q ? `%${q}%` : "";
   const typeFilter = filterType === "general" || filterType === "personal" ? filterType : "all";
   const themeFilter = ["coltd", "lawfirm", "academy"].includes(filterTheme) ? filterTheme : "all";
@@ -364,6 +461,10 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
  * Fetches an envelope by its opaque token (read-only — never increments open_count).
  */
 export async function getEnvelopeByToken(sql, token) {
+  if (sql?.__isLocalStore) {
+    const row = localEnvelopeStore.get(token);
+    return row ? { ...row, server_now: new Date().toISOString() } : null;
+  }
   await ensureSchema(sql);
   const rows = await sql`
     SELECT
@@ -413,6 +514,13 @@ export async function getEnvelopeByToken(sql, token) {
  * Updates an existing envelope in-place while preserving its short-link token & open tracking.
  */
 export async function updateEnvelopeByToken(sql, token, data) {
+  if (sql?.__isLocalStore) {
+    const existing = localEnvelopeStore.get(token);
+    if (!existing) return null;
+    const updated = toLocalRow(data, existing);
+    localEnvelopeStore.set(token, updated);
+    return updated;
+  }
   await ensureSchema(sql);
   const rows = await sql`
     UPDATE envelopes
@@ -487,6 +595,11 @@ export async function updateEnvelopeByToken(sql, token, data) {
  * Deletes an envelope by its token (admin management).
  */
 export async function deleteEnvelopeByToken(sql, token) {
+  if (sql?.__isLocalStore) {
+    if (!localEnvelopeStore.has(token)) return null;
+    localEnvelopeStore.delete(token);
+    return { token };
+  }
   await ensureSchema(sql);
   const rows = await sql`
     DELETE FROM envelopes
@@ -500,6 +613,23 @@ export async function deleteEnvelopeByToken(sql, token) {
  * Atomically records a genuine guest open event (only when envelope is active & unlocked).
  */
 export async function recordEnvelopeOpen(sql, token) {
+  if (sql?.__isLocalStore) {
+    const row = localEnvelopeStore.get(token);
+    if (!row) return null;
+    const nowIso = new Date().toISOString();
+    if (new Date(row.expires_at).getTime() <= Date.now()) return null;
+    if (row.unlock_at && new Date(row.unlock_at).getTime() > Date.now()) return null;
+    row.first_opened_at = row.first_opened_at || nowIso;
+    row.last_opened_at = nowIso;
+    row.open_count = Number(row.open_count || 0) + 1;
+    return {
+      token: row.token,
+      first_opened_at: row.first_opened_at,
+      last_opened_at: row.last_opened_at,
+      open_count: row.open_count,
+      server_now: nowIso,
+    };
+  }
   await ensureSchema(sql);
   const rows = await sql`
     UPDATE envelopes

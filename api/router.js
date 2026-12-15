@@ -56,6 +56,7 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
     CREATOR_PASSCODE: processEnv.CREATOR_PASSCODE || "",
     ADMIN_PASSWORD: processEnv.ADMIN_PASSWORD || "",
     ADMIN_SESSION_SECRET: processEnv.ADMIN_SESSION_SECRET || "",
+    LOCAL_DEV_STORE: processEnv.LOCAL_DEV_STORE || "",
     DEFAULT_EXPIRY_DAYS: processEnv.DEFAULT_EXPIRY_DAYS || "90",
     RATE_LIMIT_CREATE_PER_HOUR: processEnv.RATE_LIMIT_CREATE_PER_HOUR || "100",
     RATE_LIMIT_BULK_PER_HOUR: processEnv.RATE_LIMIT_BULK_PER_HOUR || "30",

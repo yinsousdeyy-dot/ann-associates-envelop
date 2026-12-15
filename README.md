@@ -1,31 +1,72 @@
-# Ann & Associates — New Year's Eve 2026 / Welcome 2027 Digital Envelope
+# Ann & Associates — New Year 2027 Digital Envelope Portal
 
-A lightweight, static luxury **International New Year's Eve (31 December 2026 → 2027)** digital welcome envelope built with pure HTML, CSS, SVG, and HTML5 Canvas—deployed free on Cloudflare.
+A luxury **New Year 2027** bilingual (Khmer & English) 3D digital greeting envelope platform for **Ann & Associates** (`Co., Ltd.`, `Law Firm`, and `Academy`), with a private Admin Portal, bulk CSV/Excel link generator, and clean personalized or general (`ទូទៅ`) receiver links.
 
-## Features
+---
 
-- **3 Firm-Branded Envelope Themes & Styles:** Admins can choose among all three Ann & Associates entities—each with its own woven cotton envelope color, silk inner liner pattern, gold trim detail, and official PNG wordmark:
-  - **Ann & Associates Academy** (`?firm=academy`) — Imperial Red envelope (`logo-academy.png`)
-  - **Ann & Associates Co., Ltd.** (`?firm=coltd`) — Deep Dark Green envelope (`logo-co-ltd.png`)
-  - **Ann & Associates Law Firm** (`?firm=lawfirm`) — Fresh Slight Green envelope (`logo-law-firm.png`)
-- **Smooth 3D Reveal & Surprise Confetti:** Tapping the gold wax seal unfolds the flap in 3D, glides the ivory card upward, bursts gold-leaf petals on an HTML5 `<canvas>`, and opens a full-screen bilingual New Year 2027 greeting poster with the selected firm letterhead.
-- **Bilingual Khmer & English Link Generator:** Admins select the firm envelope style, enter the receiver's Khmer and/or English name, and optionally select `From` (`Ann & Associates Law Firm`, `Ann & Associates Academy`, or `Ann & Associates Co., Ltd.`) to generate a personalized link (`?firm=...&km=...&en=...&from=...`). Personalized receiver links automatically hide admin selectors.
-- **Envelope Link Preview (`envelope-preview.jpg`):** Configured via Open Graph (`og:image`) so sharing the link on Telegram or Messenger previews a sealed luxury envelope.
+## Quick Start — Running Locally (No Keys or Credentials Required)
 
-## Files
+You can run the full application locally right away without setting up any `.env` file, API keys, or external database credentials.
 
-- `index.html` — Complete self-contained application
-- `logo-academy.png` — Ann & Associates Academy wordmark (red)
-- `logo-co-ltd.png` — Ann & Associates Co., Ltd. wordmark (dark green)
-- `logo-law-firm.png` — Ann & Associates Law Firm wordmark (slight green)
-- `annlogo.png` — Legacy shield emblem asset
-- `envelope-preview.jpg` — 1200×630 Open Graph luxury envelope thumbnail for Telegram/Messenger link previews
-- `_headers` — Security headers (CSP, `X-Frame-Options`, `nosniff`) and asset caching
+### 1. Prerequisites
+- **Node.js 20 or newer** (`node -v`)
 
-## Example Personalized Links
-
-```text
-https://ann-associates-envelop.yinsousdeyy.workers.dev/?firm=academy&km=លោក%20សុខ%20ចន្ទ្រា&en=Mr.%20Sok%20Chantrea&from=Ann%20%26%20Associates%20Academy
-https://ann-associates-envelop.yinsousdeyy.workers.dev/?firm=lawfirm&km=លោក%20សុខ%20ចន្ទ្រា&en=Mr.%20Sok%20Chantrea&from=Ann%20%26%20Associates%20Law%20Firm
-https://ann-associates-envelop.yinsousdeyy.workers.dev/?firm=coltd&km=លោក%20សុខ%20ចន្ទ្រា&en=Mr.%20Sok%20Chantrea&from=Ann%20%26%20Associates%20Co.%2C%20Ltd.
+### 2. Install & Run
+```bash
+npm install
+npm run dev
 ```
+
+### 3. Open in Browser
+Open **`http://localhost:3000`** in your browser:
+1. **Admin Sign-In** appears first.
+   - Sign in with the default admin password (`firmAdmin@123`).
+   - Keep **Remember me** checked so you only sign in once on your device.
+2. After signing in, the **3D Envelope Preview** opens automatically.
+   - Switch between the 3 firm envelope themes (**Co., Ltd.**, **Law Firm**, **Academy**) and tap the gold wax seal to preview the greeting card.
+3. Click **`គ្រប់គ្រង & បង្កើតលីង • Create & Manage Links`** (opens `/admin`) to:
+   - Toggle the Admin UI between **Khmer (`ខ្មែរ`)** and **English (`EN`)**.
+   - Create a **Personalized** link (name, position, optional guest photo frame, optional custom sender) or a **General (`ទូទៅ`)** wish-only link for everyone.
+   - **Bulk Import CSV / Excel** client lists:
+     - Auto-detects Khmer vs English names (`Khmer → Khmer`, `English → English`).
+     - Automatically formats `Position = Position + "of" + Company Name`.
+     - Generates all links in one click and records them in the client list.
+   - **Copy Link**, **Open**, **Edit** (updates receiver info while keeping the original link active), or **Delete** any entry.
+
+> **Local Storage Behavior:** When run locally with `npm run dev` without environment variables, the local engine runs with a built-in zero-config local store so every feature works immediately without credentials. Restarting the local server clears temporary local test data unless a PostgreSQL `DATABASE_URL` is configured.
+
+---
+
+## Key Features
+
+- **Private Admin-Only Portal:** Visiting the root URL `/` requires Admin sign-in first (1-year remembered `HttpOnly` session cookie). Unauthenticated visitors cannot access `/admin`, create links, or view client data, and search-engine indexing is disabled globally (`robots.txt` + `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`).
+- **3 Branded Envelope Themes:**
+  - **Ann & Associates Co., Ltd.** — Terracotta (`coltd`)
+  - **Ann & Associates Law Firm** — Leaf Green (`lawfirm`)
+  - **Ann & Associates Academy** — Imperial Red (`academy`)
+- **Two Recipient Modes:**
+  - **Personalized (`បុគ្គល`):** Displays receiver name (Khmer/English), position/company, and optional gold guest portrait frame.
+  - **General (`ទូទៅ • Everyone`):** Hides receiver name, position, and guest frame — displays only the New Year 2027 wish cleanly.
+- **Clean Receiver Links (`/to/<name>-<token>`):** Recipients open their shared invitation directly with zero login required and all admin controls hidden.
+
+---
+
+## Useful Commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the local engine on `http://localhost:3000` (no credentials needed) |
+| `npm test` | Runs the automated test suite (`22` validation, auth, CSV, and routing checks) |
+| `npm run dev:worker` | Optional: runs via Cloudflare Wrangler CLI |
+| `npm run deploy` | Optional: deploys to Cloudflare Workers |
+
+---
+
+## Production Deployment (Vercel / Cloudflare)
+
+For production persistence (Neon PostgreSQL) and a custom private admin password, configure these environment variables in your hosting dashboard (**Vercel → Project Settings → Environment Variables** or **Cloudflare Workers Secrets**):
+
+- `DATABASE_URL` — Neon PostgreSQL pooled connection string (tables auto-initialize on first request; SQL reference in `db/schema.sql`)
+- `ADMIN_PASSWORD` — Custom private password for the Admin Portal (overrides the default password)
+- `ADMIN_SESSION_SECRET` — Long random string used to sign admin session cookies
+- `IP_HASH_SALT` — Random string used for privacy-safe hashed IP rate limiting
