@@ -797,6 +797,53 @@
         font-size: 0.82rem;
         color: var(--ink-muted);
       }
+
+      details.extra-section {
+        border: 1px solid var(--border-soft);
+        border-radius: 0.6rem;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 0.65rem 0.8rem;
+      }
+
+      details.extra-section summary {
+        cursor: pointer;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      details.extra-section summary::-webkit-details-marker { display: none; }
+      details.extra-section summary::after { content: "▾"; font-size: 0.9rem; opacity: 0.8; }
+      details.extra-section[open] summary::after { content: "▴"; }
+
+      .extra-section-body {
+        margin-block-start: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .photo-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .photo-thumb {
+        inline-size: 3.4rem;
+        block-size: 3.4rem;
+        border-radius: 50%;
+        border: 2px solid var(--gold-bright);
+        object-fit: cover;
+        object-position: center 15%;
+        background: rgba(255, 255, 255, 0.08);
+        flex-shrink: 0;
+      }
     }
   </style>
 </head>
@@ -1116,6 +1163,21 @@
               <input id="edit-role-en" name="roleEn" type="text" maxlength="100" class="input" placeholder="e.g. CEO of ABC Bank">
             </div>
           </div>
+
+          <!-- Optional Guest Photo Frame -->
+          <details id="edit-guest-photo-details" class="extra-section">
+            <summary data-i18n="guestPhotoTitle">ស៊ុមរូបភាពភ្ញៀវ (ស្រេចចិត្ត)</summary>
+            <div class="extra-section-body">
+              <div class="photo-row">
+                <img id="edit-guest-thumb" class="photo-thumb" alt="" hidden>
+                <label for="edit-guest-file" class="btn btn-outline btn-sm" data-i18n="btnUploadPhoto">ជ្រើសរើសរូបភាព</label>
+                <input id="edit-guest-file" type="file" accept="image/*" class="visually-hidden">
+                <button type="button" id="edit-guest-clear" class="btn btn-ghost btn-sm" hidden data-i18n="btnRemovePhoto">លុបរូបភាព</button>
+              </div>
+              <input id="edit-guest-url" type="text" maxlength="500" class="input" placeholder="https://...">
+              <span id="edit-guest-photo-status" class="panel-sub"></span>
+            </div>
+          </details>
         </div>
 
         <fieldset class="field-group">
@@ -1170,6 +1232,43 @@
           <span data-i18n="showCorpLabel">បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុនលើសំបុត្រ</span>
         </label>
 
+        <!-- Optional Custom Sender -->
+        <details id="edit-sender-details" class="extra-section">
+          <summary data-i18n="customSenderTitle">កែប្រែអ្នកផ្ញើ (ស្រេចចិត្ត — លំនាំដើម លោក អាន សុវឌ្ឍនា)</summary>
+          <div class="extra-section-body">
+            <label class="toggle-label" for="edit-custom-sender">
+              <input type="checkbox" id="edit-custom-sender">
+              <span data-i18n="enableCustomSender">ប្រើឈ្មោះអ្នកផ្ញើផ្សេង</span>
+            </label>
+            <div id="edit-sender-fields" class="edit-personal-fields" hidden>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-km" data-i18n="senderKmLabel">ឈ្មោះអ្នកផ្ញើ (ខ្មែរ)</label>
+                  <input id="edit-sender-km" type="text" maxlength="64" class="input" placeholder="លោក អាន សុវឌ្ឍនា">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-en" data-i18n="senderEnLabel">ឈ្មោះអ្នកផ្ញើ (អង់គ្លេស)</label>
+                  <input id="edit-sender-en" type="text" maxlength="64" class="input" placeholder="Ann Sovathana">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-title-km" data-i18n="senderTitleKmLabel">តួនាទីអ្នកផ្ញើ (ខ្មែរ)</label>
+                  <input id="edit-sender-title-km" type="text" maxlength="100" class="input">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-title-en" data-i18n="senderTitleEnLabel">តួនាទីអ្នកផ្ញើ (អង់គ្លេស)</label>
+                  <input id="edit-sender-title-en" type="text" maxlength="100" class="input">
+                </div>
+              </div>
+              <label class="toggle-label" for="edit-show-sender-photo">
+                <input type="checkbox" id="edit-show-sender-photo" checked>
+                <span data-i18n="showSenderPhotoLabel">បង្ហាញរូបភាពអ្នកផ្ញើ</span>
+              </label>
+            </div>
+          </div>
+        </details>
+
         <p id="edit-form-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
 
         <div class="dialog-footer">
@@ -1214,7 +1313,19 @@
         backEnvelope: "← មើលសំបុត្រ 3D",
         btnImportCsv: "នាំចូល CSV / Excel",
         btnQuickGeneral: "+ សំបុត្រទូទៅ",
-        btnNewLink: "+ បង្កើតលីងថ្មី",
+        btnNewLink: "+ បង្កើតលីងសំបុត្រ",
+        guestPhotoTitle: "ស៊ុមរូបភាពភ្ញៀវ (ស្រេចចិត្ត)",
+        btnUploadPhoto: "ជ្រើសរើសរូបភាព",
+        btnRemovePhoto: "លុបរូបភាព",
+        customSenderTitle: "កែប្រែអ្នកផ្ញើ (ស្រេចចិត្ត — លំនាំដើម លោក អាន សុវឌ្ឍនា)",
+        enableCustomSender: "ប្រើឈ្មោះអ្នកផ្ញើផ្សេង",
+        senderKmLabel: "ឈ្មោះអ្នកផ្ញើ (ខ្មែរ)",
+        senderEnLabel: "ឈ្មោះអ្នកផ្ញើ (អង់គ្លេស)",
+        senderTitleKmLabel: "តួនាទីអ្នកផ្ញើ (ខ្មែរ)",
+        senderTitleEnLabel: "តួនាទីអ្នកផ្ញើ (អង់គ្លេស)",
+        showSenderPhotoLabel: "បង្ហាញរូបភាពអ្នកផ្ញើ",
+        photoReady: "រួចរាល់! រូបភាពភ្ញៀវនឹងបង្ហាញក្នុងស៊ុមមាស។",
+        photoSaved: "មានរូបភាពភ្ញៀវរួចហើយ (ទុកដដែល ឬជ្រើសថ្មីដើម្បីប្តូរ)។",
         statTotal: "ភ្ញៀវសរុប",
         statPersonal: "សំបុត្របុគ្គល",
         statGeneral: "សំបុត្រទូទៅ",
@@ -1327,7 +1438,19 @@
         backEnvelope: "← Envelope View",
         btnImportCsv: "Import CSV / Excel",
         btnQuickGeneral: "+ General Wish",
-        btnNewLink: "+ New Link",
+        btnNewLink: "+ Create Link",
+        guestPhotoTitle: "Guest Photo Frame (Optional)",
+        btnUploadPhoto: "Upload Photo",
+        btnRemovePhoto: "Remove Photo",
+        customSenderTitle: "Custom Sender (Optional — Default Ann Sovathana)",
+        enableCustomSender: "Use custom sender name/title",
+        senderKmLabel: "Sender Name (Khmer)",
+        senderEnLabel: "Sender Name (English)",
+        senderTitleKmLabel: "Sender Title (Khmer)",
+        senderTitleEnLabel: "Sender Title (English)",
+        showSenderPhotoLabel: "Show sender portrait",
+        photoReady: "Photo ready inside the gold frame.",
+        photoSaved: "Existing guest photo attached (keep or upload new).",
         statTotal: "Total Clients",
         statPersonal: "Personalized",
         statGeneral: "General (Everyone)",
@@ -1508,7 +1631,21 @@
     const applyFormulaBtn = document.getElementById("apply-formula-btn");
     const editRoleKm = document.getElementById("edit-role-km");
     const editRoleEn = document.getElementById("edit-role-en");
+    const editGuestPhotoDetails = document.getElementById("edit-guest-photo-details");
+    const editGuestThumb = document.getElementById("edit-guest-thumb");
+    const editGuestFile = document.getElementById("edit-guest-file");
+    const editGuestClear = document.getElementById("edit-guest-clear");
+    const editGuestUrl = document.getElementById("edit-guest-url");
+    const editGuestPhotoStatus = document.getElementById("edit-guest-photo-status");
     const editShowCorp = document.getElementById("edit-show-corp");
+    const editSenderDetails = document.getElementById("edit-sender-details");
+    const editCustomSender = document.getElementById("edit-custom-sender");
+    const editSenderFields = document.getElementById("edit-sender-fields");
+    const editSenderKm = document.getElementById("edit-sender-km");
+    const editSenderEn = document.getElementById("edit-sender-en");
+    const editSenderTitleKm = document.getElementById("edit-sender-title-km");
+    const editSenderTitleEn = document.getElementById("edit-sender-title-en");
+    const editShowSenderPhoto = document.getElementById("edit-show-sender-photo");
     const editFormFeedback = document.getElementById("edit-form-feedback");
     const editCancelBtn = document.getElementById("edit-cancel-btn");
     const editSaveBtn = document.getElementById("edit-save-btn");
@@ -1523,7 +1660,101 @@
     let bulkDrafts = [];
     let editingToken = null;
     let editingShortUrl = "";
+    let uploadedGuestDataUrl = "";
+    let keepExistingGuestImg = false;
     let pendingDeleteEnvelope = null;
+
+    function compressGuestPortrait(file, targetW = 300, targetH = 366) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.onload = () => {
+            const targetRatio = targetW / targetH;
+            const srcRatio = img.width / img.height;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (srcRatio > targetRatio) {
+              sw = img.height * targetRatio;
+              sx = (img.width - sw) / 2;
+            } else {
+              sh = img.width / targetRatio;
+              sy = Math.max(0, (img.height - sh) * 0.22);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            const qualities = [0.88, 0.84, 0.80, 0.78];
+            let best = "";
+            for (const q of qualities) {
+              let out = "";
+              try { out = canvas.toDataURL("image/webp", q); } catch {}
+              if (!out || !out.startsWith("data:image/webp")) {
+                out = canvas.toDataURL("image/jpeg", q);
+              }
+              best = out;
+              if (out.length <= 45000) break;
+            }
+            resolve(best);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function syncGuestPhotoPreview() {
+      const src = uploadedGuestDataUrl || editGuestUrl.value.trim();
+      if (src) {
+        editGuestThumb.src = src;
+        editGuestThumb.hidden = false;
+        editGuestClear.hidden = false;
+        editGuestPhotoStatus.textContent = t().photoReady;
+      } else if (keepExistingGuestImg) {
+        editGuestThumb.hidden = true;
+        editGuestClear.hidden = false;
+        editGuestPhotoStatus.textContent = t().photoSaved;
+      } else {
+        editGuestThumb.removeAttribute("src");
+        editGuestThumb.hidden = true;
+        editGuestClear.hidden = true;
+        editGuestPhotoStatus.textContent = "";
+      }
+    }
+
+    editGuestFile.addEventListener("change", async () => {
+      const file = editGuestFile.files && editGuestFile.files[0];
+      if (!file) return;
+      try {
+        uploadedGuestDataUrl = await compressGuestPortrait(file);
+        editGuestUrl.value = "";
+        keepExistingGuestImg = false;
+        syncGuestPhotoPreview();
+      } catch {
+        editGuestPhotoStatus.textContent = t().msgNetErr;
+      }
+    });
+    editGuestUrl.addEventListener("input", () => {
+      uploadedGuestDataUrl = "";
+      editGuestFile.value = "";
+      keepExistingGuestImg = false;
+      syncGuestPhotoPreview();
+    });
+    editGuestClear.addEventListener("click", () => {
+      uploadedGuestDataUrl = "";
+      editGuestUrl.value = "";
+      editGuestFile.value = "";
+      keepExistingGuestImg = false;
+      syncGuestPhotoPreview();
+    });
+    editCustomSender.addEventListener("change", () => {
+      editSenderFields.hidden = !editCustomSender.checked;
+    });
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const isOutside = (e, dialog) => {
@@ -2021,6 +2252,23 @@
       editRoleKm.value = env ? env.roleKm || "" : "";
       editRoleEn.value = env ? env.roleEn || "" : "";
 
+      uploadedGuestDataUrl = "";
+      editGuestFile.value = "";
+      editGuestUrl.value = "";
+      keepExistingGuestImg = Boolean(env && env.hasGuestImg && !isGen);
+      editGuestPhotoDetails.open = keepExistingGuestImg;
+      syncGuestPhotoPreview();
+
+      const hasCustSender = Boolean(env && env.hasCustomSender);
+      editCustomSender.checked = hasCustSender;
+      editSenderFields.hidden = !hasCustSender;
+      editSenderDetails.open = hasCustSender;
+      editSenderKm.value = env ? env.senderKm || "" : "";
+      editSenderEn.value = env ? env.senderEn || "" : "";
+      editSenderTitleKm.value = env ? env.senderTitleKm || "" : "";
+      editSenderTitleEn.value = env ? env.senderTitleEn || "" : "";
+      editShowSenderPhoto.checked = env ? env.showSenderPhoto !== false : true;
+
       const activeTheme = env ? env.theme || "coltd" : "coltd";
       editForm.querySelectorAll('input[name="edit-theme"]').forEach((r) => { r.checked = r.value === activeTheme; });
       const activeTone = env ? env.tone || "collaborator" : "collaborator";
@@ -2054,6 +2302,8 @@
 
       const theme = editForm.querySelector('input[name="edit-theme"]:checked')?.value || "coltd";
       const tone = editForm.querySelector('input[name="edit-tone"]:checked')?.value || "collaborator";
+      const customSender = editCustomSender.checked;
+      const guestImgVal = isGeneral ? "" : uploadedGuestDataUrl || editGuestUrl.value.trim();
       const payload = {
         pageType: "founder",
         isGeneral,
@@ -2062,12 +2312,21 @@
         roleKm: isGeneral ? "" : editRoleKm.value.trim(),
         roleEn: isGeneral ? "" : editRoleEn.value.trim(),
         companyName: isGeneral ? "" : editCompany.value.trim(),
+        guestImg: guestImgVal,
         theme,
         tone,
         showCorp: editShowCorp.checked,
+        hasCustomSender: customSender,
+        senderKm: customSender ? editSenderKm.value.trim() : "",
+        senderEn: customSender ? editSenderEn.value.trim() : "",
+        senderTitleKm: customSender ? editSenderTitleKm.value.trim() : "",
+        senderTitleEn: customSender ? editSenderTitleEn.value.trim() : "",
+        hasCustomTitleKm: customSender && Boolean(editSenderTitleKm.value.trim()),
+        hasCustomTitleEn: customSender && Boolean(editSenderTitleEn.value.trim()),
+        showSenderPhoto: customSender ? editShowSenderPhoto.checked : true,
       };
       if (editingToken) {
-        payload.keepExistingGuestImg = !isGeneral;
+        payload.keepExistingGuestImg = !isGeneral && keepExistingGuestImg && !guestImgVal;
         payload.keepExistingSenderPhoto = true;
       }
 

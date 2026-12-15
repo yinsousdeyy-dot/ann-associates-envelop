@@ -131,7 +131,7 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(setCookie, /Max-Age=31536000/);
   const cookiePair = setCookie.split(";")[0];
 
-  // 5. Authenticated GET / now serves the 3D Envelope page with Create Link + Manage Client List (/admin)
+  // 5. Authenticated GET / now serves the 3D Envelope page with a single Create & Manage Links button (/admin)
   const authedRoot = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=root", {
       method: "GET",
@@ -144,9 +144,10 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(envHtml, /Ann Sovathana/);
   assert.match(envHtml, /id="recipient-mode-general"/);
   assert.match(envHtml, /href="\/admin"/);
-  assert.match(envHtml, /Manage Client List/);
+  assert.match(envHtml, /Create &amp; Manage Links/);
+  assert.doesNotMatch(envHtml, /id="stage1-create-btn"/);
 
-  // 6. Authenticated GET /admin serves the clean bilingual Admin Page without raw short-link URL column
+  // 6. Authenticated GET /admin serves the clean bilingual Admin Page with Create Link, Guest Photo, Custom Sender, and no raw URL column
   const authedAdmin = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=admin", {
       method: "GET",
@@ -161,6 +162,8 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(adminHtml, /id="lang-en"/);
   assert.match(adminHtml, /id="envelopes-tbody"/);
   assert.match(adminHtml, /id="generate-bulk-btn"/);
+  assert.match(adminHtml, /id="edit-guest-file"/);
+  assert.match(adminHtml, /id="edit-custom-sender"/);
   assert.doesNotMatch(adminHtml, /class="short-link-anchor"/);
 });
 
