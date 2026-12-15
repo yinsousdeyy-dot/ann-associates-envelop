@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="theme-color" content="#421b13">
+  <title>Admin Sign In</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    h1, p { margin: 0; }
+    button, input { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+
+    :root {
+      --bg-950: #220d09;
+      --bg-900: #381610;
+      --surface-dialog: linear-gradient(165deg, rgba(96, 40, 29, 0.96) 0%, rgba(50, 20, 14, 0.98) 58%, rgba(28, 11, 8, 0.99) 100%);
+      --surface-input: rgba(29, 11, 8, 0.92);
+      --surface-input-focus: rgba(54, 22, 15, 0.98);
+      --border-soft: rgba(248, 239, 196, 0.24);
+      --border-strong: rgba(248, 239, 196, 0.5);
+      --gold-bright: #f8efc4;
+      --ink-primary: #fbf4e9;
+      --ink-muted: #e5d1bc;
+      --ink-on-gold: #33120b;
+      --danger-bg: rgba(220, 48, 48, 0.2);
+      --font-khmer: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+    }
+
+    html { color-scheme: dark; background: var(--bg-950); }
+
+    body {
+      min-block-size: 100dvh;
+      font-family: var(--font-khmer);
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-900);
+      background-image:
+        radial-gradient(ellipse 72% 48% at 50% 0%, rgba(226, 114, 91, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 100% 90% at 50% 50%, rgba(102, 42, 30, 0.72) 0%, rgba(44, 18, 13, 0.96) 56%, rgba(26, 10, 7, 1) 100%);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :where(button, input):focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    [hidden] { display: none !important; }
+
+    .login-stage {
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      padding-block: max(1.5rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-bottom, 0px));
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    .login-card {
+      inline-size: min(100%, 25.5rem);
+      padding: clamp(1.35rem, 4.5vw, 2.1rem);
+      border-radius: 1.15rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-dialog);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(248, 239, 196, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(20, 8, 5, 0.7);
+      gap: 0.15rem;
+    }
+
+    .lang-btn {
+      min-block-size: 2rem;
+      padding: 0.2rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 52%, #b38728 100%);
+      color: var(--ink-on-gold);
+      font-weight: 700;
+    }
+
+    .login-badge {
+      inline-size: 3.5rem;
+      block-size: 3.5rem;
+      margin-inline: auto;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-bright);
+      background: radial-gradient(circle at 35% 30%, rgba(248, 239, 196, 0.24), rgba(201, 155, 60, 0.12));
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .login-title {
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.38rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-wrap: balance;
+    }
+
+    .login-subtitle {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input {
+      inline-size: 100%;
+      min-block-size: 3rem;
+      padding: 0.55rem 4.8rem 0.55rem 0.85rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-input);
+      color: var(--ink-primary);
+      font-size: max(1rem, 1em);
+    }
+
+    .input:focus {
+      border-color: var(--gold-bright);
+      background: var(--surface-input-focus);
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      inset-inline-end: 0.35rem;
+      min-block-size: 2.3rem;
+      min-inline-size: 3.7rem;
+      padding-inline: 0.6rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .toggle-pw-btn:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-block-size: 2.85rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-soft);
+      background: rgba(34, 13, 9, 0.66);
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      accent-color: #d9b04c;
+      flex-shrink: 0;
+    }
+
+    .error-box {
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(255, 142, 136, 0.58);
+      background: var(--danger-bg);
+      color: #ffd5d2;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-gold {
+      inline-size: 100%;
+      min-block-size: 3rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
+      color: var(--ink-on-gold);
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+      transition: transform 0.12s ease, filter 0.16s ease;
+    }
+
+    .btn-gold:active:not(:disabled) { transform: scale(0.98); }
+    .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main class="login-stage">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="card-top-bar">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-km" class="lang-btn" aria-pressed="true">ខ្មែរ</button>
+          <button type="button" id="lang-en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <div class="login-badge" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </div>
+
+      <div class="login-head">
+        <h1 id="login-heading" class="login-title">ចូលប្រើប្រព័ន្ធសំបុត្រជូនពរ</h1>
+        <p id="login-subtitle" class="login-subtitle">សម្រាប់តែអ្នកគ្រប់គ្រងប៉ុណ្ណោះ</p>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="field-group">
+          <label id="pw-label" class="field-label" for="login-password">ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង</label>
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="input"
+              required
+              autofocus
+              autocomplete="current-password"
+              enterkeyhint="done"
+              placeholder="បញ្ចូលពាក្យសម្ងាត់"
+            >
+            <button type="button" id="toggle-pw-btn" class="toggle-pw-btn" aria-pressed="false">
+              បង្ហាញ
+            </button>
+          </div>
+        </div>
+
+        <label class="toggle-label" for="login-remember">
+          <input type="checkbox" id="login-remember" name="remember" checked>
+          <span id="remember-label">ចងចាំការចូលប្រើ (ចូលម្តងប្រើបានរហូត)</span>
+        </label>
+
+        <p id="login-error" class="error-box" role="alert" hidden></p>
+
+        <button type="submit" id="login-submit-btn" class="btn-gold">
+          ចូលប្រើប្រព័ន្ធ
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const LANG_KEY = "ann_admin_lang";
+      const STRINGS = {
+        km: {
+          pageTitle: "ចូលប្រើប្រព័ន្ធគ្រប់គ្រង",
+          heading: "ចូលប្រើប្រព័ន្ធសំបុត្រជូនពរ",
+          subtitle: "សម្រាប់តែអ្នកគ្រប់គ្រងប៉ុណ្ណោះ",
+          pwLabel: "ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង",
+          pwPlaceholder: "បញ្ចូលពាក្យសម្ងាត់",
+          show: "បង្ហាញ",
+          hide: "លាក់",
+          remember: "ចងចាំការចូលប្រើ (ចូលម្តងប្រើបានរហូត)",
+          submit: "ចូលប្រើប្រព័ន្ធ",
+          signingIn: "កំពុងផ្ទៀងផ្ទាត់...",
+          emptyErr: "សូមបញ្ចូលពាក្យសម្ងាត់ជាមុនសិន។",
+          invalidErr: "ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ សូមព្យាយាមម្តងទៀត។",
+          netErr: "មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។",
+        },
+        en: {
+          pageTitle: "Admin Sign In",
+          heading: "Digital Envelope Portal",
+          subtitle: "Authorized Admin Access Only",
+          pwLabel: "Admin Password",
+          pwPlaceholder: "Enter admin password",
+          show: "Show",
+          hide: "Hide",
+          remember: "Remember me (sign in once on this device)",
+          submit: "Sign In",
+          signingIn: "Signing in...",
+          emptyErr: "Please enter the admin password.",
+          invalidErr: "Incorrect password. Please try again.",
+          netErr: "Unable to connect to the server.",
+        },
+      };
+
+      let lang = "km";
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === "en" || saved === "km") lang = saved;
+      } catch {}
+
+      const btnKm = document.getElementById("lang-km");
+      const btnEn = document.getElementById("lang-en");
+      const heading = document.getElementById("login-heading");
+      const subtitle = document.getElementById("login-subtitle");
+      const pwLabel = document.getElementById("pw-label");
+      const pwInput = document.getElementById("login-password");
+      const togglePwBtn = document.getElementById("toggle-pw-btn");
+      const rememberLabel = document.getElementById("remember-label");
+      const rememberInput = document.getElementById("login-remember");
+      const errorBox = document.getElementById("login-error");
+      const submitBtn = document.getElementById("login-submit-btn");
+      const form = document.getElementById("login-form");
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "km";
+        try { localStorage.setItem(LANG_KEY, lang); } catch {}
+        const t = STRINGS[lang];
+        document.documentElement.lang = lang;
+        document.title = t.pageTitle;
+        btnKm.setAttribute("aria-pressed", String(lang === "km"));
+        btnEn.setAttribute("aria-pressed", String(lang === "en"));
+        heading.textContent = t.heading;
+        subtitle.textContent = t.subtitle;
+        pwLabel.textContent = t.pwLabel;
+        pwInput.placeholder = t.pwPlaceholder;
+        rememberLabel.textContent = t.remember;
+        submitBtn.textContent = t.submit;
+        togglePwBtn.textContent = pwInput.type === "text" ? t.hide : t.show;
+      }
+
+      btnKm.addEventListener("click", () => applyLang("km"));
+      btnEn.addEventListener("click", () => applyLang("en"));
+
+      togglePwBtn.addEventListener("click", () => {
+        const showing = pwInput.type === "text";
+        pwInput.type = showing ? "password" : "text";
+        togglePwBtn.setAttribute("aria-pressed", String(!showing));
+        togglePwBtn.textContent = showing ? STRINGS[lang].show : STRINGS[lang].hide;
+      });
+
+      pwInput.addEventListener("input", () => {
+        errorBox.hidden = true;
+        errorBox.textContent = "";
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const t = STRINGS[lang];
+        const password = pwInput.value.trim();
+        if (!password) {
+          errorBox.textContent = t.emptyErr;
+          errorBox.hidden = false;
+          pwInput.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.signingIn;
+        errorBox.hidden = true;
+
+        try {
+          const resp = await fetch("/api/admin/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ password, remember: rememberInput.checked }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.authenticated) {
+            errorBox.textContent = resp.status === 429 && data.error ? data.error : t.invalidErr;
+            errorBox.hidden = false;
+            pwInput.select();
+            return;
+          }
+          // Signed in! Navigate straight to "/" which now shows the 3D Envelope Studio
+          const nextParam = new URLSearchParams(window.location.search).get("next");
+          const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
+          window.location.replace(safeNext);
+        } catch {
+          errorBox.textContent = t.netErr;
+          errorBox.hidden = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = STRINGS[lang].submit;
+        }
+      });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

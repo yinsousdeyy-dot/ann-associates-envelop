@@ -1004,8 +1004,8 @@ async function handleOpenEnvelopeApi(rawId, request, env) {
   );
 }
 
-async function fetchEnvelopeShellHtml(reqUrl, env) {
-  const assetUrl = new URL("/_envelope-shell", reqUrl.origin);
+async function fetchTemplateHtml(shellPath, reqUrl, env) {
+  const assetUrl = new URL(shellPath, reqUrl.origin);
   let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
   if (assetResp.status >= 300 && assetResp.status < 400) {
     const loc = assetResp.headers.get("Location");
@@ -1019,10 +1019,36 @@ async function fetchEnvelopeShellHtml(reqUrl, env) {
 }
 
 /**
- * Admin-only 3D Envelope Studio (`/studio`) — strictly redirects unauthenticated visitors
- * back to `/` (Admin Portal Sign-In).
+ * Root route (`/`) and `/studio`:
+ *   - Unauthenticated visitor -> Private Admin Sign-In screen (`/_login-shell`)
+ *   - Signed-in Admin -> 3D Envelope Studio (`/_envelope-shell`) with Create Link + Manage Client List (/admin)
  */
-async function handleStudioPage(request, env) {
+async function handleRootPage(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+
+  const reqUrl = new URL(request.url);
+  const cfEmail = getCfAccessIdentity(request, env);
+  const authed = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
+
+  const shellPath = authed ? "/_envelope-shell" : "/_login-shell";
+  const assetResp = await fetchTemplateHtml(shellPath, reqUrl, env);
+  const headers = new Headers(assetResp.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
+  return new Response(request.method === "HEAD" ? null : assetResp.body, {
+    status: assetResp.status,
+    headers,
+  });
+}
+
+/**
+ * Admin Workspace (`/admin`):
+ *   - Unauthenticated visitor -> redirects to `/?next=/admin` (Sign-In screen)
+ *   - Signed-in Admin -> Clean Bilingual Admin Workspace (`/_admin-shell`)
+ */
+async function handleAdminPage(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
   }
@@ -1031,10 +1057,10 @@ async function handleStudioPage(request, env) {
   const cfEmail = getCfAccessIdentity(request, env);
   const authed = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
   if (!authed) {
-    return Response.redirect(new URL("/", reqUrl.origin).toString(), 302);
+    return Response.redirect(new URL("/?next=/admin", reqUrl.origin).toString(), 302);
   }
 
-  const assetResp = await fetchEnvelopeShellHtml(reqUrl, env);
+  const assetResp = await fetchTemplateHtml("/_admin-shell", reqUrl, env);
   const headers = new Headers(assetResp.headers);
   headers.set("Content-Type", "text/html; charset=utf-8");
   applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
@@ -1102,7 +1128,7 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
     return Response.redirect(canonicalUrl, 302);
   }
 
-  const assetResp = await fetchEnvelopeShellHtml(reqUrl, env);
+  const assetResp = await fetchTemplateHtml("/_envelope-shell", reqUrl, env);
   let html = await assetResp.text();
 
   const senderLabel =
@@ -1214,20 +1240,18 @@ export default {
       return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET, PATCH, PUT, DELETE" });
     }
 
-    // 2. Admin-only 3D Envelope Studio (`/studio`)
-    if (pathname === "/studio" || pathname === "/studio/") {
-      return handleStudioPage(request, env);
+    // 2. Root (`/`, `/index.html`, `/studio`) -> Sign-In when unauthenticated, 3D Envelope Studio when signed in
+    if (pathname === "/" || pathname === "/index.html" || pathname === "/studio" || pathname === "/studio/") {
+      return handleRootPage(request, env);
     }
 
-    // 3. Single Admin Portal consolidation: redirect legacy /admin & /firmfounder to root "/"
-    if (
-      pathname === "/admin" ||
-      pathname === "/admin/" ||
-      pathname === "/admin.html" ||
-      pathname === "/firmfounder" ||
-      pathname === "/firmfounder/" ||
-      pathname === "/firmfounder/index.html"
-    ) {
+    // 3. Admin Workspace (`/admin`) -> Redirects to Sign-In when unauthenticated, Bilingual Admin Page when signed in
+    if (pathname === "/admin" || pathname === "/admin/" || pathname === "/admin.html") {
+      return handleAdminPage(request, env);
+    }
+
+    // 3b. Legacy /firmfounder redirect to root "/"
+    if (pathname === "/firmfounder" || pathname === "/firmfounder/" || pathname === "/firmfounder/index.html") {
       return Response.redirect(new URL("/", url.origin).toString(), 302);
     }
 

@@ -4,18 +4,21 @@
   "outputDirectory": "public",
   "functions": {
     "api/router.js": {
-      "includeFiles": "templates/envelope.html"
+      "includeFiles": "templates/*.html"
     }
   },
   "redirects": [
-    { "source": "/admin", "destination": "/", "permanent": false },
-    { "source": "/admin/", "destination": "/", "permanent": false },
-    { "source": "/admin.html", "destination": "/", "permanent": false },
     { "source": "/firmfounder", "destination": "/", "permanent": true },
     { "source": "/firmfounder/", "destination": "/", "permanent": true },
     { "source": "/firmfounder/index.html", "destination": "/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/api/router?__route=root" },
+    { "source": "/index.html", "destination": "/api/router?__route=root" },
+    { "source": "/studio", "destination": "/api/router?__route=studio" },
+    { "source": "/studio/", "destination": "/api/router?__route=studio" },
+    { "source": "/admin", "destination": "/api/router?__route=admin" },
+    { "source": "/admin/", "destination": "/api/router?__route=admin" },
     { "source": "/api/health", "destination": "/api/router?__route=health" },
     { "source": "/api/config", "destination": "/api/router?__route=config" },
     { "source": "/api/admin/session", "destination": "/api/router?__route=admin-session" },
@@ -25,8 +28,6 @@
     { "source": "/api/envelopes", "destination": "/api/router?__route=envelopes" },
     { "source": "/api/envelopes/:id/open", "destination": "/api/router?__route=envelope-open&id=:id" },
     { "source": "/api/envelopes/:id", "destination": "/api/router?__route=envelope-get&id=:id" },
-    { "source": "/studio", "destination": "/api/router?__route=studio" },
-    { "source": "/studio/", "destination": "/api/router?__route=studio" },
     { "source": "/to/:slugAndToken", "destination": "/api/router?__route=to&param=:slugAndToken" },
     { "source": "/e/:token", "destination": "/api/router?__route=e&param=:token" }
   ],
@@ -47,6 +48,12 @@
     },
     {
       "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
       "headers": [
         { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
       ]

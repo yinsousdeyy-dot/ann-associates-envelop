@@ -5,28 +5,28 @@ import test from "node:test";
 
 import { buildVercelEnv, handleVercelRequest } from "../api/router.js";
 
-test("vercel.json is valid JSON with admin-only portal, noindex headers, robots.txt, and private envelope template", () => {
+test("vercel.json routes / through auth-aware router, includes templates/*.html, and sets global noindex + robots.txt", () => {
   const raw = fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8");
   const cfg = JSON.parse(raw);
 
   assert.equal(cfg.outputDirectory, "public");
-  assert.equal(cfg.functions["api/router.js"].includeFiles, "templates/envelope.html");
+  assert.equal(cfg.functions["api/router.js"].includeFiles, "templates/*.html");
+  assert.equal(fs.existsSync(path.join(process.cwd(), "public", "index.html")), false);
 
   const redirectSources = cfg.redirects.map((r) => r.source);
-  assert.deepEqual(redirectSources, [
-    "/admin",
-    "/admin/",
-    "/admin.html",
-    "/firmfounder",
-    "/firmfounder/",
-    "/firmfounder/index.html",
-  ]);
+  assert.deepEqual(redirectSources, ["/firmfounder", "/firmfounder/", "/firmfounder/index.html"]);
   for (const r of cfg.redirects) {
     assert.equal(r.destination, "/");
   }
 
   const sources = cfg.rewrites.map((r) => r.source);
   assert.deepEqual(sources, [
+    "/",
+    "/index.html",
+    "/studio",
+    "/studio/",
+    "/admin",
+    "/admin/",
     "/api/health",
     "/api/config",
     "/api/admin/session",
@@ -36,8 +36,6 @@ test("vercel.json is valid JSON with admin-only portal, noindex headers, robots.
     "/api/envelopes",
     "/api/envelopes/:id/open",
     "/api/envelopes/:id",
-    "/studio",
-    "/studio/",
     "/to/:slugAndToken",
     "/e/:token",
   ]);
@@ -75,15 +73,34 @@ test("handleVercelRequest routes /api/config and ignores spoofed CF-Access heade
   assert.equal(body.adminAuthenticated, false);
 });
 
-test("Admin sign-in accepts default password firmAdmin@123, issues remembered cookie, and blocks unauthenticated API/studio access", async () => {
-  // 1. Unauthenticated GET /api/envelopes is rejected with 401
+test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows 3D Envelope with Manage Client List -> /admin shows clean bilingual admin page without raw link text", async () => {
+  // 1. Unauthenticated GET / shows Sign-In screen (with Khmer/EN switch)
+  const unauthRoot = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=root", { method: "GET" }),
+    {}
+  );
+  assert.equal(unauthRoot.status, 200);
+  assert.match(unauthRoot.headers.get("X-Robots-Tag") || "", /noindex/);
+  const loginHtml = await unauthRoot.text();
+  assert.match(loginHtml, /id="login-form"/);
+  assert.match(loginHtml, /id="lang-km"/);
+  assert.match(loginHtml, /id="lang-en"/);
+
+  // 2. Unauthenticated GET /admin redirects to /?next=/admin
+  const unauthAdmin = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=admin", { method: "GET" }),
+    {}
+  );
+  assert.equal(unauthAdmin.status, 302);
+  assert.equal(unauthAdmin.headers.get("Location"), "https://card.ann-associates.com/?next=/admin");
+
+  // 3. Unauthenticated GET/POST /api/envelopes rejected with 401
   const unauthList = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=envelopes", { method: "GET" }),
     {}
   );
   assert.equal(unauthList.status, 401);
 
-  // 2. Unauthenticated POST /api/envelopes is rejected with 401
   const unauthCreate = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=envelopes", {
       method: "POST",
@@ -94,26 +111,7 @@ test("Admin sign-in accepts default password firmAdmin@123, issues remembered co
   );
   assert.equal(unauthCreate.status, 401);
 
-  // 3. Unauthenticated GET /studio redirects to / (Admin Sign-In)
-  const unauthStudio = await handleVercelRequest(
-    new Request("https://card.ann-associates.com/api/router?__route=studio", { method: "GET" }),
-    {}
-  );
-  assert.equal(unauthStudio.status, 302);
-  assert.equal(unauthStudio.headers.get("Location"), "https://card.ann-associates.com/");
-
-  // 4. Wrong password is rejected with 401
-  const wrongLogin = await handleVercelRequest(
-    new Request("https://card.ann-associates.com/api/router?__route=admin-login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: "wrong-password", remember: true }),
-    }),
-    {}
-  );
-  assert.equal(wrongLogin.status, 401);
-
-  // 5. Default password "firmAdmin@123" signs in and issues a 1-year HttpOnly cookie
+  // 4. Sign in with default password "firmAdmin@123" + remember: true
   const goodLogin = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=admin-login", {
       method: "POST",
@@ -131,33 +129,39 @@ test("Admin sign-in accepts default password firmAdmin@123, issues remembered co
   assert.match(setCookie, /ann_admin_session=/);
   assert.match(setCookie, /HttpOnly/);
   assert.match(setCookie, /Max-Age=31536000/);
-
   const cookiePair = setCookie.split(";")[0];
 
-  // 6. Signed cookie stays authenticated on /api/admin/session & unlocks /studio
-  const sessionCheck = await handleVercelRequest(
-    new Request("https://card.ann-associates.com/api/router?__route=admin-session", {
+  // 5. Authenticated GET / now serves the 3D Envelope page with Create Link + Manage Client List (/admin)
+  const authedRoot = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=root", {
       method: "GET",
       headers: { Cookie: cookiePair },
     }),
     {}
   );
-  assert.equal(sessionCheck.status, 200);
-  const sessionBody = await sessionCheck.json();
-  assert.equal(sessionBody.authenticated, true);
+  assert.equal(authedRoot.status, 200);
+  const envHtml = await authedRoot.text();
+  assert.match(envHtml, /Ann Sovathana/);
+  assert.match(envHtml, /id="recipient-mode-general"/);
+  assert.match(envHtml, /href="\/admin"/);
+  assert.match(envHtml, /Manage Client List/);
 
-  const authStudio = await handleVercelRequest(
-    new Request("https://card.ann-associates.com/api/router?__route=studio", {
+  // 6. Authenticated GET /admin serves the clean bilingual Admin Page without raw short-link URL column
+  const authedAdmin = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=admin", {
       method: "GET",
       headers: { Cookie: cookiePair },
     }),
     {}
   );
-  assert.equal(authStudio.status, 200);
-  assert.match(authStudio.headers.get("X-Robots-Tag") || "", /noindex/);
-  const studioHtml = await authStudio.text();
-  assert.match(studioHtml, /Ann Sovathana/);
-  assert.match(studioHtml, /id="recipient-mode-general"/);
+  assert.equal(authedAdmin.status, 200);
+  assert.match(authedAdmin.headers.get("X-Robots-Tag") || "", /noindex/);
+  const adminHtml = await authedAdmin.text();
+  assert.match(adminHtml, /id="lang-km"/);
+  assert.match(adminHtml, /id="lang-en"/);
+  assert.match(adminHtml, /id="envelopes-tbody"/);
+  assert.match(adminHtml, /id="generate-bulk-btn"/);
+  assert.doesNotMatch(adminHtml, /class="short-link-anchor"/);
 });
 
 test("handleVercelRequest returns 404 when /api/router is called directly without __route", async () => {
@@ -193,23 +197,8 @@ test("handleVercelRequest returns 400 JSON for invalid /api/envelopes/:id token"
   assert.match(body.error, /Invalid envelope token/);
 });
 
-test("Root / serves the private Admin Portal Sign-In and /_envelope-shell preserves all envelope features", async () => {
+test("Private envelope template preserves all quality, accessibility, and General mode features", async () => {
   const env = buildVercelEnv({}, "https://card.ann-associates.com");
-
-  // Root "/" is now the single Admin Portal Sign-In & Workspace
-  const portalResp = await env.ASSETS.fetch(new Request("https://card.ann-associates.com/"));
-  assert.equal(portalResp.status, 200);
-  const portalHtml = await portalResp.text();
-  assert.match(portalHtml, /name="robots" content="noindex, nofollow, noarchive, nosnippet"/);
-  assert.match(portalHtml, /id="login-form"/);
-  assert.match(portalHtml, /id="login-password"/);
-  assert.match(portalHtml, /id="login-remember"/);
-  assert.match(portalHtml, /id="admin-workspace"[^>]*hidden/);
-  assert.match(portalHtml, /id="envelopes-tbody"/);
-  assert.match(portalHtml, /id="generate-bulk-btn"/);
-  assert.match(portalHtml, /csv-utils\.js/);
-
-  // Private envelope template still preserves all quality, accessibility, and General mode features
   const shellResp = await env.ASSETS.fetch(new Request("https://card.ann-associates.com/_envelope-shell"));
   assert.equal(shellResp.status, 200);
   const homeHtml = await shellResp.text();

@@ -20,6 +20,14 @@ function createVercelAssetsBinding(publicOrigin) {
       const reqUrl = new URL(typeof assetRequest === "string" ? assetRequest : assetRequest.url);
       const pathname = reqUrl.pathname;
 
+      if (pathname === "/_login-shell") {
+        const html = readProjectFile(path.join("templates", "login.html"));
+        return new Response(html, {
+          status: 200,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
+      }
+
       if (pathname === "/_envelope-shell") {
         const html = readProjectFile(path.join("templates", "envelope.html"));
         return new Response(html, {
@@ -28,16 +36,12 @@ function createVercelAssetsBinding(publicOrigin) {
         });
       }
 
-      if (pathname === "/" || pathname === "/index.html") {
-        try {
-          const html = readProjectFile(path.join("public", "index.html"));
-          return new Response(html, {
-            status: 200,
-            headers: { "Content-Type": "text/html; charset=utf-8" },
-          });
-        } catch {
-          return fetch(new URL(pathname, publicOrigin).toString(), { method: "GET" });
-        }
+      if (pathname === "/_admin-shell") {
+        const html = readProjectFile(path.join("templates", "admin.html"));
+        return new Response(html, {
+          status: 200,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
       }
 
       return new Response("Not Found", { status: 404 });
@@ -63,6 +67,9 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
 
 function resolveRewrittenPathname(searchParams) {
   const route = searchParams.get("__route") || "";
+  if (route === "root") return "/";
+  if (route === "admin") return "/admin";
+  if (route === "studio") return "/studio";
   if (route === "health") return "/api/health";
   if (route === "config") return "/api/config";
   if (route === "admin-session") return "/api/admin/session";
@@ -70,7 +77,6 @@ function resolveRewrittenPathname(searchParams) {
   if (route === "admin-logout") return "/api/admin/logout";
   if (route === "envelopes") return "/api/envelopes";
   if (route === "envelopes-bulk") return "/api/envelopes/bulk";
-  if (route === "studio") return "/studio";
 
   if (route === "envelope-open") {
     const id = searchParams.get("id") || "";
