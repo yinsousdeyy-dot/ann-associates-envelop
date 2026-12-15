@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta id="theme-color-meta" name="theme-color" content="#421b13">
@@ -456,8 +456,10 @@
         flex: 1;
         display: grid;
         place-items: center;
-        padding-block: clamp(1.25rem, 3.2dvh, 2.4rem);
-        padding-inline: clamp(0.85rem, 3.5vw, 2rem);
+        padding-block-start: max(clamp(1.25rem, 3.2dvh, 2.4rem), env(safe-area-inset-top, 0px));
+        padding-block-end: max(clamp(1.25rem, 3.2dvh, 2.4rem), env(safe-area-inset-bottom, 0px));
+        padding-inline-start: max(clamp(0.85rem, 3.5vw, 2rem), env(safe-area-inset-left, 0px));
+        padding-inline-end: max(clamp(0.85rem, 3.5vw, 2rem), env(safe-area-inset-right, 0px));
       }
 
       /* =======================================================

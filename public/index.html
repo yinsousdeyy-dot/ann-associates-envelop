@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="theme-color" content="#421b13">
@@ -18,6 +18,7 @@
 
     @layer tokens {
       :root {
+        --target-size: 36px;
         --bg-950: #220d09;
         --bg-900: #381610;
         --bg-850: #491e16;
@@ -45,6 +46,12 @@
         --focus-ring: #f8efc4;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
+
+      @media (pointer: coarse) {
+        :root {
+          --target-size: 44px;
+        }
+      }
     }
 
     @layer reset {
@@ -61,6 +68,7 @@
       html {
         color-scheme: dark;
         background-color: var(--bg-950);
+        scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
       }
 
       body {
@@ -68,11 +76,29 @@
         font-family: var(--font-khmer);
         line-height: 1.6;
         color: var(--ink-primary);
+        overflow-wrap: break-word;
         background-color: var(--bg-900);
         background-image:
           radial-gradient(ellipse 72% 48% at 50% 0%, rgba(226, 114, 91, 0.32) 0%, transparent 62%),
           radial-gradient(ellipse 100% 90% at 50% 50%, rgba(102, 42, 30, 0.72) 0%, rgba(44, 18, 13, 0.96) 56%, rgba(26, 10, 7, 1) 100%);
         -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1, h2, h3 {
+        text-wrap: balance;
+      }
+
+      p {
+        text-wrap: pretty;
+      }
+
+      img {
+        max-inline-size: 100%;
+      }
+
+      :where(a, code) {
+        overflow-wrap: anywhere;
       }
 
       :where(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
@@ -105,31 +131,33 @@
         min-block-size: 100dvh;
         display: grid;
         place-items: center;
-        padding: 1.5rem 1rem;
+        padding-block: max(1.5rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-bottom, 0px));
+        padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
       }
 
       .login-card {
-        inline-size: min(100%, 26.5rem);
-        padding: clamp(1.5rem, 4vw, 2.25rem);
-        border-radius: 1.1rem;
+        inline-size: min(100%, 25.5rem);
+        padding: clamp(1.4rem, 4.5vw, 2.2rem);
+        border-radius: 1.15rem;
         border: 1px solid var(--border-strong);
         background: var(--surface-dialog);
-        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(248, 239, 196, 0.16);
         display: flex;
         flex-direction: column;
         gap: 1.15rem;
       }
 
       .login-badge {
-        inline-size: 3.4rem;
-        block-size: 3.4rem;
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
         margin-inline: auto;
         border-radius: 50%;
         border: 1.5px solid var(--gold-bright);
-        background: rgba(201, 155, 60, 0.16);
+        background: radial-gradient(circle at 35% 30%, rgba(248, 239, 196, 0.24), rgba(201, 155, 60, 0.12));
         color: var(--gold-bright);
         display: grid;
         place-items: center;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
       }
 
       .login-head {
@@ -140,7 +168,7 @@
       }
 
       .login-title {
-        font-size: 1.3rem;
+        font-size: clamp(1.18rem, 1.05rem + 0.6vw, 1.35rem);
         font-weight: 700;
         color: var(--gold-bright);
       }
@@ -157,19 +185,21 @@
       }
 
       .password-input-wrap .input {
-        padding-inline-end: 4.5rem;
+        min-block-size: 3rem;
+        padding-inline-end: 4.8rem;
       }
 
       .toggle-pw-btn {
         position: absolute;
-        inset-inline-end: 0.45rem;
-        min-block-size: 2.15rem;
+        inset-inline-end: 0.35rem;
+        min-block-size: 2.3rem;
+        min-inline-size: 3.7rem;
         padding-inline: 0.6rem;
-        border-radius: 0.4rem;
+        border-radius: 0.42rem;
         border: 1px solid var(--border-soft);
         background: rgba(255, 255, 255, 0.06);
         color: var(--ink-muted);
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         font-weight: 600;
       }
 
@@ -179,42 +209,50 @@
       }
 
       /* ===========================================================
-         AUTHENTICATED ADMIN WORKSPACE
+         AUTHENTICATED ADMIN WORKSPACE (MOBILE-FIRST STANDARD LAYOUT)
          =========================================================== */
       .admin-shell {
         max-inline-size: 84rem;
         margin-inline: auto;
-        padding-block: clamp(1rem, 2.5vw, 2rem) 3rem;
-        padding-inline: clamp(0.85rem, 2.5vw, 1.75rem);
+        padding-block-start: max(0.9rem, env(safe-area-inset-top, 0px));
+        padding-block-end: max(2.25rem, env(safe-area-inset-bottom, 0px));
+        padding-inline-start: max(0.85rem, env(safe-area-inset-left, 0px));
+        padding-inline-end: max(0.85rem, env(safe-area-inset-right, 0px));
         display: flex;
         flex-direction: column;
-        gap: 1.25rem;
+        gap: clamp(0.85rem, 2vw, 1.25rem);
       }
 
       .admin-header {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 1.15rem 1.35rem;
+        flex-direction: column;
+        gap: 0.9rem;
+        padding: clamp(0.95rem, 2.5vw, 1.3rem);
         border-radius: 1rem;
         border: 1px solid var(--border-soft);
         background: var(--surface-card);
         backdrop-filter: blur(12px);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(248, 239, 196, 0.1);
+      }
+
+      .header-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
       }
 
       .brand-group {
         display: flex;
         align-items: center;
-        gap: 0.9rem;
+        gap: 0.78rem;
         min-inline-size: 0;
+        flex: 1;
       }
 
       .brand-avatar {
-        inline-size: 3.1rem;
-        block-size: 3.1rem;
+        inline-size: clamp(2.65rem, 7vw, 3.1rem);
+        block-size: clamp(2.65rem, 7vw, 3.1rem);
         border-radius: 50%;
         border: 2px solid var(--gold-bright);
         object-fit: cover;
@@ -224,22 +262,39 @@
       }
 
       .brand-title {
-        font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.45rem);
+        font-size: clamp(1.02rem, 0.92rem + 0.65vw, 1.4rem);
         font-weight: 700;
         color: var(--gold-bright);
-        line-height: 1.35;
+        line-height: 1.3;
       }
 
       .brand-sub {
-        font-size: 0.82rem;
+        font-size: clamp(0.74rem, 0.7rem + 0.18vw, 0.82rem);
         color: var(--ink-muted);
+        line-height: 1.4;
       }
 
       .header-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.55rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.52rem;
+      }
+
+      @media (min-width: 780px) {
+        .admin-header {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .header-top-row {
+          flex: 1;
+        }
+        .header-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: flex-end;
+        }
       }
 
       /* Buttons */
@@ -247,14 +302,15 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.45rem;
-        min-block-size: 2.75rem;
-        padding: 0.5rem 1rem;
-        border-radius: 0.6rem;
-        font-size: 0.86rem;
+        gap: 0.42rem;
+        min-block-size: max(2.75rem, var(--target-size));
+        padding: 0.5rem 0.9rem;
+        border-radius: 0.65rem;
+        font-size: 0.84rem;
         font-weight: 600;
         text-decoration: none;
-        white-space: nowrap;
+        text-align: center;
+        line-height: 1.3;
         transition: transform 0.12s var(--ease), background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
       }
 
@@ -313,36 +369,45 @@
       }
 
       .btn-sm {
-        min-block-size: 2.25rem;
-        padding: 0.32rem 0.68rem;
-        font-size: 0.78rem;
-        border-radius: 0.45rem;
+        min-block-size: max(2.35rem, var(--target-size));
+        padding: 0.36rem 0.72rem;
+        font-size: 0.79rem;
+        border-radius: 0.5rem;
       }
 
-      /* Stats Grid */
+      /* Stats Grid (Crisp 2x2 on Phones, 4-column on Desktop) */
       .stats-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-        gap: 0.85rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      @media (min-width: 720px) {
+        .stats-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.85rem;
+        }
       }
 
       .stat-card {
-        padding: 0.95rem 1.15rem;
+        padding: 0.85rem 1rem;
         border-radius: 0.85rem;
         border: 1px solid var(--border-soft);
         background: var(--surface-card);
+        box-shadow: inset 0 1px 0 rgba(248, 239, 196, 0.08);
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 0.18rem;
       }
 
       .stat-label {
-        font-size: 0.78rem;
+        font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.78rem);
         color: var(--ink-muted);
+        line-height: 1.35;
       }
 
       .stat-value {
-        font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+        font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.8rem);
         font-weight: 700;
         color: var(--gold-bright);
         line-height: 1.2;
@@ -514,16 +579,51 @@
         font-weight: 600;
       }
 
-      /* Search & Filter Toolbar */
-      .filter-bar {
+      .panel-actions {
         display: flex;
         flex-wrap: wrap;
-        align-items: flex-end;
-        gap: 0.7rem;
+        align-items: center;
+        gap: 0.45rem;
       }
 
-      .filter-bar .search-field { flex: 2 1 15rem; }
-      .filter-bar .select-field { flex: 0.8 1 9.5rem; }
+      @media (max-width: 600px) {
+        .panel-actions {
+          inline-size: 100%;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .panel-actions.is-two-col {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* Search & Filter Toolbar (Clean 2-row Mobile Grid) */
+      .filter-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+        gap: 0.6rem;
+      }
+
+      .filter-bar .search-field {
+        grid-column: 1 / -1;
+      }
+
+      .filter-bar .filter-submit-btn {
+        grid-column: 1 / -1;
+      }
+
+      @media (min-width: 720px) {
+        .filter-bar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          gap: 0.7rem;
+        }
+        .filter-bar .search-field { flex: 2 1 15rem; }
+        .filter-bar .select-field { flex: 0.8 1 9.5rem; }
+        .filter-bar .filter-submit-btn { flex: 0 0 auto; }
+      }
 
       /* Responsive Semantic Data Table */
       .table-wrapper {
@@ -686,36 +786,77 @@
 
         table.data-table thead { display: none; }
 
+        table.data-table caption {
+          padding: 0.55rem 0.75rem;
+          border-block-end: 0;
+          background: transparent;
+        }
+
+        table.data-table tbody {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          padding: 0.25rem 0.5rem 0.75rem;
+        }
+
         table.data-table tbody tr {
-          margin: 0.75rem;
+          position: relative;
+          margin: 0;
           border: 1px solid var(--border-soft);
-          border-radius: 0.75rem;
+          border-radius: 0.85rem;
           overflow: hidden;
-          background: rgba(45, 18, 12, 0.78);
+          background: rgba(45, 18, 12, 0.88);
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        table.data-table.is-links-table tbody td:first-child {
+          position: absolute;
+          inset-block-start: 0.65rem;
+          inset-inline-end: 0.75rem;
+          z-index: 2;
+          padding: 0.14rem 0.48rem;
+          border: 1px solid var(--border-soft);
+          border-radius: 999px;
+          background: rgba(24, 9, 6, 0.72);
+          color: var(--ink-muted);
+          font-size: 0.72rem;
+          font-weight: 700;
+        }
+
+        table.data-table.is-links-table tbody td:first-child::before {
+          content: "#";
+          display: inline;
+          font-size: inherit;
+          letter-spacing: 0;
+          text-transform: none;
         }
 
         table.data-table tbody th {
-          position: sticky;
-          inset-block-start: 0;
-          z-index: 2;
-          background: #3d1811;
+          position: static;
+          padding: 0.85rem 3.2rem 0.75rem 0.9rem;
+          background: linear-gradient(135deg, rgba(201, 155, 60, 0.16) 0%, rgba(61, 24, 17, 0.92) 100%);
           border-block-end: 1px solid var(--border-soft);
         }
 
         table.data-table tbody td {
           display: flex;
           flex-direction: column;
-          gap: 0.2rem;
-          padding: 0.55rem 0.85rem;
+          gap: 0.22rem;
+          padding: 0.62rem 0.9rem;
           border-block-end: 1px solid rgba(248, 239, 196, 0.08);
         }
 
+        table.data-table tbody td:last-child {
+          border-block-end: 0;
+          padding-block-end: 0.85rem;
+        }
+
         table.data-table tbody td::before {
-          font-size: 0.72rem;
+          font-size: 0.7rem;
           font-weight: 700;
           color: var(--ink-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
+          letter-spacing: 0.03em;
+          opacity: 0.88;
         }
 
         table.data-table tbody td:nth-child(1)::before { content: var(--col-1); }
@@ -726,7 +867,58 @@
         table.data-table tbody td:nth-child(6)::before { content: var(--col-6); }
         table.data-table tbody td:nth-child(7)::before { content: var(--col-7); }
 
-        .link-cell { min-inline-size: 0; max-inline-size: 100%; }
+        .link-cell {
+          min-inline-size: 0;
+          max-inline-size: 100%;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.45rem;
+        }
+
+        .short-link-anchor {
+          padding: 0.42rem 0.6rem;
+          border-radius: 0.45rem;
+          background: rgba(0, 0, 0, 0.25);
+          border: 1px solid rgba(248, 239, 196, 0.14);
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
+        .row-actions {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 0.5rem;
+          inline-size: 100%;
+        }
+
+        .row-actions .btn {
+          inline-size: 100%;
+        }
+      }
+
+      @media (max-width: 759px) {
+        .table-wrapper.is-mobile-flow {
+          max-block-size: none;
+          overflow: visible;
+          border: 0;
+          background: transparent;
+        }
+
+        .mapping-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.6rem;
+          padding: 0.75rem;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .mapping-grid {
+          grid-template-columns: 1fr;
+        }
+        .company-helper-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
       }
 
       .preview-input {
@@ -743,18 +935,40 @@
 
       /* Native Modal Dialogs */
       dialog.admin-dialog {
-        inline-size: min(94vw, 38rem);
-        max-block-size: 92dvh;
+        inline-size: min(calc(100dvw - 1.25rem), 38rem);
+        max-block-size: 90dvh;
         margin: auto;
         padding: 0;
         border: 1px solid var(--border-strong);
-        border-radius: 1rem;
+        border-radius: 1.05rem;
         background-color: var(--bg-900);
         background-image: var(--surface-dialog);
         color: var(--ink-primary);
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
         overflow: auto;
         overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      @media (max-width: 560px) {
+        dialog.admin-dialog {
+          margin-block-end: max(0.5rem, env(safe-area-inset-bottom, 0px));
+        }
+        .dialog-footer {
+          flex-direction: column-reverse;
+        }
+        .dialog-footer .btn {
+          inline-size: 100%;
+        }
+        .choice-row-3 {
+          gap: 0.4rem;
+        }
+        .choice-row-3 .choice-card {
+          padding: 0.45rem 0.25rem;
+        }
+        .choice-row-3 .choice-title {
+          font-size: 0.74rem;
+        }
       }
 
       dialog.admin-dialog:modal { overscroll-behavior: contain; }
@@ -967,28 +1181,30 @@
        =========================================================== -->
   <div id="admin-workspace" class="admin-shell" hidden>
     <header class="admin-header">
-      <div class="brand-group">
-        <img src="/images/founder-portrait.jpg" alt="" width="50" height="50" class="brand-avatar">
-        <div>
-          <h1 class="brand-title">ប្រព័ន្ធគ្រប់គ្រងសំបុត្រជូនពរ &amp; នាំចូល CSV</h1>
-          <p class="brand-sub" lang="en">Ann &amp; Associates — Private Admin Portal (Bulk CSV &amp; Editable Links)</p>
+      <div class="header-top-row">
+        <div class="brand-group">
+          <img src="/images/founder-portrait.jpg" alt="" width="50" height="50" class="brand-avatar">
+          <div>
+            <h1 class="brand-title">ប្រព័ន្ធគ្រប់គ្រងសំបុត្រជូនពរ &amp; CSV</h1>
+            <p class="brand-sub" lang="en">Ann &amp; Associates — Private Admin Portal</p>
+          </div>
         </div>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm">
+          ចាកចេញ
+        </button>
       </div>
 
       <div class="header-actions">
-        <a href="/studio" class="btn btn-ghost">✨ 3D Studio &amp; ស៊ុមរូបភាព</a>
+        <button type="button" id="open-new-btn" class="btn btn-gold btn-primary-action">
+          + បង្កើតលីងថ្មី / New Link
+        </button>
         <button type="button" id="quick-general-btn" class="btn btn-outline">
-          + លីងទូទៅ (ទូទៅ / Everyone)
+          + ទូទៅ (Everyone)
         </button>
         <button type="button" id="open-csv-btn" class="btn btn-outline">
           នាំចូល CSV / Excel
         </button>
-        <button type="button" id="open-new-btn" class="btn btn-gold">
-          + បង្កើតលីងថ្មី / New Link
-        </button>
-        <button type="button" id="logout-btn" class="btn btn-danger btn-sm">
-          ចាកចេញ / Sign Out
-        </button>
+        <a href="/studio" class="btn btn-ghost">✨ 3D Studio</a>
       </div>
     </header>
 
@@ -1024,9 +1240,9 @@
             រូបមន្តស្វ័យប្រវត្តិ៖ ឈ្មោះខ្មែរដាក់ខ្មែរ ឈ្មោះអង់គ្លេសដាក់អង់គ្លេស និង តួនាទី = Position + "of" + Company Name
           </p>
         </div>
-        <div class="header-actions">
+        <div class="panel-actions is-two-col">
           <button type="button" id="download-sample-csv-btn" class="btn btn-ghost btn-sm">
-            ទាញយកគំរូ CSV / Sample CSV
+            គំរូ CSV / Sample
           </button>
           <button type="button" id="close-csv-btn" class="btn btn-ghost btn-sm">
             បិទ / Hide
@@ -1166,15 +1382,15 @@
           <h2 id="saved-links-heading" class="panel-title">តារាងលីងសំបុត្រជូនពរទាំងអស់ • Saved Envelope Links</h2>
           <p class="panel-sub">ចុច «កែប្រែ / Edit» ដើម្បីកែឈ្មោះ តួនាទី ឬពណ៌សំបុត្របានគ្រប់ពេល ដោយរក្សាលីងដើមដដែល។</p>
         </div>
-        <div class="header-actions">
+        <div class="panel-actions">
           <button type="button" id="copy-all-links-btn" class="btn btn-outline btn-sm">
-            ចម្លងលីងទាំងអស់ / Copy All
+            ចម្លងទាំងអស់
           </button>
           <button type="button" id="export-csv-btn" class="btn btn-outline btn-sm">
-            នាំចេញ CSV / Export CSV
+            នាំចេញ CSV
           </button>
           <button type="button" id="refresh-table-btn" class="btn btn-ghost btn-sm">
-            ផ្ទុកឡើងវិញ / Refresh
+            ផ្ទុកឡើងវិញ
           </button>
         </div>
       </div>
@@ -1210,12 +1426,12 @@
               <option value="academy">Academy</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-outline">ស្វែងរក / Search</button>
+          <button type="submit" class="btn btn-outline filter-submit-btn">ស្វែងរក / Search</button>
         </form>
       </search>
 
-      <div tabindex="0" role="region" aria-labelledby="links-table-caption" class="table-wrapper">
-        <table class="data-table">
+      <div tabindex="0" role="region" aria-labelledby="links-table-caption" class="table-wrapper is-mobile-flow">
+        <table class="data-table is-links-table">
           <caption id="links-table-caption">បញ្ជីលីងសំបុត្រជូនពរឆ្នាំថ្មី ២០២៧ • Generated Digital Envelope Links</caption>
           <thead>
             <tr>
