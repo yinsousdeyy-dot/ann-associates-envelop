@@ -776,27 +776,33 @@
 
       @container (width < 760px) {
         table.data-table,
+        table.data-table caption,
         table.data-table thead,
         table.data-table tbody,
         table.data-table tr,
         table.data-table th,
         table.data-table td {
           display: block;
+          inline-size: 100%;
         }
 
         table.data-table thead { display: none; }
 
         table.data-table caption {
-          padding: 0.55rem 0.75rem;
+          inline-size: 100%;
+          padding: 0.25rem 0.15rem 0.65rem;
           border-block-end: 0;
           background: transparent;
+          font-size: 0.82rem;
+          line-height: 1.5;
+          text-wrap: pretty;
         }
 
         table.data-table tbody {
           display: flex;
           flex-direction: column;
           gap: 0.75rem;
-          padding: 0.25rem 0.5rem 0.75rem;
+          padding: 0;
         }
 
         table.data-table tbody tr {
@@ -809,31 +815,9 @@
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
         }
 
-        table.data-table.is-links-table tbody td:first-child {
-          position: absolute;
-          inset-block-start: 0.65rem;
-          inset-inline-end: 0.75rem;
-          z-index: 2;
-          padding: 0.14rem 0.48rem;
-          border: 1px solid var(--border-soft);
-          border-radius: 999px;
-          background: rgba(24, 9, 6, 0.72);
-          color: var(--ink-muted);
-          font-size: 0.72rem;
-          font-weight: 700;
-        }
-
-        table.data-table.is-links-table tbody td:first-child::before {
-          content: "#";
-          display: inline;
-          font-size: inherit;
-          letter-spacing: 0;
-          text-transform: none;
-        }
-
         table.data-table tbody th {
           position: static;
-          padding: 0.85rem 3.2rem 0.75rem 0.9rem;
+          padding: 0.85rem 3.4rem 0.75rem 0.9rem;
           background: linear-gradient(135deg, rgba(201, 155, 60, 0.16) 0%, rgba(61, 24, 17, 0.92) 100%);
           border-block-end: 1px solid var(--border-soft);
         }
@@ -866,6 +850,37 @@
         table.data-table tbody td:nth-child(5)::before { content: var(--col-5); }
         table.data-table tbody td:nth-child(6)::before { content: var(--col-6); }
         table.data-table tbody td:nth-child(7)::before { content: var(--col-7); }
+
+        table.data-table.is-links-table tbody td:first-child {
+          position: absolute;
+          inset-block-start: 0.72rem;
+          inset-inline-end: 0.75rem;
+          z-index: 2;
+          inline-size: auto;
+          display: inline-flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 0.06rem;
+          padding: 0.18rem 0.56rem;
+          border: 1px solid var(--border-soft);
+          border-radius: 999px;
+          background: rgba(24, 9, 6, 0.78);
+          color: var(--gold-bright);
+          font-size: 0.74rem;
+          font-weight: 700;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+
+        table.data-table.is-links-table tbody td:first-child::before {
+          content: "#";
+          display: inline;
+          font-size: inherit;
+          color: var(--ink-muted);
+          letter-spacing: 0;
+          text-transform: none;
+          opacity: 0.9;
+        }
 
         .link-cell {
           min-inline-size: 0;
