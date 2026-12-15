@@ -3155,7 +3155,7 @@
             </span>
             <span class="letter-kicker" lang="en">Happy New Year 2027</span>
             <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
-            <span class="letter-recipient" data-recipient-primary>ភ្ញៀវកិត្តិយស</span>
+            <span class="letter-recipient" data-recipient-primary hidden></span>
           </div>
 
           <!-- Layer 3: Woven Cotton Front Pocket Folds -->
@@ -3291,7 +3291,7 @@
 
       <!-- Personalized Bilingual Receiver Greeting Beneath Envelope -->
       <div class="envelope-caption">
-        <p id="envelope-heading" class="caption-label">
+        <p id="envelope-heading" class="caption-label" hidden>
           <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span class="latin-accent" lang="en" data-for-en>Specially For</span>
         </p>
         <div class="guest-frame-wrap guest-frame-stage1" data-guest-frame hidden>
@@ -3303,7 +3303,7 @@
             <img class="guest-frame-overlay" data-src="/images/guest-frame.png" alt="" width="800" height="800" loading="lazy" decoding="async" fetchpriority="low">
           </picture>
         </div>
-        <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
+        <p class="caption-recipient-km" data-recipient-primary hidden></p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
         <div class="caption-recipient-role-group" data-recipient-role-group hidden>
           <p class="caption-recipient-role-km" data-recipient-role-km hidden></p>
@@ -3368,8 +3368,8 @@
               <span class="divider-line"></span>
             </div>
 
-            <!-- 2. Personalized Bilingual Receiver Spotlight (Honored First; Hidden in General/ទូទៅ Mode) -->
-            <div id="poster-recipient-block" class="poster-recipient-block reveal-item" style="--stagger: 3">
+            <!-- 2. Personalized Bilingual Receiver Spotlight (Honored First; Hidden on Default Admin View & General/ទូទៅ Mode) -->
+            <div id="poster-recipient-block" class="poster-recipient-block reveal-item" style="--stagger: 3" hidden>
               <p class="poster-recipient-label">
                 <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span lang="en" data-for-en>Specially For</span>
               </p>
@@ -4353,21 +4353,21 @@
           el.textContent = toneCfg.forEn;
         });
 
-        const isGeneral = Boolean(profile.isGeneral);
+        const hideRecipientSection = Boolean(profile.isGeneral || !profile.isPersonalized);
 
         if (envelopeHeadingEl) {
-          envelopeHeadingEl.hidden = isGeneral;
+          envelopeHeadingEl.hidden = hideRecipientSection;
         }
         if (posterRecipientBlock) {
-          posterRecipientBlock.hidden = isGeneral;
+          posterRecipientBlock.hidden = hideRecipientSection;
         }
 
         document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
-          el.textContent = isGeneral ? "" : profile.primaryName;
-          el.hidden = isGeneral;
+          el.textContent = hideRecipientSection ? "" : profile.primaryName;
+          el.hidden = hideRecipientSection;
         });
         document.querySelectorAll("[data-recipient-en]").forEach((el) => {
-          if (!isGeneral && profile.secondaryEn) {
+          if (!hideRecipientSection && profile.secondaryEn) {
             el.textContent = profile.secondaryEn;
             el.hidden = false;
           } else {
@@ -4376,14 +4376,14 @@
           }
         });
 
-        const displayRoleKm = isGeneral ? "" : profile.roleKm || "";
+        const displayRoleKm = hideRecipientSection ? "" : profile.roleKm || "";
         const displayRoleEn =
-          !isGeneral &&
+          !hideRecipientSection &&
           profile.roleEn &&
           profile.roleEn.toLowerCase() !== displayRoleKm.toLowerCase()
             ? profile.roleEn
             : "";
-        const hasRecipientRole = !isGeneral && Boolean(displayRoleKm || displayRoleEn);
+        const hasRecipientRole = !hideRecipientSection && Boolean(displayRoleKm || displayRoleEn);
 
         document.querySelectorAll("[data-recipient-role-km]").forEach((el) => {
           el.textContent = displayRoleKm;
@@ -4398,7 +4398,7 @@
         });
 
         /* Guest Photo Frame: show and load overlay ONLY when personalized & valid guest image provided */
-        const hasGuestPhoto = !isGeneral && Boolean(profile.guestImg);
+        const hasGuestPhoto = !hideRecipientSection && Boolean(profile.guestImg);
         if (hasGuestPhoto) {
           guestFrameWraps.forEach((wrap) => ensureGuestFrameOverlayLoaded(wrap));
         }
