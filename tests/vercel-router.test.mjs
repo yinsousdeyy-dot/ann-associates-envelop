@@ -114,4 +114,19 @@ test("Vercel ASSETS binding loads the promoted founder HTML shell directly at ro
   // Ensure visually-hidden never un-hides on :active/:focus-within (prevents radio card jump mid-click)
   assert.doesNotMatch(homeHtml, /\.visually-hidden:where\(:not\(:focus-within,\s*:active\)\)/);
   assert.match(homeHtml, /\.choice-card > \*[\s\S]*pointer-events:\s*none/);
+  // Ensure personal note & clean short link preview box are cleanly removed
+  assert.doesNotMatch(homeHtml, /id="input-msg"/);
+  assert.doesNotMatch(homeHtml, /id="personal-note-box"/);
+  assert.doesNotMatch(homeHtml, /class="generated-box"/);
+  assert.doesNotMatch(homeHtml, /id="generated-url"/);
+  assert.match(homeHtml, /id="copy-feedback"[^>]*role="status"/);
+  assert.match(homeHtml, /\.copy-feedback:empty[\s\S]*display:\s*none/);
+  // Ensure existing receiver name inputs remain intact and receiver role/position fields are present
+  assert.match(homeHtml, /id="input-km"/);
+  assert.match(homeHtml, /id="input-en"/);
+  assert.match(homeHtml, /id="input-role-km"[\s\S]*name="rkm"/);
+  assert.match(homeHtml, /id="input-role-en"[\s\S]*name="ren"/);
+  assert.match(homeHtml, /data-recipient-role-group/);
+  assert.match(homeHtml, /data-recipient-role-km/);
+  assert.match(homeHtml, /data-recipient-role-en/);
 });

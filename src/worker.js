@@ -81,6 +81,8 @@ function serializeEnvelopeForClient(row) {
     from: row.from_label || "",
     km: row.recipient_km || "",
     en: row.recipient_en || "",
+    roleKm: row.recipient_role_km || "",
+    roleEn: row.recipient_role_en || "",
     msg: row.personal_note || "",
     guestImg: row.guest_img || "",
     senderKm: row.sender_km || "",
@@ -594,8 +596,11 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
       ? (serialized.hasCustomSender && (serialized.senderKm || serialized.senderEn)) || "លោក អាន សុវឌ្ឍនា"
       : serialized.from || FIRM_DISPLAY_NAMES[serialized.firm] || "Ann & Associates";
 
+  const receiverRole = serialized.roleKm || serialized.roleEn;
+  const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
+
   const ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
-  const ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverPrimary} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
+  const ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
   const pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
   const ogImageUrl = new URL("/envelope-preview.jpg", reqUrl.origin).toString();
 

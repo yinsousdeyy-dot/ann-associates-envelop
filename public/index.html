@@ -82,7 +82,6 @@
         --surface-backdrop: rgba(24, 9, 6, 0.76);
         --surface-input: rgba(40, 16, 11, 0.88);
         --surface-input-focus: rgba(62, 26, 18, 0.96);
-        --surface-generated: rgba(34, 14, 10, 0.9);
         --surface-outline-btn: rgba(126, 54, 39, 0.44);
         --surface-outline-btn-hover: rgba(126, 54, 39, 0.86);
         --surface-card-idle: rgba(48, 20, 14, 0.72);
@@ -240,7 +239,6 @@
         --surface-backdrop: rgba(10, 26, 9, 0.78);
         --surface-input: rgba(17, 42, 14, 0.88);
         --surface-input-focus: rgba(26, 62, 21, 0.96);
-        --surface-generated: rgba(15, 38, 13, 0.9);
         --surface-outline-btn: rgba(48, 112, 38, 0.42);
         --surface-outline-btn-hover: rgba(48, 112, 38, 0.84);
         --surface-card-idle: rgba(20, 48, 17, 0.7);
@@ -293,7 +291,6 @@
         --surface-backdrop: rgba(24, 2, 5, 0.8);
         --surface-input: rgba(40, 5, 9, 0.88);
         --surface-input-focus: rgba(58, 7, 14, 0.96);
-        --surface-generated: rgba(34, 4, 8, 0.9);
         --surface-outline-btn: rgba(118, 17, 29, 0.44);
         --surface-outline-btn-hover: rgba(118, 17, 29, 0.86);
         --surface-card-idle: rgba(44, 5, 10, 0.7);
@@ -368,7 +365,6 @@
       a,
       label,
       input,
-      textarea,
       summary {
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
@@ -411,7 +407,7 @@
           radial-gradient(circle at 50% 50%, transparent 50%, var(--bg-vignette) 100%);
       }
 
-      :where(button, input, textarea):focus-visible {
+      :where(button, input):focus-visible {
         outline: 3px solid var(--focus-ring);
         outline-offset: 4px;
       }
@@ -1295,6 +1291,37 @@
         overflow-wrap: anywhere;
       }
 
+      .caption-recipient-role-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.08rem;
+        margin-block-start: 0.08rem;
+        max-inline-size: min(100%, 30rem);
+      }
+
+      .caption-recipient-role-km {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.84rem, 0.78rem + 0.28vw, 0.98rem);
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--ink-on-dark-muted);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
+      .caption-recipient-role-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.7rem, 0.66rem + 0.2vw, 0.82rem);
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        line-height: 1.4;
+        color: var(--ink-on-dark-muted);
+        opacity: 0.9;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
       .caption-hint {
         margin-block-start: 0.2rem;
         font-size: 0.84rem;
@@ -1821,7 +1848,37 @@
         overflow-wrap: anywhere;
       }
 
-      /* Bilingual Blessing & Optional Custom Personal Note */
+      .poster-recipient-role-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.08rem;
+        margin-block-start: 0.18rem;
+        max-inline-size: min(100%, 32rem);
+      }
+
+      .poster-recipient-role-km {
+        font-family: var(--font-khmer-body);
+        font-size: clamp(0.86rem, 0.78rem + 0.3vw, 1.02rem);
+        font-weight: 600;
+        line-height: 1.55;
+        color: var(--ink-on-ivory-body);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
+      .poster-recipient-role-en {
+        font-family: var(--font-latin-luxury);
+        font-size: clamp(0.72rem, 0.66rem + 0.22vw, 0.86rem);
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        line-height: 1.45;
+        color: var(--ink-on-ivory-gold);
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+
+      /* Bilingual Blessing */
       .poster-blessing {
         display: flex;
         flex-direction: column;
@@ -1890,24 +1947,6 @@
         color: var(--ink-on-ivory-gold);
         white-space: pre-line;
         text-wrap: pretty;
-      }
-
-      .personal-note-box {
-        max-inline-size: 46ch;
-        padding: 0.72rem 1.1rem;
-        border-radius: 0.5rem;
-        border-inline-start: 3px solid var(--gold-mid);
-        background: rgba(191, 149, 63, 0.1);
-        color: var(--ink-on-ivory);
-        font-size: 0.95rem;
-        font-weight: 500;
-        line-height: 1.75;
-        text-wrap: pretty;
-        overflow-wrap: anywhere;
-      }
-
-      .personal-note-box[hidden] {
-        display: none;
       }
 
       /* Bottom Firm Wordmark Signature (Shown When Corporate Title Enabled) */
@@ -2157,8 +2196,7 @@
         color: var(--gold-bright);
       }
 
-      .field-input,
-      .field-textarea {
+      .field-input {
         position: relative;
         z-index: 1;
         inline-size: 100%;
@@ -2179,24 +2217,16 @@
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .field-input:hover,
-        .field-textarea:hover {
+        .field-input:hover {
           border-color: rgba(252, 246, 186, 0.65);
         }
       }
 
-      .field-textarea {
-        min-block-size: 4.6rem;
-        resize: vertical;
-      }
-
-      .field-input::placeholder,
-      .field-textarea::placeholder {
+      .field-input::placeholder {
         color: rgba(235, 224, 198, 0.54);
       }
 
-      .field-input:focus,
-      .field-textarea:focus {
+      .field-input:focus {
         border-color: var(--gold-bright);
         background-color: var(--surface-input-focus);
         box-shadow: 0 0 0 2px rgba(248, 239, 196, 0.18);
@@ -2547,40 +2577,20 @@
         }
       }
 
-      .generated-box {
-        padding: 0.85rem;
-        border-radius: 0.55rem;
-        border: 1px solid rgba(191, 149, 63, 0.55);
-        background: var(--surface-generated);
-        display: flex;
-        flex-direction: column;
-        gap: 0.42rem;
+      .copy-feedback {
+        font-size: 0.84rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--gold-bright);
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(248, 239, 196, 0.28);
+        background: rgba(0, 0, 0, 0.22);
         text-align: start;
       }
 
-      .generated-label {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--gold-bright);
-        letter-spacing: 0.04em;
-      }
-
-      .generated-url {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.8rem;
-        line-height: 1.45;
-        color: var(--ink-on-dark);
-        word-break: break-all;
-        user-select: all;
-        max-block-size: 4.8rem;
-        overflow-y: auto;
-      }
-
-      .copy-feedback {
-        min-block-size: 1.25rem;
-        font-size: 0.84rem;
-        font-weight: 600;
-        color: var(--gold-bright);
+      .copy-feedback:empty {
+        display: none;
       }
 
       .dialog-actions {
@@ -2720,7 +2730,13 @@
       }
 
       .caption-recipient-en[hidden],
-      .poster-recipient-en[hidden] {
+      .poster-recipient-en[hidden],
+      .caption-recipient-role-group[hidden],
+      .poster-recipient-role-group[hidden],
+      .caption-recipient-role-km[hidden],
+      .caption-recipient-role-en[hidden],
+      .poster-recipient-role-km[hidden],
+      .poster-recipient-role-en[hidden] {
         display: none;
       }
 
@@ -2782,7 +2798,6 @@
         .creator-trigger,
         .creator-dialog,
         .field-input,
-        .field-textarea,
         .theme-swatch-btn,
         .choice-card,
         .btn-gold,
@@ -2807,7 +2822,7 @@
           display: none;
         }
 
-        :where(button, input, textarea, [tabindex="-1"]):focus-visible {
+        :where(button, input, [tabindex="-1"]):focus-visible {
           outline: 3px solid Highlight;
         }
       }
@@ -3159,6 +3174,10 @@
         </div>
         <p class="caption-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</p>
         <p class="caption-recipient-en" data-recipient-en lang="en" hidden></p>
+        <div class="caption-recipient-role-group" data-recipient-role-group hidden>
+          <p class="caption-recipient-role-km" data-recipient-role-km hidden></p>
+          <p class="caption-recipient-role-en" data-recipient-role-en lang="en" hidden></p>
+        </div>
         <p class="caption-hint">ចុចលើត្រាមាសដើម្បីបើកសំបុត្រភ្ញាក់ផ្អើល <span aria-hidden="true">•</span> <span lang="en">Tap the gold wax seal to open</span></p>
 
         <button type="button" id="stage1-create-btn" class="creator-trigger">
@@ -3220,6 +3239,10 @@
               <div class="poster-recipient-stack">
                 <h2 class="poster-recipient-km" data-recipient-primary>ភ្ញៀវកិត្តិយស</h2>
                 <p class="poster-recipient-en" data-recipient-en lang="en" hidden></p>
+                <div class="poster-recipient-role-group" data-recipient-role-group hidden>
+                  <p class="poster-recipient-role-km" data-recipient-role-km hidden></p>
+                  <p class="poster-recipient-role-en" data-recipient-role-en lang="en" hidden></p>
+                </div>
               </div>
             </div>
 
@@ -3232,11 +3255,8 @@
               <p id="blessing-en" class="blessing-en" lang="en"></p>
             </div>
 
-            <!-- Optional Custom Personal Note Written by Founder -->
-            <p id="personal-note-box" class="personal-note-box reveal-item" style="--stagger: 5" hidden></p>
-
             <!-- 4. Executive Founder Signature Block ("Warm Wishes From" Cleanly Below Recipient & Wishes) -->
-            <div class="founder-signature-section reveal-item" style="--stagger: 6">
+            <div class="founder-signature-section reveal-item" style="--stagger: 5">
               <div class="founder-signature-divider" aria-hidden="true">
                 <span class="founder-signature-diamond"></span>
               </div>
@@ -3272,7 +3292,7 @@
             </div>
 
             <!-- 5. Official Firm Wordmark Signature Footer (Shown When Corporate Title Enabled) -->
-            <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 7">
+            <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 6">
               <img
                 id="poster-firm-logo"
                 src="/images/logo-coltd-web.png"
@@ -3343,6 +3363,7 @@
             class="field-input"
             type="text"
             maxlength="64"
+            enterkeyhint="next"
             placeholder="ឧ. លោក សុខ ចន្ទ្រា ឬ គ្រួសារជាទីស្រឡាញ់"
           >
         </div>
@@ -3357,7 +3378,38 @@
             class="field-input"
             type="text"
             maxlength="64"
+            enterkeyhint="next"
             placeholder="e.g. Mr. Sok Chantrea or My Beloved"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-role-km">
+            តួនាទី ឬ តំណែងអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Role / Position (Khmer, Optional)</span>
+          </label>
+          <input
+            id="input-role-km"
+            name="rkm"
+            class="field-input"
+            type="text"
+            maxlength="100"
+            enterkeyhint="next"
+            placeholder="ឧ. អគ្គនាយក, ប្រធាននាយកដ្ឋាន ឬ ទីប្រឹក្សាច្បាប់"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-role-en">
+            តួនាទី ឬ តំណែងអ្នកទទួល (អង់គ្លេស) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Role / Position (English, Optional)</span>
+          </label>
+          <input
+            id="input-role-en"
+            name="ren"
+            class="field-input"
+            type="text"
+            maxlength="100"
+            enterkeyhint="next"
+            placeholder="e.g. Managing Director, Department Head, or Legal Advisor"
           >
         </div>
 
@@ -3561,19 +3613,6 @@
           </div>
         </fieldset>
 
-        <div class="field-group">
-          <label class="field-label" for="input-msg">
-            សារផ្ទាល់ខ្លួនបន្ថែម <span aria-hidden="true">•</span> <span class="label-en" lang="en">Personal Note (Optional)</span>
-          </label>
-          <textarea
-            id="input-msg"
-            name="msg"
-            class="field-textarea"
-            maxlength="220"
-            placeholder="ឧ. អរគុណសម្រាប់ការសហការដ៏ល្អប្រសើរពេញមួយឆ្នាំ ២០២៦! / Thank you for a wonderful year together."
-          ></textarea>
-        </div>
-
         <label class="toggle-row" for="input-corp">
           <input type="checkbox" id="input-corp" name="corp" checked>
           <span>បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុន • Show Sender Title &amp; Firm Logo</span>
@@ -3594,11 +3633,7 @@
           >
         </div>
 
-        <div class="generated-box">
-          <span class="generated-label">លីងខ្លីផ្ទាល់ខ្លួនសម្រាប់ផ្ញើ • <span lang="en">Clean Personal Short Link</span></span>
-          <p id="generated-url" class="generated-url"></p>
-          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
-        </div>
+        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
 
         <div class="dialog-actions">
           <button type="button" id="copy-link-btn" class="btn-gold">
@@ -3777,7 +3812,8 @@
         const km = cleanParam(params.get("km") ?? "", 64);
         const en = cleanParam(params.get("en") ?? "", 64);
         const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "", 64);
-        const msg = cleanParam(params.get("msg") ?? "", 220);
+        const roleKm = cleanParam(params.get("rkm") ?? params.get("role") ?? "", 100);
+        const roleEn = cleanParam(params.get("ren") ?? "", 100);
         const theme = normalizeTheme(params.get("theme") ?? "");
         const tone = normalizeTone(params.get("tone") ?? "");
         const corpParam = params.get("corp");
@@ -3802,7 +3838,7 @@
           hasSkm || hasSen || hasStkm || hasSten || customSenderPhoto || !showSenderPhoto
         );
 
-        const isPersonalized = Boolean(km || en || fallbackSingle || guestImg);
+        const isPersonalized = Boolean(km || en || fallbackSingle || roleKm || roleEn || guestImg);
         const primaryName = km || fallbackSingle || en || DEFAULT_KM;
         const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
@@ -3812,7 +3848,8 @@
           showCorp,
           km: km || fallbackSingle,
           en,
-          msg,
+          roleKm,
+          roleEn,
           guestImg,
           senderKm: senderKm || DEFAULT_SENDER_KM,
           senderEn,
@@ -3851,7 +3888,6 @@
       const blessingKmLeadEl = document.getElementById("blessing-km-lead");
       const blessingKmBodyEl = document.getElementById("blessing-km-body");
       const blessingEnEl = document.getElementById("blessing-en");
-      const personalNoteBox = document.getElementById("personal-note-box");
       const guestFrameWraps = document.querySelectorAll("[data-guest-frame]");
       const guestPhotoEls = document.querySelectorAll("[data-guest-photo]");
       const senderPhotoWraps = document.querySelectorAll("[data-sender-photo-wrap]");
@@ -3884,7 +3920,8 @@
         const tone = normalizeTone(envData.tone);
         const km = cleanParam(envData.km || "", 64);
         const en = cleanParam(envData.en || "", 64);
-        const msg = cleanParam(envData.msg || "", 220);
+        const roleKm = cleanParam(envData.roleKm || "", 100);
+        const roleEn = cleanParam(envData.roleEn || "", 100);
         const showCorp = envData.showCorp !== false;
         const guestImg = sanitizeImageSrc(envData.guestImg || "");
         const hasCustomSender = Boolean(envData.hasCustomSender);
@@ -3914,7 +3951,8 @@
           showCorp,
           km,
           en,
-          msg,
+          roleKm,
+          roleEn,
           guestImg,
           senderKm,
           senderEn,
@@ -3946,7 +3984,8 @@
               showCorp: true,
               km: "",
               en: "",
-              msg: "",
+              roleKm: "",
+              roleEn: "",
               guestImg: "",
               senderKm: DEFAULT_SENDER_KM,
               senderEn: DEFAULT_SENDER_EN,
@@ -4079,6 +4118,25 @@
           }
         });
 
+        const displayRoleKm = profile.roleKm || "";
+        const displayRoleEn =
+          profile.roleEn && profile.roleEn.toLowerCase() !== displayRoleKm.toLowerCase()
+            ? profile.roleEn
+            : "";
+        const hasRecipientRole = Boolean(displayRoleKm || displayRoleEn);
+
+        document.querySelectorAll("[data-recipient-role-km]").forEach((el) => {
+          el.textContent = displayRoleKm;
+          el.hidden = !displayRoleKm;
+        });
+        document.querySelectorAll("[data-recipient-role-en]").forEach((el) => {
+          el.textContent = displayRoleEn;
+          el.hidden = !displayRoleEn;
+        });
+        document.querySelectorAll("[data-recipient-role-group]").forEach((el) => {
+          el.hidden = !hasRecipientRole;
+        });
+
         /* Guest Photo Frame: show and load overlay ONLY when a valid guest image is provided */
         const hasGuestPhoto = Boolean(profile.guestImg);
         if (hasGuestPhoto) {
@@ -4141,14 +4199,6 @@
           })
         );
         blessingEnEl.textContent = toneCfg.blessingEn;
-
-        if (profile.msg) {
-          personalNoteBox.textContent = `“${profile.msg}”`;
-          personalNoteBox.hidden = false;
-        } else {
-          personalNoteBox.textContent = "";
-          personalNoteBox.hidden = true;
-        }
 
         posterFirmFooter.hidden = !profile.showCorp;
 
@@ -4418,11 +4468,11 @@
       const creatorForm = document.getElementById("creator-form");
       const inputKm = document.getElementById("input-km");
       const inputEn = document.getElementById("input-en");
-      const inputMsg = document.getElementById("input-msg");
+      const inputRoleKm = document.getElementById("input-role-km");
+      const inputRoleEn = document.getElementById("input-role-en");
       const inputCorp = document.getElementById("input-corp");
       const passcodeFieldGroup = document.getElementById("passcode-field-group");
       const inputPasscode = document.getElementById("input-passcode");
-      const generatedUrlEl = document.getElementById("generated-url");
       const copyFeedback = document.getElementById("copy-feedback");
       const copyLinkBtn = document.getElementById("copy-link-btn");
       const nativeShareBtn = document.getElementById("native-share-btn");
@@ -4660,7 +4710,8 @@
         const tone = getSelectedModalTone();
         const km = cleanParam(inputKm.value, 64);
         const en = cleanParam(inputEn.value, 64);
-        const msg = cleanParam(inputMsg.value, 220);
+        const roleKm = cleanParam(inputRoleKm.value, 100);
+        const roleEn = cleanParam(inputRoleEn.value, 100);
         const showCorp = inputCorp.checked;
         const guestImg = getActiveGuestImage();
 
@@ -4686,7 +4737,7 @@
             !showSenderPhoto)
         );
 
-        const isPersonalized = Boolean(km || en || guestImg);
+        const isPersonalized = Boolean(km || en || roleKm || roleEn || guestImg);
         const primaryName = km || en || DEFAULT_KM;
         const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
@@ -4696,7 +4747,8 @@
           showCorp,
           km,
           en,
-          msg,
+          roleKm,
+          roleEn,
           guestImg,
           senderKm,
           senderEn,
@@ -4727,7 +4779,8 @@
         if (!draft.showCorp) url.searchParams.set("corp", "0");
         if (draft.km) url.searchParams.set("km", draft.km);
         if (draft.en) url.searchParams.set("en", draft.en);
-        if (draft.msg) url.searchParams.set("msg", draft.msg);
+        if (draft.roleKm) url.searchParams.set("rkm", draft.roleKm);
+        if (draft.roleEn) url.searchParams.set("ren", draft.roleEn);
 
         if (draft.guestImg) {
           if (draft.guestImg.startsWith("data:")) {
@@ -4768,56 +4821,11 @@
         return url.toString();
       }
 
-      function buildClientReceiverSlug(en, km) {
-        if (en) {
-          const ascii = en
-            .normalize("NFKD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[.']/g, "")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-+|-+$/g, "")
-            .slice(0, 36)
-            .replace(/-+$/g, "");
-          if (ascii) return ascii;
-        }
-        if (km) {
-          const kh = km
-            .normalize("NFC")
-            .replace(/[\u17D4-\u17DC\u17F0-\u17F9.']/g, " ")
-            .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
-            .replace(/^-+|-+$/g, "");
-          if (kh) {
-            const parts = kh.split("-").filter(Boolean);
-            let acc = "";
-            for (const part of parts) {
-              const next = acc ? `${acc}-${part}` : part;
-              if (next.length > 32 && acc) break;
-              acc = next;
-              if (acc.length >= 24) break;
-            }
-            if (acc) return acc;
-          }
-        }
-        return "";
-      }
-
-      function updateGeneratedPreview() {
+      function resetGeneratedState() {
         lastMintedShortUrl = "";
-        const km = cleanParam(inputKm.value, 64);
-        const en = cleanParam(inputEn.value, 64);
-        const slug = buildClientReceiverSlug(en, km);
-        const origin =
-          window.location.origin && window.location.origin !== "null"
-            ? window.location.origin
-            : "https://ann-associates-new-year-wishing-car.vercel.app";
-        if (slug) {
-          generatedUrlEl.textContent = `${origin}/to/${slug}-••••••••••••`;
-        } else {
-          generatedUrlEl.textContent =
-            "បញ្ចូលឈ្មោះអ្នកទទួល រួចចុច “បង្កើត & ចម្លងលីង” • Enter receiver name & click Create & Copy";
-        }
         copyFeedback.textContent = "";
+        inputKm.removeAttribute("aria-invalid");
+        inputEn.removeAttribute("aria-invalid");
       }
 
       async function copyTextToClipboard(text) {
@@ -4839,6 +4847,8 @@
       async function mintSecureShortLink() {
         const draft = buildProfileFromForm();
         if (!draft.km && !draft.en) {
+          inputKm.setAttribute("aria-invalid", "true");
+          inputEn.setAttribute("aria-invalid", "true");
           copyFeedback.textContent =
             "សូមបញ្ចូលឈ្មោះអ្នកទទួលជាមុន • Please enter a Khmer or English receiver name.";
           inputKm.focus();
@@ -4873,7 +4883,8 @@
               showCorp: draft.showCorp,
               km: draft.km,
               en: draft.en,
-              msg: draft.msg,
+              roleKm: draft.roleKm,
+              roleEn: draft.roleEn,
               guestImg: draft.guestImg,
               hasCustomSender: draft.hasCustomSender,
               senderKm: draft.hasCustomSender ? draft.senderKm : "",
@@ -4899,7 +4910,6 @@
           }
 
           lastMintedShortUrl = data.shortUrl;
-          generatedUrlEl.textContent = data.shortUrl;
           return data.shortUrl;
         } catch {
           copyFeedback.textContent =
@@ -4920,7 +4930,8 @@
         });
         inputKm.value = currentProfile.isPersonalized ? currentProfile.km : "";
         inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
-        inputMsg.value = currentProfile.msg || "";
+        inputRoleKm.value = currentProfile.isPersonalized ? currentProfile.roleKm : "";
+        inputRoleEn.value = currentProfile.isPersonalized ? currentProfile.roleEn : "";
         inputCorp.checked = currentProfile.showCorp;
 
         /* Hydrate Guest Frame & Photo state */
@@ -4965,7 +4976,7 @@
         inputSenderFile.value = "";
         updateSenderPreviewUI();
 
-        updateGeneratedPreview();
+        resetGeneratedState();
         syncBackendConfig();
         creatorDialog.showModal();
         if (finePointerQuery.matches) {
@@ -5005,14 +5016,14 @@
             applySenderTitlesForTheme(currentProfile);
             syncSenderThemeUrl(themeKey);
           }
-          updateGeneratedPreview();
+          resetGeneratedState();
         });
       });
 
       modalToneRadios.forEach((radio) => {
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
-          updateGeneratedPreview();
+          resetGeneratedState();
         });
       });
 
@@ -5020,7 +5031,7 @@
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
           updateGuestPreviewUI();
-          updateGeneratedPreview();
+          resetGeneratedState();
         });
       });
 
@@ -5034,7 +5045,7 @@
             uploadedGuestDataUrl = dataUrl;
             inputGuestUrl.value = "";
             updateGuestPreviewUI();
-            updateGeneratedPreview();
+            resetGeneratedState();
           }
         } catch {
           guestPhotoStatus.textContent = "មិនអាចអានឯកសាររូបភាពនេះបានទេ • Could not read image file.";
@@ -5045,7 +5056,7 @@
         uploadedGuestDataUrl = "";
         inputGuestFile.value = "";
         updateGuestPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       clearGuestPhotoBtn.addEventListener("click", () => {
@@ -5053,14 +5064,14 @@
         inputGuestUrl.value = "";
         inputGuestFile.value = "";
         updateGuestPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       senderModeRadios.forEach((radio) => {
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
           updateSenderPreviewUI();
-          updateGeneratedPreview();
+          resetGeneratedState();
         });
       });
 
@@ -5077,31 +5088,31 @@
       inputSenderKm.addEventListener("input", () => {
         maybeAutoHideFounderPhoto();
         updateSenderPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       inputSenderEn.addEventListener("input", () => {
         maybeAutoHideFounderPhoto();
         updateSenderPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       inputSenderTitleKm.addEventListener("input", () => {
         const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
         userEditedSenderTitleKm = cleanParam(inputSenderTitleKm.value, 100) !== themeCfg.defaultTitleKm;
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       inputSenderTitleEn.addEventListener("input", () => {
         const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
         userEditedSenderTitleEn = cleanParam(inputSenderTitleEn.value, 100) !== themeCfg.defaultTitleEn;
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       inputSenderPhoto.addEventListener("change", () => {
         userToggledSenderPhoto = true;
         updateSenderPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       inputSenderFile.addEventListener("change", async () => {
@@ -5115,7 +5126,7 @@
             inputSenderPhoto.checked = true;
             userToggledSenderPhoto = true;
             updateSenderPreviewUI();
-            updateGeneratedPreview();
+            resetGeneratedState();
           }
         } catch {
           // Ignore unreadable image
@@ -5129,7 +5140,7 @@
           inputSenderPhoto.checked = true;
         }
         updateSenderPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       clearSenderPhotoBtn.addEventListener("click", () => {
@@ -5137,7 +5148,7 @@
         inputSenderUrl.value = "";
         inputSenderFile.value = "";
         updateSenderPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
       resetSenderBtn.addEventListener("click", () => {
@@ -5157,13 +5168,13 @@
           radio.checked = radio.value === "default";
         });
         updateSenderPreviewUI();
-        updateGeneratedPreview();
+        resetGeneratedState();
       });
 
-      [inputKm, inputEn, inputMsg].forEach((input) => {
-        input.addEventListener("input", updateGeneratedPreview);
+      [inputKm, inputEn, inputRoleKm, inputRoleEn].forEach((input) => {
+        input.addEventListener("input", resetGeneratedState);
       });
-      inputCorp.addEventListener("change", updateGeneratedPreview);
+      inputCorp.addEventListener("change", resetGeneratedState);
 
       copyLinkBtn.addEventListener("click", async () => {
         const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());

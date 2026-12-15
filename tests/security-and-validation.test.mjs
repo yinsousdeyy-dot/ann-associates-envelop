@@ -118,6 +118,8 @@ test("validateCreateEnvelopeInput accepts founder photo/custom sender and normal
     showCorp: false,
     km: "គ្រួសារជាទីស្រឡាញ់",
     en: "My Beloved Family",
+    roleKm: "  អគ្គនាយក\u202E  ក្រុមហ៊ុន  ",
+    roleEn: "Managing Director",
     msg: "Wishing you peace and joy in 2027!",
     guestImg: "https://example.com/guest.jpg",
     hasCustomSender: true,
@@ -130,6 +132,8 @@ test("validateCreateEnvelopeInput accepts founder photo/custom sender and normal
   });
   assert.equal(founder.ok, true);
   assert.equal(founder.value.slug, "my-beloved-family");
+  assert.equal(founder.value.roleKm, "អគ្គនាយក ក្រុមហ៊ុន");
+  assert.equal(founder.value.roleEn, "Managing Director");
   assert.equal(founder.value.guestImg, "https://example.com/guest.jpg");
   assert.equal(founder.value.hasCustomSender, true);
   assert.equal(founder.value.showSenderPhoto, false);

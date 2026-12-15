@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS envelopes (
   from_label          VARCHAR(80) NOT NULL DEFAULT '',
   recipient_km        VARCHAR(64) NOT NULL DEFAULT '',
   recipient_en        VARCHAR(64) NOT NULL DEFAULT '',
+  recipient_role_km   VARCHAR(100) NOT NULL DEFAULT '',
+  recipient_role_en   VARCHAR(100) NOT NULL DEFAULT '',
   personal_note       VARCHAR(220) NOT NULL DEFAULT '',
 
   -- Optional Guest Photo Frame & Custom Founder/Sender Identity (stored server-side so URLs stay clean & short)

@@ -6,6 +6,8 @@
 -- ============================================================================
 
 ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS slug VARCHAR(80) NOT NULL DEFAULT '';
+ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_role_km VARCHAR(100) NOT NULL DEFAULT '';
+ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_role_en VARCHAR(100) NOT NULL DEFAULT '';
 ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS guest_img TEXT NOT NULL DEFAULT '';
 ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_km VARCHAR(64) NOT NULL DEFAULT '';
 ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_en VARCHAR(64) NOT NULL DEFAULT '';

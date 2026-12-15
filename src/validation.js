@@ -182,6 +182,8 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
 
   const km = sanitizeText(body.km ?? "", 64);
   const en = sanitizeText(body.en ?? "", 64);
+  const roleKm = sanitizeText(body.roleKm ?? "", 100);
+  const roleEn = sanitizeText(body.roleEn ?? "", 100);
   if (!km && !en) {
     return {
       ok: false,
@@ -310,6 +312,8 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
       fromLabel,
       km,
       en,
+      roleKm,
+      roleEn,
       slug,
       msg,
       guestImg,
