@@ -1,4 +1,13 @@
 import {
+  ADMIN_SESSION_REMEMBER_TTL,
+  ADMIN_SESSION_SHORT_TTL,
+  buildAdminSessionCookie,
+  getAdminPassword,
+  getAdminSessionSecret,
+  hasValidAdminSession,
+  signAdminSessionToken,
+} from "./admin-auth.js";
+import {
   checkAndIncrementRateLimit,
   createDb,
   createEnvelope,
@@ -29,6 +38,7 @@ import {
 
 const MAX_CREATE_BODY_BYTES = 160 * 1024; // 160 KB (accommodates 2 compressed portrait photos + metadata)
 const MAX_BULK_BODY_BYTES = 512 * 1024; // 512 KB (up to 200 CSV text rows per batch)
+const NOINDEX_HEADER_VALUE = "noindex, nofollow, noarchive, nosnippet";
 
 const FIRM_DISPLAY_NAMES = {
   coltd: "Ann & Associates Co., Ltd.",
@@ -36,12 +46,18 @@ const FIRM_DISPLAY_NAMES = {
   academy: "Ann & Associates Academy",
 };
 
+function applyPrivateNoIndexHeaders(headers, opts = {}) {
+  applySecurityHeaders(headers, opts);
+  headers.set("X-Robots-Tag", NOINDEX_HEADER_VALUE);
+  return headers;
+}
+
 function jsonResponse(payload, status = 200, extraHeaders = {}) {
   const headers = new Headers({
     "Content-Type": "application/json; charset=utf-8",
     ...extraHeaders,
   });
-  applySecurityHeaders(headers, { isApi: true });
+  applyPrivateNoIndexHeaders(headers, { isApi: true });
   return new Response(JSON.stringify(payload), { status, headers });
 }
 
@@ -51,10 +67,6 @@ function getClientIp(request) {
     request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
     "127.0.0.1"
   );
-}
-
-function isPasscodeConfigured(env) {
-  return typeof env.CREATOR_PASSCODE === "string" && env.CREATOR_PASSCODE.trim().length > 0;
 }
 
 function getCfAccessIdentity(request, env) {
@@ -135,33 +147,43 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
 }
 
 /**
- * Authorizes admin/creator mutations & listing via:
- *   1. Cloudflare Access authenticated identity header (when ALLOW_CF_ACCESS !== "false"), OR
- *   2. Constant-time verified shared secret passcode (`X-Creator-Passcode`) when `CREATOR_PASSCODE` is set, OR
- *   3. Open creation (still rate-limited per IP) when `CREATOR_PASSCODE` is unset/empty.
+ * Strictly authorizes ALL Admin Portal & envelope creation/management operations.
+ * Nobody except an authenticated Admin can list, create, bulk-generate, edit, or delete links.
+ * Accepts:
+ *   1. Cloudflare Access authenticated identity (when ALLOW_CF_ACCESS !== "false"), OR
+ *   2. Signed HttpOnly admin session cookie (`ann_admin_session`), OR
+ *   3. Constant-time verified `X-Admin-Password` / `X-Creator-Passcode` header matching
+ *      `ADMIN_PASSWORD` (default: "firmAdmin@123").
  */
-async function authorizeCreator(request, env, sql, ipHash) {
+async function authorizeAdmin(request, env, sql, ipHash) {
   const cfEmail = getCfAccessIdentity(request, env);
   if (cfEmail) {
     return { authorized: true, actor: `cf-access:${cfEmail}` };
   }
 
-  const expectedPasscode = typeof env.CREATOR_PASSCODE === "string" ? env.CREATOR_PASSCODE.trim() : "";
-  if (!expectedPasscode) {
-    return { authorized: true, actor: "open" };
+  if (await hasValidAdminSession(request, env)) {
+    return { authorized: true, actor: "admin-session" };
   }
 
-  const authFailLimit = Number(env.RATE_LIMIT_AUTH_FAIL_PER_15M || 8);
-  const providedPasscode = (request.headers.get("X-Creator-Passcode") || "").trim();
+  const expectedPassword = getAdminPassword(env);
+  const providedPassword = (
+    request.headers.get("X-Admin-Password") ||
+    request.headers.get("X-Creator-Passcode") ||
+    ""
+  ).trim();
 
-  const isMatch =
-    providedPasscode.length > 0 &&
-    (await timingSafeEqualStrings(providedPasscode, expectedPasscode));
+  if (
+    providedPassword.length > 0 &&
+    (await timingSafeEqualStrings(providedPassword, expectedPassword))
+  ) {
+    return { authorized: true, actor: "admin-password" };
+  }
 
-  if (!isMatch) {
+  if (providedPassword.length > 0 && sql) {
+    const authFailLimit = Number(env.RATE_LIMIT_AUTH_FAIL_PER_15M || 8);
     const failStatus = await checkAndIncrementRateLimit(
       sql,
-      `auth-fail:${ipHash}`,
+      `admin-auth-fail:${ipHash}`,
       15 * 60,
       authFailLimit
     );
@@ -170,19 +192,18 @@ async function authorizeCreator(request, env, sql, ipHash) {
         authorized: false,
         status: 429,
         retryAfter: failStatus.retryAfterSeconds,
-        requiresPasscode: true,
-        error: "Too many invalid passcode attempts. Please try again later.",
+        requiresAdminLogin: true,
+        error: "ព្យាយាមចូលច្រើនដងពេក សូមរង់ចាំបន្តិច • Too many invalid sign-in attempts. Please try again later.",
       };
     }
-    return {
-      authorized: false,
-      status: 401,
-      requiresPasscode: true,
-      error: "Creator passcode is required.",
-    };
   }
 
-  return { authorized: true, actor: "passcode" };
+  return {
+    authorized: false,
+    status: 401,
+    requiresAdminLogin: true,
+    error: "សូមចូលប្រើជា Admin ជាមុនសិន • Admin sign-in is required.",
+  };
 }
 
 function renderStatusHtmlPage({ status, titleKm, titleEn, messageKm, messageEn }) {
@@ -191,6 +212,7 @@ function renderStatusHtmlPage({ status, titleKm, titleEn, messageKm, messageEn }
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <title>${escapeHtml(titleEn)} | Ann &amp; Associates</title>
   <style>
     * { box-sizing: border-box; }
@@ -254,7 +276,7 @@ function renderStatusHtmlPage({ status, titleKm, titleEn, messageKm, messageEn }
 </html>`;
 
   const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
-  applySecurityHeaders(headers, { isPrivateInvite: true });
+  applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
   return new Response(html, { status, headers });
 }
 
@@ -297,12 +319,107 @@ async function handleApiConfig(request, env) {
     return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET" });
   }
   const cfEmail = getCfAccessIdentity(request, env);
+  const adminAuthenticated = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
   return jsonResponse({
     ok: true,
-    passcodeRequired: !cfEmail && isPasscodeConfigured(env),
+    passcodeRequired: !adminAuthenticated,
+    adminAuthenticated,
     cfAccessAuthenticated: Boolean(cfEmail),
     databaseConfigured: Boolean(env.DATABASE_URL),
   });
+}
+
+async function handleAdminSession(request, env) {
+  if (request.method !== "GET") {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET" });
+  }
+  const cfEmail = getCfAccessIdentity(request, env);
+  const authenticated = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
+  return jsonResponse({
+    ok: true,
+    authenticated,
+    actor: cfEmail ? `cf-access:${cfEmail}` : authenticated ? "admin-session" : null,
+  });
+}
+
+async function handleAdminLogin(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Malformed JSON body." }, 400);
+  }
+
+  const providedPassword = typeof body?.password === "string" ? body.password.trim() : "";
+  const remember = body?.remember !== false;
+  const expectedPassword = getAdminPassword(env);
+
+  const isMatch =
+    providedPassword.length > 0 &&
+    (await timingSafeEqualStrings(providedPassword, expectedPassword));
+
+  if (!isMatch) {
+    try {
+      const sql = createDb(env);
+      const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+      const authFailLimit = Number(env.RATE_LIMIT_AUTH_FAIL_PER_15M || 8);
+      const failStatus = await checkAndIncrementRateLimit(
+        sql,
+        `admin-auth-fail:${ipHash}`,
+        15 * 60,
+        authFailLimit
+      );
+      if (!failStatus.allowed) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: "ព្យាយាមចូលច្រើនដងពេក សូមរង់ចាំបន្តិច • Too many invalid sign-in attempts. Please try again later.",
+          },
+          429,
+          { "Retry-After": String(failStatus.retryAfterSeconds) }
+        );
+      }
+    } catch {
+      // Still return 401 when DB is unavailable in tests
+    }
+
+    return jsonResponse(
+      {
+        ok: false,
+        error: "ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ • Invalid admin password.",
+      },
+      401
+    );
+  }
+
+  const ttlSeconds = remember ? ADMIN_SESSION_REMEMBER_TTL : ADMIN_SESSION_SHORT_TTL;
+  const sessionToken = await signAdminSessionToken(getAdminSessionSecret(env), ttlSeconds);
+
+  return jsonResponse(
+    { ok: true, authenticated: true, remembered: remember },
+    200,
+    { "Set-Cookie": buildAdminSessionCookie(sessionToken, request, { ttlSeconds }) }
+  );
+}
+
+async function handleAdminLogout(request) {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+  return jsonResponse(
+    { ok: true, authenticated: false },
+    200,
+    { "Set-Cookie": buildAdminSessionCookie("", request, { clear: true }) }
+  );
 }
 
 async function handleApiHealth(env) {
@@ -312,7 +429,7 @@ async function handleApiHealth(env) {
     return jsonResponse({
       ok: true,
       database: "neon-postgresql",
-      passcodeRequired: isPasscodeConfigured(env),
+      adminAuthRequired: true,
       serverNow,
       serverNowPhnomPenh: formatPhnomPenhTime(serverNow),
     });
@@ -329,22 +446,26 @@ async function handleApiHealth(env) {
 }
 
 async function handleListEnvelopes(request, env) {
-  let sql;
+  let sql = null;
   try {
     sql = createDb(env);
   } catch {
-    return jsonResponse({ error: "Backend database is not configured." }, 503);
+    sql = null;
   }
 
   const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
-  const auth = await authorizeCreator(request, env, sql, ipHash);
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
   if (!auth.authorized) {
     const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
     return jsonResponse(
-      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
       auth.status,
       extraHeaders
     );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
   }
 
   const url = new URL(request.url);
@@ -398,31 +519,35 @@ async function handleCreateEnvelope(request, env) {
     return jsonResponse({ error: "Request body too large." }, 413);
   }
 
-  let sql;
+  let sql = null;
   try {
     sql = createDb(env);
   } catch {
-    return jsonResponse({ error: "Backend database is not configured." }, 503);
+    sql = null;
   }
 
   const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
 
-  // 1. Authorize creator (Cloudflare Access, optional shared passcode, or open)
-  const auth = await authorizeCreator(request, env, sql, ipHash);
+  // Strictly Admin-only creation
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
   if (!auth.authorized) {
     const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
     return jsonResponse(
       {
         error: auth.error,
-        requiresPasscode: Boolean(auth.requiresPasscode),
+        requiresAdminLogin: Boolean(auth.requiresAdminLogin),
+        requiresPasscode: true,
       },
       auth.status,
       extraHeaders
     );
   }
 
-  // 2. Enforce distributed per-IP creation rate limit
-  const createLimit = Number(env.RATE_LIMIT_CREATE_PER_HOUR || 40);
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  const createLimit = Number(env.RATE_LIMIT_CREATE_PER_HOUR || 100);
   const rate = await checkAndIncrementRateLimit(sql, `create:${ipHash}`, 3600, createLimit);
   if (!rate.allowed) {
     return jsonResponse(
@@ -432,7 +557,6 @@ async function handleCreateEnvelope(request, env) {
     );
   }
 
-  // 3. Parse & strictly validate input body
   let body;
   try {
     const rawText = await request.text();
@@ -453,7 +577,6 @@ async function handleCreateEnvelope(request, env) {
     );
   }
 
-  // 4. Generate compact 12-char CSPRNG Base62 token & persist row in Neon
   const token = generateOpaqueToken(12);
   let row;
   try {
@@ -511,22 +634,26 @@ async function handleBulkCreateEnvelopes(request, env) {
     return jsonResponse({ error: "Bulk request body too large." }, 413);
   }
 
-  let sql;
+  let sql = null;
   try {
     sql = createDb(env);
   } catch {
-    return jsonResponse({ error: "Backend database is not configured." }, 503);
+    sql = null;
   }
 
   const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
-  const auth = await authorizeCreator(request, env, sql, ipHash);
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
   if (!auth.authorized) {
     const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
     return jsonResponse(
-      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
       auth.status,
       extraHeaders
     );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
   }
 
   const bulkLimit = Number(env.RATE_LIMIT_BULK_PER_HOUR || 30);
@@ -651,22 +778,26 @@ async function handleUpdateEnvelopeApi(rawId, request, env) {
     return jsonResponse({ error: "Request body too large." }, 413);
   }
 
-  let sql;
+  let sql = null;
   try {
     sql = createDb(env);
   } catch {
-    return jsonResponse({ error: "Backend database is not configured." }, 503);
+    sql = null;
   }
 
   const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
-  const auth = await authorizeCreator(request, env, sql, ipHash);
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
   if (!auth.authorized) {
     const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
     return jsonResponse(
-      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
       auth.status,
       extraHeaders
     );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
   }
 
   let body;
@@ -685,7 +816,6 @@ async function handleUpdateEnvelopeApi(rawId, request, env) {
     return jsonResponse({ error: "Envelope not found." }, 404);
   }
 
-  // Allow quick metadata edits from admin table without losing existing uploaded photos
   const mergedBody = {
     pageType: body.pageType ?? existing.page_type ?? "founder",
     isGeneral: body.isGeneral !== undefined ? Boolean(body.isGeneral) : Boolean(existing.is_general),
@@ -776,22 +906,26 @@ async function handleDeleteEnvelopeApi(rawId, request, env) {
     return jsonResponse({ error: "Invalid envelope token." }, 400);
   }
 
-  let sql;
+  let sql = null;
   try {
     sql = createDb(env);
   } catch {
-    return jsonResponse({ error: "Backend database is not configured." }, 503);
+    sql = null;
   }
 
   const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
-  const auth = await authorizeCreator(request, env, sql, ipHash);
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
   if (!auth.authorized) {
     const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
     return jsonResponse(
-      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
       auth.status,
       extraHeaders
     );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
   }
 
   try {
@@ -828,7 +962,6 @@ async function handleOpenEnvelopeApi(rawId, request, env) {
     return jsonResponse({ error: "Backend database is not configured." }, 503);
   }
 
-  // Light per-IP open rate limit (prevents open_count inflation spam)
   const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
   const rate = await checkAndIncrementRateLimit(sql, `open:${ipHash}:${parsed.token}`, 60, 12);
   if (!rate.allowed) {
@@ -871,22 +1004,40 @@ async function handleOpenEnvelopeApi(rawId, request, env) {
   );
 }
 
-async function handleAdminPage(request, env) {
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
-  }
-  const reqUrl = new URL(request.url);
-  const assetUrl = new URL("/admin.html", reqUrl.origin);
+async function fetchEnvelopeShellHtml(reqUrl, env) {
+  const assetUrl = new URL("/_envelope-shell", reqUrl.origin);
   let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
   if (assetResp.status >= 300 && assetResp.status < 400) {
     const loc = assetResp.headers.get("Location");
     if (loc) {
-      assetResp = await env.ASSETS.fetch(new Request(new URL(loc, reqUrl.origin).toString(), { method: "GET" }));
+      assetResp = await env.ASSETS.fetch(
+        new Request(new URL(loc, reqUrl.origin).toString(), { method: "GET" })
+      );
     }
   }
+  return assetResp;
+}
+
+/**
+ * Admin-only 3D Envelope Studio (`/studio`) — strictly redirects unauthenticated visitors
+ * back to `/` (Admin Portal Sign-In).
+ */
+async function handleStudioPage(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+
+  const reqUrl = new URL(request.url);
+  const cfEmail = getCfAccessIdentity(request, env);
+  const authed = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
+  if (!authed) {
+    return Response.redirect(new URL("/", reqUrl.origin).toString(), 302);
+  }
+
+  const assetResp = await fetchEnvelopeShellHtml(reqUrl, env);
   const headers = new Headers(assetResp.headers);
   headers.set("Content-Type", "text/html; charset=utf-8");
-  applySecurityHeaders(headers, { isPrivateInvite: true });
+  applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
   return new Response(request.method === "HEAD" ? null : assetResp.body, {
     status: assetResp.status,
     headers,
@@ -947,21 +1098,11 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   const reqUrl = new URL(request.url);
   const canonicalUrl = new URL(serialized.shortPath, reqUrl.origin).toString();
 
-  // Prevent tampering with the receiver name in `/to/<slug>-<token>`: redirect to the true DB slug.
   if (enforceCanonicalSlug && serialized.slug && parsed.slug !== serialized.slug) {
     return Response.redirect(canonicalUrl, 302);
   }
 
-  // Fetch the root static HTML shell ("/") from Cloudflare Workers Assets.
-  const assetPath = "/";
-  const assetUrl = new URL(assetPath, reqUrl.origin);
-  let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
-  if (assetResp.status >= 300 && assetResp.status < 400) {
-    const loc = assetResp.headers.get("Location");
-    if (loc) {
-      assetResp = await env.ASSETS.fetch(new Request(new URL(loc, reqUrl.origin).toString(), { method: "GET" }));
-    }
-  }
+  const assetResp = await fetchEnvelopeShellHtml(reqUrl, env);
   let html = await assetResp.text();
 
   const senderLabel =
@@ -1010,7 +1151,7 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   });
 
   const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
-  applySecurityHeaders(headers, { isPrivateInvite: true });
+  applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
   return new Response(request.method === "HEAD" ? null : html, { status: 200, headers });
 }
 
@@ -1026,6 +1167,18 @@ export default {
 
     if (pathname === "/api/config") {
       return handleApiConfig(request, env);
+    }
+
+    if (pathname === "/api/admin/session") {
+      return handleAdminSession(request, env);
+    }
+
+    if (pathname === "/api/admin/login") {
+      return handleAdminLogin(request, env);
+    }
+
+    if (pathname === "/api/admin/logout") {
+      return handleAdminLogout(request);
     }
 
     if (pathname === "/api/envelopes/bulk" || pathname === "/api/envelopes/bulk/") {
@@ -1061,34 +1214,39 @@ export default {
       return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET, PATCH, PUT, DELETE" });
     }
 
-    // 2. Admin Workspace route (`/admin`)
-    if (pathname === "/admin" || pathname === "/admin/" || pathname === "/admin.html") {
-      return handleAdminPage(request, env);
+    // 2. Admin-only 3D Envelope Studio (`/studio`)
+    if (pathname === "/studio" || pathname === "/studio/") {
+      return handleStudioPage(request, env);
     }
 
-    // 3. Clean receiver-named short invite route (`/to/<receiver-name>-<token>`)
+    // 3. Single Admin Portal consolidation: redirect legacy /admin & /firmfounder to root "/"
+    if (
+      pathname === "/admin" ||
+      pathname === "/admin/" ||
+      pathname === "/admin.html" ||
+      pathname === "/firmfounder" ||
+      pathname === "/firmfounder/" ||
+      pathname === "/firmfounder/index.html"
+    ) {
+      return Response.redirect(new URL("/", url.origin).toString(), 302);
+    }
+
+    // 4. Clean receiver-named short invite route (`/to/<receiver-name>-<token>`)
     const receiverShortMatch = pathname.match(/^\/to\/([^/]+)\/?$/);
     if (receiverShortMatch) {
       return handleShortLinkPage(receiverShortMatch[1], request, env, { enforceCanonicalSlug: true });
     }
 
-    // 4. Backwards-compatible short invite route (`/e/:token`)
+    // 5. Backwards-compatible short invite route (`/e/:token`)
     const legacyShortMatch = pathname.match(/^\/e\/([^/]+)\/?$/);
     if (legacyShortMatch) {
       return handleShortLinkPage(legacyShortMatch[1], request, env, { enforceCanonicalSlug: false });
     }
 
-    // 4b. Permanently redirect legacy /firmfounder path to root "/" (never show /firmfounder in URL)
-    if (pathname === "/firmfounder" || pathname === "/firmfounder/" || pathname === "/firmfounder/index.html") {
-      const target = new URL("/", url.origin);
-      target.search = url.search;
-      return Response.redirect(target.toString(), 301);
-    }
-
-    // 5. Static assets fallback (/, images, logos)
+    // 6. Static assets fallback (/, robots.txt, images, fonts, csv-utils.js) — always noindex
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
-    applySecurityHeaders(headers, { isPrivateInvite: false, isApi: false });
+    applyPrivateNoIndexHeaders(headers, { isPrivateInvite: pathname === "/" || pathname === "/index.html" });
     return new Response(assetResponse.body, {
       status: assetResponse.status,
       statusText: assetResponse.statusText,

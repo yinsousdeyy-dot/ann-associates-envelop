@@ -4,10 +4,13 @@
   "outputDirectory": "public",
   "functions": {
     "api/router.js": {
-      "includeFiles": "public/{index,admin}.html"
+      "includeFiles": "templates/envelope.html"
     }
   },
   "redirects": [
+    { "source": "/admin", "destination": "/", "permanent": false },
+    { "source": "/admin/", "destination": "/", "permanent": false },
+    { "source": "/admin.html", "destination": "/", "permanent": false },
     { "source": "/firmfounder", "destination": "/", "permanent": true },
     { "source": "/firmfounder/", "destination": "/", "permanent": true },
     { "source": "/firmfounder/index.html", "destination": "/", "permanent": true }
@@ -15,12 +18,15 @@
   "rewrites": [
     { "source": "/api/health", "destination": "/api/router?__route=health" },
     { "source": "/api/config", "destination": "/api/router?__route=config" },
+    { "source": "/api/admin/session", "destination": "/api/router?__route=admin-session" },
+    { "source": "/api/admin/login", "destination": "/api/router?__route=admin-login" },
+    { "source": "/api/admin/logout", "destination": "/api/router?__route=admin-logout" },
     { "source": "/api/envelopes/bulk", "destination": "/api/router?__route=envelopes-bulk" },
     { "source": "/api/envelopes", "destination": "/api/router?__route=envelopes" },
     { "source": "/api/envelopes/:id/open", "destination": "/api/router?__route=envelope-open&id=:id" },
     { "source": "/api/envelopes/:id", "destination": "/api/router?__route=envelope-get&id=:id" },
-    { "source": "/admin", "destination": "/api/router?__route=admin" },
-    { "source": "/admin/", "destination": "/api/router?__route=admin" },
+    { "source": "/studio", "destination": "/api/router?__route=studio" },
+    { "source": "/studio/", "destination": "/api/router?__route=studio" },
     { "source": "/to/:slugAndToken", "destination": "/api/router?__route=to&param=:slugAndToken" },
     { "source": "/e/:token", "destination": "/api/router?__route=e&param=:token" }
   ],
@@ -30,7 +36,8 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         {
           "key": "Content-Security-Policy",
@@ -39,34 +46,32 @@
       ]
     },
     {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/studio/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
+      ]
+    },
+    {
       "source": "/to/:path*",
       "headers": [
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
         { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
       ]
     },
     {
       "source": "/e/:path*",
       "headers": [
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
-        { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
-      ]
-    },
-    {
-      "source": "/admin/:path*",
-      "headers": [
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
         { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
       ]
     },
     {
       "source": "/api/:path*",
       "headers": [
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
         { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
       ]
     },

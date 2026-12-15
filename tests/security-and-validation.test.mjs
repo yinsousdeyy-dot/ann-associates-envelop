@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  ADMIN_SESSION_COOKIE,
+  ADMIN_SESSION_REMEMBER_TTL,
+  DEFAULT_ADMIN_PASSWORD,
+  getAdminPassword,
+  parseCookies,
+  signAdminSessionToken,
+  verifyAdminSessionToken,
+} from "../src/admin-auth.js";
+import {
   applySecurityHeaders,
   escapeHtml,
   generateOpaqueToken,
@@ -320,4 +329,22 @@ test("CSV parser, language auto-detection, position formula, and export work acc
   assert.match(exported, /Mr\. Sok Chantrea/);
   assert.match(exported, /General \(ទូទៅ\)/);
   assert.match(exported, /https:\/\/example\.com\/to\/happy-new-year-2027-b8Ly0nR3wS5p/);
+});
+
+test("admin-auth defaults to firmAdmin@123 and signs/verifies remembered session cookies securely", async () => {
+  assert.equal(DEFAULT_ADMIN_PASSWORD, "firmAdmin@123");
+  assert.equal(getAdminPassword({}), "firmAdmin@123");
+  assert.equal(getAdminPassword({ ADMIN_PASSWORD: "Custom#2027" }), "Custom#2027");
+  assert.equal(ADMIN_SESSION_REMEMBER_TTL, 365 * 24 * 60 * 60);
+
+  const secret = "test-signing-secret";
+  const now = Date.now();
+  const token = await signAdminSessionToken(secret, 3600, now);
+  assert.equal(await verifyAdminSessionToken(token, secret, now + 1000), true);
+  assert.equal(await verifyAdminSessionToken(token, "wrong-secret", now + 1000), false);
+  assert.equal(await verifyAdminSessionToken(token, secret, now + 3700 * 1000), false);
+  assert.equal(await verifyAdminSessionToken(`${token}tampered`, secret, now + 1000), false);
+
+  const parsed = parseCookies(`foo=bar; ${ADMIN_SESSION_COOKIE}=${encodeURIComponent(token)}`);
+  assert.equal(parsed[ADMIN_SESSION_COOKIE], token);
 });

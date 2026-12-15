@@ -4,11 +4,11 @@ import worker from "../src/worker.js";
 
 const htmlCache = new Map();
 
-function readPublicHtml(relativePath) {
+function readProjectFile(relativePath) {
   if (htmlCache.has(relativePath)) {
     return htmlCache.get(relativePath);
   }
-  const fullPath = path.join(process.cwd(), "public", relativePath);
+  const fullPath = path.join(process.cwd(), relativePath);
   const content = fs.readFileSync(fullPath, "utf8");
   htmlCache.set(relativePath, content);
   return content;
@@ -20,28 +20,22 @@ function createVercelAssetsBinding(publicOrigin) {
       const reqUrl = new URL(typeof assetRequest === "string" ? assetRequest : assetRequest.url);
       const pathname = reqUrl.pathname;
 
-      let relativeHtml = null;
-      if (
-        pathname === "/" ||
-        pathname === "/index.html" ||
-        pathname === "/firmfounder" ||
-        pathname === "/firmfounder/" ||
-        pathname === "/firmfounder/index.html"
-      ) {
-        relativeHtml = "index.html";
-      } else if (pathname === "/admin" || pathname === "/admin/" || pathname === "/admin.html") {
-        relativeHtml = "admin.html";
+      if (pathname === "/_envelope-shell") {
+        const html = readProjectFile(path.join("templates", "envelope.html"));
+        return new Response(html, {
+          status: 200,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
       }
 
-      if (relativeHtml) {
+      if (pathname === "/" || pathname === "/index.html") {
         try {
-          const html = readPublicHtml(relativeHtml);
+          const html = readProjectFile(path.join("public", "index.html"));
           return new Response(html, {
             status: 200,
             headers: { "Content-Type": "text/html; charset=utf-8" },
           });
         } catch {
-          // Fallback to CDN fetch if local bundled file is unavailable
           return fetch(new URL(pathname, publicOrigin).toString(), { method: "GET" });
         }
       }
@@ -56,8 +50,10 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
     DATABASE_URL: processEnv.DATABASE_URL || "",
     IP_HASH_SALT: processEnv.IP_HASH_SALT || "",
     CREATOR_PASSCODE: processEnv.CREATOR_PASSCODE || "",
+    ADMIN_PASSWORD: processEnv.ADMIN_PASSWORD || "",
+    ADMIN_SESSION_SECRET: processEnv.ADMIN_SESSION_SECRET || "",
     DEFAULT_EXPIRY_DAYS: processEnv.DEFAULT_EXPIRY_DAYS || "90",
-    RATE_LIMIT_CREATE_PER_HOUR: processEnv.RATE_LIMIT_CREATE_PER_HOUR || "40",
+    RATE_LIMIT_CREATE_PER_HOUR: processEnv.RATE_LIMIT_CREATE_PER_HOUR || "100",
     RATE_LIMIT_BULK_PER_HOUR: processEnv.RATE_LIMIT_BULK_PER_HOUR || "30",
     RATE_LIMIT_AUTH_FAIL_PER_15M: processEnv.RATE_LIMIT_AUTH_FAIL_PER_15M || "8",
     ALLOW_CF_ACCESS: processEnv.ALLOW_CF_ACCESS ?? "false",
@@ -69,9 +65,12 @@ function resolveRewrittenPathname(searchParams) {
   const route = searchParams.get("__route") || "";
   if (route === "health") return "/api/health";
   if (route === "config") return "/api/config";
+  if (route === "admin-session") return "/api/admin/session";
+  if (route === "admin-login") return "/api/admin/login";
+  if (route === "admin-logout") return "/api/admin/logout";
   if (route === "envelopes") return "/api/envelopes";
   if (route === "envelopes-bulk") return "/api/envelopes/bulk";
-  if (route === "admin") return "/admin";
+  if (route === "studio") return "/studio";
 
   if (route === "envelope-open") {
     const id = searchParams.get("id") || "";
