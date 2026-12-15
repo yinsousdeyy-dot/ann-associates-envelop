@@ -1022,55 +1022,8 @@
       </div>
     </section>
 
-    <!-- Clean Client Directory Table (No Raw Link URL Text Shown!) -->
-    <section class="panel" aria-labelledby="directory-heading">
-      <div class="panel-head">
-        <div>
-          <h2 id="directory-heading" class="panel-title" data-i18n="dirTitle">បញ្ជីភ្ញៀវ &amp; សំបុត្រជូនពរ</h2>
-          <p class="panel-sub" data-i18n="dirSub">ចុច «ចម្លងលីង» ដើម្បីផ្ញើ ឬចុច «កែប្រែ» ដើម្បីធ្វើបច្ចុប្បន្នភាពព័ត៌មានភ្ញៀវ</p>
-        </div>
-        <div class="panel-actions">
-          <button type="button" id="copy-all-links-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyAll">ចម្លងទាំងអស់</button>
-          <button type="button" id="export-csv-btn" class="btn btn-outline btn-sm" data-i18n="btnExportCsv">នាំចេញ CSV</button>
-          <button type="button" id="refresh-table-btn" class="btn btn-ghost btn-sm" data-i18n="btnRefresh">ផ្ទុកឡើងវិញ</button>
-        </div>
-      </div>
-
-      <search>
-        <form id="filter-form" class="filter-bar">
-          <div class="field-group search-field">
-            <label class="field-label" for="search-input" data-i18n="searchLabel">ស្វែងរកភ្ញៀវ</label>
-            <input
-              id="search-input"
-              name="q"
-              type="search"
-              class="input"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="ស្វែងរកឈ្មោះ តួនាទី ឬក្រុមហ៊ុន..."
-            >
-          </div>
-          <div class="field-group select-field">
-            <label class="field-label" for="filter-type" data-i18n="filterTypeLabel">ប្រភេទ</label>
-            <select id="filter-type" name="type" class="select">
-              <option value="all" data-i18n="optAll">ទាំងអស់</option>
-              <option value="personal" data-i18n="optPersonal">បុគ្គល</option>
-              <option value="general" data-i18n="optGeneral">ទូទៅ</option>
-            </select>
-          </div>
-          <div class="field-group select-field">
-            <label class="field-label" for="filter-theme" data-i18n="filterThemeLabel">ពណ៌សំបុត្រ</label>
-            <select id="filter-theme" name="theme" class="select">
-              <option value="all" data-i18n="optAllColors">គ្រប់ពណ៌</option>
-              <option value="coltd">Co., Ltd.</option>
-              <option value="lawfirm">Law Firm</option>
-              <option value="academy">Academy</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-outline filter-submit-btn" data-i18n="btnSearch">ស្វែងរក</button>
-        </form>
-      </search>
-
+    <!-- Clean Client List (Receiver Name & Actions Only) -->
+    <section class="panel" aria-labelledby="links-table-caption">
       <div tabindex="0" role="region" aria-labelledby="links-table-caption" class="table-wrapper is-mobile-flow">
         <table id="links-table" class="data-table is-links-table">
           <caption id="links-table-caption" data-i18n="tableCaption">បញ្ជីអ្នកទទួលសំបុត្រជូនពរឆ្នាំថ្មី ២០២៧</caption>
@@ -1078,15 +1031,12 @@
             <tr>
               <th>#</th>
               <th data-i18n="colReceiver">អ្នកទទួល</th>
-              <th data-i18n="colPosition">តួនាទី &amp; ក្រុមហ៊ុន</th>
-              <th data-i18n="colStyle">ពណ៌ &amp; ទម្រង់</th>
-              <th data-i18n="colOpens">ការបើកមើល</th>
               <th data-i18n="colActions">សកម្មភាព</th>
             </tr>
           </thead>
           <tbody id="envelopes-tbody">
             <tr>
-              <td colspan="6" class="empty-state" data-i18n="loading">កំពុងផ្ទុកទិន្នន័យ...</td>
+              <td colspan="3" class="empty-state" data-i18n="loading">កំពុងផ្ទុកទិន្នន័យ...</td>
             </tr>
           </tbody>
         </table>
@@ -1604,15 +1554,8 @@
     const batchKmConnector = document.getElementById("batch-km-connector");
     const batchShowCorp = document.getElementById("batch-show-corp");
 
-    const filterForm = document.getElementById("filter-form");
-    const searchInput = document.getElementById("search-input");
-    const filterType = document.getElementById("filter-type");
-    const filterTheme = document.getElementById("filter-theme");
     const linksTable = document.getElementById("links-table");
     const envelopesTbody = document.getElementById("envelopes-tbody");
-    const copyAllLinksBtn = document.getElementById("copy-all-links-btn");
-    const exportCsvBtn = document.getElementById("export-csv-btn");
-    const refreshTableBtn = document.getElementById("refresh-table-btn");
 
     const quickGeneralBtn = document.getElementById("quick-general-btn");
     const openNewBtn = document.getElementById("open-new-btn");
@@ -1787,15 +1730,10 @@
         }
       });
 
-      searchInput.placeholder = s.searchPlaceholder;
-
       // Update CSS variable mobile labels for both tables
       linksTable.style.setProperty("--col-1", `"#"`);
       linksTable.style.setProperty("--col-2", `"${s.colReceiver}"`);
-      linksTable.style.setProperty("--col-3", `"${s.colPosition}"`);
-      linksTable.style.setProperty("--col-4", `"${s.colStyle}"`);
-      linksTable.style.setProperty("--col-5", `"${s.colOpens}"`);
-      linksTable.style.setProperty("--col-6", `"${s.colActions}"`);
+      linksTable.style.setProperty("--col-3", `"${s.colActions}"`);
 
       csvPreviewTable.style.setProperty("--col-1", `"#"`);
       csvPreviewTable.style.setProperty("--col-2", `"${s.thNameKm}"`);
@@ -1864,18 +1802,11 @@
     });
 
     /* ===========================================================
-       1. LOAD & RENDER CLEAN CLIENT TABLE (NO RAW URL TEXT)
+       1. LOAD & RENDER CLEAN CLIENT LIST (RECEIVER NAME + ACTIONS)
        =========================================================== */
     async function loadEnvelopes() {
-      const params = new URLSearchParams();
-      const q = searchInput.value.trim();
-      if (q) params.set("q", q);
-      if (filterType.value !== "all") params.set("type", filterType.value);
-      if (filterTheme.value !== "all") params.set("theme", filterTheme.value);
-      params.set("limit", "500");
-
       try {
-        const resp = await fetch(`/api/envelopes?${params.toString()}`, {
+        const resp = await fetch("/api/envelopes?limit=500", {
           credentials: "same-origin",
           headers: { Accept: "application/json" },
         });
@@ -1909,7 +1840,7 @@
 
       if (savedEnvelopes.length === 0) {
         const tr = document.createElement("tr");
-        tr.appendChild(createEl("td", { colspan: "6", className: "empty-state" }, s.emptyList));
+        tr.appendChild(createEl("td", { colspan: "3", className: "empty-state" }, s.emptyList));
         envelopesTbody.appendChild(tr);
         return;
       }
@@ -1924,7 +1855,7 @@
         // Col 1: #
         const tdIdx = createEl("td", {}, String(idx + 1));
 
-        // Col 2: Receiver
+        // Col 2: Clear Receiver Name
         const thName = document.createElement("th");
         thName.scope = "row";
         if (env.isGeneral) {
@@ -1939,37 +1870,7 @@
           }
         }
 
-        // Col 3: Position & Company
-        const tdRole = document.createElement("td");
-        if (env.isGeneral) {
-          tdRole.appendChild(createEl("span", { className: "cell-sub" }, "—"));
-        } else {
-          if (env.roleKm) tdRole.appendChild(createEl("span", { className: "cell-name-en" }, env.roleKm));
-          if (env.roleEn) tdRole.appendChild(createEl("span", { className: "cell-sub" }, env.roleEn));
-          if (!env.roleKm && !env.roleEn && env.companyName) {
-            tdRole.appendChild(createEl("span", { className: "cell-sub" }, env.companyName));
-          }
-          if (!env.roleKm && !env.roleEn && !env.companyName) {
-            tdRole.appendChild(createEl("span", { className: "cell-sub" }, "—"));
-          }
-        }
-
-        // Col 4: Theme & Style
-        const tdStyle = document.createElement("td");
-        const styleBadge = createEl("span", { className: "pill-badge" });
-        styleBadge.appendChild(createEl("span", { className: `swatch-dot dot-${env.theme || "coltd"}` }));
-        styleBadge.appendChild(document.createTextNode(THEME_LABELS[env.theme] || env.theme));
-        const toneSub = createEl("span", { className: "cell-sub" }, env.tone === "beloved" ? s.toneBeloved : s.toneCollaborator);
-        tdStyle.append(styleBadge, toneSub);
-
-        // Col 5: Opens & Created Date
-        const tdOpens = document.createElement("td");
-        tdOpens.appendChild(createEl("span", { className: "pill-badge" }, `${Number(env.openCount ?? 0)} ${s.opensUnit}`));
-        if (env.createdAtLocal) {
-          tdOpens.appendChild(createEl("span", { className: "cell-sub" }, env.createdAtLocal.replace(" (ICT, UTC+7)", "")));
-        }
-
-        // Col 6: Clean Actions (Copy Link, Open, Edit, Delete — NO raw URL text!)
+        // Col 3: Clean Actions (Copy Link, Open, Edit, Delete)
         const tdActions = document.createElement("td");
         const actionsWrap = createEl("div", { className: "row-actions" });
 
@@ -1996,7 +1897,7 @@
         actionsWrap.append(copyBtn, openLink, editBtn, delBtn);
         tdActions.appendChild(actionsWrap);
 
-        tr.append(tdIdx, thName, tdRole, tdStyle, tdOpens, tdActions);
+        tr.append(tdIdx, thName, tdActions);
         envelopesTbody.appendChild(tr);
       });
     }
@@ -2389,30 +2290,6 @@
       }
     });
 
-    copyAllLinksBtn.addEventListener("click", async () => {
-      if (savedEnvelopes.length === 0) return;
-      const lines = savedEnvelopes.map((env, idx) => {
-        const name = env.isGeneral ? t().generalBadge : [env.km, env.en].filter(Boolean).join(" / ");
-        const url = env.shortUrl || `${window.location.origin}${env.shortPath}`;
-        return `${idx + 1}. ${name} — ${url}`;
-      });
-      await copyText(lines.join("\n"));
-      showBanner(t().msgCopiedAll(savedEnvelopes.length), "success");
-    });
-
-    exportCsvBtn.addEventListener("click", () => {
-      if (savedEnvelopes.length === 0) return;
-      const csv = generateEnvelopesCsvExport(savedEnvelopes, window.location.origin);
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `ann-associates-client-links-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showBanner(t().msgExported(savedEnvelopes.length), "success");
-    });
-
     openCsvBtn.addEventListener("click", () => {
       csvStudioPanel.hidden = !csvStudioPanel.hidden;
       if (!csvStudioPanel.hidden) csvStudioPanel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2420,11 +2297,6 @@
     closeCsvBtn.addEventListener("click", () => { csvStudioPanel.hidden = true; });
     openNewBtn.addEventListener("click", () => openEditModal(null, { presetGeneral: false }));
     quickGeneralBtn.addEventListener("click", () => openEditModal(null, { presetGeneral: true }));
-    refreshTableBtn.addEventListener("click", loadEnvelopes);
-
-    filterForm.addEventListener("submit", (e) => { e.preventDefault(); loadEnvelopes(); });
-    filterType.addEventListener("change", loadEnvelopes);
-    filterTheme.addEventListener("change", loadEnvelopes);
 
     applyLanguage(lang);
     loadEnvelopes();
