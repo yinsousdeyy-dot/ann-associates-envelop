@@ -10,10 +10,10 @@
   <!-- Open Graph / Telegram & Messenger Sharing Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ann &amp; Associates">
-  <meta property="og:url" content="https://ann-associates-new-year-wishing-car.vercel.app/">
+  <meta property="og:url" content="https://ann-associates-new-year-wishing-card.vercel.app/">
   <meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
   <meta property="og:description" content="សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពីលោក អាន សុវឌ្ឍនា — Tap the gold wax seal to open your personal New Year surprise.">
-  <meta property="og:image" content="https://ann-associates-new-year-wishing-car.vercel.app/envelope-preview.jpg">
+  <meta property="og:image" content="https://ann-associates-new-year-wishing-card.vercel.app/envelope-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,13 +23,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • លោក អាន សុវឌ្ឍនា">
   <meta name="twitter:description" content="Personal New Year 2027 greeting envelope from Ann Sovathana.">
-  <meta name="twitter:image" content="https://ann-associates-new-year-wishing-car.vercel.app/envelope-preview.jpg">
+  <meta name="twitter:image" content="https://ann-associates-new-year-wishing-card.vercel.app/envelope-preview.jpg">
 
   <!-- Inline Gold Envelope Favicon & Preloads -->
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="/images/founder-portrait.jpg">
-  <link rel="preload" as="image" href="/paper-pattern.png">
-  <link rel="preload" as="image" href="/images/corner-ornament.png">
+  <link rel="preload" as="image" href="/images/founder-portrait.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="font" href="/fonts/MiSansKhmer-Medium.ttf" type="font/ttf" crossorigin>
   <link rel="prefetch" as="font" href="/fonts/MiSansKhmer-Bold.ttf" type="font/ttf" crossorigin>
 
@@ -538,6 +536,12 @@
         pointer-events: none;
       }
 
+      .founder-avatar-inner picture {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
       .founder-crest-avatar {
         display: block;
         inline-size: 100%;
@@ -872,6 +876,10 @@
         z-index: 0;
         border-radius: inherit;
         background-image: var(--paper-monogram-pattern);
+        background-image: image-set(
+          url("/paper-pattern.webp") type("image/webp") 1x,
+          url("/paper-pattern.png") type("image/png") 1x
+        );
         background-repeat: repeat;
         background-position: center;
         background-size: clamp(2.25rem, 6.2vw, 3rem) auto;
@@ -905,6 +913,7 @@
         box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
       }
 
+      .letter-portrait-mini picture,
       .letter-portrait-mini img {
         display: block;
         inline-size: 100%;
@@ -1435,6 +1444,10 @@
         z-index: 0;
         border-radius: inherit;
         background-image: var(--paper-monogram-pattern);
+        background-image: image-set(
+          url("/paper-pattern.webp") type("image/webp") 1x,
+          url("/paper-pattern.png") type("image/png") 1x
+        );
         background-repeat: repeat;
         background-position: center top;
         background-size: clamp(3.5rem, 9.5vw, 4.75rem) auto;
@@ -1468,12 +1481,19 @@
       /* 4 Carved Southeast Asian Gold Corner Ornaments */
       .carved-corner {
         position: absolute;
+        display: block;
         inline-size: clamp(3.3rem, 11vw, 5.3rem);
         block-size: clamp(3.3rem, 11vw, 5.3rem);
         pointer-events: none;
         user-select: none;
         z-index: 3;
         filter: drop-shadow(0 2px 4px rgba(84, 56, 8, 0.26));
+      }
+
+      .carved-corner img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
       }
 
       .carved-corner-tl { inset-block-start: -0.35rem; inset-inline-start: -0.35rem; }
@@ -1589,6 +1609,12 @@
         border-radius: inherit;
         box-shadow: inset 0 -5px 10px rgba(24, 18, 8, 0.08);
         pointer-events: none;
+      }
+
+      .founder-medallion-inner picture {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
       }
 
       .founder-medallion-img {
@@ -1965,6 +1991,10 @@
         display: none;
       }
 
+      .poster-firm-picture {
+        display: contents;
+      }
+
       .poster-firm-logo {
         display: block;
         inline-size: auto;
@@ -2096,6 +2126,10 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
+      }
+
+      .dialog-founder-picture {
+        display: contents;
       }
 
       .dialog-founder-avatar {
@@ -2420,6 +2454,7 @@
         place-items: center;
       }
 
+      .sender-preview-circle picture,
       .sender-preview-circle img {
         display: block;
         inline-size: 100%;
@@ -2948,15 +2983,19 @@
         <div class="founder-editorial">
           <div class="founder-avatar-frame" data-sender-photo-wrap>
             <span class="founder-avatar-inner">
-              <img
-                src="/images/founder-portrait.jpg"
-                alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
-                width="640"
-                height="800"
-                fetchpriority="high"
-                class="founder-crest-avatar"
-                data-sender-photo
-              >
+              <picture>
+                <source type="image/webp" srcset="/images/founder-portrait.webp">
+                <img
+                  src="/images/founder-portrait.jpg"
+                  alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                  width="640"
+                  height="800"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="founder-crest-avatar"
+                  data-sender-photo
+                >
+              </picture>
             </span>
           </div>
           <div class="founder-editorial-meta">
@@ -3020,7 +3059,10 @@
           <!-- Layer 2: Gold-Patterned Silk Ivory Preview Letter -->
           <div class="envelope-letter" aria-hidden="true">
             <span class="letter-portrait-mini" data-sender-photo-wrap>
-              <img src="/images/founder-portrait.jpg" alt="" width="640" height="800" data-sender-photo>
+              <picture>
+                <source type="image/webp" srcset="/images/founder-portrait.webp">
+                <img src="/images/founder-portrait.jpg" alt="" width="640" height="800" loading="lazy" decoding="async" fetchpriority="low" data-sender-photo>
+              </picture>
             </span>
             <span class="letter-kicker" lang="en">Happy New Year 2027</span>
             <span class="letter-title">សួស្តីឆ្នាំថ្មី ២០២៧</span>
@@ -3199,10 +3241,22 @@
       <article class="poster-card" aria-labelledby="poster-heading">
         <div class="poster-frame-outer">
           <!-- 4 Carved Southeast Asian Gold Decorative Corner Ornaments -->
-          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tl" aria-hidden="true">
-          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-tr" aria-hidden="true">
-          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-bl" aria-hidden="true">
-          <img src="/images/corner-ornament.png" alt="" width="320" height="320" class="carved-corner carved-corner-br" aria-hidden="true">
+          <picture class="carved-corner carved-corner-tl" aria-hidden="true">
+            <source type="image/webp" srcset="/images/corner-ornament.webp">
+            <img src="/images/corner-ornament.png" alt="" width="320" height="320" decoding="async" fetchpriority="low">
+          </picture>
+          <picture class="carved-corner carved-corner-tr" aria-hidden="true">
+            <source type="image/webp" srcset="/images/corner-ornament.webp">
+            <img src="/images/corner-ornament.png" alt="" width="320" height="320" decoding="async" fetchpriority="low">
+          </picture>
+          <picture class="carved-corner carved-corner-bl" aria-hidden="true">
+            <source type="image/webp" srcset="/images/corner-ornament.webp">
+            <img src="/images/corner-ornament.png" alt="" width="320" height="320" decoding="async" fetchpriority="low">
+          </picture>
+          <picture class="carved-corner carved-corner-br" aria-hidden="true">
+            <source type="image/webp" srcset="/images/corner-ornament.webp">
+            <img src="/images/corner-ornament.png" alt="" width="320" height="320" decoding="async" fetchpriority="low">
+          </picture>
 
           <div class="poster-frame-inner">
             <!-- 0. Greeting Letter Header & New Year 2027 Title -->
@@ -3264,14 +3318,19 @@
               <div id="founder-profile-hero" class="founder-profile-hero">
                 <div class="founder-medallion" data-sender-photo-wrap>
                   <div class="founder-medallion-inner">
-                    <img
-                      src="/images/founder-portrait.jpg"
-                      alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
-                      width="640"
-                      height="800"
-                      class="founder-medallion-img"
-                      data-sender-photo
-                    >
+                    <picture>
+                      <source type="image/webp" srcset="/images/founder-portrait.webp">
+                      <img
+                        src="/images/founder-portrait.jpg"
+                        alt="លោក អាន សុវឌ្ឍនា • Ann Sovathana"
+                        width="640"
+                        height="800"
+                        decoding="async"
+                        fetchpriority="low"
+                        class="founder-medallion-img"
+                        data-sender-photo
+                      >
+                    </picture>
                   </div>
                 </div>
 
@@ -3293,14 +3352,19 @@
 
             <!-- 5. Official Firm Wordmark Signature Footer (Shown When Corporate Title Enabled) -->
             <div id="poster-firm-footer" class="poster-firm-footer reveal-item" style="--stagger: 6">
-              <img
-                id="poster-firm-logo"
-                src="/images/logo-coltd-web.png"
-                alt="Ann & Associates Co., Ltd."
-                width="1200"
-                height="232"
-                class="poster-firm-logo"
-              >
+              <picture class="poster-firm-picture">
+                <source id="poster-firm-logo-webp" type="image/webp" srcset="/images/logo-coltd-web.webp">
+                <img
+                  id="poster-firm-logo"
+                  src="/images/logo-coltd-web.png"
+                  alt="Ann & Associates Co., Ltd."
+                  width="1200"
+                  height="232"
+                  decoding="async"
+                  fetchpriority="low"
+                  class="poster-firm-logo"
+                >
+              </picture>
             </div>
           </div>
         </div>
@@ -3338,7 +3402,10 @@
     <div class="dialog-inner">
       <div class="dialog-header">
         <div class="dialog-founder-row">
-          <img id="dialog-sender-avatar" src="/images/founder-portrait.jpg" alt="" width="640" height="800" class="dialog-founder-avatar">
+          <picture class="dialog-founder-picture">
+            <source type="image/webp" srcset="/images/founder-portrait.webp">
+            <img id="dialog-sender-avatar" src="/images/founder-portrait.jpg" alt="" width="640" height="800" decoding="async" fetchpriority="low" class="dialog-founder-avatar">
+          </picture>
           <div>
             <h2 id="creator-title" class="dialog-title">បង្កើតសំបុត្រជូនពរផ្ទាល់ខ្លួន</h2>
             <p id="dialog-subtitle" class="dialog-subtitle" lang="en">From Ann Sovathana — Write the receiver's name &amp; share</p>
@@ -3578,7 +3645,10 @@
 
             <div class="photo-setup-row">
               <div id="sender-preview-circle" class="sender-preview-circle">
-                <img id="sender-preview-img" src="/images/founder-portrait.jpg" alt="">
+                <picture>
+                  <source type="image/webp" srcset="/images/founder-portrait.webp">
+                  <img id="sender-preview-img" src="/images/founder-portrait.jpg" alt="" decoding="async" fetchpriority="low">
+                </picture>
               </div>
               <div class="photo-controls-col">
                 <div class="photo-btn-row">
@@ -3663,12 +3733,14 @@
       const DEFAULT_SENDER_KM = "លោក អាន សុវឌ្ឍនា";
       const DEFAULT_SENDER_EN = "Ann Sovathana";
       const DEFAULT_SENDER_PHOTO = "/images/founder-portrait.jpg";
+      const DEFAULT_SENDER_PHOTO_WEBP = "/images/founder-portrait.webp";
 
       const THEMES = {
         coltd: {
           key: "coltd",
           label: "Co., Ltd.",
           logo: "/images/logo-coltd-web.png",
+          logoWebp: "/images/logo-coltd-web.webp",
           logoAlt: "Ann & Associates Co., Ltd.",
           logoWidth: 1200,
           logoHeight: 232,
@@ -3689,6 +3761,7 @@
           key: "lawfirm",
           label: "Law Firm",
           logo: "/images/logo-law-firm.png",
+          logoWebp: "/images/logo-law-firm.webp",
           logoAlt: "Ann & Associates Law Firm",
           logoWidth: 1200,
           logoHeight: 254,
@@ -3709,6 +3782,7 @@
           key: "academy",
           label: "Academy",
           logo: "/images/logo-academy.png",
+          logoWebp: "/images/logo-academy.webp",
           logoAlt: "Ann & Associates Academy",
           logoWidth: 1200,
           logoHeight: 238,
@@ -3885,6 +3959,7 @@
       const founderTitleEnEl = document.getElementById("founder-title-en");
       const posterFirmFooter = document.getElementById("poster-firm-footer");
       const posterFirmLogo = document.getElementById("poster-firm-logo");
+      const posterFirmLogoWebp = document.getElementById("poster-firm-logo-webp");
       const blessingKmLeadEl = document.getElementById("blessing-km-lead");
       const blessingKmBodyEl = document.getElementById("blessing-km-body");
       const blessingEnEl = document.getElementById("blessing-en");
@@ -4063,6 +4138,9 @@
         if (activeThemeNameEl) {
           activeThemeNameEl.textContent = theme.label;
         }
+        if (posterFirmLogoWebp && theme.logoWebp) {
+          posterFirmLogoWebp.srcset = theme.logoWebp;
+        }
         if (posterFirmLogo && theme.logo) {
           posterFirmLogo.src = theme.logo;
           posterFirmLogo.alt = theme.logoAlt;
@@ -4080,6 +4158,27 @@
         activeParticleHues = theme.particleHues;
         for (const p of particles) {
           p.rgb = activeParticleHues[Math.floor(Math.random() * activeParticleHues.length)];
+        }
+      }
+
+      function setSenderPhotoImg(img, src, alt) {
+        if (!img) return;
+        const effectiveSrc = src || DEFAULT_SENDER_PHOTO;
+        const isDefault = effectiveSrc === DEFAULT_SENDER_PHOTO;
+        const picture = img.closest("picture");
+        const webpSource = picture ? picture.querySelector('source[type="image/webp"]') : null;
+        if (webpSource) {
+          if (isDefault) {
+            webpSource.removeAttribute("media");
+            webpSource.srcset = DEFAULT_SENDER_PHOTO_WEBP;
+          } else {
+            webpSource.media = "not all";
+            webpSource.removeAttribute("srcset");
+          }
+        }
+        img.src = effectiveSrc;
+        if (alt !== undefined) {
+          img.alt = alt;
         }
       }
 
@@ -4176,8 +4275,7 @@
         });
         senderPhotoEls.forEach((img) => {
           if (profile.showSenderPhoto) {
-            img.src = profile.senderPhoto || DEFAULT_SENDER_PHOTO;
-            img.alt = senderAlt;
+            setSenderPhotoImg(img, profile.senderPhoto || DEFAULT_SENDER_PHOTO, senderAlt);
           }
         });
         if (founderSignatureRule) {
@@ -4539,7 +4637,69 @@
         nativeShareBtn.hidden = false;
       }
 
-      function compressPortraitFile(file, targetW = 148, targetH = 180) {
+      function drawSharpCroppedPortrait(img, targetW, targetH) {
+        const targetRatio = targetW / targetH;
+        const srcRatio = img.width / img.height;
+        let sx = 0;
+        let sy = 0;
+        let sw = img.width;
+        let sh = img.height;
+        if (srcRatio > targetRatio) {
+          sw = img.height * targetRatio;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / targetRatio;
+          sy = Math.max(0, (img.height - sh) * 0.22);
+        }
+
+        // Progressive multi-step downscaling avoids browser aliasing on high-megapixel phone photos
+        let curCanvas = document.createElement("canvas");
+        let curW = Math.max(targetW, Math.round(sw));
+        let curH = Math.max(targetH, Math.round(sh));
+
+        if (curW > targetW * 2 || curH > targetH * 2) {
+          const initW = Math.min(curW, targetW * 4);
+          const initH = Math.min(curH, targetH * 4);
+          curCanvas.width = initW;
+          curCanvas.height = initH;
+          const c0 = curCanvas.getContext("2d");
+          c0.imageSmoothingEnabled = true;
+          c0.imageSmoothingQuality = "high";
+          c0.drawImage(img, sx, sy, sw, sh, 0, 0, initW, initH);
+
+          while (curCanvas.width > targetW * 2 && curCanvas.height > targetH * 2) {
+            const nextW = Math.max(targetW, Math.round(curCanvas.width * 0.5));
+            const nextH = Math.max(targetH, Math.round(curCanvas.height * 0.5));
+            const stepCanvas = document.createElement("canvas");
+            stepCanvas.width = nextW;
+            stepCanvas.height = nextH;
+            const cs = stepCanvas.getContext("2d");
+            cs.imageSmoothingEnabled = true;
+            cs.imageSmoothingQuality = "high";
+            cs.drawImage(curCanvas, 0, 0, curCanvas.width, curCanvas.height, 0, 0, nextW, nextH);
+            curCanvas = stepCanvas;
+          }
+
+          const finalCanvas = document.createElement("canvas");
+          finalCanvas.width = targetW;
+          finalCanvas.height = targetH;
+          const cf = finalCanvas.getContext("2d");
+          cf.imageSmoothingEnabled = true;
+          cf.imageSmoothingQuality = "high";
+          cf.drawImage(curCanvas, 0, 0, curCanvas.width, curCanvas.height, 0, 0, targetW, targetH);
+          return finalCanvas;
+        }
+
+        curCanvas.width = targetW;
+        curCanvas.height = targetH;
+        const c = curCanvas.getContext("2d");
+        c.imageSmoothingEnabled = true;
+        c.imageSmoothingQuality = "high";
+        c.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+        return curCanvas;
+      }
+
+      function compressPortraitFile(file, targetW = 300, targetH = 366) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onerror = () => reject(new Error("Could not read image file."));
@@ -4547,28 +4707,14 @@
             const img = new Image();
             img.onerror = () => reject(new Error("Invalid image file."));
             img.onload = () => {
-              const canvasEl = document.createElement("canvas");
-              canvasEl.width = targetW;
-              canvasEl.height = targetH;
-              const c = canvasEl.getContext("2d");
-              const targetRatio = targetW / targetH;
-              const srcRatio = img.width / img.height;
-              let sx = 0;
-              let sy = 0;
-              let sw = img.width;
-              let sh = img.height;
-              if (srcRatio > targetRatio) {
-                sw = img.height * targetRatio;
-                sx = (img.width - sw) / 2;
-              } else {
-                sh = img.width / targetRatio;
-                sy = Math.max(0, (img.height - sh) * 0.22);
-              }
-              c.imageSmoothingEnabled = true;
-              c.imageSmoothingQuality = "high";
-              c.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+              // Quality-guarded adaptive compression: keeps a strict quality floor (>= 0.78)
+              // so portraits stay crisp on Retina screens while staying comfortably under the 65KB DB limit.
+              const TARGET_DATA_URL_LEN = 42000;
+              const MAX_SAFE_DATA_URL_LEN = 58000;
+              const QUALITY_STEPS = [0.88, 0.84, 0.80, 0.78];
+              const SCALE_STEPS = [1, 0.85, 0.72];
 
-              const tryEncode = (mime, quality) => {
+              const tryEncode = (canvasEl, mime, quality) => {
                 try {
                   const out = canvasEl.toDataURL(mime, quality);
                   return out.startsWith(`data:${mime}`) ? out : "";
@@ -4577,17 +4723,32 @@
                 }
               };
 
-              let dataUrl = tryEncode("image/webp", 0.72);
-              if (dataUrl && dataUrl.length > 7500) {
-                dataUrl = tryEncode("image/webp", 0.56);
-              }
-              if (!dataUrl) {
-                dataUrl = tryEncode("image/jpeg", 0.72);
-                if (dataUrl && dataUrl.length > 8500) {
-                  dataUrl = tryEncode("image/jpeg", 0.54);
+              let bestDataUrl = "";
+              for (const scale of SCALE_STEPS) {
+                const w = Math.max(160, Math.round(targetW * scale));
+                const h = Math.max(160, Math.round(targetH * scale));
+                const canvasEl = drawSharpCroppedPortrait(img, w, h);
+
+                const webpFirst = tryEncode(canvasEl, "image/webp", QUALITY_STEPS[0]);
+                const preferredMime = webpFirst ? "image/webp" : "image/jpeg";
+                for (let i = 0; i < QUALITY_STEPS.length; i++) {
+                  const candidate =
+                    i === 0 && webpFirst
+                      ? webpFirst
+                      : tryEncode(canvasEl, preferredMime, QUALITY_STEPS[i]);
+                  if (!candidate) continue;
+                  bestDataUrl = candidate;
+                  if (candidate.length <= TARGET_DATA_URL_LEN) {
+                    resolve(candidate);
+                    return;
+                  }
+                }
+                if (bestDataUrl && bestDataUrl.length <= MAX_SAFE_DATA_URL_LEN) {
+                  resolve(bestDataUrl);
+                  return;
                 }
               }
-              resolve(dataUrl);
+              resolve(bestDataUrl);
             };
             img.src = reader.result;
           };
@@ -4661,13 +4822,13 @@
 
         senderPreviewCircle.hidden = !showPhoto;
         if (showPhoto) {
-          senderPreviewImg.src = effectivePhoto;
+          setSenderPhotoImg(senderPreviewImg, effectivePhoto);
         }
         clearSenderPhotoBtn.hidden = !customPhoto;
 
         if (dialogSenderAvatar) {
           dialogSenderAvatar.hidden = !showPhoto;
-          if (showPhoto) dialogSenderAvatar.src = effectivePhoto;
+          if (showPhoto) setSenderPhotoImg(dialogSenderAvatar, effectivePhoto);
         }
         if (dialogSubtitle) {
           const activeEn = customMode ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
@@ -5040,7 +5201,7 @@
         if (!file) return;
         guestPhotoStatus.textContent = "កំពុងរៀបចំរូបភាពភ្ញៀវ... • Preparing guest photo...";
         try {
-          const dataUrl = await compressPortraitFile(file, 148, 180);
+          const dataUrl = await compressPortraitFile(file, 300, 366);
           if (dataUrl) {
             uploadedGuestDataUrl = dataUrl;
             inputGuestUrl.value = "";
@@ -5119,7 +5280,7 @@
         const file = inputSenderFile.files && inputSenderFile.files[0];
         if (!file) return;
         try {
-          const dataUrl = await compressPortraitFile(file, 144, 144);
+          const dataUrl = await compressPortraitFile(file, 260, 260);
           if (dataUrl) {
             uploadedSenderDataUrl = dataUrl;
             inputSenderUrl.value = "";

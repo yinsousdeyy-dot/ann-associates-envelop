@@ -90,6 +90,12 @@
       ]
     },
     {
+      "source": "/paper-pattern.webp",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
+      ]
+    },
+    {
       "source": "/envelope-preview.jpg",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800" }

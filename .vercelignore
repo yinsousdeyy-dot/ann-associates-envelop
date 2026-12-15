@@ -8,6 +8,7 @@ node_modules
 /firmfounder/
 public/Screenshot*.png
 tests/
+scripts/
 wrangler.jsonc
 README.md
 BACKEND_SETUP.md

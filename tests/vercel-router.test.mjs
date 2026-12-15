@@ -129,4 +129,10 @@ test("Vercel ASSETS binding loads the promoted founder HTML shell directly at ro
   assert.match(homeHtml, /data-recipient-role-group/);
   assert.match(homeHtml, /data-recipient-role-km/);
   assert.match(homeHtml, /data-recipient-role-en/);
+  // Ensure quality-preserving WebP <picture>/image-set delivery and Retina portrait compressor floor
+  assert.match(homeHtml, /href="\/images\/founder-portrait\.webp"[^>]*fetchpriority="high"/);
+  assert.match(homeHtml, /srcset="\/images\/corner-ornament\.webp"/);
+  assert.match(homeHtml, /image-set\([\s\S]*\/paper-pattern\.webp/);
+  assert.match(homeHtml, /QUALITY_STEPS\s*=\s*\[0\.88,\s*0\.84,\s*0\.80,\s*0\.78\]/);
+  assert.doesNotMatch(homeHtml, /tryEncode\("image\/webp",\s*0\.56\)/);
 });
