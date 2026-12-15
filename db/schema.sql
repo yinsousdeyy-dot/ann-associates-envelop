@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS envelopes (
 
   -- Envelope experience type & styling (strict allowlist enforced in DB + API)
   page_type           VARCHAR(16) NOT NULL CHECK (page_type IN ('normal', 'founder')),
+  is_general          BOOLEAN NOT NULL DEFAULT FALSE,
   firm                VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (firm IN ('coltd', 'academy', 'lawfirm')),
   theme               VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx')),
   tone                VARCHAR(16) NOT NULL DEFAULT 'collaborator' CHECK (tone IN ('collaborator', 'leader', 'beloved')),
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS envelopes (
   recipient_en        VARCHAR(64) NOT NULL DEFAULT '',
   recipient_role_km   VARCHAR(100) NOT NULL DEFAULT '',
   recipient_role_en   VARCHAR(100) NOT NULL DEFAULT '',
+  company_name        VARCHAR(120) NOT NULL DEFAULT '',
   personal_note       VARCHAR(220) NOT NULL DEFAULT '',
 
   -- Optional Guest Photo Frame & Custom Founder/Sender Identity (stored server-side so URLs stay clean & short)
@@ -40,6 +42,7 @@ CREATE TABLE IF NOT EXISTS envelopes (
 
   -- Server-authoritative lifecycle & open-tracking timestamps (UTC)
   created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   unlock_at           TIMESTAMPTZ NULL,
   expires_at          TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '90 days'),
   first_opened_at     TIMESTAMPTZ NULL,
@@ -50,9 +53,9 @@ CREATE TABLE IF NOT EXISTS envelopes (
   creator_actor       VARCHAR(128) NOT NULL DEFAULT 'open',
   creator_ip_hash     VARCHAR(64) NOT NULL DEFAULT '',
 
-  -- At least one receiver name must be provided
+  -- At least one receiver name must be provided unless this is a general (everyone) envelope
   CONSTRAINT chk_receiver_name_present CHECK (
-    LENGTH(TRIM(recipient_km)) > 0 OR LENGTH(TRIM(recipient_en)) > 0
+    is_general = TRUE OR LENGTH(TRIM(recipient_km)) > 0 OR LENGTH(TRIM(recipient_en)) > 0
   ),
   -- Expiry must be strictly after creation
   CONSTRAINT chk_expiry_after_creation CHECK (expires_at > created_at)

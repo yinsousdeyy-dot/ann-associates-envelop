@@ -9,6 +9,9 @@ export const ALLOWED_NORMAL_FROM = new Set([
   "Ann & Associates Co., Ltd.",
 ]);
 
+export const GENERAL_ENVELOPE_SLUG = "happy-new-year-2027";
+export const MAX_BULK_ITEMS = 200;
+
 const TOKEN_REGEX = /^[0-9A-Za-z]{10,32}$/;
 const DATA_IMAGE_REGEX = /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
 const MAX_IMAGE_DATA_URL_LEN = 65000;
@@ -61,8 +64,13 @@ export function isValidToken(token) {
  * Builds a clean, short, readable URL slug from the receiver's name for `/to/<slug>-<token>`.
  * Prefers English name when available so the URL stays pure ASCII without percent-encoding;
  * falls back to a clean Khmer Unicode slug when only a Khmer name is entered.
+ * For general/everyone envelopes (`isGeneral: true`), returns a clean festive slug.
  */
-export function buildReceiverSlug({ en = "", km = "" } = {}) {
+export function buildReceiverSlug({ en = "", km = "", isGeneral = false } = {}) {
+  if (isGeneral) {
+    return GENERAL_ENVELOPE_SLUG;
+  }
+
   const cleanEn = sanitizeText(en, 64);
   if (cleanEn) {
     const asciiSlug = cleanEn
@@ -149,7 +157,7 @@ export function buildShortPath(token, slug = "") {
 }
 
 /**
- * Validates and normalizes the POST /api/envelopes payload.
+ * Validates and normalizes the POST /api/envelopes and PATCH /api/envelopes/:id payloads.
  * Returns { ok: true, value } or { ok: false, error, field }.
  */
 export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {}) {
@@ -157,10 +165,12 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
     return { ok: false, error: "Request body must be a JSON object." };
   }
 
-  const pageType = typeof body.pageType === "string" ? body.pageType.trim().toLowerCase() : "normal";
+  const pageType = typeof body.pageType === "string" ? body.pageType.trim().toLowerCase() : "founder";
   if (!ALLOWED_PAGE_TYPES.has(pageType)) {
     return { ok: false, field: "pageType", error: "pageType must be 'normal' or 'founder'." };
   }
+
+  const isGeneral = Boolean(body.isGeneral);
 
   const firm = typeof body.firm === "string" ? body.firm.trim().toLowerCase() : "coltd";
   if (!ALLOWED_FIRMS.has(firm)) {
@@ -180,11 +190,13 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
 
   const showCorp = body.showCorp === undefined ? true : Boolean(body.showCorp);
 
-  const km = sanitizeText(body.km ?? "", 64);
-  const en = sanitizeText(body.en ?? "", 64);
-  const roleKm = sanitizeText(body.roleKm ?? "", 100);
-  const roleEn = sanitizeText(body.roleEn ?? "", 100);
-  if (!km && !en) {
+  const km = isGeneral ? "" : sanitizeText(body.km ?? "", 64);
+  const en = isGeneral ? "" : sanitizeText(body.en ?? "", 64);
+  const roleKm = isGeneral ? "" : sanitizeText(body.roleKm ?? "", 100);
+  const roleEn = isGeneral ? "" : sanitizeText(body.roleEn ?? "", 100);
+  const companyName = isGeneral ? "" : sanitizeText(body.companyName ?? "", 120);
+
+  if (!isGeneral && !km && !en) {
     return {
       ok: false,
       field: "km",
@@ -220,15 +232,17 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
   let hasCustomSender = false;
 
   if (pageType === "founder") {
-    const sanitizedGuest = sanitizeImageSrc(body.guestImg ?? "");
-    if (sanitizedGuest === null) {
-      return {
-        ok: false,
-        field: "guestImg",
-        error: "Invalid guest photo format or image exceeds 65KB limit.",
-      };
+    if (!isGeneral) {
+      const sanitizedGuest = sanitizeImageSrc(body.guestImg ?? "");
+      if (sanitizedGuest === null) {
+        return {
+          ok: false,
+          field: "guestImg",
+          error: "Invalid guest photo format or image exceeds 65KB limit.",
+        };
+      }
+      guestImg = sanitizedGuest;
     }
-    guestImg = sanitizedGuest;
 
     hasCustomSender = Boolean(body.hasCustomSender);
     if (hasCustomSender) {
@@ -299,12 +313,13 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
     };
   }
 
-  const slug = buildReceiverSlug({ en, km });
+  const slug = buildReceiverSlug({ en, km, isGeneral });
 
   return {
     ok: true,
     value: {
       pageType,
+      isGeneral,
       firm,
       theme,
       tone,
@@ -314,6 +329,7 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
       en,
       roleKm,
       roleEn,
+      companyName,
       slug,
       msg,
       guestImg,
@@ -330,4 +346,39 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
       expiresAt: expiresAtDate.toISOString(),
     },
   };
+}
+
+/**
+ * Validates a bulk envelope creation request `{ items: [...] }`.
+ */
+export function validateBulkCreateInput(body, { defaultExpiryDays = 90 } = {}) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return { ok: false, error: "Request body must be a JSON object with an 'items' array." };
+  }
+  if (!Array.isArray(body.items) || body.items.length === 0) {
+    return { ok: false, field: "items", error: "Please provide at least one row to generate." };
+  }
+  if (body.items.length > MAX_BULK_ITEMS) {
+    return {
+      ok: false,
+      field: "items",
+      error: `Maximum ${MAX_BULK_ITEMS} rows can be generated per batch.`,
+    };
+  }
+
+  const validatedItems = [];
+  for (let i = 0; i < body.items.length; i++) {
+    const res = validateCreateEnvelopeInput(body.items[i], { defaultExpiryDays });
+    if (!res.ok) {
+      return {
+        ok: false,
+        rowIndex: i,
+        field: res.field || null,
+        error: `Row ${i + 1}: ${res.error}`,
+      };
+    }
+    validatedItems.push(res.value);
+  }
+
+  return { ok: true, items: validatedItems };
 }

@@ -7,11 +7,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/to/*", "/e/*", "/firmfounder", "/firmfounder/", "/firmfounder/index.html"]
+    "run_worker_first": ["/api/*", "/admin", "/admin/", "/admin.html", "/to/*", "/e/*", "/firmfounder", "/firmfounder/", "/firmfounder/index.html"]
   },
   "vars": {
     "DEFAULT_EXPIRY_DAYS": "90",
     "RATE_LIMIT_CREATE_PER_HOUR": "40",
+    "RATE_LIMIT_BULK_PER_HOUR": "30",
     "RATE_LIMIT_AUTH_FAIL_PER_15M": "8",
     "ALLOW_CF_ACCESS": "true"
   }

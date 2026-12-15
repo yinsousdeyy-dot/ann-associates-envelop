@@ -13,11 +13,22 @@ import {
   buildReceiverSlug,
   buildShortPath,
   extractTokenFromShortParam,
+  GENERAL_ENVELOPE_SLUG,
   isValidToken,
   sanitizeImageSrc,
   sanitizeText,
+  validateBulkCreateInput,
   validateCreateEnvelopeInput,
 } from "../src/validation.js";
+import {
+  autoDetectColumns,
+  buildEnvelopeDraftFromRow,
+  containsKhmer,
+  formatPositionWithCompany,
+  generateEnvelopesCsvExport,
+  parseDelimitedText,
+  splitByLanguage,
+} from "../public/csv-utils.js";
 
 test("generateOpaqueToken produces clean 12-char Base62 CSPRNG tokens with no collisions", () => {
   const seen = new Set();
@@ -191,4 +202,122 @@ test("applySecurityHeaders sets noindex and no-referrer on private invite links"
   assert.equal(headers.get("X-Frame-Options"), "DENY");
   assert.match(headers.get("Content-Security-Policy") || "", /connect-src 'self'/);
   assert.match(headers.get("Content-Security-Policy") || "", /img-src 'self' data: https: blob:/);
+});
+
+test("validateCreateEnvelopeInput supports General (ទូទៅ) mode with no receiver name/position/frame", () => {
+  const general = validateCreateEnvelopeInput({
+    pageType: "founder",
+    isGeneral: true,
+    theme: "lawfirm",
+    tone: "collaborator",
+    showCorp: true,
+    km: "Should Be Cleared",
+    roleEn: "Should Be Cleared",
+    guestImg: "https://example.com/ignored.jpg",
+  });
+  assert.equal(general.ok, true);
+  assert.equal(general.value.isGeneral, true);
+  assert.equal(general.value.km, "");
+  assert.equal(general.value.en, "");
+  assert.equal(general.value.roleKm, "");
+  assert.equal(general.value.roleEn, "");
+  assert.equal(general.value.guestImg, "");
+  assert.equal(general.value.slug, GENERAL_ENVELOPE_SLUG);
+});
+
+test("validateBulkCreateInput validates arrays of client envelopes and reports row-specific errors", () => {
+  const valid = validateBulkCreateInput({
+    items: [
+      { pageType: "founder", en: "Mr. Sok Chantrea", roleEn: "CEO of ABC Bank", companyName: "ABC Bank", theme: "coltd" },
+      { pageType: "founder", km: "លោកស្រី ចាន់ ដារ៉ា", roleKm: "នាយិកា នៃ ក្រុមហ៊ុន អេប៊ីស៊ី", theme: "lawfirm" },
+      { pageType: "founder", isGeneral: true, theme: "academy" },
+    ],
+  });
+  assert.equal(valid.ok, true);
+  assert.equal(valid.items.length, 3);
+  assert.equal(valid.items[0].companyName, "ABC Bank");
+  assert.equal(valid.items[2].isGeneral, true);
+
+  const invalid = validateBulkCreateInput({
+    items: [
+      { pageType: "founder", en: "Valid Name" },
+      { pageType: "founder", km: "", en: "" },
+    ],
+  });
+  assert.equal(invalid.ok, false);
+  assert.equal(invalid.rowIndex, 1);
+  assert.match(invalid.error, /Row 2/);
+});
+
+test("CSV parser, language auto-detection, position formula, and export work accurately", () => {
+  assert.equal(containsKhmer("លោក សុខ ចន្ទ្រា"), true);
+  assert.equal(containsKhmer("Mr. Sok Chantrea"), false);
+
+  assert.deepEqual(splitByLanguage("លោក សុខ ចន្ទ្រា"), { km: "លោក សុខ ចន្ទ្រា", en: "" });
+  assert.deepEqual(splitByLanguage("Mr. Sok Chantrea"), { km: "", en: "Mr. Sok Chantrea" });
+
+  // Bong Philen's formula: position = position + "of" + "Company name"
+  assert.equal(formatPositionWithCompany("CEO", "ABC Bank"), "CEO of ABC Bank");
+  assert.equal(formatPositionWithCompany("CEO of", "ABC Bank"), "CEO of ABC Bank");
+  assert.equal(formatPositionWithCompany("CEO of ABC Bank", "ABC Bank"), "CEO of ABC Bank");
+  assert.equal(formatPositionWithCompany("អគ្គនាយក", "ក្រុមហ៊ុន អេប៊ីស៊ី"), "អគ្គនាយក នៃ ក្រុមហ៊ុន អេប៊ីស៊ី");
+  assert.equal(formatPositionWithCompany("Managing Director", ""), "Managing Director");
+  assert.equal(formatPositionWithCompany("", "ABC Bank"), "ABC Bank");
+
+  const csv = [
+    "\uFEFFName,Position,Company",
+    'Mr. Sok Chantrea,Managing Director,"Ann & Associates Co., Ltd."',
+    'លោកស្រី ចាន់ ដារ៉ា,ប្រធាននាយកដ្ឋាន,"ធនាគារ អេប៊ីស៊ី"',
+  ].join("\r\n");
+
+  const parsed = parseDelimitedText(csv);
+  assert.deepEqual(parsed.headers, ["Name", "Position", "Company"]);
+  assert.equal(parsed.rows.length, 2);
+
+  const mapping = autoDetectColumns(parsed.headers);
+  assert.equal(mapping.nameAuto, 0);
+  assert.equal(mapping.position, 1);
+  assert.equal(mapping.company, 2);
+
+  const rowEn = buildEnvelopeDraftFromRow(parsed.rows[0], mapping, { defaultTheme: "lawfirm" });
+  assert.equal(rowEn.km, "");
+  assert.equal(rowEn.en, "Mr. Sok Chantrea");
+  assert.equal(rowEn.roleKm, "");
+  assert.equal(rowEn.roleEn, "Managing Director of Ann & Associates Co., Ltd.");
+  assert.equal(rowEn.companyName, "Ann & Associates Co., Ltd.");
+  assert.equal(rowEn.theme, "lawfirm");
+
+  const rowKm = buildEnvelopeDraftFromRow(parsed.rows[1], mapping, { defaultTheme: "coltd" });
+  assert.equal(rowKm.km, "លោកស្រី ចាន់ ដារ៉ា");
+  assert.equal(rowKm.en, "");
+  assert.equal(rowKm.roleKm, "ប្រធាននាយកដ្ឋាន នៃ ធនាគារ អេប៊ីស៊ី");
+  assert.equal(rowKm.roleEn, "");
+
+  const exported = generateEnvelopesCsvExport(
+    [
+      {
+        isGeneral: false,
+        km: "",
+        en: "Mr. Sok Chantrea",
+        roleEn: "CEO of ABC",
+        companyName: "ABC",
+        theme: "coltd",
+        tone: "collaborator",
+        shortUrl: "https://example.com/to/mr-sok-chantrea-a7Kx9mQ2vR4n",
+        openCount: 3,
+      },
+      {
+        isGeneral: true,
+        theme: "lawfirm",
+        tone: "collaborator",
+        shortPath: "/to/happy-new-year-2027-b8Ly0nR3wS5p",
+        openCount: 12,
+      },
+    ],
+    "https://example.com"
+  );
+  assert.equal(exported.startsWith("\uFEFF"), true);
+  assert.match(exported, /Mr\. Sok Chantrea/);
+  assert.match(exported, /General \(ទូទៅ\)/);
+  assert.match(exported, /https:\/\/example\.com\/to\/happy-new-year-2027-b8Ly0nR3wS5p/);
 });

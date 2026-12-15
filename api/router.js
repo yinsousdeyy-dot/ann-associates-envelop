@@ -29,6 +29,8 @@ function createVercelAssetsBinding(publicOrigin) {
         pathname === "/firmfounder/index.html"
       ) {
         relativeHtml = "index.html";
+      } else if (pathname === "/admin" || pathname === "/admin/" || pathname === "/admin.html") {
+        relativeHtml = "admin.html";
       }
 
       if (relativeHtml) {
@@ -56,6 +58,7 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
     CREATOR_PASSCODE: processEnv.CREATOR_PASSCODE || "",
     DEFAULT_EXPIRY_DAYS: processEnv.DEFAULT_EXPIRY_DAYS || "90",
     RATE_LIMIT_CREATE_PER_HOUR: processEnv.RATE_LIMIT_CREATE_PER_HOUR || "40",
+    RATE_LIMIT_BULK_PER_HOUR: processEnv.RATE_LIMIT_BULK_PER_HOUR || "30",
     RATE_LIMIT_AUTH_FAIL_PER_15M: processEnv.RATE_LIMIT_AUTH_FAIL_PER_15M || "8",
     ALLOW_CF_ACCESS: processEnv.ALLOW_CF_ACCESS ?? "false",
     ASSETS: createVercelAssetsBinding(publicOrigin),
@@ -67,6 +70,8 @@ function resolveRewrittenPathname(searchParams) {
   if (route === "health") return "/api/health";
   if (route === "config") return "/api/config";
   if (route === "envelopes") return "/api/envelopes";
+  if (route === "envelopes-bulk") return "/api/envelopes/bulk";
+  if (route === "admin") return "/admin";
 
   if (route === "envelope-open") {
     const id = searchParams.get("id") || "";

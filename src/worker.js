@@ -2,9 +2,13 @@ import {
   checkAndIncrementRateLimit,
   createDb,
   createEnvelope,
+  createEnvelopesBulk,
+  deleteEnvelopeByToken,
   getEnvelopeByToken,
+  listEnvelopes,
   pingDatabase,
   recordEnvelopeOpen,
+  updateEnvelopeByToken,
 } from "./db.js";
 import {
   applySecurityHeaders,
@@ -19,10 +23,12 @@ import {
   buildReceiverSlug,
   buildShortPath,
   extractTokenFromShortParam,
+  validateBulkCreateInput,
   validateCreateEnvelopeInput,
 } from "./validation.js";
 
 const MAX_CREATE_BODY_BYTES = 160 * 1024; // 160 KB (accommodates 2 compressed portrait photos + metadata)
+const MAX_BULK_BODY_BYTES = 512 * 1024; // 512 KB (up to 200 CSV text rows per batch)
 
 const FIRM_DISPLAY_NAMES = {
   coltd: "Ann & Associates Co., Ltd.",
@@ -59,49 +65,68 @@ function getCfAccessIdentity(request, env) {
   return email && jwt ? email.slice(0, 100) : null;
 }
 
-function serializeEnvelopeForClient(row) {
+function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
   const serverNowMs = new Date(row.server_now || Date.now()).getTime();
   const unlockMs = row.unlock_at ? new Date(row.unlock_at).getTime() : null;
   const expiresMs = new Date(row.expires_at).getTime();
   const isLocked = unlockMs !== null && unlockMs > serverNowMs;
   const isExpired = expiresMs <= serverNowMs;
+  const isGeneral = Boolean(row.is_general);
   const effectiveSlug =
     (row.slug || "").trim() ||
-    buildReceiverSlug({ en: row.recipient_en || "", km: row.recipient_km || "" });
+    buildReceiverSlug({
+      en: row.recipient_en || "",
+      km: row.recipient_km || "",
+      isGeneral,
+    });
+
+  const hasGuestImg =
+    row.has_guest_img !== undefined ? Boolean(row.has_guest_img) : Boolean(row.guest_img);
+  const hasCustomSenderPhoto =
+    row.has_custom_sender_photo !== undefined
+      ? Boolean(row.has_custom_sender_photo)
+      : Boolean(row.sender_photo);
 
   return {
     token: row.token,
     slug: effectiveSlug,
     shortPath: buildShortPath(row.token, effectiveSlug),
     pageType: row.page_type,
+    isGeneral,
     firm: row.firm,
     theme: row.theme,
     tone: row.tone,
     showCorp: Boolean(row.show_corp),
     from: row.from_label || "",
-    km: row.recipient_km || "",
-    en: row.recipient_en || "",
-    roleKm: row.recipient_role_km || "",
-    roleEn: row.recipient_role_en || "",
+    km: isGeneral ? "" : row.recipient_km || "",
+    en: isGeneral ? "" : row.recipient_en || "",
+    roleKm: isGeneral ? "" : row.recipient_role_km || "",
+    roleEn: isGeneral ? "" : row.recipient_role_en || "",
+    companyName: isGeneral ? "" : row.company_name || "",
     msg: row.personal_note || "",
-    guestImg: row.guest_img || "",
+    guestImg: omitImages || isGeneral ? "" : row.guest_img || "",
+    hasGuestImg: isGeneral ? false : hasGuestImg,
     senderKm: row.sender_km || "",
     senderEn: row.sender_en || "",
     senderTitleKm: row.sender_title_km || "",
     senderTitleEn: row.sender_title_en || "",
     hasCustomTitleKm: Boolean(row.has_custom_title_km),
     hasCustomTitleEn: Boolean(row.has_custom_title_en),
-    senderPhoto: row.sender_photo || "",
+    senderPhoto: omitImages ? "" : row.sender_photo || "",
+    hasCustomSenderPhoto,
     showSenderPhoto: row.show_sender_photo !== false,
     hasCustomSender: Boolean(row.has_custom_sender),
     createdAt: row.created_at,
     createdAtLocal: formatPhnomPenhTime(row.created_at),
+    updatedAt: row.updated_at || row.created_at,
+    updatedAtLocal: formatPhnomPenhTime(row.updated_at || row.created_at),
     unlockAt: row.unlock_at,
     unlockAtLocal: row.unlock_at ? formatPhnomPenhTime(row.unlock_at) : null,
     expiresAt: row.expires_at,
     expiresAtLocal: formatPhnomPenhTime(row.expires_at),
     firstOpenedAt: row.first_opened_at,
     lastOpenedAt: row.last_opened_at,
+    lastOpenedAtLocal: row.last_opened_at ? formatPhnomPenhTime(row.last_opened_at) : null,
     openCount: Number(row.open_count ?? 0),
     serverNow: row.server_now || new Date().toISOString(),
     isLocked,
@@ -110,7 +135,7 @@ function serializeEnvelopeForClient(row) {
 }
 
 /**
- * Authorizes envelope creation via:
+ * Authorizes admin/creator mutations & listing via:
  *   1. Cloudflare Access authenticated identity header (when ALLOW_CF_ACCESS !== "false"), OR
  *   2. Constant-time verified shared secret passcode (`X-Creator-Passcode`) when `CREATOR_PASSCODE` is set, OR
  *   3. Open creation (still rate-limited per IP) when `CREATOR_PASSCODE` is unset/empty.
@@ -153,7 +178,7 @@ async function authorizeCreator(request, env, sql, ipHash) {
       authorized: false,
       status: 401,
       requiresPasscode: true,
-      error: "Creator passcode is required to generate a short link.",
+      error: "Creator passcode is required.",
     };
   }
 
@@ -303,11 +328,66 @@ async function handleApiHealth(env) {
   }
 }
 
-async function handleCreateEnvelope(request, env) {
-  if (request.method !== "POST") {
-    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "POST" });
+async function handleListEnvelopes(request, env) {
+  let sql;
+  try {
+    sql = createDb(env);
+  } catch {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
   }
 
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeCreator(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  const url = new URL(request.url);
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 100);
+  const filterType = (url.searchParams.get("type") || "all").trim().toLowerCase();
+  const filterTheme = (url.searchParams.get("theme") || "all").trim().toLowerCase();
+  const limit = Number(url.searchParams.get("limit") || 250);
+  const offset = Number(url.searchParams.get("offset") || 0);
+
+  try {
+    const { rows, stats } = await listEnvelopes(sql, { q, filterType, filterTheme, limit, offset });
+    const origin = url.origin;
+    const items = rows.map((row) => {
+      const serialized = serializeEnvelopeForClient(row, { omitImages: true });
+      return {
+        ...serialized,
+        shortUrl: `${origin}${serialized.shortPath}`,
+      };
+    });
+
+    return jsonResponse({
+      ok: true,
+      items,
+      stats: {
+        total: Number(stats.total ?? 0),
+        personalCount: Number(stats.personal_count ?? 0),
+        generalCount: Number(stats.general_count ?? 0),
+        totalOpens: Number(stats.total_opens ?? 0),
+        openedEnvelopes: Number(stats.opened_envelopes ?? 0),
+      },
+    });
+  } catch (err) {
+    return jsonResponse(
+      {
+        error: "Failed to load saved envelopes.",
+        detail: err instanceof Error ? err.message : "Database error",
+      },
+      500
+    );
+  }
+}
+
+async function handleCreateEnvelope(request, env) {
   const contentType = request.headers.get("Content-Type") || "";
   if (!contentType.toLowerCase().includes("application/json")) {
     return jsonResponse({ error: "Content-Type must be application/json." }, 415);
@@ -373,7 +453,7 @@ async function handleCreateEnvelope(request, env) {
     );
   }
 
-  // 4. Generate compact 12-char CSPRNG Base62 token & persist immutable row in Neon
+  // 4. Generate compact 12-char CSPRNG Base62 token & persist row in Neon
   const token = generateOpaqueToken(12);
   let row;
   try {
@@ -416,6 +496,113 @@ async function handleCreateEnvelope(request, env) {
   );
 }
 
+async function handleBulkCreateEnvelopes(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  const contentLength = Number(request.headers.get("Content-Length") || 0);
+  if (contentLength > MAX_BULK_BODY_BYTES) {
+    return jsonResponse({ error: "Bulk request body too large." }, 413);
+  }
+
+  let sql;
+  try {
+    sql = createDb(env);
+  } catch {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeCreator(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  const bulkLimit = Number(env.RATE_LIMIT_BULK_PER_HOUR || 30);
+  const rate = await checkAndIncrementRateLimit(sql, `bulk:${ipHash}`, 3600, bulkLimit);
+  if (!rate.allowed) {
+    return jsonResponse(
+      { error: "Bulk generation rate limit exceeded. Please try again shortly." },
+      429,
+      { "Retry-After": String(rate.retryAfterSeconds) }
+    );
+  }
+
+  let body;
+  try {
+    const rawText = await request.text();
+    if (rawText.length > MAX_BULK_BODY_BYTES) {
+      return jsonResponse({ error: "Bulk request body too large." }, 413);
+    }
+    body = JSON.parse(rawText);
+  } catch {
+    return jsonResponse({ error: "Malformed JSON body." }, 400);
+  }
+
+  const defaultExpiryDays = Number(env.DEFAULT_EXPIRY_DAYS || 90);
+  const validated = validateBulkCreateInput(body, { defaultExpiryDays });
+  if (!validated.ok) {
+    return jsonResponse(
+      {
+        error: validated.error,
+        field: validated.field || null,
+        rowIndex: validated.rowIndex ?? null,
+      },
+      400
+    );
+  }
+
+  const preparedItems = validated.items.map((item) => ({
+    ...item,
+    token: generateOpaqueToken(12),
+    creatorActor: auth.actor,
+    creatorIpHash: ipHash,
+  }));
+
+  let rows;
+  try {
+    rows = await createEnvelopesBulk(sql, preparedItems);
+  } catch (err) {
+    return jsonResponse(
+      {
+        error: "Failed to save bulk envelopes to database.",
+        detail: err instanceof Error ? err.message : "Database error",
+      },
+      500
+    );
+  }
+
+  const origin = new URL(request.url).origin;
+  const items = rows.map((row) => {
+    const serialized = serializeEnvelopeForClient(row, { omitImages: true });
+    return {
+      ...serialized,
+      shortUrl: `${origin}${serialized.shortPath}`,
+    };
+  });
+
+  return jsonResponse(
+    {
+      ok: true,
+      createdCount: items.length,
+      items,
+    },
+    201,
+    { "X-RateLimit-Remaining": String(rate.remaining) }
+  );
+}
+
 async function handleGetEnvelopeApi(rawId, env) {
   const parsed = extractTokenFromShortParam(rawId);
   if (!parsed) {
@@ -446,6 +633,182 @@ async function handleGetEnvelopeApi(rawId, env) {
   }
 
   return jsonResponse({ envelope: serialized }, 200);
+}
+
+async function handleUpdateEnvelopeApi(rawId, request, env) {
+  const parsed = extractTokenFromShortParam(rawId);
+  if (!parsed) {
+    return jsonResponse({ error: "Invalid envelope token." }, 400);
+  }
+
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  const contentLength = Number(request.headers.get("Content-Length") || 0);
+  if (contentLength > MAX_CREATE_BODY_BYTES) {
+    return jsonResponse({ error: "Request body too large." }, 413);
+  }
+
+  let sql;
+  try {
+    sql = createDb(env);
+  } catch {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeCreator(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  let body;
+  try {
+    const rawText = await request.text();
+    if (rawText.length > MAX_CREATE_BODY_BYTES) {
+      return jsonResponse({ error: "Request body too large." }, 413);
+    }
+    body = JSON.parse(rawText);
+  } catch {
+    return jsonResponse({ error: "Malformed JSON body." }, 400);
+  }
+
+  const existing = await getEnvelopeByToken(sql, parsed.token);
+  if (!existing) {
+    return jsonResponse({ error: "Envelope not found." }, 404);
+  }
+
+  // Allow quick metadata edits from admin table without losing existing uploaded photos
+  const mergedBody = {
+    pageType: body.pageType ?? existing.page_type ?? "founder",
+    isGeneral: body.isGeneral !== undefined ? Boolean(body.isGeneral) : Boolean(existing.is_general),
+    firm: body.firm ?? existing.firm ?? "coltd",
+    theme: body.theme ?? existing.theme ?? "coltd",
+    tone: body.tone ?? existing.tone ?? "collaborator",
+    showCorp: body.showCorp !== undefined ? Boolean(body.showCorp) : Boolean(existing.show_corp),
+    from: body.from ?? existing.from_label ?? "",
+    km: body.km !== undefined ? body.km : existing.recipient_km ?? "",
+    en: body.en !== undefined ? body.en : existing.recipient_en ?? "",
+    roleKm: body.roleKm !== undefined ? body.roleKm : existing.recipient_role_km ?? "",
+    roleEn: body.roleEn !== undefined ? body.roleEn : existing.recipient_role_en ?? "",
+    companyName: body.companyName !== undefined ? body.companyName : existing.company_name ?? "",
+    msg: body.msg !== undefined ? body.msg : existing.personal_note ?? "",
+    guestImg:
+      body.keepExistingGuestImg === true
+        ? existing.guest_img || ""
+        : body.guestImg !== undefined
+          ? body.guestImg
+          : existing.guest_img || "",
+    hasCustomSender:
+      body.hasCustomSender !== undefined ? Boolean(body.hasCustomSender) : Boolean(existing.has_custom_sender),
+    senderKm: body.senderKm !== undefined ? body.senderKm : existing.sender_km ?? "",
+    senderEn: body.senderEn !== undefined ? body.senderEn : existing.sender_en ?? "",
+    senderTitleKm: body.senderTitleKm !== undefined ? body.senderTitleKm : existing.sender_title_km ?? "",
+    senderTitleEn: body.senderTitleEn !== undefined ? body.senderTitleEn : existing.sender_title_en ?? "",
+    hasCustomTitleKm:
+      body.hasCustomTitleKm !== undefined
+        ? Boolean(body.hasCustomTitleKm)
+        : Boolean(existing.has_custom_title_km),
+    hasCustomTitleEn:
+      body.hasCustomTitleEn !== undefined
+        ? Boolean(body.hasCustomTitleEn)
+        : Boolean(existing.has_custom_title_en),
+    senderPhoto:
+      body.keepExistingSenderPhoto === true
+        ? existing.sender_photo || ""
+        : body.senderPhoto !== undefined
+          ? body.senderPhoto
+          : existing.sender_photo || "",
+    showSenderPhoto:
+      body.showSenderPhoto !== undefined ? Boolean(body.showSenderPhoto) : existing.show_sender_photo !== false,
+  };
+
+  const defaultExpiryDays = Number(env.DEFAULT_EXPIRY_DAYS || 90);
+  const validated = validateCreateEnvelopeInput(mergedBody, { defaultExpiryDays });
+  if (!validated.ok) {
+    return jsonResponse(
+      { error: validated.error, field: validated.field || null },
+      400
+    );
+  }
+
+  let updated;
+  try {
+    updated = await updateEnvelopeByToken(sql, parsed.token, validated.value);
+  } catch (err) {
+    return jsonResponse(
+      {
+        error: "Failed to update envelope.",
+        detail: err instanceof Error ? err.message : "Database error",
+      },
+      500
+    );
+  }
+
+  if (!updated) {
+    return jsonResponse({ error: "Envelope not found." }, 404);
+  }
+
+  const serialized = serializeEnvelopeForClient(updated);
+  const origin = new URL(request.url).origin;
+  const shortUrl = `${origin}${serialized.shortPath}`;
+
+  return jsonResponse({
+    ok: true,
+    token: serialized.token,
+    slug: serialized.slug,
+    shortPath: serialized.shortPath,
+    shortUrl,
+    envelope: serialized,
+  });
+}
+
+async function handleDeleteEnvelopeApi(rawId, request, env) {
+  const parsed = extractTokenFromShortParam(rawId);
+  if (!parsed) {
+    return jsonResponse({ error: "Invalid envelope token." }, 400);
+  }
+
+  let sql;
+  try {
+    sql = createDb(env);
+  } catch {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeCreator(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresPasscode: Boolean(auth.requiresPasscode) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  try {
+    const deleted = await deleteEnvelopeByToken(sql, parsed.token);
+    if (!deleted) {
+      return jsonResponse({ error: "Envelope not found." }, 404);
+    }
+    return jsonResponse({ ok: true, deletedToken: deleted.token });
+  } catch (err) {
+    return jsonResponse(
+      {
+        error: "Failed to delete envelope.",
+        detail: err instanceof Error ? err.message : "Database error",
+      },
+      500
+    );
+  }
 }
 
 async function handleOpenEnvelopeApi(rawId, request, env) {
@@ -508,6 +871,28 @@ async function handleOpenEnvelopeApi(rawId, request, env) {
   );
 }
 
+async function handleAdminPage(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  const reqUrl = new URL(request.url);
+  const assetUrl = new URL("/admin.html", reqUrl.origin);
+  let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
+  if (assetResp.status >= 300 && assetResp.status < 400) {
+    const loc = assetResp.headers.get("Location");
+    if (loc) {
+      assetResp = await env.ASSETS.fetch(new Request(new URL(loc, reqUrl.origin).toString(), { method: "GET" }));
+    }
+  }
+  const headers = new Headers(assetResp.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  applySecurityHeaders(headers, { isPrivateInvite: true });
+  return new Response(request.method === "HEAD" ? null : assetResp.body, {
+    status: assetResp.status,
+    headers,
+  });
+}
+
 async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlug = false } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -568,7 +953,6 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   }
 
   // Fetch the root static HTML shell ("/") from Cloudflare Workers Assets.
-  // The founder greeting experience now lives directly at "/" (no /firmfounder URL path).
   const assetPath = "/";
   const assetUrl = new URL(assetPath, reqUrl.origin);
   let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
@@ -580,28 +964,39 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   }
   let html = await assetResp.text();
 
-  const receiverPrimary = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
-  const hasDistinctEn =
-    Boolean(serialized.km) &&
-    Boolean(serialized.en) &&
-    serialized.km.toLowerCase() !== serialized.en.toLowerCase();
-
-  // `og:site_name` is rendered by Telegram in the top colored header line of the link preview card,
-  // replacing `ann-associates-envelop.yinsousdeyy.workers.dev` with the receiver's name.
-  const combinedReceiver = hasDistinctEn ? `${serialized.km} • ${serialized.en}` : receiverPrimary;
-  const ogSiteName = combinedReceiver.length <= 48 ? combinedReceiver : receiverPrimary;
-
   const senderLabel =
     serialized.pageType === "founder"
       ? (serialized.hasCustomSender && (serialized.senderKm || serialized.senderEn)) || "លោក អាន សុវឌ្ឍនា"
       : serialized.from || FIRM_DISPLAY_NAMES[serialized.firm] || "Ann & Associates";
 
-  const receiverRole = serialized.roleKm || serialized.roleEn;
-  const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
+  let ogSiteName;
+  let ogTitle;
+  let ogDesc;
+  let pageTitle;
 
-  const ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
-  const ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
-  const pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
+  if (serialized.isGeneral) {
+    ogSiteName = FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates";
+    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពី ${senderLabel} — Tap the gold wax seal to open your New Year 2027 greeting.`;
+    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
+  } else {
+    const receiverPrimary = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
+    const hasDistinctEn =
+      Boolean(serialized.km) &&
+      Boolean(serialized.en) &&
+      serialized.km.toLowerCase() !== serialized.en.toLowerCase();
+
+    const combinedReceiver = hasDistinctEn ? `${serialized.km} • ${serialized.en}` : receiverPrimary;
+    ogSiteName = combinedReceiver.length <= 48 ? combinedReceiver : receiverPrimary;
+
+    const receiverRole = serialized.roleKm || serialized.roleEn;
+    const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
+
+    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
+    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
+  }
+
   const ogImageUrl = new URL("/envelope-preview.jpg", reqUrl.origin).toString();
 
   html = injectDynamicOgAndBootstrap(html, {
@@ -633,8 +1028,18 @@ export default {
       return handleApiConfig(request, env);
     }
 
-    if (pathname === "/api/envelopes") {
-      return handleCreateEnvelope(request, env);
+    if (pathname === "/api/envelopes/bulk" || pathname === "/api/envelopes/bulk/") {
+      return handleBulkCreateEnvelopes(request, env);
+    }
+
+    if (pathname === "/api/envelopes" || pathname === "/api/envelopes/") {
+      if (request.method === "GET") {
+        return handleListEnvelopes(request, env);
+      }
+      if (request.method === "POST") {
+        return handleCreateEnvelope(request, env);
+      }
+      return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET, POST" });
     }
 
     const apiOpenMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/open\/?$/);
@@ -642,34 +1047,45 @@ export default {
       return handleOpenEnvelopeApi(apiOpenMatch[1], request, env);
     }
 
-    const apiGetMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/?$/);
-    if (apiGetMatch) {
-      if (request.method !== "GET") {
-        return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET" });
+    const apiItemMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/?$/);
+    if (apiItemMatch) {
+      if (request.method === "GET") {
+        return handleGetEnvelopeApi(apiItemMatch[1], env);
       }
-      return handleGetEnvelopeApi(apiGetMatch[1], env);
+      if (request.method === "PATCH" || request.method === "PUT") {
+        return handleUpdateEnvelopeApi(apiItemMatch[1], request, env);
+      }
+      if (request.method === "DELETE") {
+        return handleDeleteEnvelopeApi(apiItemMatch[1], request, env);
+      }
+      return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET, PATCH, PUT, DELETE" });
     }
 
-    // 2. Clean receiver-named short invite route (`/to/<receiver-name>-<token>`)
+    // 2. Admin Workspace route (`/admin`)
+    if (pathname === "/admin" || pathname === "/admin/" || pathname === "/admin.html") {
+      return handleAdminPage(request, env);
+    }
+
+    // 3. Clean receiver-named short invite route (`/to/<receiver-name>-<token>`)
     const receiverShortMatch = pathname.match(/^\/to\/([^/]+)\/?$/);
     if (receiverShortMatch) {
       return handleShortLinkPage(receiverShortMatch[1], request, env, { enforceCanonicalSlug: true });
     }
 
-    // 3. Backwards-compatible short invite route (`/e/:token`)
+    // 4. Backwards-compatible short invite route (`/e/:token`)
     const legacyShortMatch = pathname.match(/^\/e\/([^/]+)\/?$/);
     if (legacyShortMatch) {
       return handleShortLinkPage(legacyShortMatch[1], request, env, { enforceCanonicalSlug: false });
     }
 
-    // 3b. Permanently redirect legacy /firmfounder path to root "/" (never show /firmfounder in URL)
+    // 4b. Permanently redirect legacy /firmfounder path to root "/" (never show /firmfounder in URL)
     if (pathname === "/firmfounder" || pathname === "/firmfounder/" || pathname === "/firmfounder/index.html") {
       const target = new URL("/", url.origin);
       target.search = url.search;
       return Response.redirect(target.toString(), 301);
     }
 
-    // 4. Static assets fallback (/, images, logos)
+    // 5. Static assets fallback (/, images, logos)
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     applySecurityHeaders(headers, { isPrivateInvite: false, isApi: false });

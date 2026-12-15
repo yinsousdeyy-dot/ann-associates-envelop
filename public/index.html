@@ -1385,6 +1385,32 @@
         display: none;
       }
 
+      .creator-actions-row {
+        margin-block-start: 0.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+      }
+
+      .creator-actions-row[hidden] {
+        display: none;
+      }
+
+      .creator-actions-row .creator-trigger {
+        margin-block-start: 0;
+      }
+
+      .creator-trigger.is-admin-link {
+        text-decoration: none;
+        border-color: rgba(252, 246, 186, 0.36);
+        background: var(--surface-pill);
+        color: var(--ink-on-dark);
+        font-weight: 500;
+        padding-inline: 1.15rem;
+      }
+
       .creator-trigger .latin-label {
         font-family: var(--font-latin-luxury);
         font-size: 0.8em;
@@ -2612,6 +2638,66 @@
         }
       }
 
+      .personalized-fields-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.92rem;
+      }
+
+      .personalized-fields-group[hidden] {
+        display: none;
+      }
+
+      .general-mode-notice {
+        padding: 0.72rem 0.9rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(248, 239, 196, 0.34);
+        background: rgba(201, 155, 60, 0.14);
+        color: var(--gold-bright);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        text-align: start;
+      }
+
+      .general-mode-notice[hidden] {
+        display: none;
+      }
+
+      .dialog-admin-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        padding: 0.6rem 0.82rem;
+        border-radius: 0.55rem;
+        border: 1px dashed rgba(248, 239, 196, 0.32);
+        background: rgba(0, 0, 0, 0.2);
+        font-size: 0.78rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      .dialog-admin-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--gold-bright);
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.35rem 0.68rem;
+        border-radius: 0.4rem;
+        border: 1px solid rgba(248, 239, 196, 0.42);
+        background: rgba(201, 155, 60, 0.16);
+        transition: background-color 0.16s ease, border-color 0.16s ease;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .dialog-admin-link:hover {
+          background: rgba(201, 155, 60, 0.3);
+          border-color: var(--gold-bright);
+        }
+      }
+
       .copy-feedback {
         font-size: 0.84rem;
         font-weight: 600;
@@ -2764,7 +2850,11 @@
         display: none;
       }
 
+      .caption-label[hidden],
+      .caption-recipient-km[hidden],
       .caption-recipient-en[hidden],
+      .letter-recipient[hidden],
+      .poster-recipient-block[hidden],
       .poster-recipient-en[hidden],
       .caption-recipient-role-group[hidden],
       .poster-recipient-role-group[hidden],
@@ -3222,15 +3312,28 @@
         </div>
         <p class="caption-hint">ចុចលើត្រាមាសដើម្បីបើកសំបុត្រភ្ញាក់ផ្អើល <span aria-hidden="true">•</span> <span lang="en">Tap the gold wax seal to open</span></p>
 
-        <button type="button" id="stage1-create-btn" class="creator-trigger">
-          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
-          </svg>
-          <span>សរសេរឈ្មោះអ្នកទទួល</span>
-          <span aria-hidden="true">•</span>
-          <span class="latin-label" lang="en">Write Receiver Name &amp; Send</span>
-        </button>
+        <div id="stage1-creator-actions" class="creator-actions-row">
+          <button type="button" id="stage1-create-btn" class="creator-trigger">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>សរសេរឈ្មោះអ្នកទទួល</span>
+            <span aria-hidden="true">•</span>
+            <span class="latin-label" lang="en">Write Receiver Name &amp; Send</span>
+          </button>
+
+          <a id="stage1-admin-link" href="/admin" class="creator-trigger is-admin-link">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <line x1="9" y1="10" x2="9" y2="20"/>
+            </svg>
+            <span>តារាងលីង &amp; CSV</span>
+            <span aria-hidden="true">•</span>
+            <span class="latin-label" lang="en">Admin Table</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -3276,8 +3379,8 @@
               <span class="divider-line"></span>
             </div>
 
-            <!-- 2. Personalized Bilingual Receiver Spotlight (Honored First) -->
-            <div class="poster-recipient-block reveal-item" style="--stagger: 3">
+            <!-- 2. Personalized Bilingual Receiver Spotlight (Honored First; Hidden in General/ទូទៅ Mode) -->
+            <div id="poster-recipient-block" class="poster-recipient-block reveal-item" style="--stagger: 3">
               <p class="poster-recipient-label">
                 <span data-for-km>សូមគោរពជូន</span> <span aria-hidden="true">•</span> <span lang="en" data-for-en>Specially For</span>
               </p>
@@ -3420,6 +3523,34 @@
       </div>
 
       <form id="creator-form" class="creator-form">
+        <fieldset class="field-group">
+          <legend class="field-label">
+            ប្រភេទអ្នកទទួល <span aria-hidden="true">•</span> <span class="label-en" lang="en">Recipient Mode</span>
+          </legend>
+          <div class="choice-grid-2 is-stack-mobile">
+            <div>
+              <input type="radio" id="recipient-mode-personal" name="recipient-mode" value="personal" class="choice-radio visually-hidden" checked>
+              <label for="recipient-mode-personal" class="choice-card">
+                <span class="choice-title">បុគ្គល • Personalized</span>
+                <span class="choice-sub">សរសេរឈ្មោះ និងតួនាទីអ្នកទទួល</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="recipient-mode-general" name="recipient-mode" value="general" class="choice-radio visually-hidden">
+              <label for="recipient-mode-general" class="choice-card">
+                <span class="choice-title">ទូទៅ • Everyone (General)</span>
+                <span class="choice-sub">គ្មានឈ្មោះ គ្មានតួនាទី • Wish Only</span>
+              </label>
+            </div>
+          </div>
+          <p id="general-mode-notice" class="general-mode-notice" hidden>
+            ជម្រើស «ទូទៅ» សម្រាប់ផ្ញើជូនគ្រប់គ្នា — លុបផ្នែកឈ្មោះ តួនាទី និងស៊ុមរូបភាពភ្ញៀវ បង្ហាញតែសារជូនពរឆ្នាំថ្មីប៉ុណ្ណោះ។
+            <br>
+            <span lang="en">General mode for everyone — hides receiver name, position, and guest frame, showing the New Year wish cleanly.</span>
+          </p>
+        </fieldset>
+
+        <div id="personalized-recipient-fields" class="personalized-fields-group">
         <div class="field-group">
           <label class="field-label" for="input-km">
             ឈ្មោះអ្នកទទួល (ភាសាខ្មែរ) <span aria-hidden="true">•</span> <span class="label-en" lang="en">Receiver Name (Khmer)</span>
@@ -3550,6 +3681,7 @@
             </div>
           </div>
         </fieldset>
+        </div>
 
         <fieldset class="field-group">
           <legend class="field-label">
@@ -3715,6 +3847,14 @@
           <button type="submit" id="preview-link-btn" class="btn-outline">
             មើលសាកល្បង / Preview
           </button>
+        </div>
+
+        <div class="dialog-admin-bar">
+          <span>មានបញ្ជីឈ្មោះ CSV ឬចង់កែប្រែលីងដែលបានបង្កើត?</span>
+          <a href="/admin" class="dialog-admin-link">
+            <span>បើកតារាងគ្រប់គ្រង &amp; CSV</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </form>
     </div>
@@ -3883,17 +4023,21 @@
       function readProfileFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : "");
-        const km = cleanParam(params.get("km") ?? "", 64);
-        const en = cleanParam(params.get("en") ?? "", 64);
-        const fallbackSingle = cleanParam(params.get("to") ?? params.get("name") ?? "", 64);
-        const roleKm = cleanParam(params.get("rkm") ?? params.get("role") ?? "", 100);
-        const roleEn = cleanParam(params.get("ren") ?? "", 100);
+        const generalParam = (params.get("general") ?? "").toLowerCase();
+        const modeParam = (params.get("mode") ?? "").toLowerCase();
+        const isGeneral = generalParam === "1" || generalParam === "true" || modeParam === "general";
+
+        const km = isGeneral ? "" : cleanParam(params.get("km") ?? "", 64);
+        const en = isGeneral ? "" : cleanParam(params.get("en") ?? "", 64);
+        const fallbackSingle = isGeneral ? "" : cleanParam(params.get("to") ?? params.get("name") ?? "", 64);
+        const roleKm = isGeneral ? "" : cleanParam(params.get("rkm") ?? params.get("role") ?? "", 100);
+        const roleEn = isGeneral ? "" : cleanParam(params.get("ren") ?? "", 100);
         const theme = normalizeTheme(params.get("theme") ?? "");
         const tone = normalizeTone(params.get("tone") ?? "");
         const corpParam = params.get("corp");
         const showCorp = corpParam !== "0" && corpParam !== "false";
 
-        const guestImg = sanitizeImageSrc(hashParams.get("gimg") ?? params.get("gimg") ?? "");
+        const guestImg = isGeneral ? "" : sanitizeImageSrc(hashParams.get("gimg") ?? params.get("gimg") ?? "");
 
         const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
         const hasSkm = params.has("skm");
@@ -3912,13 +4056,17 @@
           hasSkm || hasSen || hasStkm || hasSten || customSenderPhoto || !showSenderPhoto
         );
 
-        const isPersonalized = Boolean(km || en || fallbackSingle || roleKm || roleEn || guestImg);
-        const primaryName = km || fallbackSingle || en || DEFAULT_KM;
-        const secondaryEn = (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+        const isPersonalized = Boolean(isGeneral || km || en || fallbackSingle || roleKm || roleEn || guestImg);
+        const primaryName = isGeneral ? "" : km || fallbackSingle || en || DEFAULT_KM;
+        const secondaryEn =
+          !isGeneral && (km || fallbackSingle) && en && en.toLowerCase() !== primaryName.toLowerCase()
+            ? en
+            : "";
 
         return {
           theme,
           tone,
+          isGeneral,
           showCorp,
           km: km || fallbackSingle,
           en,
@@ -3950,8 +4098,11 @@
       const stageThemeRadios = document.querySelectorAll('input[name="stage-theme"]');
       const modalThemeRadios = document.querySelectorAll('input[name="theme"]');
       const modalToneRadios = document.querySelectorAll('input[name="tone"]');
+      const stage1CreatorActions = document.getElementById("stage1-creator-actions");
       const stage1CreateBtn = document.getElementById("stage1-create-btn");
       const stage2CreateBtn = document.getElementById("stage2-create-btn");
+      const envelopeHeadingEl = document.getElementById("envelope-heading");
+      const posterRecipientBlock = document.getElementById("poster-recipient-block");
       const founderProfileHero = document.getElementById("founder-profile-hero");
       const founderSignatureRule = document.getElementById("founder-signature-rule");
       const founderCorpMeta = document.getElementById("founder-corp-meta");
@@ -3993,12 +4144,13 @@
         const theme = normalizeTheme(envData.theme);
         const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
         const tone = normalizeTone(envData.tone);
-        const km = cleanParam(envData.km || "", 64);
-        const en = cleanParam(envData.en || "", 64);
-        const roleKm = cleanParam(envData.roleKm || "", 100);
-        const roleEn = cleanParam(envData.roleEn || "", 100);
+        const isGeneral = Boolean(envData.isGeneral);
+        const km = isGeneral ? "" : cleanParam(envData.km || "", 64);
+        const en = isGeneral ? "" : cleanParam(envData.en || "", 64);
+        const roleKm = isGeneral ? "" : cleanParam(envData.roleKm || "", 100);
+        const roleEn = isGeneral ? "" : cleanParam(envData.roleEn || "", 100);
         const showCorp = envData.showCorp !== false;
-        const guestImg = sanitizeImageSrc(envData.guestImg || "");
+        const guestImg = isGeneral ? "" : sanitizeImageSrc(envData.guestImg || "");
         const hasCustomSender = Boolean(envData.hasCustomSender);
         const hasCustomTitleKm = hasCustomSender && Boolean(envData.hasCustomTitleKm);
         const hasCustomTitleEn = hasCustomSender && Boolean(envData.hasCustomTitleEn);
@@ -4017,12 +4169,13 @@
         const customSenderPhoto = hasCustomSender ? sanitizeImageSrc(envData.senderPhoto || "") : "";
         const showSenderPhoto = hasCustomSender ? envData.showSenderPhoto !== false : true;
         const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
-        const primaryName = km || en || DEFAULT_KM;
-        const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+        const primaryName = isGeneral ? "" : km || en || DEFAULT_KM;
+        const secondaryEn = !isGeneral && km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
         return {
           theme,
           tone,
+          isGeneral,
           showCorp,
           km,
           en,
@@ -4056,6 +4209,7 @@
           ? {
               theme: DEFAULT_THEME,
               tone: DEFAULT_TONE,
+              isGeneral: false,
               showCorp: true,
               km: "",
               en: "",
@@ -4099,10 +4253,14 @@
       });
 
       function updateDocumentTitle(profile) {
+        const senderLabel = profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
+        if (profile.isGeneral) {
+          document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
+          return;
+        }
         const titleName = profile.secondaryEn
           ? `${profile.primaryName} (${profile.secondaryEn})`
           : profile.primaryName;
-        const senderLabel = profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
         document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName} | ${senderLabel}`;
       }
 
@@ -4204,11 +4362,21 @@
           el.textContent = toneCfg.forEn;
         });
 
+        const isGeneral = Boolean(profile.isGeneral);
+
+        if (envelopeHeadingEl) {
+          envelopeHeadingEl.hidden = isGeneral;
+        }
+        if (posterRecipientBlock) {
+          posterRecipientBlock.hidden = isGeneral;
+        }
+
         document.querySelectorAll("[data-recipient-primary]").forEach((el) => {
-          el.textContent = profile.primaryName;
+          el.textContent = isGeneral ? "" : profile.primaryName;
+          el.hidden = isGeneral;
         });
         document.querySelectorAll("[data-recipient-en]").forEach((el) => {
-          if (profile.secondaryEn) {
+          if (!isGeneral && profile.secondaryEn) {
             el.textContent = profile.secondaryEn;
             el.hidden = false;
           } else {
@@ -4217,12 +4385,14 @@
           }
         });
 
-        const displayRoleKm = profile.roleKm || "";
+        const displayRoleKm = isGeneral ? "" : profile.roleKm || "";
         const displayRoleEn =
-          profile.roleEn && profile.roleEn.toLowerCase() !== displayRoleKm.toLowerCase()
+          !isGeneral &&
+          profile.roleEn &&
+          profile.roleEn.toLowerCase() !== displayRoleKm.toLowerCase()
             ? profile.roleEn
             : "";
-        const hasRecipientRole = Boolean(displayRoleKm || displayRoleEn);
+        const hasRecipientRole = !isGeneral && Boolean(displayRoleKm || displayRoleEn);
 
         document.querySelectorAll("[data-recipient-role-km]").forEach((el) => {
           el.textContent = displayRoleKm;
@@ -4236,8 +4406,8 @@
           el.hidden = !hasRecipientRole;
         });
 
-        /* Guest Photo Frame: show and load overlay ONLY when a valid guest image is provided */
-        const hasGuestPhoto = Boolean(profile.guestImg);
+        /* Guest Photo Frame: show and load overlay ONLY when personalized & valid guest image provided */
+        const hasGuestPhoto = !isGeneral && Boolean(profile.guestImg);
         if (hasGuestPhoto) {
           guestFrameWraps.forEach((wrap) => ensureGuestFrameOverlayLoaded(wrap));
         }
@@ -4301,6 +4471,9 @@
         posterFirmFooter.hidden = !profile.showCorp;
 
         senderThemeBar.hidden = profile.isPersonalized;
+        if (stage1CreatorActions) {
+          stage1CreatorActions.hidden = profile.isPersonalized;
+        }
         stage1CreateBtn.hidden = profile.isPersonalized;
         stage2CreateBtn.hidden = profile.isPersonalized;
 
@@ -4493,7 +4666,9 @@
             posterHeading.focus();
           });
 
-          srStatus.textContent = `បានបើកសំបុត្រជូនពរឆ្នាំថ្មីជូន ${currentProfile.primaryName}។ Greeting card opened.`;
+          srStatus.textContent = currentProfile.isGeneral
+            ? "បានបើកសំបុត្រជូនពរឆ្នាំថ្មី។ Greeting card opened."
+            : `បានបើកសំបុត្រជូនពរឆ្នាំថ្មីជូន ${currentProfile.primaryName}។ Greeting card opened.`;
           isOpen = true;
         } finally {
           envelopeScene.classList.remove("is-animating");
@@ -4601,6 +4776,11 @@
           // Ignore config probe failure in offline preview
         }
       }
+
+      /* Recipient Mode Controls (Personalized vs General ទូទៅ) */
+      const recipientModeRadios = document.querySelectorAll('input[name="recipient-mode"]');
+      const personalizedRecipientFields = document.getElementById("personalized-recipient-fields");
+      const generalModeNotice = document.getElementById("general-mode-notice");
 
       /* Guest Frame & Photo Studio Controls */
       const guestFrameRadios = document.querySelectorAll('input[name="guest-frame-mode"]');
@@ -4766,6 +4946,21 @@
         return normalizeTone(checked ? checked.value : currentProfile.tone);
       }
 
+      function isGeneralModeSelected() {
+        const checked = creatorForm.querySelector('input[name="recipient-mode"]:checked');
+        return checked ? checked.value === "general" : false;
+      }
+
+      function updateRecipientModeUI() {
+        const general = isGeneralModeSelected();
+        if (personalizedRecipientFields) {
+          personalizedRecipientFields.hidden = general;
+        }
+        if (generalModeNotice) {
+          generalModeNotice.hidden = !general;
+        }
+      }
+
       function isGuestFrameModeEnabled() {
         const checked = creatorForm.querySelector('input[name="guest-frame-mode"]:checked');
         return checked ? checked.value === "frame" : false;
@@ -4869,12 +5064,13 @@
         const theme = getSelectedModalTheme();
         const themeCfg = THEMES[theme] || THEMES[DEFAULT_THEME];
         const tone = getSelectedModalTone();
-        const km = cleanParam(inputKm.value, 64);
-        const en = cleanParam(inputEn.value, 64);
-        const roleKm = cleanParam(inputRoleKm.value, 100);
-        const roleEn = cleanParam(inputRoleEn.value, 100);
+        const isGeneral = isGeneralModeSelected();
+        const km = isGeneral ? "" : cleanParam(inputKm.value, 64);
+        const en = isGeneral ? "" : cleanParam(inputEn.value, 64);
+        const roleKm = isGeneral ? "" : cleanParam(inputRoleKm.value, 100);
+        const roleEn = isGeneral ? "" : cleanParam(inputRoleEn.value, 100);
         const showCorp = inputCorp.checked;
-        const guestImg = getActiveGuestImage();
+        const guestImg = isGeneral ? "" : getActiveGuestImage();
 
         const customSender = isCustomSenderMode();
         const rawSenderKm = customSender ? cleanParam(inputSenderKm.value, 64) : DEFAULT_SENDER_KM;
@@ -4898,13 +5094,14 @@
             !showSenderPhoto)
         );
 
-        const isPersonalized = Boolean(km || en || roleKm || roleEn || guestImg);
-        const primaryName = km || en || DEFAULT_KM;
-        const secondaryEn = km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
+        const isPersonalized = Boolean(isGeneral || km || en || roleKm || roleEn || guestImg);
+        const primaryName = isGeneral ? "" : km || en || DEFAULT_KM;
+        const secondaryEn = !isGeneral && km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
         return {
           theme,
           tone,
+          isGeneral,
           showCorp,
           km,
           en,
@@ -4935,19 +5132,22 @@
         const draft = buildProfileFromForm();
         const themeCfg = THEMES[draft.theme] || THEMES[DEFAULT_THEME];
 
+        if (draft.isGeneral) url.searchParams.set("general", "1");
         if (draft.theme !== DEFAULT_THEME) url.searchParams.set("theme", draft.theme);
         if (draft.tone !== DEFAULT_TONE) url.searchParams.set("tone", draft.tone);
         if (!draft.showCorp) url.searchParams.set("corp", "0");
-        if (draft.km) url.searchParams.set("km", draft.km);
-        if (draft.en) url.searchParams.set("en", draft.en);
-        if (draft.roleKm) url.searchParams.set("rkm", draft.roleKm);
-        if (draft.roleEn) url.searchParams.set("ren", draft.roleEn);
+        if (!draft.isGeneral) {
+          if (draft.km) url.searchParams.set("km", draft.km);
+          if (draft.en) url.searchParams.set("en", draft.en);
+          if (draft.roleKm) url.searchParams.set("rkm", draft.roleKm);
+          if (draft.roleEn) url.searchParams.set("ren", draft.roleEn);
 
-        if (draft.guestImg) {
-          if (draft.guestImg.startsWith("data:")) {
-            hashParams.set("gimg", draft.guestImg);
-          } else {
-            url.searchParams.set("gimg", draft.guestImg);
+          if (draft.guestImg) {
+            if (draft.guestImg.startsWith("data:")) {
+              hashParams.set("gimg", draft.guestImg);
+            } else {
+              url.searchParams.set("gimg", draft.guestImg);
+            }
           }
         }
 
@@ -5007,11 +5207,11 @@
 
       async function mintSecureShortLink() {
         const draft = buildProfileFromForm();
-        if (!draft.km && !draft.en) {
+        if (!draft.isGeneral && !draft.km && !draft.en) {
           inputKm.setAttribute("aria-invalid", "true");
           inputEn.setAttribute("aria-invalid", "true");
           copyFeedback.textContent =
-            "សូមបញ្ចូលឈ្មោះអ្នកទទួលជាមុន • Please enter a Khmer or English receiver name.";
+            "សូមបញ្ចូលឈ្មោះអ្នកទទួលជាមុន ឬជ្រើសរើស «ទូទៅ» • Please enter a receiver name or select Everyone (General).";
           inputKm.focus();
           return null;
         }
@@ -5039,6 +5239,7 @@
             headers,
             body: JSON.stringify({
               pageType: "founder",
+              isGeneral: draft.isGeneral,
               theme: draft.theme,
               tone: draft.tone,
               showCorp: draft.showCorp,
@@ -5089,10 +5290,14 @@
         modalToneRadios.forEach((radio) => {
           radio.checked = radio.value === currentProfile.tone;
         });
-        inputKm.value = currentProfile.isPersonalized ? currentProfile.km : "";
-        inputEn.value = currentProfile.isPersonalized ? currentProfile.en : "";
-        inputRoleKm.value = currentProfile.isPersonalized ? currentProfile.roleKm : "";
-        inputRoleEn.value = currentProfile.isPersonalized ? currentProfile.roleEn : "";
+        recipientModeRadios.forEach((radio) => {
+          radio.checked = radio.value === (currentProfile.isGeneral ? "general" : "personal");
+        });
+        updateRecipientModeUI();
+        inputKm.value = currentProfile.isPersonalized && !currentProfile.isGeneral ? currentProfile.km : "";
+        inputEn.value = currentProfile.isPersonalized && !currentProfile.isGeneral ? currentProfile.en : "";
+        inputRoleKm.value = currentProfile.isPersonalized && !currentProfile.isGeneral ? currentProfile.roleKm : "";
+        inputRoleEn.value = currentProfile.isPersonalized && !currentProfile.isGeneral ? currentProfile.roleEn : "";
         inputCorp.checked = currentProfile.showCorp;
 
         /* Hydrate Guest Frame & Photo state */
@@ -5140,10 +5345,18 @@
         resetGeneratedState();
         syncBackendConfig();
         creatorDialog.showModal();
-        if (finePointerQuery.matches) {
+        if (finePointerQuery.matches && !currentProfile.isGeneral) {
           requestAnimationFrame(() => inputKm.focus());
         }
       }
+
+      recipientModeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          updateRecipientModeUI();
+          resetGeneratedState();
+        });
+      });
 
       stage1CreateBtn.addEventListener("click", openCreatorModal);
       stage2CreateBtn.addEventListener("click", openCreatorModal);
@@ -5349,12 +5562,17 @@
         const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());
         if (!shareUrl) return;
         const draft = buildProfileFromForm();
-        const label = draft.km || draft.en || DEFAULT_KM;
         const senderLabel = draft.senderKm || draft.senderEn || DEFAULT_SENDER_KM;
+        const shareTitle = draft.isGeneral
+          ? `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`
+          : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${draft.km || draft.en || DEFAULT_KM} | ${senderLabel}`;
+        const shareText = draft.isGeneral
+          ? `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} — Tap to open your New Year 2027 surprise envelope!`
+          : `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} ជូន ${draft.km || draft.en || DEFAULT_KM} — Tap to open your personal New Year 2027 surprise envelope!`;
         try {
           await navigator.share({
-            title: `សួស្តីឆ្នាំថ្មី ២០២៧ • ${label} | ${senderLabel}`,
-            text: `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} ជូន ${label} — Tap to open your personal New Year 2027 surprise envelope!`,
+            title: shareTitle,
+            text: shareText,
             url: shareUrl,
           });
         } catch {

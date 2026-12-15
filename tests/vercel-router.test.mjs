@@ -10,7 +10,7 @@ test("vercel.json is valid JSON with required rewrites, redirects, headers, and 
   const cfg = JSON.parse(raw);
 
   assert.equal(cfg.outputDirectory, "public");
-  assert.equal(cfg.functions["api/router.js"].includeFiles, "public/index.html");
+  assert.equal(cfg.functions["api/router.js"].includeFiles, "public/{index,admin}.html");
 
   const redirectSources = cfg.redirects.map((r) => r.source);
   assert.deepEqual(redirectSources, ["/firmfounder", "/firmfounder/", "/firmfounder/index.html"]);
@@ -23,9 +23,12 @@ test("vercel.json is valid JSON with required rewrites, redirects, headers, and 
   assert.deepEqual(sources, [
     "/api/health",
     "/api/config",
+    "/api/envelopes/bulk",
     "/api/envelopes",
     "/api/envelopes/:id/open",
     "/api/envelopes/:id",
+    "/admin",
+    "/admin/",
     "/to/:slugAndToken",
     "/e/:token",
   ]);
@@ -135,4 +138,26 @@ test("Vercel ASSETS binding loads the promoted founder HTML shell directly at ro
   assert.match(homeHtml, /image-set\([\s\S]*\/paper-pattern\.webp/);
   assert.match(homeHtml, /QUALITY_STEPS\s*=\s*\[0\.88,\s*0\.84,\s*0\.80,\s*0\.78\]/);
   assert.doesNotMatch(homeHtml, /tryEncode\("image\/webp",\s*0\.56\)/);
+  // Ensure General (ទូទៅ) mode controls and /admin link are present
+  assert.match(homeHtml, /id="recipient-mode-general"/);
+  assert.match(homeHtml, /ទូទៅ/);
+  assert.match(homeHtml, /id="poster-recipient-block"/);
+  assert.match(homeHtml, /href="\/admin"/);
+
+  // Ensure /admin route loads admin.html with private noindex headers
+  const adminReq = new Request("https://card.ann-associates.com/api/router?__route=admin", {
+    method: "GET",
+    headers: {
+      "x-forwarded-proto": "https",
+      "x-forwarded-host": "card.ann-associates.com",
+    },
+  });
+  const adminResp = await handleVercelRequest(adminReq, {});
+  assert.equal(adminResp.status, 200);
+  assert.equal(adminResp.headers.get("X-Robots-Tag"), "noindex, nofollow, noarchive");
+  const adminHtml = await adminResp.text();
+  assert.match(adminHtml, /csv-utils\.js/);
+  assert.match(adminHtml, /id="envelopes-tbody"/);
+  assert.match(adminHtml, /id="generate-bulk-btn"/);
+  assert.match(adminHtml, /id="edit-dialog"/);
 });

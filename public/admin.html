@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#421b13">
+  <title>គ្រប់គ្រងសំបុត្រជូនពរ &amp; នាំចូល CSV • Admin Studio | Ann &amp; Associates</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @layer reset, tokens, base, components;
+
+    @layer tokens {
+      :root {
+        --bg-950: #220d09;
+        --bg-900: #381610;
+        --bg-850: #491e16;
+        --bg-800: #5c271c;
+        --surface-card: rgba(48, 19, 13, 0.86);
+        --surface-card-strong: rgba(34, 13, 9, 0.94);
+        --surface-input: rgba(29, 11, 8, 0.92);
+        --surface-input-focus: rgba(54, 22, 15, 0.98);
+        --surface-dialog: linear-gradient(165deg, rgba(96, 40, 29, 0.97) 0%, rgba(50, 20, 14, 0.98) 58%, rgba(28, 11, 8, 0.99) 100%);
+        --surface-backdrop: rgba(18, 7, 5, 0.78);
+        --border-soft: rgba(248, 239, 196, 0.22);
+        --border-strong: rgba(248, 239, 196, 0.48);
+        --gold-bright: #f8efc4;
+        --gold-mid: #c99b3c;
+        --gold-deep: #9c7220;
+        --ink-primary: #fbf4e9;
+        --ink-muted: #e5d1bc;
+        --ink-on-gold: #33120b;
+        --danger: #ff8e88;
+        --danger-bg: rgba(220, 48, 48, 0.18);
+        --success: #a8f0b8;
+        --success-bg: rgba(46, 156, 72, 0.2);
+        --font-khmer: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+        --font-latin: "Cinzel", Georgia, serif;
+        --focus-ring: #f8efc4;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      h1, h2, h3, p { margin: 0; }
+      fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+      legend { padding: 0; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { background: transparent; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+    }
+
+    @layer base {
+      html {
+        color-scheme: dark;
+        background-color: var(--bg-950);
+      }
+
+      body {
+        min-block-size: 100dvh;
+        font-family: var(--font-khmer);
+        line-height: 1.6;
+        color: var(--ink-primary);
+        background-color: var(--bg-900);
+        background-image:
+          radial-gradient(ellipse 72% 48% at 50% 0%, rgba(226, 114, 91, 0.32) 0%, transparent 62%),
+          radial-gradient(ellipse 100% 90% at 50% 50%, rgba(102, 42, 30, 0.72) 0%, rgba(44, 18, 13, 0.96) 56%, rgba(26, 10, 7, 1) 100%);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :where(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .visually-hidden {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        inline-size: 1px !important;
+        block-size: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    @layer components {
+      .admin-shell {
+        max-inline-size: 84rem;
+        margin-inline: auto;
+        padding-block: clamp(1rem, 2.5vw, 2rem) 3rem;
+        padding-inline: clamp(0.85rem, 2.5vw, 1.75rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      /* Top Header */
+      .admin-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.15rem 1.35rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-card);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        min-inline-size: 0;
+      }
+
+      .brand-avatar {
+        inline-size: 3.1rem;
+        block-size: 3.1rem;
+        border-radius: 50%;
+        border: 2px solid var(--gold-bright);
+        object-fit: cover;
+        object-position: center 12%;
+        background: #fff;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.45rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.35;
+      }
+
+      .brand-sub {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-block-size: 2.75rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.6rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.12s var(--ease), background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+      }
+
+      .btn:active:not(:disabled) { transform: scale(0.975); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
+        color: var(--ink-on-gold);
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+      }
+
+      .btn-outline {
+        border: 1px solid var(--border-strong);
+        background: rgba(124, 54, 39, 0.36);
+        color: var(--ink-primary);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-outline:hover:not(:disabled) {
+          border-color: var(--gold-bright);
+          background: rgba(124, 54, 39, 0.72);
+        }
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--border-soft);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink-muted);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-ghost:hover:not(:disabled) {
+          border-color: var(--gold-bright);
+          color: var(--ink-primary);
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
+
+      .btn-danger {
+        border: 1px solid rgba(255, 142, 136, 0.48);
+        background: var(--danger-bg);
+        color: #ffd0cd;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-danger:hover:not(:disabled) {
+          border-color: var(--danger);
+          background: rgba(220, 48, 48, 0.34);
+        }
+      }
+
+      .btn-sm {
+        min-block-size: 2.25rem;
+        padding: 0.32rem 0.68rem;
+        font-size: 0.78rem;
+        border-radius: 0.45rem;
+      }
+
+      /* Passcode Unlock Banner */
+      .passcode-panel {
+        padding: 1.25rem 1.35rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-card-strong);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.85rem;
+      }
+
+      .passcode-panel[hidden] { display: none; }
+
+      /* Stats Grid */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+        gap: 0.85rem;
+      }
+
+      .stat-card {
+        padding: 0.95rem 1.15rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-card);
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .stat-label {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .stat-value {
+        font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.2;
+      }
+
+      /* Status Toast */
+      .status-banner {
+        padding: 0.75rem 1rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--border-strong);
+        background: rgba(201, 155, 60, 0.16);
+        color: var(--gold-bright);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .status-banner[hidden] { display: none; }
+      .status-banner.is-error {
+        border-color: rgba(255, 142, 136, 0.6);
+        background: var(--danger-bg);
+        color: #ffd5d2;
+      }
+      .status-banner.is-success {
+        border-color: rgba(168, 240, 184, 0.48);
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      /* Main Section Panel */
+      .panel {
+        padding: clamp(1rem, 2.2vw, 1.45rem);
+        border-radius: 1rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-card);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .panel[hidden] { display: none; }
+
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-end: 0.75rem;
+        border-block-end: 1px solid var(--border-soft);
+      }
+
+      .panel-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+
+      .panel-sub {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      /* Inputs & Forms */
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        min-inline-size: 0;
+      }
+
+      .field-group[hidden] { display: none; }
+
+      .field-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .field-label .en {
+        font-family: var(--font-latin);
+        font-size: 0.84em;
+        letter-spacing: 0.06em;
+        color: var(--gold-bright);
+      }
+
+      .input, .select, .textarea {
+        inline-size: 100%;
+        min-block-size: 2.75rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-soft);
+        background-color: var(--surface-input);
+        color: var(--ink-primary);
+        font-size: max(1rem, 0.92rem);
+        line-height: 1.45;
+      }
+
+      .textarea {
+        min-block-size: 7.5rem;
+        resize: vertical;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.86rem;
+      }
+
+      .input:focus, .select:focus, .textarea:focus {
+        border-color: var(--gold-bright);
+        background-color: var(--surface-input-focus);
+      }
+
+      .select option {
+        background-color: #2b110c;
+        color: #fbf4e9;
+      }
+
+      /* CSV Import Dropzone & Controls */
+      .import-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        gap: 1rem;
+      }
+
+      .dropzone {
+        border: 1.5px dashed var(--border-strong);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        background: rgba(0, 0, 0, 0.22);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.65rem;
+        transition: border-color 0.16s ease, background-color 0.16s ease;
+      }
+
+      .dropzone.is-dragover {
+        border-color: var(--gold-bright);
+        background: rgba(201, 155, 60, 0.16);
+      }
+
+      .csv-config-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .csv-config-wrap[hidden],
+      .edit-personal-fields[hidden] {
+        display: none;
+      }
+
+      .edit-personal-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .mapping-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+        gap: 0.75rem;
+        padding: 0.95rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .formula-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.38rem 0.72rem;
+        border-radius: 0.45rem;
+        background: rgba(201, 155, 60, 0.18);
+        border: 1px solid rgba(248, 239, 196, 0.32);
+        color: var(--gold-bright);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      /* Search & Filter Toolbar */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.7rem;
+      }
+
+      .filter-bar .search-field {
+        flex: 2 1 15rem;
+      }
+
+      .filter-bar .select-field {
+        flex: 0.8 1 9.5rem;
+      }
+
+      .filter-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-inline-start: auto;
+      }
+
+      /* Responsive Semantic Data Table (Modern Web Guidance pattern) */
+      .table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        max-block-size: min(68dvh, 42rem);
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-card-strong);
+        container-type: inline-size;
+      }
+
+      table.data-table {
+        inline-size: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        text-align: start;
+        font-size: 0.88rem;
+        --col-1: "#";
+        --col-2: "អ្នកទទួល • Receiver";
+        --col-3: "តួនាទី & ក្រុមហ៊ុន • Position";
+        --col-4: "ពណ៌ & ទម្រង់ • Style";
+        --col-5: "លីងសំបុត្រ • Generated Link";
+        --col-6: "ការបើក • Opens";
+        --col-7: "សកម្មភាព • Actions";
+      }
+
+      table.data-table caption {
+        caption-side: top;
+        text-align: start;
+        padding: 0.65rem 0.9rem;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        border-block-end: 1px solid var(--border-soft);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      table.data-table thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+      }
+
+      table.data-table thead th {
+        padding: 0.72rem 0.8rem;
+        background: #3d1811;
+        color: var(--gold-bright);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        border-block-end: 1px solid var(--border-strong);
+        white-space: nowrap;
+      }
+
+      table.data-table tbody tr {
+        transition: background-color 0.14s ease;
+      }
+
+      table.data-table tbody tr:hover {
+        background: rgba(248, 239, 196, 0.05);
+      }
+
+      table.data-table tbody tr.is-highlighted {
+        background: rgba(201, 155, 60, 0.16);
+      }
+
+      table.data-table tbody th,
+      table.data-table tbody td {
+        padding: 0.72rem 0.8rem;
+        border-block-end: 1px solid rgba(248, 239, 196, 0.12);
+        vertical-align: middle;
+      }
+
+      table.data-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background: #270f0b;
+        font-weight: 600;
+        text-align: start;
+      }
+
+      .cell-name-km {
+        font-weight: 700;
+        color: var(--gold-bright);
+        display: block;
+      }
+
+      .cell-name-en {
+        font-size: 0.82rem;
+        color: var(--ink-primary);
+        display: block;
+      }
+
+      .cell-sub {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        display: block;
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        border: 1px solid var(--border-soft);
+        background: rgba(255, 255, 255, 0.06);
+        white-space: nowrap;
+      }
+
+      .pill-general {
+        border-color: rgba(248, 239, 196, 0.55);
+        background: rgba(201, 155, 60, 0.22);
+        color: var(--gold-bright);
+      }
+
+      .swatch-dot {
+        inline-size: 0.62rem;
+        block-size: 0.62rem;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .dot-coltd { background: #e2725b; }
+      .dot-lawfirm { background: #3cc60e; }
+      .dot-academy { background: #fc1e26; }
+
+      .link-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-inline-size: 13rem;
+        max-inline-size: 21rem;
+      }
+
+      .short-link-anchor {
+        color: var(--gold-bright);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-size: 0.8rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+        min-inline-size: 0;
+      }
+
+      .row-actions {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .empty-state {
+        padding: 2.2rem 1rem;
+        text-align: center;
+        color: var(--ink-muted);
+      }
+
+      /* Container-query stacked mobile table layout */
+      @container (width < 760px) {
+        table.data-table,
+        table.data-table thead,
+        table.data-table tbody,
+        table.data-table tr,
+        table.data-table th,
+        table.data-table td {
+          display: block;
+        }
+
+        table.data-table thead {
+          display: none;
+        }
+
+        table.data-table tbody tr {
+          margin: 0.75rem;
+          border: 1px solid var(--border-soft);
+          border-radius: 0.75rem;
+          overflow: hidden;
+          background: rgba(45, 18, 12, 0.78);
+        }
+
+        table.data-table tbody th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background: #3d1811;
+          border-block-end: 1px solid var(--border-soft);
+        }
+
+        table.data-table tbody td {
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          padding: 0.55rem 0.85rem;
+          border-block-end: 1px solid rgba(248, 239, 196, 0.08);
+        }
+
+        table.data-table tbody td::before {
+          font-size: 0.72rem;
+          font-weight: 700;
+          color: var(--ink-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+        }
+
+        table.data-table tbody td:nth-child(1)::before { content: var(--col-1); }
+        table.data-table tbody td:nth-child(2)::before { content: var(--col-2); }
+        table.data-table tbody td:nth-child(3)::before { content: var(--col-3); }
+        table.data-table tbody td:nth-child(4)::before { content: var(--col-4); }
+        table.data-table tbody td:nth-child(5)::before { content: var(--col-5); }
+        table.data-table tbody td:nth-child(6)::before { content: var(--col-6); }
+        table.data-table tbody td:nth-child(7)::before { content: var(--col-7); }
+
+        .link-cell {
+          min-inline-size: 0;
+          max-inline-size: 100%;
+        }
+      }
+
+      /* Preview table inline inputs */
+      .preview-input {
+        inline-size: 100%;
+        min-inline-size: 7.5rem;
+        min-block-size: 2.2rem;
+        padding: 0.3rem 0.5rem;
+        border-radius: 0.4rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(20, 8, 5, 0.82);
+        color: var(--ink-primary);
+        font-size: 0.84rem;
+      }
+
+      /* Native Modal Dialogs */
+      dialog.admin-dialog {
+        inline-size: min(94vw, 38rem);
+        max-block-size: 92dvh;
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 1rem;
+        background-color: var(--bg-900);
+        background-image: var(--surface-dialog);
+        color: var(--ink-primary);
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+
+      dialog.admin-dialog:modal {
+        overscroll-behavior: contain;
+      }
+
+      dialog.admin-dialog::backdrop {
+        background: var(--surface-backdrop);
+        backdrop-filter: blur(6px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+
+      .dialog-inner {
+        padding: clamp(1.15rem, 3vw, 1.65rem);
+        display: flex;
+        flex-direction: column;
+        gap: 0.95rem;
+      }
+
+      .dialog-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-end: 0.75rem;
+        border-block-end: 1px solid var(--border-soft);
+      }
+
+      .dialog-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+
+      .dialog-close {
+        min-inline-size: 2.4rem;
+        min-block-size: 2.4rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        display: grid;
+        place-items: center;
+        color: var(--ink-primary);
+      }
+
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      @media (max-width: 560px) {
+        .form-grid-2 { grid-template-columns: 1fr; }
+      }
+
+      .choice-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .choice-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .choice-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.15rem;
+        padding: 0.55rem;
+        border-radius: 0.55rem;
+        border: 1.5px solid var(--border-soft);
+        background: rgba(34, 13, 9, 0.72);
+        text-align: center;
+        cursor: pointer;
+        min-block-size: 3.35rem;
+      }
+
+      input[type="radio"]:checked + .choice-card {
+        border-color: var(--gold-bright);
+        background: rgba(138, 60, 44, 0.82);
+      }
+
+      input[type="radio"]:focus-visible + .choice-card {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .choice-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .choice-sub {
+        font-size: 0.72rem;
+        color: var(--ink-muted);
+      }
+
+      .toggle-label {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.58rem 0.8rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(34, 13, 9, 0.66);
+        cursor: pointer;
+        font-size: 0.84rem;
+      }
+
+      .toggle-label input[type="checkbox"] {
+        inline-size: 1.1rem;
+        block-size: 1.1rem;
+        accent-color: #d9b04c;
+      }
+
+      .dialog-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.6rem;
+        padding-block-start: 0.5rem;
+        border-block-start: 1px solid var(--border-soft);
+      }
+
+      .company-helper-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-end;
+      }
+
+      .company-helper-row .field-group { flex: 1; }
+
+      .edit-link-banner {
+        padding: 0.6rem 0.8rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(0, 0, 0, 0.24);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        word-break: break-all;
+      }
+
+      .edit-link-banner[hidden] { display: none; }
+      .edit-link-banner strong { color: var(--gold-bright); }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="brand-group">
+        <img src="/images/founder-portrait.jpg" alt="" width="50" height="50" class="brand-avatar">
+        <div>
+          <h1 class="brand-title">តារាងគ្រប់គ្រងសំបុត្រជូនពរ &amp; នាំចូល CSV</h1>
+          <p class="brand-sub" lang="en">Ann &amp; Associates — Bulk CSV Link Generator &amp; Editable Links Directory</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="/" class="btn btn-ghost">← សំបុត្រដើម / Envelope Studio</a>
+        <button type="button" id="quick-general-btn" class="btn btn-outline">
+          + បង្កើតលីងទូទៅ (ទូទៅ / Everyone)
+        </button>
+        <button type="button" id="open-csv-btn" class="btn btn-outline">
+          នាំចូល CSV / Excel
+        </button>
+        <button type="button" id="open-new-btn" class="btn btn-gold">
+          + បង្កើតលីងថ្មី / New Link
+        </button>
+      </div>
+    </header>
+
+    <!-- Optional Passcode Unlock (Auto-shown only if CREATOR_PASSCODE is configured) -->
+    <section id="passcode-panel" class="passcode-panel" hidden aria-label="Creator Passcode">
+      <div class="field-group" style="flex: 1 1 16rem;">
+        <label class="field-label" for="admin-passcode-input">
+          លេខកូដសម្ងាត់អ្នកគ្រប់គ្រង • <span class="en" lang="en">Creator Passcode</span>
+        </label>
+        <input
+          id="admin-passcode-input"
+          type="password"
+          class="input"
+          autocomplete="current-password"
+          placeholder="Enter creator passcode to unlock admin table"
+        >
+      </div>
+      <button type="button" id="unlock-admin-btn" class="btn btn-gold">
+        ដោះសោ / Unlock Admin
+      </button>
+    </section>
+
+    <!-- Live Status Banner -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Summary KPI Cards -->
+    <section class="stats-grid" aria-label="Summary statistics">
+      <div class="stat-card">
+        <span class="stat-label">លីងសរុប • Total Links</span>
+        <span id="stat-total" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">សំបុត្របុគ្គល • Personalized</span>
+        <span id="stat-personal" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">សំបុត្រទូទៅ • General (ទូទៅ)</span>
+        <span id="stat-general" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">ចំនួនដងបើកមើល • Total Opens</span>
+        <span id="stat-opens" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <!-- Bulk CSV / Excel Import Studio -->
+    <section id="csv-studio-panel" class="panel" hidden aria-labelledby="csv-studio-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="csv-studio-heading" class="panel-title">នាំចូលបញ្ជីឈ្មោះពី CSV / Excel • Bulk Link Generator</h2>
+          <p class="panel-sub">
+            រូបមន្តស្វ័យប្រវត្តិ៖ ឈ្មោះខ្មែរដាក់ខ្មែរ ឈ្មោះអង់គ្លេសដាក់អង់គ្លេស និង តួនាទី = Position + "of" + Company Name
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="download-sample-csv-btn" class="btn btn-ghost btn-sm">
+            ទាញយកគំរូ CSV / Sample CSV
+          </button>
+          <button type="button" id="close-csv-btn" class="btn btn-ghost btn-sm">
+            បិទ / Hide
+          </button>
+        </div>
+      </div>
+
+      <div class="import-grid">
+        <div id="csv-dropzone" class="dropzone">
+          <p style="font-weight: 600; color: var(--gold-bright);">ជ្រើសរើស ឬ ទាញឯកសារ CSV មកដាក់ទីនេះ</p>
+          <p class="panel-sub" lang="en">Upload .csv exported from Excel or Google Sheets (UTF-8 supported)</p>
+          <label for="csv-file-input" class="btn btn-gold btn-sm">
+            ជ្រើសរើសឯកសារ CSV / Choose CSV File
+          </label>
+          <input id="csv-file-input" type="file" accept=".csv,.tsv,.txt,text/csv" class="visually-hidden">
+          <span id="csv-file-name" class="panel-sub"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="csv-paste-input">
+            ឬ ចម្លងតារាងពី Excel / Google Sheets មកបិទភ្ជាប់ទីនេះ • <span class="en" lang="en">Or Paste CSV / Excel Rows</span>
+          </label>
+          <textarea
+            id="csv-paste-input"
+            class="textarea"
+            placeholder="Name,Position,Company&#10;Mr. Sok Chantrea,Managing Director,ABC Bank&#10;លោកស្រី ចាន់ ដារ៉ា,ប្រធាននាយកដ្ឋាន,ក្រុមហ៊ុន អាន & អាសូស៊ីអេត"
+          ></textarea>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" id="parse-paste-btn" class="btn btn-outline btn-sm">
+              អានទិន្នន័យតារាង / Parse Table
+            </button>
+            <button type="button" id="clear-csv-btn" class="btn btn-ghost btn-sm">
+              សម្អាត / Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column Mapping & Batch Options (Shown once rows are parsed) -->
+      <div id="csv-config-wrap" class="csv-config-wrap" hidden>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;">
+          <span class="formula-badge">
+            Formula: Position = Position + "<span id="formula-en-preview">of</span>" + Company Name (Auto Khmer / English)
+          </span>
+          <span id="csv-row-count-label" class="panel-sub"></span>
+        </div>
+
+        <div class="mapping-grid">
+          <div class="field-group">
+            <label class="field-label" for="map-name-auto">ឈ្មោះ (Auto Km/En) • Name</label>
+            <select id="map-name-auto" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="map-honorific">គោរមងារ (Optional) • Title</label>
+            <select id="map-honorific" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="map-name-km">ឈ្មោះខ្មែរ (បើញែក) • Name Km</label>
+            <select id="map-name-km" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="map-name-en">ឈ្មោះអង់គ្លេស (បើញែក) • Name En</label>
+            <select id="map-name-en" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="map-position">តួនាទី • Position</label>
+            <select id="map-position" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="map-company">ក្រុមហ៊ុន • Company Name</label>
+            <select id="map-company" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="batch-theme">ពណ៌សំបុត្រលំនាំដើម • Default Color</label>
+            <select id="batch-theme" class="select">
+              <option value="coltd">Co., Ltd. (ទឹកក្រូចការ៉ុត)</option>
+              <option value="lawfirm">Law Firm (បៃតង)</option>
+              <option value="academy">Academy (ក្រហម)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="batch-tone">ទម្រង់សារ • Greeting Style</label>
+            <select id="batch-tone" class="select">
+              <option value="collaborator">ដៃគូសហការ • Collaborator</option>
+              <option value="beloved">មនុស្សជាទីស្រឡាញ់ • Beloved</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="batch-km-connector">ពាក្យភ្ជាប់ខ្មែរ • Khmer Connector</label>
+            <select id="batch-km-connector" class="select">
+              <option value="នៃ">នៃ (ឧ. ប្រធាន នៃ ក្រុមហ៊ុន)</option>
+              <option value="of">of (ឧ. ប្រធាន of ក្រុមហ៊ុន)</option>
+              <option value="">ដកឃ្លា / Space Only</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-label" for="batch-show-corp" style="max-inline-size: fit-content;">
+          <input type="checkbox" id="batch-show-corp" checked>
+          <span>បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុនលើសំបុត្រទាំងអស់ • Show Sender Title &amp; Firm Logo</span>
+        </label>
+
+        <!-- Editable Preview Table -->
+        <div tabindex="0" role="region" aria-labelledby="csv-preview-caption" class="table-wrapper" style="max-block-size: 24rem;">
+          <table class="data-table" style="--col-1:'#';--col-2:'ឈ្មោះខ្មែរ • Khmer Name';--col-3:'ឈ្មោះអង់គ្លេស • English Name';--col-4:'តួនាទីខ្មែរ • Position (Km)';--col-5:'តួនាទីអង់គ្លេស • Position (En)';--col-6:'ពណ៌ • Theme';--col-7:'លុប';">
+            <caption id="csv-preview-caption">មើលជាមុន និងកែសម្រួលមុនបង្កើតលីងទាំងអស់ • Preview &amp; Edit Before Generating</caption>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ឈ្មោះខ្មែរ • Khmer Name</th>
+                <th>ឈ្មោះអង់គ្លេស • English Name</th>
+                <th>តួនាទីខ្មែរ • Position (Km)</th>
+                <th>តួនាទីអង់គ្លេស • Position (En)</th>
+                <th>ពណ៌ • Theme</th>
+                <th>សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="csv-preview-tbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <p class="panel-sub">
+            ពិនិត្យឈ្មោះ និងតួនាទីខាងលើ រួចចុចប៊ូតុងដើម្បីបង្កើតលីងទាំងអស់ចូលក្នុងតារាងគ្រប់គ្រង។
+          </p>
+          <button type="button" id="generate-bulk-btn" class="btn btn-gold">
+            បង្កើតលីងទាំងអស់ • Generate All Links
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Envelopes Table -->
+    <section class="panel" aria-labelledby="saved-links-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="saved-links-heading" class="panel-title">តារាងលីងសំបុត្រជូនពរទាំងអស់ • Saved Envelope Links</h2>
+          <p class="panel-sub">ចុច «កែប្រែ / Edit» ដើម្បីកែឈ្មោះ តួនាទី ឬពណ៌សំបុត្របានគ្រប់ពេល ដោយរក្សាលីងដើមដដែល។</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="copy-all-links-btn" class="btn btn-outline btn-sm">
+            ចម្លងលីងទាំងអស់ / Copy All
+          </button>
+          <button type="button" id="export-csv-btn" class="btn btn-outline btn-sm">
+            នាំចេញ CSV / Export CSV
+          </button>
+          <button type="button" id="refresh-table-btn" class="btn btn-ghost btn-sm">
+            ផ្ទុកឡើងវិញ / Refresh
+          </button>
+        </div>
+      </div>
+
+      <search>
+        <form id="filter-form" class="filter-bar">
+          <div class="field-group search-field">
+            <label class="field-label" for="search-input">ស្វែងរក • <span class="en" lang="en">Search Name, Position, Company</span></label>
+            <input
+              id="search-input"
+              name="q"
+              type="search"
+              class="input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="ស្វែងរកឈ្មោះ តួនាទី ក្រុមហ៊ុន ឬលីង..."
+            >
+          </div>
+          <div class="field-group select-field">
+            <label class="field-label" for="filter-type">ប្រភេទ • Type</label>
+            <select id="filter-type" name="type" class="select">
+              <option value="all">ទាំងអស់ • All</option>
+              <option value="personal">បុគ្គល • Personalized</option>
+              <option value="general">ទូទៅ • Everyone</option>
+            </select>
+          </div>
+          <div class="field-group select-field">
+            <label class="field-label" for="filter-theme">ពណ៌សំបុត្រ • Color</label>
+            <select id="filter-theme" name="theme" class="select">
+              <option value="all">គ្រប់ពណ៌ • All Colors</option>
+              <option value="coltd">Co., Ltd.</option>
+              <option value="lawfirm">Law Firm</option>
+              <option value="academy">Academy</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-outline">ស្វែងរក / Search</button>
+        </form>
+      </search>
+
+      <div tabindex="0" role="region" aria-labelledby="links-table-caption" class="table-wrapper">
+        <table class="data-table">
+          <caption id="links-table-caption">បញ្ជីលីងសំបុត្រជូនពរឆ្នាំថ្មី ២០២៧ • Generated Digital Envelope Links</caption>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>អ្នកទទួល • Receiver</th>
+              <th>តួនាទី &amp; ក្រុមហ៊ុន • Position</th>
+              <th>ពណ៌ &amp; ទម្រង់ • Style</th>
+              <th>លីងសំបុត្រ • Generated Link</th>
+              <th>ការបើក • Opens</th>
+              <th>សកម្មភាព • Actions</th>
+            </tr>
+          </thead>
+          <tbody id="envelopes-tbody">
+            <tr>
+              <td colspan="7" class="empty-state">កំពុងផ្ទុកទិន្នន័យ... • Loading saved envelopes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Create / Edit Envelope Modal -->
+  <dialog id="edit-dialog" class="admin-dialog" closedby="any" aria-labelledby="edit-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h1 id="edit-dialog-title" class="dialog-title">កែប្រែសំបុត្រជូនពរ • Edit Envelope</h1>
+          <p id="edit-dialog-subtitle" class="panel-sub">Update receiver details while keeping the same short link</p>
+        </div>
+        <button type="button" id="edit-dialog-close" class="dialog-close" aria-label="Close edit dialog">✕</button>
+      </div>
+
+      <div id="edit-link-banner" class="edit-link-banner" hidden>
+        លីងបច្ចុប្បន្ន / Current Link: <strong id="edit-current-url"></strong>
+      </div>
+
+      <form id="edit-form" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <fieldset class="field-group">
+          <legend class="field-label">ប្រភេទអ្នកទទួល • <span class="en" lang="en">Recipient Mode</span></legend>
+          <div class="choice-row">
+            <div>
+              <input type="radio" id="edit-mode-personal" name="edit-mode" value="personal" class="visually-hidden" checked>
+              <label for="edit-mode-personal" class="choice-card">
+                <span class="choice-title">បុគ្គល • Personalized</span>
+                <span class="choice-sub">មានឈ្មោះ និងតួនាទី</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="edit-mode-general" name="edit-mode" value="general" class="visually-hidden">
+              <label for="edit-mode-general" class="choice-card">
+                <span class="choice-title">ទូទៅ • Everyone</span>
+                <span class="choice-sub">គ្មានឈ្មោះ គ្មានតួនាទី • Wish Only</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="edit-personal-fields" class="edit-personal-fields">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="edit-km">ឈ្មោះ (ខ្មែរ) • Name (Khmer)</label>
+              <input id="edit-km" name="km" type="text" maxlength="64" class="input" placeholder="ឧ. លោក សុខ ចន្ទ្រា">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edit-en">ឈ្មោះ (អង់គ្លេស) • Name (English)</label>
+              <input id="edit-en" name="en" type="text" maxlength="64" class="input" placeholder="e.g. Mr. Sok Chantrea">
+            </div>
+          </div>
+
+          <div class="company-helper-row">
+            <div class="field-group">
+              <label class="field-label" for="edit-company">ឈ្មោះក្រុមហ៊ុន • Company Name (Optional)</label>
+              <input id="edit-company" name="companyName" type="text" maxlength="120" class="input" placeholder="e.g. ABC Bank">
+            </div>
+            <button type="button" id="apply-formula-btn" class="btn btn-outline btn-sm" style="min-block-size: 2.75rem;">
+              + of Company
+            </button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="edit-role-km">តួនាទី (ខ្មែរ) • Position (Khmer)</label>
+              <input id="edit-role-km" name="roleKm" type="text" maxlength="100" class="input" placeholder="ឧ. អគ្គនាយក នៃ ក្រុមហ៊ុន...">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edit-role-en">តួនាទី (អង់គ្លេស) • Position (English)</label>
+              <input id="edit-role-en" name="roleEn" type="text" maxlength="100" class="input" placeholder="e.g. CEO of ABC Bank">
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="field-label">ពណ៌សំបុត្រ • <span class="en" lang="en">Envelope Color</span></legend>
+          <div class="choice-row-3">
+            <div>
+              <input type="radio" id="edit-theme-coltd" name="edit-theme" value="coltd" class="visually-hidden" checked>
+              <label for="edit-theme-coltd" class="choice-card">
+                <span class="choice-title"><span class="swatch-dot dot-coltd"></span>Co., Ltd.</span>
+                <span class="choice-sub">ទឹកក្រូចការ៉ុត</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="edit-theme-lawfirm" name="edit-theme" value="lawfirm" class="visually-hidden">
+              <label for="edit-theme-lawfirm" class="choice-card">
+                <span class="choice-title"><span class="swatch-dot dot-lawfirm"></span>Law Firm</span>
+                <span class="choice-sub">បៃតង</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="edit-theme-academy" name="edit-theme" value="academy" class="visually-hidden">
+              <label for="edit-theme-academy" class="choice-card">
+                <span class="choice-title"><span class="swatch-dot dot-academy"></span>Academy</span>
+                <span class="choice-sub">ក្រហម</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">ទម្រង់សារជូនពរ • <span class="en" lang="en">Greeting Style</span></legend>
+          <div class="choice-row">
+            <div>
+              <input type="radio" id="edit-tone-collaborator" name="edit-tone" value="collaborator" class="visually-hidden" checked>
+              <label for="edit-tone-collaborator" class="choice-card">
+                <span class="choice-title">ដៃគូសហការ • Collaborator</span>
+                <span class="choice-sub">Partners &amp; Clients</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="edit-tone-beloved" name="edit-tone" value="beloved" class="visually-hidden">
+              <label for="edit-tone-beloved" class="choice-card">
+                <span class="choice-title">មនុស្សជាទីស្រឡាញ់ • Beloved</span>
+                <span class="choice-sub">Family &amp; Friends</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <label class="toggle-label" for="edit-show-corp">
+          <input type="checkbox" id="edit-show-corp" checked>
+          <span>បង្ហាញតួនាទី និងឡូហ្គោក្រុមហ៊ុន • Show Sender Title &amp; Firm Logo</span>
+        </label>
+
+        <p id="edit-form-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+        <div class="dialog-footer">
+          <button type="button" id="edit-cancel-btn" class="btn btn-ghost">បោះបង់ / Cancel</button>
+          <button type="submit" id="edit-save-btn" class="btn btn-gold">រក្សាទុកការកែប្រែ / Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="delete-dialog" class="admin-dialog" style="inline-size: min(92vw, 26rem);" aria-labelledby="delete-dialog-title">
+    <div class="dialog-inner">
+      <h1 id="delete-dialog-title" class="dialog-title">លុបលីងសំបុត្រនេះ? • Delete Envelope?</h1>
+      <p id="delete-dialog-desc" class="panel-sub" style="font-size: 0.9rem; color: var(--ink-primary);"></p>
+      <form method="dialog" class="dialog-footer">
+        <button value="cancel" class="btn btn-ghost" autofocus>បោះបង់ / Cancel</button>
+        <button value="confirm" class="btn btn-danger">លុបចោល / Delete</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import {
+      autoDetectColumns,
+      buildEnvelopeDraftFromRow,
+      containsKhmer,
+      formatPositionWithCompany,
+      generateEnvelopesCsvExport,
+      parseDelimitedText,
+    } from "/csv-utils.js";
+
+    const PASSCODE_SESSION_KEY = "ann_envelope_creator_passcode";
+    const THEME_LABELS = {
+      coltd: "Co., Ltd.",
+      lawfirm: "Law Firm",
+      academy: "Academy",
+    };
+
+    const statusBanner = document.getElementById("status-banner");
+    const passcodePanel = document.getElementById("passcode-panel");
+    const adminPasscodeInput = document.getElementById("admin-passcode-input");
+    const unlockAdminBtn = document.getElementById("unlock-admin-btn");
+
+    const statTotal = document.getElementById("stat-total");
+    const statPersonal = document.getElementById("stat-personal");
+    const statGeneral = document.getElementById("stat-general");
+    const statOpens = document.getElementById("stat-opens");
+
+    const csvStudioPanel = document.getElementById("csv-studio-panel");
+    const openCsvBtn = document.getElementById("open-csv-btn");
+    const closeCsvBtn = document.getElementById("close-csv-btn");
+    const downloadSampleCsvBtn = document.getElementById("download-sample-csv-btn");
+    const csvDropzone = document.getElementById("csv-dropzone");
+    const csvFileInput = document.getElementById("csv-file-input");
+    const csvFileName = document.getElementById("csv-file-name");
+    const csvPasteInput = document.getElementById("csv-paste-input");
+    const parsePasteBtn = document.getElementById("parse-paste-btn");
+    const clearCsvBtn = document.getElementById("clear-csv-btn");
+    const csvConfigWrap = document.getElementById("csv-config-wrap");
+    const csvRowCountLabel = document.getElementById("csv-row-count-label");
+    const csvPreviewTbody = document.getElementById("csv-preview-tbody");
+    const generateBulkBtn = document.getElementById("generate-bulk-btn");
+
+    const mapSelects = {
+      nameAuto: document.getElementById("map-name-auto"),
+      honorific: document.getElementById("map-honorific"),
+      nameKm: document.getElementById("map-name-km"),
+      nameEn: document.getElementById("map-name-en"),
+      position: document.getElementById("map-position"),
+      company: document.getElementById("map-company"),
+    };
+    const batchThemeSelect = document.getElementById("batch-theme");
+    const batchToneSelect = document.getElementById("batch-tone");
+    const batchKmConnector = document.getElementById("batch-km-connector");
+    const batchShowCorp = document.getElementById("batch-show-corp");
+
+    const filterForm = document.getElementById("filter-form");
+    const searchInput = document.getElementById("search-input");
+    const filterType = document.getElementById("filter-type");
+    const filterTheme = document.getElementById("filter-theme");
+    const envelopesTbody = document.getElementById("envelopes-tbody");
+    const copyAllLinksBtn = document.getElementById("copy-all-links-btn");
+    const exportCsvBtn = document.getElementById("export-csv-btn");
+    const refreshTableBtn = document.getElementById("refresh-table-btn");
+
+    const quickGeneralBtn = document.getElementById("quick-general-btn");
+    const openNewBtn = document.getElementById("open-new-btn");
+
+    const editDialog = document.getElementById("edit-dialog");
+    const editDialogTitle = document.getElementById("edit-dialog-title");
+    const editDialogSubtitle = document.getElementById("edit-dialog-subtitle");
+    const editDialogClose = document.getElementById("edit-dialog-close");
+    const editLinkBanner = document.getElementById("edit-link-banner");
+    const editCurrentUrl = document.getElementById("edit-current-url");
+    const editForm = document.getElementById("edit-form");
+    const editPersonalFields = document.getElementById("edit-personal-fields");
+    const editKm = document.getElementById("edit-km");
+    const editEn = document.getElementById("edit-en");
+    const editCompany = document.getElementById("edit-company");
+    const applyFormulaBtn = document.getElementById("apply-formula-btn");
+    const editRoleKm = document.getElementById("edit-role-km");
+    const editRoleEn = document.getElementById("edit-role-en");
+    const editShowCorp = document.getElementById("edit-show-corp");
+    const editFormFeedback = document.getElementById("edit-form-feedback");
+    const editCancelBtn = document.getElementById("edit-cancel-btn");
+    const editSaveBtn = document.getElementById("edit-save-btn");
+
+    const deleteDialog = document.getElementById("delete-dialog");
+    const deleteDialogDesc = document.getElementById("delete-dialog-desc");
+
+    let savedEnvelopes = [];
+    let highlightedTokens = new Set();
+    let parsedCsv = { headers: [], rows: [] };
+    let csvMapping = {};
+    let bulkDrafts = [];
+    let editingToken = null;
+    let pendingDeleteEnvelope = null;
+
+    // Progressive Safari fallback for <dialog closedby="any">
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => {
+          pressedOutside = isOutside(e, dialog);
+        });
+        dialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && isOutside(e, dialog)) dialog.close();
+          pressedOutside = false;
+        });
+      }
+    }
+
+    function getPasscode() {
+      const typed = adminPasscodeInput ? adminPasscodeInput.value.trim() : "";
+      if (typed) return typed;
+      try {
+        return (sessionStorage.getItem(PASSCODE_SESSION_KEY) || "").trim();
+      } catch {
+        return "";
+      }
+    }
+
+    function savePasscode(code) {
+      if (!code) return;
+      try {
+        sessionStorage.setItem(PASSCODE_SESSION_KEY, code);
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
+    }
+
+    function buildAuthHeaders(isJson = false) {
+      const headers = { Accept: "application/json" };
+      if (isJson) headers["Content-Type"] = "application/json";
+      const code = getPasscode();
+      if (code) headers["X-Creator-Passcode"] = code;
+      return headers;
+    }
+
+    function showBanner(message, type = "info") {
+      if (!message) {
+        statusBanner.hidden = true;
+        statusBanner.textContent = "";
+        return;
+      }
+      statusBanner.textContent = message;
+      statusBanner.className = `status-banner${type === "error" ? " is-error" : type === "success" ? " is-success" : ""}`;
+      statusBanner.hidden = false;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+    }
+
+    function createEl(tag, attrs = {}, text = "") {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "className") el.className = v;
+        else if (k === "textContent") el.textContent = v;
+        else el.setAttribute(k, v);
+      }
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    /* ===========================================================
+       1. LOAD & RENDER SAVED ENVELOPES TABLE
+       =========================================================== */
+    async function loadEnvelopes() {
+      const params = new URLSearchParams();
+      const q = searchInput.value.trim();
+      if (q) params.set("q", q);
+      if (filterType.value !== "all") params.set("type", filterType.value);
+      if (filterTheme.value !== "all") params.set("theme", filterTheme.value);
+      params.set("limit", "500");
+
+      try {
+        const resp = await fetch(`/api/envelopes?${params.toString()}`, {
+          headers: buildAuthHeaders(false),
+        });
+        const data = await resp.json().catch(() => ({}));
+
+        if (!resp.ok) {
+          if (data.requiresPasscode) {
+            passcodePanel.hidden = false;
+            envelopesTbody.replaceChildren();
+            const tr = document.createElement("tr");
+            const td = createEl("td", { colspan: "7", className: "empty-state" }, "សូមបញ្ចូលលេខកូដសម្ងាត់ខាងលើដើម្បីមើលតារាង • Enter creator passcode above to unlock.");
+            tr.appendChild(td);
+            envelopesTbody.appendChild(tr);
+            return;
+          }
+          showBanner(data.error || `Failed to load links (HTTP ${resp.status})`, "error");
+          return;
+        }
+
+        passcodePanel.hidden = true;
+        savedEnvelopes = Array.isArray(data.items) ? data.items : [];
+        if (data.stats) {
+          statTotal.textContent = String(data.stats.total ?? savedEnvelopes.length);
+          statPersonal.textContent = String(data.stats.personalCount ?? 0);
+          statGeneral.textContent = String(data.stats.generalCount ?? 0);
+          statOpens.textContent = String(data.stats.totalOpens ?? 0);
+        }
+        renderSavedTable();
+      } catch {
+        showBanner("មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ • Unable to connect to backend API.", "error");
+      }
+    }
+
+    function renderSavedTable() {
+      envelopesTbody.replaceChildren();
+
+      if (savedEnvelopes.length === 0) {
+        const tr = document.createElement("tr");
+        const td = createEl(
+          "td",
+          { colspan: "7", className: "empty-state" },
+          "មិនទាន់មានលីងនៅក្នុងតារាងទេ — ចុច «+ បង្កើតលីងថ្មី» ឬ «នាំចូល CSV / Excel» ដើម្បីចាប់ផ្ដើម។ • No links found yet."
+        );
+        tr.appendChild(td);
+        envelopesTbody.appendChild(tr);
+        return;
+      }
+
+      savedEnvelopes.forEach((env, idx) => {
+        const tr = document.createElement("tr");
+        if (highlightedTokens.has(env.token)) {
+          tr.classList.add("is-highlighted");
+        }
+
+        // Col 1: #
+        const tdIdx = createEl("td", {}, String(idx + 1));
+
+        // Col 2: Receiver (Row header <th> for sticky responsive table)
+        const thName = document.createElement("th");
+        thName.scope = "row";
+        if (env.isGeneral) {
+          const badge = createEl("span", { className: "pill-badge pill-general" }, "ទូទៅ • Everyone");
+          const sub = createEl("span", { className: "cell-sub" }, "គ្មានឈ្មោះ • Wish Only");
+          thName.append(badge, sub);
+        } else {
+          if (env.km) thName.appendChild(createEl("span", { className: "cell-name-km" }, env.km));
+          if (env.en) {
+            thName.appendChild(
+              createEl("span", { className: env.km ? "cell-name-en" : "cell-name-km" }, env.en)
+            );
+          }
+        }
+
+        // Col 3: Position & Company
+        const tdRole = document.createElement("td");
+        if (env.isGeneral) {
+          tdRole.appendChild(createEl("span", { className: "cell-sub" }, "—"));
+        } else {
+          if (env.roleKm) tdRole.appendChild(createEl("span", { className: "cell-name-en" }, env.roleKm));
+          if (env.roleEn) tdRole.appendChild(createEl("span", { className: "cell-sub" }, env.roleEn));
+          if (!env.roleKm && !env.roleEn && env.companyName) {
+            tdRole.appendChild(createEl("span", { className: "cell-sub" }, env.companyName));
+          }
+          if (!env.roleKm && !env.roleEn && !env.companyName) {
+            tdRole.appendChild(createEl("span", { className: "cell-sub" }, "—"));
+          }
+        }
+
+        // Col 4: Theme & Style
+        const tdStyle = document.createElement("td");
+        const styleBadge = createEl("span", { className: "pill-badge" });
+        styleBadge.appendChild(createEl("span", { className: `swatch-dot dot-${env.theme || "coltd"}` }));
+        styleBadge.appendChild(document.createTextNode(THEME_LABELS[env.theme] || env.theme));
+        const toneSub = createEl(
+          "span",
+          { className: "cell-sub" },
+          env.tone === "beloved" ? "Beloved" : "Collaborator"
+        );
+        tdStyle.append(styleBadge, toneSub);
+
+        // Col 5: Short Link + Copy
+        const tdLink = document.createElement("td");
+        const linkWrap = createEl("div", { className: "link-cell" });
+        const fullUrl = env.shortUrl || `${window.location.origin}${env.shortPath}`;
+        const anchor = createEl(
+          "a",
+          {
+            href: fullUrl,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "short-link-anchor",
+            title: fullUrl,
+          },
+          env.shortPath || fullUrl
+        );
+        const copyBtn = createEl("button", { type: "button", className: "btn btn-outline btn-sm" }, "ចម្លង / Copy");
+        copyBtn.addEventListener("click", async () => {
+          await copyText(fullUrl);
+          const original = copyBtn.textContent;
+          copyBtn.textContent = "បានចម្លង ✓";
+          showBanner(`បានចម្លងលីង៖ ${fullUrl}`, "success");
+          setTimeout(() => {
+            copyBtn.textContent = original;
+          }, 1600);
+        });
+        linkWrap.append(anchor, copyBtn);
+        tdLink.appendChild(linkWrap);
+
+        // Col 6: Opens & Date
+        const tdOpens = document.createElement("td");
+        tdOpens.appendChild(
+          createEl("span", { className: "pill-badge" }, `${Number(env.openCount ?? 0)} បើក`)
+        );
+        if (env.createdAtLocal) {
+          tdOpens.appendChild(createEl("span", { className: "cell-sub" }, env.createdAtLocal.replace(" (ICT, UTC+7)", "")));
+        }
+
+        // Col 7: Actions
+        const tdActions = document.createElement("td");
+        const actionsWrap = createEl("div", { className: "row-actions" });
+
+        const editBtn = createEl("button", { type: "button", className: "btn btn-ghost btn-sm" }, "កែប្រែ / Edit");
+        editBtn.addEventListener("click", () => openEditModal(env));
+
+        const delBtn = createEl("button", { type: "button", className: "btn btn-danger btn-sm" }, "លុប");
+        delBtn.addEventListener("click", () => openDeleteConfirm(env));
+
+        actionsWrap.append(editBtn, delBtn);
+        tdActions.appendChild(actionsWrap);
+
+        tr.append(tdIdx, thName, tdRole, tdStyle, tdLink, tdOpens, tdActions);
+        envelopesTbody.appendChild(tr);
+      });
+    }
+
+    /* ===========================================================
+       2. BULK CSV / EXCEL IMPORTER & FORMULA ENGINE
+       =========================================================== */
+    function populateMappingSelects(headers, detected) {
+      Object.entries(mapSelects).forEach(([key, selectEl]) => {
+        selectEl.replaceChildren();
+        const noneOpt = createEl("option", { value: "-1" }, "— មិនប្រើ / None —");
+        selectEl.appendChild(noneOpt);
+        headers.forEach((h, idx) => {
+          const opt = createEl("option", { value: String(idx) }, `${idx + 1}. ${h}`);
+          selectEl.appendChild(opt);
+        });
+        selectEl.value = String(detected[key] ?? -1);
+      });
+    }
+
+    function readCurrentMapping() {
+      return {
+        nameAuto: Number(mapSelects.nameAuto.value),
+        honorific: Number(mapSelects.honorific.value),
+        nameKm: Number(mapSelects.nameKm.value),
+        nameEn: Number(mapSelects.nameEn.value),
+        position: Number(mapSelects.position.value),
+        company: Number(mapSelects.company.value),
+        theme: csvMapping.theme ?? -1,
+        tone: csvMapping.tone ?? -1,
+      };
+    }
+
+    function rebuildBulkDrafts() {
+      const mapping = readCurrentMapping();
+      const opts = {
+        defaultTheme: batchThemeSelect.value,
+        defaultTone: batchToneSelect.value,
+        showCorp: batchShowCorp.checked,
+        enConnector: "of",
+        kmConnector: batchKmConnector.value,
+      };
+
+      bulkDrafts = parsedCsv.rows
+        .map((row) => buildEnvelopeDraftFromRow(row, mapping, opts))
+        .filter((d) => d.km || d.en);
+
+      renderCsvPreviewTable();
+    }
+
+    function renderCsvPreviewTable() {
+      csvPreviewTbody.replaceChildren();
+      const validCount = bulkDrafts.filter((d) => d.km || d.en).length;
+      csvRowCountLabel.textContent = `រកឃើញ ${validCount} ជួរ • ${validCount} client rows ready to generate`;
+      generateBulkBtn.textContent = `បង្កើតលីងទាំងអស់ (${validCount}) • Generate All`;
+      generateBulkBtn.disabled = validCount === 0;
+
+      if (bulkDrafts.length === 0) {
+        const tr = document.createElement("tr");
+        tr.appendChild(
+          createEl("td", { colspan: "7", className: "empty-state" }, "មិនមានជួរទិន្នន័យឈ្មោះត្រឹមត្រូវទេ — សូមពិនិត្យជួរឈរ Name ខាងលើ។")
+        );
+        csvPreviewTbody.appendChild(tr);
+        return;
+      }
+
+      bulkDrafts.forEach((draft, idx) => {
+        const tr = document.createElement("tr");
+        const tdNo = createEl("td", {}, String(idx + 1));
+
+        const makeCellInput = (field, placeholder) => {
+          const td = document.createElement("td");
+          const input = createEl("input", {
+            type: "text",
+            className: "preview-input",
+            placeholder,
+            value: draft[field] || "",
+          });
+          input.addEventListener("input", () => {
+            draft[field] = input.value.trim();
+          });
+          td.appendChild(input);
+          return td;
+        };
+
+        const tdKm = makeCellInput("km", "ឈ្មោះខ្មែរ");
+        const tdEn = makeCellInput("en", "English Name");
+        const tdRoleKm = makeCellInput("roleKm", "តួនាទីខ្មែរ");
+        const tdRoleEn = makeCellInput("roleEn", "Position of Company");
+
+        const tdTheme = document.createElement("td");
+        const themeSel = createEl("select", { className: "preview-input" });
+        [
+          ["coltd", "Co., Ltd."],
+          ["lawfirm", "Law Firm"],
+          ["academy", "Academy"],
+        ].forEach(([val, lbl]) => {
+          const opt = createEl("option", { value: val }, lbl);
+          if (draft.theme === val) opt.selected = true;
+          themeSel.appendChild(opt);
+        });
+        themeSel.addEventListener("change", () => {
+          draft.theme = themeSel.value;
+        });
+        tdTheme.appendChild(themeSel);
+
+        const tdDel = document.createElement("td");
+        const rmBtn = createEl("button", { type: "button", className: "btn btn-danger btn-sm" }, "ដកចេញ");
+        rmBtn.addEventListener("click", () => {
+          bulkDrafts.splice(idx, 1);
+          renderCsvPreviewTable();
+        });
+        tdDel.appendChild(rmBtn);
+
+        tr.append(tdNo, tdKm, tdEn, tdRoleKm, tdRoleEn, tdTheme, tdDel);
+        csvPreviewTbody.appendChild(tr);
+      });
+    }
+
+    function loadDelimitedInput(rawText, label = "") {
+      const parsed = parseDelimitedText(rawText);
+      if (parsed.headers.length === 0 || parsed.rows.length === 0) {
+        showBanner("មិនរកឃើញទិន្នន័យតារាងទេ — សូមពិនិត្យឯកសារ CSV ឬទិន្នន័យដែលបានបិទភ្ជាប់។", "error");
+        return;
+      }
+      parsedCsv = parsed;
+      csvMapping = autoDetectColumns(parsed.headers);
+      populateMappingSelects(parsed.headers, csvMapping);
+      csvConfigWrap.hidden = false;
+      if (label) csvFileName.textContent = label;
+      rebuildBulkDrafts();
+      showBanner(`បានអាន ${parsed.rows.length} ជួរពីបញ្ជី! សូមពិនិត្យតារាងខាងក្រោម រួចចុច «បង្កើតលីងទាំងអស់»។`, "info");
+    }
+
+    csvFileInput.addEventListener("change", async () => {
+      const file = csvFileInput.files && csvFileInput.files[0];
+      if (!file) return;
+      const text = await file.text();
+      csvPasteInput.value = text;
+      loadDelimitedInput(text, `ឯកសារ៖ ${file.name}`);
+    });
+
+    csvDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      csvDropzone.classList.add("is-dragover");
+    });
+    csvDropzone.addEventListener("dragleave", () => csvDropzone.classList.remove("is-dragover"));
+    csvDropzone.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      csvDropzone.classList.remove("is-dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      csvPasteInput.value = text;
+      loadDelimitedInput(text, `ឯកសារ៖ ${file.name}`);
+    });
+
+    parsePasteBtn.addEventListener("click", () => {
+      loadDelimitedInput(csvPasteInput.value, "ទិន្នន័យបិទភ្ជាប់ / Pasted rows");
+    });
+
+    clearCsvBtn.addEventListener("click", () => {
+      csvPasteInput.value = "";
+      csvFileInput.value = "";
+      csvFileName.textContent = "";
+      parsedCsv = { headers: [], rows: [] };
+      bulkDrafts = [];
+      csvConfigWrap.hidden = true;
+      csvPreviewTbody.replaceChildren();
+    });
+
+    Object.values(mapSelects).forEach((sel) => sel.addEventListener("change", rebuildBulkDrafts));
+    [batchThemeSelect, batchToneSelect, batchKmConnector, batchShowCorp].forEach((el) =>
+      el.addEventListener("change", rebuildBulkDrafts)
+    );
+
+    downloadSampleCsvBtn.addEventListener("click", () => {
+      const sample =
+        "\uFEFFName,Position,Company\r\n" +
+        'Mr. Sok Chantrea,Managing Director,"ABC Bank Plc."\r\n' +
+        'Ms. Dara Pisey,Head of Legal,"Cambodia Holdings Co., Ltd."\r\n' +
+        'លោក វង្ស សុខា,អគ្គនាយក,"ក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក."\r\n';
+      const blob = new Blob([sample], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ann-associates-client-list-sample.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    generateBulkBtn.addEventListener("click", async () => {
+      const validItems = bulkDrafts.filter((d) => d.km || d.en);
+      if (validItems.length === 0) return;
+
+      generateBulkBtn.disabled = true;
+      showBanner(`កំពុងបង្កើតលីងចំនួន ${validItems.length}... • Generating ${validItems.length} links...`, "info");
+
+      try {
+        const resp = await fetch("/api/envelopes/bulk", {
+          method: "POST",
+          headers: buildAuthHeaders(true),
+          body: JSON.stringify({ items: validItems }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          if (data.requiresPasscode) passcodePanel.hidden = false;
+          showBanner(data.error || `Bulk generation failed (HTTP ${resp.status})`, "error");
+          return;
+        }
+
+        highlightedTokens = new Set((data.items || []).map((it) => it.token));
+        csvStudioPanel.hidden = true;
+        showBanner(
+          `ជោគជ័យ! បានបង្កើតលីងសំបុត្រចំនួន ${data.createdCount} រួចរាល់ និងរក្សាទុកក្នុងតារាង! • Generated ${data.createdCount} links.`,
+          "success"
+        );
+        await loadEnvelopes();
+      } catch {
+        showBanner("មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ • Network error during bulk generation.", "error");
+      } finally {
+        generateBulkBtn.disabled = false;
+      }
+    });
+
+    /* ===========================================================
+       3. CREATE / EDIT MODAL & QUICK GENERAL LINK
+       =========================================================== */
+    function isEditGeneralMode() {
+      const checked = editForm.querySelector('input[name="edit-mode"]:checked');
+      return checked ? checked.value === "general" : false;
+    }
+
+    function syncEditModeUI() {
+      editPersonalFields.hidden = isEditGeneralMode();
+    }
+
+    editForm.querySelectorAll('input[name="edit-mode"]').forEach((r) => {
+      r.addEventListener("change", syncEditModeUI);
+    });
+
+    applyFormulaBtn.addEventListener("click", () => {
+      const company = editCompany.value.trim();
+      if (!company) return;
+      const targetIsKhmer = containsKhmer(company) || (containsKhmer(editRoleKm.value) && !editRoleEn.value.trim());
+      if (targetIsKhmer) {
+        editRoleKm.value = formatPositionWithCompany(editRoleKm.value, company, {
+          kmConnector: batchKmConnector ? batchKmConnector.value : "នៃ",
+        });
+      } else {
+        editRoleEn.value = formatPositionWithCompany(editRoleEn.value, company, { enConnector: "of" });
+      }
+    });
+
+    function showEditFeedback(msg, isError = false) {
+      if (!msg) {
+        editFormFeedback.hidden = true;
+        editFormFeedback.textContent = "";
+        return;
+      }
+      editFormFeedback.textContent = msg;
+      editFormFeedback.className = `status-banner${isError ? " is-error" : " is-success"}`;
+      editFormFeedback.hidden = false;
+    }
+
+    function openEditModal(env = null, { presetGeneral = false } = {}) {
+      editingToken = env ? env.token : null;
+      showEditFeedback("");
+
+      if (env) {
+        editDialogTitle.textContent = "កែប្រែសំបុត្រជូនពរ • Edit Saved Envelope";
+        editDialogSubtitle.textContent = "កែប្រែព័ត៌មានអ្នកទទួល ដោយរក្សាលីងដើមដដែល • Keeps the same short link active";
+        editSaveBtn.textContent = "រក្សាទុកការកែប្រែ / Save Changes";
+        editCurrentUrl.textContent = env.shortUrl || `${window.location.origin}${env.shortPath}`;
+        editLinkBanner.hidden = false;
+      } else {
+        editDialogTitle.textContent = presetGeneral
+          ? "បង្កើតសំបុត្រទូទៅ (សម្រាប់គ្រប់គ្នា) • General Link"
+          : "បង្កើតលីងសំបុត្រថ្មី • New Envelope Link";
+        editDialogSubtitle.textContent = "Create a new clean short link and save it to the admin table";
+        editSaveBtn.textContent = "បង្កើត & រក្សាទុក / Create Link";
+        editLinkBanner.hidden = true;
+      }
+
+      const isGen = env ? Boolean(env.isGeneral) : Boolean(presetGeneral);
+      editForm.querySelectorAll('input[name="edit-mode"]').forEach((r) => {
+        r.checked = r.value === (isGen ? "general" : "personal");
+      });
+      syncEditModeUI();
+
+      editKm.value = env ? env.km || "" : "";
+      editEn.value = env ? env.en || "" : "";
+      editCompany.value = env ? env.companyName || "" : "";
+      editRoleKm.value = env ? env.roleKm || "" : "";
+      editRoleEn.value = env ? env.roleEn || "" : "";
+
+      const activeTheme = env ? env.theme || "coltd" : "coltd";
+      editForm.querySelectorAll('input[name="edit-theme"]').forEach((r) => {
+        r.checked = r.value === activeTheme;
+      });
+      const activeTone = env ? env.tone || "collaborator" : "collaborator";
+      editForm.querySelectorAll('input[name="edit-tone"]').forEach((r) => {
+        r.checked = r.value === activeTone;
+      });
+      editShowCorp.checked = env ? env.showCorp !== false : true;
+
+      editDialog.showModal();
+    }
+
+    editDialogClose.addEventListener("click", () => editDialog.close());
+    editCancelBtn.addEventListener("click", () => editDialog.close());
+
+    editForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const isGeneral = isEditGeneralMode();
+      const km = editKm.value.trim();
+      const en = editEn.value.trim();
+      if (!isGeneral && !km && !en) {
+        showEditFeedback("សូមបញ្ចូលឈ្មោះអ្នកទទួល (ខ្មែរ ឬ អង់គ្លេស) ឬជ្រើសរើស «ទូទៅ»។", true);
+        editKm.focus();
+        return;
+      }
+
+      const theme = editForm.querySelector('input[name="edit-theme"]:checked')?.value || "coltd";
+      const tone = editForm.querySelector('input[name="edit-tone"]:checked')?.value || "collaborator";
+      const payload = {
+        pageType: "founder",
+        isGeneral,
+        km: isGeneral ? "" : km,
+        en: isGeneral ? "" : en,
+        roleKm: isGeneral ? "" : editRoleKm.value.trim(),
+        roleEn: isGeneral ? "" : editRoleEn.value.trim(),
+        companyName: isGeneral ? "" : editCompany.value.trim(),
+        theme,
+        tone,
+        showCorp: editShowCorp.checked,
+      };
+
+      if (editingToken) {
+        payload.keepExistingGuestImg = !isGeneral;
+        payload.keepExistingSenderPhoto = true;
+      }
+
+      editSaveBtn.disabled = true;
+      showEditFeedback("កំពុងរក្សាទុក... • Saving...");
+
+      try {
+        const url = editingToken ? `/api/envelopes/${encodeURIComponent(editingToken)}` : "/api/envelopes";
+        const method = editingToken ? "PATCH" : "POST";
+        const resp = await fetch(url, {
+          method,
+          headers: buildAuthHeaders(true),
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          if (data.requiresPasscode) passcodePanel.hidden = false;
+          showEditFeedback(data.error || `Failed to save (HTTP ${resp.status})`, true);
+          return;
+        }
+
+        const savedToken = data.token || editingToken;
+        if (savedToken) highlightedTokens = new Set([savedToken]);
+        editDialog.close();
+        if (data.shortUrl) {
+          await copyText(data.shortUrl);
+          showBanner(
+            editingToken
+              ? `បានធ្វើបច្ចុប្បន្នភាពរួចរាល់! លីងត្រូវបានចម្លង៖ ${data.shortUrl}`
+              : `បានបង្កើត និងចម្លងលីងរួចរាល់៖ ${data.shortUrl}`,
+            "success"
+          );
+        } else {
+          showBanner("បានរក្សាទុករួចរាល់! • Saved successfully.", "success");
+        }
+        await loadEnvelopes();
+      } catch {
+        showEditFeedback("មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ • Network error.", true);
+      } finally {
+        editSaveBtn.disabled = false;
+      }
+    });
+
+    /* ===========================================================
+       4. DELETE CONFIRMATION & EXPORT / COPY ALL
+       =========================================================== */
+    function openDeleteConfirm(env) {
+      pendingDeleteEnvelope = env;
+      const label = env.isGeneral ? "សំបុត្រទូទៅ (ទូទៅ • Everyone)" : env.km || env.en || env.token;
+      deleteDialogDesc.textContent = `តើអ្នកប្រាកដជាចង់លុបលីងសម្រាប់ «${label}» (${env.shortPath}) មែនទេ? លីងនេះនឹងមិនអាចបើកបានទៀតទេ។`;
+      deleteDialog.showModal();
+    }
+
+    deleteDialog.addEventListener("close", async () => {
+      const choice = deleteDialog.returnValue;
+      deleteDialog.returnValue = "";
+      const target = pendingDeleteEnvelope;
+      pendingDeleteEnvelope = null;
+      if (choice !== "confirm" || !target) return;
+
+      try {
+        const resp = await fetch(`/api/envelopes/${encodeURIComponent(target.token)}`, {
+          method: "DELETE",
+          headers: buildAuthHeaders(false),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          showBanner(data.error || "Failed to delete envelope.", "error");
+          return;
+        }
+        showBanner("បានលុបលីងចេញពីតារាងរួចរាល់ • Deleted successfully.", "success");
+        await loadEnvelopes();
+      } catch {
+        showBanner("មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ • Network error.", "error");
+      }
+    });
+
+    copyAllLinksBtn.addEventListener("click", async () => {
+      if (savedEnvelopes.length === 0) return;
+      const lines = savedEnvelopes.map((env, idx) => {
+        const name = env.isGeneral ? "ទូទៅ (Everyone)" : [env.km, env.en].filter(Boolean).join(" / ");
+        const url = env.shortUrl || `${window.location.origin}${env.shortPath}`;
+        return `${idx + 1}. ${name} — ${url}`;
+      });
+      await copyText(lines.join("\n"));
+      showBanner(`បានចម្លងលីងទាំង ${savedEnvelopes.length} រួចរាល់! • Copied ${savedEnvelopes.length} links.`, "success");
+    });
+
+    exportCsvBtn.addEventListener("click", () => {
+      if (savedEnvelopes.length === 0) return;
+      const csv = generateEnvelopesCsvExport(savedEnvelopes, window.location.origin);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ann-associates-envelope-links-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showBanner(`បានទាញយកឯកសារ CSV ចំនួន ${savedEnvelopes.length} ជួរ!`, "success");
+    });
+
+    /* ===========================================================
+       5. WIRE TOOLBAR CONTROLS & INITIALIZATION
+       =========================================================== */
+    openCsvBtn.addEventListener("click", () => {
+      csvStudioPanel.hidden = !csvStudioPanel.hidden;
+      if (!csvStudioPanel.hidden) {
+        csvStudioPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    closeCsvBtn.addEventListener("click", () => {
+      csvStudioPanel.hidden = true;
+    });
+    openNewBtn.addEventListener("click", () => openEditModal(null, { presetGeneral: false }));
+    quickGeneralBtn.addEventListener("click", () => openEditModal(null, { presetGeneral: true }));
+    refreshTableBtn.addEventListener("click", loadEnvelopes);
+
+    filterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadEnvelopes();
+    });
+    filterType.addEventListener("change", loadEnvelopes);
+    filterTheme.addEventListener("change", loadEnvelopes);
+
+    unlockAdminBtn.addEventListener("click", () => {
+      const code = adminPasscodeInput.value.trim();
+      if (!code) return;
+      savePasscode(code);
+      loadEnvelopes();
+    });
+    adminPasscodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        unlockAdminBtn.click();
+      }
+    });
+
+    // Hydrate stored passcode & check backend config on load
+    try {
+      adminPasscodeInput.value = sessionStorage.getItem(PASSCODE_SESSION_KEY) || "";
+    } catch {
+      // Ignore sessionStorage restrictions
+    }
+
+    (async () => {
+      try {
+        const cfgResp = await fetch("/api/config", { headers: { Accept: "application/json" } });
+        if (cfgResp.ok) {
+          const cfg = await cfgResp.json();
+          if (cfg.passcodeRequired && !getPasscode()) {
+            passcodePanel.hidden = false;
+          }
+        }
+      } catch {
+        // Continue to attempt load
+      }
+      await loadEnvelopes();
+    })();
+  </script>
+</body>
+</html>

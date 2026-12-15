@@ -4,7 +4,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/router.js": {
-      "includeFiles": "public/index.html"
+      "includeFiles": "public/{index,admin}.html"
     }
   },
   "redirects": [
@@ -15,9 +15,12 @@
   "rewrites": [
     { "source": "/api/health", "destination": "/api/router?__route=health" },
     { "source": "/api/config", "destination": "/api/router?__route=config" },
+    { "source": "/api/envelopes/bulk", "destination": "/api/router?__route=envelopes-bulk" },
     { "source": "/api/envelopes", "destination": "/api/router?__route=envelopes" },
     { "source": "/api/envelopes/:id/open", "destination": "/api/router?__route=envelope-open&id=:id" },
     { "source": "/api/envelopes/:id", "destination": "/api/router?__route=envelope-get&id=:id" },
+    { "source": "/admin", "destination": "/api/router?__route=admin" },
+    { "source": "/admin/", "destination": "/api/router?__route=admin" },
     { "source": "/to/:slugAndToken", "destination": "/api/router?__route=to&param=:slugAndToken" },
     { "source": "/e/:token", "destination": "/api/router?__route=e&param=:token" }
   ],
@@ -45,6 +48,14 @@
     },
     {
       "source": "/e/:path*",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
       "headers": [
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },

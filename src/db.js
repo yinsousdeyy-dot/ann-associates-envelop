@@ -28,6 +28,7 @@ export async function ensureSchema(sql) {
             token               VARCHAR(32) NOT NULL UNIQUE,
             slug                VARCHAR(80) NOT NULL DEFAULT '',
             page_type           VARCHAR(16) NOT NULL CHECK (page_type IN ('normal', 'founder')),
+            is_general          BOOLEAN NOT NULL DEFAULT FALSE,
             firm                VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (firm IN ('coltd', 'academy', 'lawfirm')),
             theme               VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx')),
             tone                VARCHAR(16) NOT NULL DEFAULT 'collaborator' CHECK (tone IN ('collaborator', 'leader', 'beloved')),
@@ -37,6 +38,7 @@ export async function ensureSchema(sql) {
             recipient_en        VARCHAR(64) NOT NULL DEFAULT '',
             recipient_role_km   VARCHAR(100) NOT NULL DEFAULT '',
             recipient_role_en   VARCHAR(100) NOT NULL DEFAULT '',
+            company_name        VARCHAR(120) NOT NULL DEFAULT '',
             personal_note       VARCHAR(220) NOT NULL DEFAULT '',
             guest_img           TEXT NOT NULL DEFAULT '',
             sender_km           VARCHAR(64) NOT NULL DEFAULT '',
@@ -49,6 +51,7 @@ export async function ensureSchema(sql) {
             show_sender_photo   BOOLEAN NOT NULL DEFAULT TRUE,
             has_custom_sender   BOOLEAN NOT NULL DEFAULT FALSE,
             created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
             unlock_at           TIMESTAMPTZ NULL,
             expires_at          TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '90 days'),
             first_opened_at     TIMESTAMPTZ NULL,
@@ -57,7 +60,7 @@ export async function ensureSchema(sql) {
             creator_actor       VARCHAR(128) NOT NULL DEFAULT 'open',
             creator_ip_hash     VARCHAR(64) NOT NULL DEFAULT '',
             CONSTRAINT chk_receiver_name_present CHECK (
-              LENGTH(TRIM(recipient_km)) > 0 OR LENGTH(TRIM(recipient_en)) > 0
+              is_general = TRUE OR LENGTH(TRIM(recipient_km)) > 0 OR LENGTH(TRIM(recipient_en)) > 0
             ),
             CONSTRAINT chk_expiry_after_creation CHECK (expires_at > created_at)
           )
@@ -65,8 +68,10 @@ export async function ensureSchema(sql) {
         sql`CREATE INDEX IF NOT EXISTS idx_envelopes_expires_at ON envelopes (expires_at)`,
         sql`CREATE INDEX IF NOT EXISTS idx_envelopes_created_at ON envelopes (created_at DESC)`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS slug VARCHAR(80) NOT NULL DEFAULT ''`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS is_general BOOLEAN NOT NULL DEFAULT FALSE`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_role_km VARCHAR(100) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_role_en VARCHAR(100) NOT NULL DEFAULT ''`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS company_name VARCHAR(120) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS guest_img TEXT NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_km VARCHAR(64) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_en VARCHAR(64) NOT NULL DEFAULT ''`,
@@ -77,11 +82,14 @@ export async function ensureSchema(sql) {
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_photo TEXT NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS show_sender_photo BOOLEAN NOT NULL DEFAULT TRUE`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS has_custom_sender BOOLEAN NOT NULL DEFAULT FALSE`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`,
         sql`ALTER TABLE envelopes ALTER COLUMN theme SET DEFAULT 'coltd'`,
         sql`ALTER TABLE envelopes DROP CONSTRAINT IF EXISTS envelopes_theme_check`,
         sql`ALTER TABLE envelopes ADD CONSTRAINT envelopes_theme_check CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx'))`,
         sql`ALTER TABLE envelopes DROP CONSTRAINT IF EXISTS envelopes_tone_check`,
         sql`ALTER TABLE envelopes ADD CONSTRAINT envelopes_tone_check CHECK (tone IN ('collaborator', 'leader', 'beloved'))`,
+        sql`ALTER TABLE envelopes DROP CONSTRAINT IF EXISTS chk_receiver_name_present`,
+        sql`ALTER TABLE envelopes ADD CONSTRAINT chk_receiver_name_present CHECK (is_general = TRUE OR LENGTH(TRIM(recipient_km)) > 0 OR LENGTH(TRIM(recipient_en)) > 0)`,
         sql`
           CREATE TABLE IF NOT EXISTS rate_limits (
             bucket_key    VARCHAR(128) NOT NULL,
@@ -142,16 +150,13 @@ export async function checkAndIncrementRateLimit(sql, bucketKey, windowSeconds, 
   };
 }
 
-/**
- * Inserts a new immutable envelope row with server-authoritative UTC timestamps.
- */
-export async function createEnvelope(sql, data) {
-  await ensureSchema(sql);
-  const rows = await sql`
+function buildInsertEnvelopeQuery(sql, data) {
+  return sql`
     INSERT INTO envelopes (
       token,
       slug,
       page_type,
+      is_general,
       firm,
       theme,
       tone,
@@ -161,6 +166,7 @@ export async function createEnvelope(sql, data) {
       recipient_en,
       recipient_role_km,
       recipient_role_en,
+      company_name,
       personal_note,
       guest_img,
       sender_km,
@@ -181,6 +187,7 @@ export async function createEnvelope(sql, data) {
       ${data.token},
       ${data.slug},
       ${data.pageType},
+      ${Boolean(data.isGeneral)},
       ${data.firm},
       ${data.theme},
       ${data.tone},
@@ -190,6 +197,7 @@ export async function createEnvelope(sql, data) {
       ${data.en},
       ${data.roleKm || ""},
       ${data.roleEn || ""},
+      ${data.companyName || ""},
       ${data.msg},
       ${data.guestImg},
       ${data.senderKm},
@@ -207,9 +215,11 @@ export async function createEnvelope(sql, data) {
       ${data.creatorIpHash}
     )
     RETURNING
+      id,
       token,
       slug,
       page_type,
+      is_general,
       firm,
       theme,
       tone,
@@ -219,6 +229,7 @@ export async function createEnvelope(sql, data) {
       recipient_en,
       recipient_role_km,
       recipient_role_en,
+      company_name,
       personal_note,
       guest_img,
       sender_km,
@@ -231,6 +242,236 @@ export async function createEnvelope(sql, data) {
       show_sender_photo,
       has_custom_sender,
       created_at,
+      updated_at,
+      unlock_at,
+      expires_at,
+      first_opened_at,
+      last_opened_at,
+      open_count,
+      NOW() AS server_now
+  `;
+}
+
+/**
+ * Inserts a new envelope row with server-authoritative UTC timestamps.
+ */
+export async function createEnvelope(sql, data) {
+  await ensureSchema(sql);
+  const rows = await buildInsertEnvelopeQuery(sql, data);
+  return rows[0] ?? null;
+}
+
+/**
+ * Inserts multiple envelopes in a single atomic Neon transaction (for CSV bulk generation).
+ */
+export async function createEnvelopesBulk(sql, items) {
+  await ensureSchema(sql);
+  if (!Array.isArray(items) || items.length === 0) return [];
+  const queries = items.map((item) => buildInsertEnvelopeQuery(sql, item));
+  const results = await sql.transaction(queries);
+  return results.map((rows) => rows[0]).filter(Boolean);
+}
+
+/**
+ * Lists saved envelopes for the admin table (omits heavy raw image blobs for speed).
+ */
+export async function listEnvelopes(sql, { q = "", filterType = "all", filterTheme = "all", limit = 250, offset = 0 } = {}) {
+  await ensureSchema(sql);
+  const safeLimit = Math.max(1, Math.min(500, Number(limit) || 250));
+  const safeOffset = Math.max(0, Number(offset) || 0);
+  const searchPattern = q ? `%${q}%` : "";
+  const typeFilter = filterType === "general" || filterType === "personal" ? filterType : "all";
+  const themeFilter = ["coltd", "lawfirm", "academy"].includes(filterTheme) ? filterTheme : "all";
+
+  const [rows, statsRows] = await sql.transaction([
+    sql`
+      SELECT
+        id,
+        token,
+        slug,
+        page_type,
+        is_general,
+        firm,
+        theme,
+        tone,
+        show_corp,
+        from_label,
+        recipient_km,
+        recipient_en,
+        recipient_role_km,
+        recipient_role_en,
+        company_name,
+        personal_note,
+        (LENGTH(guest_img) > 0) AS has_guest_img,
+        sender_km,
+        sender_en,
+        sender_title_km,
+        sender_title_en,
+        has_custom_title_km,
+        has_custom_title_en,
+        (LENGTH(sender_photo) > 0) AS has_custom_sender_photo,
+        show_sender_photo,
+        has_custom_sender,
+        created_at,
+        updated_at,
+        unlock_at,
+        expires_at,
+        first_opened_at,
+        last_opened_at,
+        open_count,
+        NOW() AS server_now
+      FROM envelopes
+      WHERE
+        (${typeFilter} = 'all'
+          OR (${typeFilter} = 'general' AND is_general = TRUE)
+          OR (${typeFilter} = 'personal' AND is_general = FALSE))
+        AND (${themeFilter} = 'all' OR theme = ${themeFilter})
+        AND (${searchPattern} = ''
+          OR recipient_km ILIKE ${searchPattern}
+          OR recipient_en ILIKE ${searchPattern}
+          OR recipient_role_km ILIKE ${searchPattern}
+          OR recipient_role_en ILIKE ${searchPattern}
+          OR company_name ILIKE ${searchPattern}
+          OR slug ILIKE ${searchPattern}
+          OR token ILIKE ${searchPattern})
+      ORDER BY created_at DESC, id DESC
+      LIMIT ${safeLimit}
+      OFFSET ${safeOffset}
+    `,
+    sql`
+      SELECT
+        COUNT(*)::int AS total,
+        COUNT(*) FILTER (WHERE is_general = TRUE)::int AS general_count,
+        COUNT(*) FILTER (WHERE is_general = FALSE)::int AS personal_count,
+        COALESCE(SUM(open_count), 0)::int AS total_opens,
+        COUNT(*) FILTER (WHERE open_count > 0)::int AS opened_envelopes
+      FROM envelopes
+    `,
+  ]);
+
+  const stats = statsRows[0] || {
+    total: 0,
+    general_count: 0,
+    personal_count: 0,
+    total_opens: 0,
+    opened_envelopes: 0,
+  };
+
+  return { rows, stats };
+}
+
+/**
+ * Fetches an envelope by its opaque token (read-only — never increments open_count).
+ */
+export async function getEnvelopeByToken(sql, token) {
+  await ensureSchema(sql);
+  const rows = await sql`
+    SELECT
+      id,
+      token,
+      slug,
+      page_type,
+      is_general,
+      firm,
+      theme,
+      tone,
+      show_corp,
+      from_label,
+      recipient_km,
+      recipient_en,
+      recipient_role_km,
+      recipient_role_en,
+      company_name,
+      personal_note,
+      guest_img,
+      sender_km,
+      sender_en,
+      sender_title_km,
+      sender_title_en,
+      has_custom_title_km,
+      has_custom_title_en,
+      sender_photo,
+      show_sender_photo,
+      has_custom_sender,
+      created_at,
+      updated_at,
+      unlock_at,
+      expires_at,
+      first_opened_at,
+      last_opened_at,
+      open_count,
+      NOW() AS server_now
+    FROM envelopes
+    WHERE token = ${token}
+    LIMIT 1
+  `;
+
+  return rows[0] ?? null;
+}
+
+/**
+ * Updates an existing envelope in-place while preserving its short-link token & open tracking.
+ */
+export async function updateEnvelopeByToken(sql, token, data) {
+  await ensureSchema(sql);
+  const rows = await sql`
+    UPDATE envelopes
+    SET
+      slug = ${data.slug},
+      page_type = ${data.pageType},
+      is_general = ${Boolean(data.isGeneral)},
+      firm = ${data.firm},
+      theme = ${data.theme},
+      tone = ${data.tone},
+      show_corp = ${data.showCorp},
+      from_label = ${data.fromLabel},
+      recipient_km = ${data.km},
+      recipient_en = ${data.en},
+      recipient_role_km = ${data.roleKm || ""},
+      recipient_role_en = ${data.roleEn || ""},
+      company_name = ${data.companyName || ""},
+      personal_note = ${data.msg},
+      guest_img = ${data.guestImg},
+      sender_km = ${data.senderKm},
+      sender_en = ${data.senderEn},
+      sender_title_km = ${data.senderTitleKm},
+      sender_title_en = ${data.senderTitleEn},
+      has_custom_title_km = ${data.hasCustomTitleKm},
+      has_custom_title_en = ${data.hasCustomTitleEn},
+      sender_photo = ${data.senderPhoto},
+      show_sender_photo = ${data.showSenderPhoto},
+      has_custom_sender = ${data.hasCustomSender},
+      updated_at = NOW()
+    WHERE token = ${token}
+    RETURNING
+      id,
+      token,
+      slug,
+      page_type,
+      is_general,
+      firm,
+      theme,
+      tone,
+      show_corp,
+      from_label,
+      recipient_km,
+      recipient_en,
+      recipient_role_km,
+      recipient_role_en,
+      company_name,
+      personal_note,
+      guest_img,
+      sender_km,
+      sender_en,
+      sender_title_km,
+      sender_title_en,
+      has_custom_title_km,
+      has_custom_title_en,
+      sender_photo,
+      show_sender_photo,
+      has_custom_sender,
+      created_at,
+      updated_at,
       unlock_at,
       expires_at,
       first_opened_at,
@@ -243,47 +484,15 @@ export async function createEnvelope(sql, data) {
 }
 
 /**
- * Fetches an envelope by its opaque token (read-only — never increments open_count).
+ * Deletes an envelope by its token (admin management).
  */
-export async function getEnvelopeByToken(sql, token) {
+export async function deleteEnvelopeByToken(sql, token) {
   await ensureSchema(sql);
   const rows = await sql`
-    SELECT
-      token,
-      slug,
-      page_type,
-      firm,
-      theme,
-      tone,
-      show_corp,
-      from_label,
-      recipient_km,
-      recipient_en,
-      recipient_role_km,
-      recipient_role_en,
-      personal_note,
-      guest_img,
-      sender_km,
-      sender_en,
-      sender_title_km,
-      sender_title_en,
-      has_custom_title_km,
-      has_custom_title_en,
-      sender_photo,
-      show_sender_photo,
-      has_custom_sender,
-      created_at,
-      unlock_at,
-      expires_at,
-      first_opened_at,
-      last_opened_at,
-      open_count,
-      NOW() AS server_now
-    FROM envelopes
+    DELETE FROM envelopes
     WHERE token = ${token}
-    LIMIT 1
+    RETURNING token
   `;
-
   return rows[0] ?? null;
 }
 
