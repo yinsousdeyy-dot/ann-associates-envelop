@@ -132,7 +132,7 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.match(combined.cardAndButtonHtml, /Open Your Wishing Card/);
   assert.match(combined.text, /wishing card: https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n/);
 
-  // Default layout ("image"): Card Image Only (NO HTML button!) + official brand colors per entity
+  // Default layout ("image"): Card Image Only (NO HTML button & NO raw URL text!) + official brand colors per entity
   const defaultLawFirm = buildEnvelopeEmail(
     { en: "Bong Philen", theme: "lawfirm", shortUrl },
     { origin: "https://greetings.ann-associates.com", language: "en" }
@@ -140,7 +140,12 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.equal(defaultLawFirm.layout, "image");
   assert.match(defaultLawFirm.html, /email-envelope-lawfirm\.jpg/);
   assert.match(defaultLawFirm.html, /#3cc60e/i);
+  assert.doesNotMatch(defaultLawFirm.html, /Direct link:/i);
   assert.doesNotMatch(defaultLawFirm.html, /v:roundrect/);
+  assert.match(defaultLawFirm.gmailHtml, /email-envelope-lawfirm\.jpg/);
+  assert.match(defaultLawFirm.gmailHtml, /#3cc60e/i);
+  assert.doesNotMatch(defaultLawFirm.gmailHtml, /Direct link:/i);
+  assert.doesNotMatch(defaultLawFirm.gmailHtml, /Open Your Wishing Card/);
   assert.doesNotMatch(defaultLawFirm.clipboardHtml, /Open Your Wishing Card/);
   assert.match(defaultLawFirm.cardAndButtonHtml, /email-envelope-lawfirm\.jpg/);
   assert.doesNotMatch(defaultLawFirm.cardAndButtonHtml, /Open Your Wishing Card/);
@@ -326,14 +331,43 @@ test("email-provider detects configured providers and formats Resend, Brevo, Sen
   assert.equal(r5.ok, true);
   assert.equal(r5.provider, "msgraph");
 
-  // Custom Webhook
+  // Custom Webhook (Google Apps Script send + draft + HTTP 200 ok:false error detection)
   const r6 = await sendEmailViaProvider(
     { EMAIL_WEBHOOK_URL: "https://script.google.com/macros/s/test/exec", EMAIL_WEBHOOK_SECRET: "sec" },
-    sampleMsg,
-    { fetchImpl: mockFetch }
+    { ...sampleMsg, mode: "draft" },
+    {
+      fetchImpl: async (url, init) => {
+        calls.push({ url, init });
+        const parsed = JSON.parse(init.body);
+        assert.equal(parsed.secret, "sec");
+        assert.equal(parsed.mode, "draft");
+        return new Response(
+          JSON.stringify({ ok: true, mode: "draft", id: "draft_77", draftUrl: "https://mail.google.com/mail/u/0/#drafts" }),
+          { status: 200 }
+        );
+      },
+    }
   );
   assert.equal(r6.ok, true);
   assert.equal(r6.provider, "webhook");
+  assert.equal(r6.mode, "draft");
+  assert.equal(r6.draftUrl, "https://mail.google.com/mail/u/0/#drafts");
+
+  const r6Err = await sendEmailViaProvider(
+    { EMAIL_WEBHOOK_URL: "https://script.google.com/macros/s/test/exec" },
+    sampleMsg,
+    {
+      fetchImpl: async () => new Response(JSON.stringify({ ok: false, error: "Unauthorized webhook secret." }), { status: 200 }),
+    }
+  );
+  assert.equal(r6Err.ok, false);
+  assert.match(r6Err.error, /Unauthorized/);
+
+  const gsPath = path.join(process.cwd(), "scripts", "google-apps-script-gmail.gs");
+  assert.equal(fs.existsSync(gsPath), true, "Missing scripts/google-apps-script-gmail.gs");
+  const gsCode = fs.readFileSync(gsPath, "utf8");
+  assert.match(gsCode, /GmailApp\.createDraft/);
+  assert.match(gsCode, /GmailApp\.sendEmail/);
   assert.equal(calls.length, 7); // 5 single-call providers + 2 calls for MS Graph OAuth + sendMail
 });
 
@@ -465,27 +499,90 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
     }),
     localEnv
   );
-  const cfgJson = await cfgResp.json();
-  assert.equal(cfgJson.emailConfigured, true);
-  assert.equal(cfgJson.emailProvider, "webhook");
+    const cfgJson = await cfgResp.json();
+    assert.equal(cfgJson.emailConfigured, true);
+    assert.equal(cfgJson.emailProvider, "webhook");
+    assert.equal(cfgJson.emailSupportsDraft, true);
 
-  // Intercept global fetch cleanly to verify exact outgoing email payload
-  const originalFetch = globalThis.fetch;
-  const sentPayloads = [];
-  globalThis.fetch = async (url, init) => {
-    if (String(url) === "https://mock-email-relay.test/send") {
-      sentPayloads.push(JSON.parse(init.body));
-      return new Response(JSON.stringify({ id: `relay-${sentPayloads.length}` }), { status: 200 });
-    }
-    return originalFetch(url, init);
-  };
+    // Intercept global fetch cleanly to verify exact outgoing email payload
+    const originalFetch = globalThis.fetch;
+    const sentPayloads = [];
+    globalThis.fetch = async (url, init) => {
+      if (String(url) === "https://mock-email-relay.test/send") {
+        const parsed = JSON.parse(init.body);
+        sentPayloads.push(parsed);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            mode: parsed.mode || "send",
+            id: `relay-${sentPayloads.length}`,
+            draftUrl: parsed.mode === "draft" ? "https://mail.google.com/mail/u/0/#drafts" : "",
+          }),
+          { status: 200 }
+        );
+      }
+      return originalFetch(url, init);
+    };
 
-  try {
-    // 1. Single send email
-    const send1 = await handleVercelRequest(
-      new Request(
-        `https://greetings.ann-associates.com/api/router?__route=envelope-send-email&id=${encodeURIComponent(env1.token)}`,
-        {
+    try {
+      // 0.5. Create Gmail Draft via webhook (mode: "draft" puts clickable card image inside Gmail Draft without incrementing sent count)
+      const draft1 = await handleVercelRequest(
+        new Request(
+          `https://greetings.ann-associates.com/api/router?__route=envelope-send-email&id=${encodeURIComponent(env1.token)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Cookie: cookie,
+              "x-forwarded-proto": "https",
+              "x-forwarded-host": "greetings.ann-associates.com",
+            },
+            body: JSON.stringify({ mode: "draft", layout: "image", language: "en" }),
+          }
+        ),
+        localEnv
+      );
+      assert.equal(draft1.status, 200);
+      const draft1Json = await draft1.json();
+      assert.equal(draft1Json.ok, true);
+      assert.equal(draft1Json.mode, "draft");
+      assert.equal(draft1Json.draftUrl, "https://mail.google.com/mail/u/0/#drafts");
+      assert.equal(draft1Json.envelope.emailSendCount, 0);
+      assert.equal(draft1Json.envelope.emailLastStatus, "draft");
+      assert.equal(sentPayloads[0].mode, "draft");
+      assert.match(sentPayloads[0].html, /email-envelope-coltd\.jpg/);
+      assert.doesNotMatch(sentPayloads[0].html, /Direct link:/i);
+
+      // 1. Single send email
+      const send1 = await handleVercelRequest(
+        new Request(
+          `https://greetings.ann-associates.com/api/router?__route=envelope-send-email&id=${encodeURIComponent(env1.token)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Cookie: cookie,
+              "x-forwarded-proto": "https",
+              "x-forwarded-host": "greetings.ann-associates.com",
+            },
+            body: JSON.stringify({ layout: "combined", language: "bilingual" }),
+          }
+        ),
+        localEnv
+      );
+      assert.equal(send1.status, 200);
+      const send1Json = await send1.json();
+      assert.equal(send1Json.ok, true);
+      assert.equal(send1Json.to, "sok@abcbank.com");
+      assert.equal(send1Json.envelope.emailSendCount, 1);
+      assert.equal(send1Json.envelope.emailLastStatus, "sent");
+      assert.equal(sentPayloads.length, 2);
+      assert.match(sentPayloads[1].html, new RegExp(env1.shortPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+      assert.match(sentPayloads[1].html, /email-envelope-coltd\.jpg/);
+
+      // 2. Bulk send email (1 sent, 1 skipped due to no email)
+      const bulkResp = await handleVercelRequest(
+        new Request("https://greetings.ann-associates.com/api/router?__route=envelopes-send-email-bulk", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -493,45 +590,20 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
             "x-forwarded-proto": "https",
             "x-forwarded-host": "greetings.ann-associates.com",
           },
-          body: JSON.stringify({ layout: "combined", language: "bilingual" }),
-        }
-      ),
-      localEnv
-    );
-    assert.equal(send1.status, 200);
-    const send1Json = await send1.json();
-    assert.equal(send1Json.ok, true);
-    assert.equal(send1Json.to, "sok@abcbank.com");
-    assert.equal(send1Json.envelope.emailSendCount, 1);
-    assert.equal(send1Json.envelope.emailLastStatus, "sent");
-    assert.equal(sentPayloads.length, 1);
-    assert.match(sentPayloads[0].html, new RegExp(env1.shortPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(sentPayloads[0].html, /email-envelope-coltd\.jpg/);
-
-    // 2. Bulk send email (1 sent, 1 skipped due to no email)
-    const bulkResp = await handleVercelRequest(
-      new Request("https://greetings.ann-associates.com/api/router?__route=envelopes-send-email-bulk", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Cookie: cookie,
-          "x-forwarded-proto": "https",
-          "x-forwarded-host": "greetings.ann-associates.com",
-        },
-        body: JSON.stringify({
-          tokens: [env1.token, env2.token],
-          layout: "button",
-          language: "en",
+          body: JSON.stringify({
+            tokens: [env1.token, env2.token],
+            layout: "button",
+            language: "en",
+          }),
         }),
-      }),
-      localEnv
-    );
-    assert.equal(bulkResp.status, 200);
-    const bulkJson = await bulkResp.json();
-    assert.equal(bulkJson.sentCount, 1);
-    assert.equal(bulkJson.skippedCount, 1);
-    assert.equal(bulkJson.failedCount, 0);
-    assert.equal(sentPayloads.length, 2);
+        localEnv
+      );
+      assert.equal(bulkResp.status, 200);
+      const bulkJson = await bulkResp.json();
+      assert.equal(bulkJson.sentCount, 1);
+      assert.equal(bulkJson.skippedCount, 1);
+      assert.equal(bulkJson.failedCount, 0);
+      assert.equal(sentPayloads.length, 3);
 
     // 3. Custom sender (non-default Ann Sovathana) hides default founder portrait & name across receiver page & email
     const cCustom = await handleVercelRequest(

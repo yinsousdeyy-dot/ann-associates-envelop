@@ -643,11 +643,13 @@ export async function updateEnvelopeByToken(sql, token, data) {
 export async function recordEnvelopeEmailResult(
   sql,
   token,
-  { recipientEmail = "", saveEmail = false, ok = true, error = "" } = {}
+  { recipientEmail = "", saveEmail = false, ok = true, error = "", mode = "send" } = {}
 ) {
   const cleanEmail = String(recipientEmail || "").trim().slice(0, 254);
   const cleanError = ok ? "" : String(error || "Email delivery failed.").trim().slice(0, 240);
-  const status = ok ? "sent" : "failed";
+  const isDraft = mode === "draft";
+  const status = ok ? (isDraft ? "draft" : "sent") : "failed";
+  const countAsSent = Boolean(ok && !isDraft);
 
   if (sql?.__isLocalStore) {
     const row = localEnvelopeStore.get(token);
@@ -656,7 +658,7 @@ export async function recordEnvelopeEmailResult(
     if (saveEmail && cleanEmail) {
       row.recipient_email = cleanEmail;
     }
-    if (ok) {
+    if (countAsSent) {
       row.email_sent_at = nowIso;
       row.email_send_count = Number(row.email_send_count || 0) + 1;
     }
@@ -674,8 +676,8 @@ export async function recordEnvelopeEmailResult(
         WHEN ${Boolean(saveEmail)} AND LENGTH(${cleanEmail}) > 0 THEN ${cleanEmail}
         ELSE recipient_email
       END,
-      email_sent_at = CASE WHEN ${Boolean(ok)} THEN NOW() ELSE email_sent_at END,
-      email_send_count = CASE WHEN ${Boolean(ok)} THEN email_send_count + 1 ELSE email_send_count END,
+      email_sent_at = CASE WHEN ${countAsSent} THEN NOW() ELSE email_sent_at END,
+      email_send_count = CASE WHEN ${countAsSent} THEN email_send_count + 1 ELSE email_send_count END,
       email_last_status = ${status},
       email_last_error = ${cleanError},
       updated_at = NOW()

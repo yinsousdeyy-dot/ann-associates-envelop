@@ -354,6 +354,7 @@ async function handleApiConfig(request, env) {
     emailConfigured: emailStatus.configured,
     emailProvider: emailStatus.provider,
     emailProviderLabel: emailStatus.providerLabel,
+    emailSupportsDraft: emailStatus.provider === "webhook",
     emailFrom: emailStatus.fromEmail,
     emailFromName: emailStatus.fromName,
   });
@@ -1132,18 +1133,26 @@ async function handleSendEnvelopeEmailApi(rawId, request, env) {
     }
   );
 
+  const emailHtmlBody =
+    validated.value.layout === "image" || providerStatus.provider === "webhook"
+      ? built.gmailHtml
+      : built.html;
+
   const sendResult = await sendEmailViaProvider(env, {
     to: validated.value.to,
     subject: built.subject,
-    html: built.html,
+    html: emailHtmlBody,
     text: built.text,
+    mode: validated.value.mode,
   });
 
+  const effectiveMode = sendResult.mode || validated.value.mode || "send";
   const updatedRow = await recordEnvelopeEmailResult(sql, parsed.token, {
     recipientEmail: validated.value.to,
     saveEmail: validated.value.saveEmail,
     ok: sendResult.ok,
     error: sendResult.ok ? "" : sendResult.error,
+    mode: effectiveMode,
   });
 
   const updatedSerialized = updatedRow
@@ -1168,9 +1177,11 @@ async function handleSendEnvelopeEmailApi(rawId, request, env) {
   return jsonResponse(
     {
       ok: true,
+      mode: effectiveMode,
       provider: sendResult.provider,
       providerLabel: providerStatus.providerLabel,
       messageId: sendResult.messageId || "",
+      draftUrl: sendResult.draftUrl || "",
       to: validated.value.to,
       subject: built.subject,
       envelope: updatedSerialized,
@@ -1287,18 +1298,26 @@ async function handleBulkSendEnvelopeEmailsApi(request, env) {
       }
     );
 
+    const emailHtmlBody =
+      validated.value.layout === "image" || providerStatus.provider === "webhook"
+        ? built.gmailHtml
+        : built.html;
+
     const sendResult = await sendEmailViaProvider(env, {
       to: recipientEmail,
       subject: built.subject,
-      html: built.html,
+      html: emailHtmlBody,
       text: built.text,
+      mode: validated.value.mode,
     });
 
+    const effectiveMode = sendResult.mode || validated.value.mode || "send";
     await recordEnvelopeEmailResult(sql, token, {
       recipientEmail,
       saveEmail: false,
       ok: sendResult.ok,
       error: sendResult.ok ? "" : sendResult.error,
+      mode: effectiveMode,
     });
 
     if (sendResult.ok) {
@@ -1306,7 +1325,7 @@ async function handleBulkSendEnvelopeEmailsApi(request, env) {
       results.push({
         token,
         email: recipientEmail,
-        status: "sent",
+        status: effectiveMode === "draft" ? "draft" : "sent",
         messageId: sendResult.messageId || "",
       });
     } else {

@@ -17,7 +17,7 @@ const PROVIDER_LABELS = {
   postmark: "Postmark",
   sendgrid: "SendGrid",
   msgraph: "Microsoft 365 (Graph API)",
-  webhook: "Custom Webhook (Google Workspace / Relay)",
+  webhook: "Gmail (Google Apps Script)",
 };
 
 function cleanHeaderValue(raw, maxLen = 160) {
@@ -306,6 +306,8 @@ async function sendViaWebhook(env, status, message, fetchImpl) {
   const url = String(env.EMAIL_WEBHOOK_URL).trim();
   const headers = { "Content-Type": "application/json" };
   const secret = String(env.EMAIL_WEBHOOK_SECRET || "").trim();
+  const explicitFromName = cleanHeaderValue(env.EMAIL_FROM_NAME || "", 100);
+  const mode = message.mode === "draft" ? "draft" : "send";
   if (secret) {
     headers["X-Webhook-Secret"] = secret;
     headers["Authorization"] = `Bearer ${secret}`;
@@ -315,10 +317,12 @@ async function sendViaWebhook(env, status, message, fetchImpl) {
     method: "POST",
     headers,
     body: JSON.stringify({
+      ...(secret ? { secret } : {}),
+      mode,
       to: message.to,
       from: status.fromFormatted || status.fromEmail,
       fromEmail: status.fromEmail,
-      fromName: status.fromName,
+      fromName: explicitFromName,
       replyTo: status.replyTo,
       subject: message.subject,
       html: message.html,
@@ -330,7 +334,22 @@ async function sendViaWebhook(env, status, message, fetchImpl) {
     return { ok: false, provider: "webhook", status: resp.status, error: await readErrorSummary(resp) };
   }
   const data = await resp.json().catch(() => ({}));
-  return { ok: true, provider: "webhook", messageId: String(data?.id || data?.messageId || "") };
+  // Google Apps Script always returns HTTP 200 even on application-level errors
+  if (data && data.ok === false) {
+    return {
+      ok: false,
+      provider: "webhook",
+      status: 502,
+      error: String(data.error || "Gmail Apps Script returned an error.").slice(0, 220),
+    };
+  }
+  return {
+    ok: true,
+    provider: "webhook",
+    mode: data?.mode === "draft" ? "draft" : mode,
+    messageId: String(data?.id || data?.messageId || data?.draftId || ""),
+    draftUrl: typeof data?.draftUrl === "string" ? data.draftUrl : "",
+  };
 }
 
 /**

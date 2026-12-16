@@ -645,12 +645,8 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
                 ? `<p style="margin:0 0 2px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;font-weight:700;color:${themeCfg.headerBg};">${escapeEmailHtml(sender.combined)}</p>`
                 : ""
             }
-            <p style="margin:0 0 14px;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:14px;font-weight:700;letter-spacing:0.6px;color:${themeCfg.headerBg};">
+            <p style="margin:0;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:14px;font-weight:700;letter-spacing:0.6px;color:${themeCfg.headerBg};">
               ${escapeEmailHtml(language === "km" ? `${themeCfg.firmNameKm} (${themeCfg.firmSignoff})` : themeCfg.firmSignoff)}
-            </p>
-            <p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:1.5;color:#8a7260;word-break:break-all;">
-              ${escapeEmailHtml(fallbackLabel)}
-              <a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="color:${themeCfg.btnBg};text-decoration:underline;">${escapeEmailHtml(envelopeUrl)}</a>
             </p>
           </td>
         </tr>
@@ -753,9 +749,22 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
       : ""
   }${gmailIntroHtml}${gmailCardImageHtml}${gmailButtonHtml}${gmailClosingHtml}<p style="margin:14px 0 2px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#202124;">${escapeEmailHtml(regardsLabel)}</p><p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:${themeCfg.headerBg};">${escapeEmailHtml(gmailSignoffText)}</p></div>`;
 
+  const gmailHtml = `<!DOCTYPE html>
+<html lang="${language === "en" ? "en" : "km"}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeEmailHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:18px 20px;background-color:#ffffff;color:#202124;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  ${gmailClipboardHtml}
+</body>
+</html>`;
+
   return {
     subject,
     html,
+    gmailHtml,
     clipboardHtml: gmailClipboardHtml,
     cardAndButtonHtml,
     text: textParts.join("\r\n"),

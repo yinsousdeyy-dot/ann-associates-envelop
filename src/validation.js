@@ -492,12 +492,15 @@ export function validateSendEmailInput(body = {}, { fallbackEmail = "" } = {}) {
   const customIntro = sanitizeMultilineText(body.introMessage ?? "", 1000);
   const customButtonLabel = sanitizeText(body.buttonLabel ?? "", 80);
   const saveEmail = body.saveEmail !== false;
+  const rawMode = typeof body.mode === "string" ? body.mode.trim().toLowerCase() : "send";
+  const mode = rawMode === "draft" ? "draft" : "send";
 
   return {
     ok: true,
     value: {
       to,
       saveEmail,
+      mode,
       layout,
       language,
       customSubject,
@@ -557,11 +560,14 @@ export function validateBulkSendEmailInput(body = {}) {
   const customSubject = sanitizeText(body.subject ?? "", 180);
   const customIntro = sanitizeMultilineText(body.introMessage ?? "", 1000);
   const customButtonLabel = sanitizeText(body.buttonLabel ?? "", 80);
+  const rawMode = typeof body.mode === "string" ? body.mode.trim().toLowerCase() : "send";
+  const mode = rawMode === "draft" ? "draft" : "send";
 
   return {
     ok: true,
     value: {
       tokens: deduped,
+      mode,
       layout,
       language,
       customSubject,

@@ -1703,7 +1703,7 @@
                   <input type="radio" id="email-dest-gmail" name="email-dest" value="gmail" class="visually-hidden" checked>
                   <label for="email-dest-gmail" class="choice-card">
                     <span class="choice-title">Gmail</span>
-                    <span class="choice-sub" data-i18n="destWebCompose">ទំព័រផ្ញើអ៊ីមែល</span>
+                    <span id="email-dest-gmail-sub" class="choice-sub" data-i18n="destWebCompose">ទំព័រផ្ញើអ៊ីមែល</span>
                   </label>
                 </div>
                 <div>
@@ -2016,11 +2016,15 @@
         emailWishingCardHint: "គន្លឹះ៖ ដាក់ [wishing card] កន្លែងណាក៏បានក្នុងសារ ដើម្បីបម្លែងជាលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ។",
         emailDestLabel: "ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ",
         destWebCompose: "ទំព័រផ្ញើអ៊ីមែល",
-        btnOpenEmailPageGmail: "✉ បើកទំព័រ Gmail & ចម្លងកាត (រួចរាល់សម្រាប់ផ្ញើ)",
-        btnOpenEmailPageOutlook: "✉ បើកទំព័រ Outlook & ចម្លងកាត (រួចរាល់សម្រាប់ផ្ញើ)",
-        btnOpenEmailPageEml: "✉ បើក Draft អ៊ីមែល (.eml) រួចរាល់សម្រាប់ផ្ញើ",
+        destGmailAutoDraft: "Draft ស្វ័យប្រវត្តិ (មានកាត)",
+        destGmailPasteCard: "ចុច Ctrl+V ដាក់កាត",
+        btnOpenEmailPageGmail: "✉ បើក Gmail & ចម្លងកាត (ចុច Ctrl+V ដើម្បីដាក់កាត)",
+        btnCreateGmailDraftAuto: "✉ បើក Gmail Draft ជាមួយរូបកាត (រួចរាល់ — មិនបាច់ Ctrl+V)",
+        btnSendCardDirectNow: "✉ ផ្ញើអ៊ីមែលជាមួយរូបកាតឥឡូវនេះ",
+        btnOpenEmailPageOutlook: "✉ បើក Outlook & ចម្លងកាត (ចុច Ctrl+V ដើម្បីដាក់កាត)",
+        btnOpenEmailPageEml: "✉ បើក Draft អ៊ីមែល (.eml) ជាមួយរូបកាត",
         btnCopyEmailAndCard: "📋 ចម្លងអ៊ីមែល & រូបកាត (សម្រាប់ Paste ក្នុងអ៊ីមែល)",
-        btnSendEmailApi: "⚡ ផ្ញើផ្ទាល់តាមប្រព័ន្ធ (API)",
+        btnSendEmailApi: "⚡ ផ្ញើផ្ទាល់ពី Gmail ឥឡូវនេះ (1-Click)",
         emailPreviewLabel: "គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)",
         emailPreviewHint: "ចុចលើរូបសំបុត្រដើម្បីសាកល្បង",
         providerReady: (label, from) => `✓ ភ្ជាប់ប្រព័ន្ធផ្ញើដោយផ្ទាល់រួចរាល់ • ${label}${from ? ` (${from})` : ""}`,
@@ -2028,11 +2032,13 @@
         btnBulkOpenRow: "✉ បើកអ៊ីមែល",
         pillOpenedEmail: "បានបើក ✓",
         msgEmailSending: "កំពុងផ្ញើអ៊ីមែល...",
+        msgCreatingGmailDraft: "កំពុងបង្កើត Gmail Draft ជាមួយរូបសំបុត្រកាត...",
+        msgGmailDraftReady: (to) => `✓ បានបង្កើត Gmail Draft ជាមួយរូបសំបុត្រកាតសម្រាប់ ${to} រួចរាល់! សូមពិនិត្យក្នុង Gmail Drafts ហើយចុច Send ភ្លាម។`,
         msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
         msgRichCopied: "បានចម្លងអ៊ីមែល និងរូបសំបុត្ររួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់អ៊ីមែល ដើម្បីបង្ហាញរូបសំបុត្រ និងផ្ញើ។",
-        msgEmailPageOpenedGmail: (to) => `✓ បានបំពេញខ្លឹមសារ និងបើកផ្ទាំង Gmail ទៅកាន់ ${to} រួចរាល់! អាចចុច Send ភ្លាម ឬចុច Ctrl+A រួច Ctrl+V ដើម្បីដាក់រូបសំបុត្រកាតចូលផង។`,
-        msgEmailPageOpenedOutlook: (to) => `✓ បានបំពេញខ្លឹមសារ និងបើកផ្ទាំង Outlook ទៅកាន់ ${to} រួចរាល់! អាចចុច Send ភ្លាម ឬចុច Ctrl+A រួច Ctrl+V ដើម្បីដាក់រូបសំបុត្រកាតចូលផង។`,
-        msgEmailPageOpenedEml: (to) => `✓ បានបង្កើតឯកសារ .eml Draft សម្រាប់ ${to} រួចរាល់ — ចុចបើកដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។`,
+        msgEmailPageOpenedGmail: (to) => `✓ បានចម្លងអ៊ីមែល + រូបសំបុត្រកាត និងបើក Gmail ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ ដើម្បីបង្ហាញរូបកាត រួចចុច Send។`,
+        msgEmailPageOpenedOutlook: (to) => `✓ បានចម្លងអ៊ីមែល + រូបសំបុត្រកាត និងបើក Outlook ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ ដើម្បីបង្ហាញរូបកាត រួចចុច Send។`,
+        msgEmailPageOpenedEml: (to) => `✓ បានបង្កើតឯកសារ .eml Draft ជាមួយរូបកាតសម្រាប់ ${to} រួចរាល់ — ចុចបើកដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។`,
         bulkEmailTitle: "ផ្ញើអ៊ីមែលជូនភ្ញៀវដែលបាន Tag",
         bulkEmailSub: "ភ្ញៀវម្នាក់ៗទទួលបានអ៊ីមែល និងរូបសំបុត្រផ្ទាល់ខ្លួន — ចុចបើកទំព័រអ៊ីមែលភ្លាមៗដោយមិនបាច់កំណត់ API Key",
         btnSelectUnsent: "ជ្រើសអ្នកមិនទាន់ផ្ញើ",
@@ -2213,11 +2219,15 @@
         emailWishingCardHint: "Tip: Use [wishing card] anywhere in your text to insert the clickable wishing card link automatically.",
         emailDestLabel: "Choose Email Page",
         destWebCompose: "Web Compose",
-        btnOpenEmailPageGmail: "✉ Open Gmail & Copy Card (Ready to Send)",
-        btnOpenEmailPageOutlook: "✉ Open Outlook & Copy Card (Ready to Send)",
-        btnOpenEmailPageEml: "✉ Open Email Draft (.eml) Ready to Send",
+        destGmailAutoDraft: "Auto Draft • Card Inside",
+        destGmailPasteCard: "Paste Card (Ctrl+V)",
+        btnOpenEmailPageGmail: "✉ Open Gmail & Copy Card (Press Ctrl+V)",
+        btnCreateGmailDraftAuto: "✉ Open Ready Gmail Draft (With Card Image)",
+        btnSendCardDirectNow: "✉ Send Card Email Directly Now",
+        btnOpenEmailPageOutlook: "✉ Open Outlook & Copy Card (Press Ctrl+V)",
+        btnOpenEmailPageEml: "✉ Open Email Draft (.eml) With Card Image",
         btnCopyEmailAndCard: "📋 Copy Email & Card (Paste in Email)",
-        btnSendEmailApi: "⚡ Send Directly via API",
+        btnSendEmailApi: "⚡ Send Directly from Gmail Now (1-Click)",
         emailPreviewLabel: "Live Inbox Preview",
         emailPreviewHint: "Click the envelope to test",
         providerReady: (label, from) => `✓ Direct Email Ready • ${label}${from ? ` (${from})` : ""}`,
@@ -2225,11 +2235,13 @@
         btnBulkOpenRow: "✉ Open Email",
         pillOpenedEmail: "Opened ✓",
         msgEmailSending: "Sending email...",
-        msgEmailSentOk: (to) => `Sent! Envelope email delivered to ${to}.`,
+        msgCreatingGmailDraft: "Creating Gmail Draft with your clickable envelope card...",
+        msgGmailDraftReady: (to) => `✓ Ready! Created Gmail Draft with the clickable card image for ${to} — open the top draft in Gmail Drafts and click Send.`,
+        msgEmailSentOk: (to) => `Sent! Envelope card email delivered to ${to}.`,
         msgRichCopied: "Copied email & envelope card image! Press Ctrl+V inside Gmail or Outlook to paste and send.",
-        msgEmailPageOpenedGmail: (to) => `✓ Opened Gmail Compose for ${to} with the full content ready! Click Send now, or press Ctrl+A then Ctrl+V to replace with the clickable envelope card image.`,
-        msgEmailPageOpenedOutlook: (to) => `✓ Opened Outlook Compose for ${to} with the full content ready! Click Send now, or press Ctrl+A then Ctrl+V to replace with the clickable envelope card image.`,
-        msgEmailPageOpenedEml: (to) => `✓ Ready! Downloaded .eml draft for ${to} — double-click to open directly in Outlook or Apple Mail.`,
+        msgEmailPageOpenedGmail: (to) => `✓ Copied greeting + clickable card image and opened Gmail for ${to} — press Ctrl+V in Gmail so the card appears, then click Send.`,
+        msgEmailPageOpenedOutlook: (to) => `✓ Copied greeting + clickable card image and opened Outlook for ${to} — press Ctrl+V in Outlook so the card appears, then click Send.`,
+        msgEmailPageOpenedEml: (to) => `✓ Ready! Downloaded .eml draft with the clickable card image for ${to} — double-click to open directly in Outlook or Apple Mail.`,
         bulkEmailTitle: "Email Tagged Recipients",
         bulkEmailSub: "Each tagged recipient gets their own personalized card email — open directly in your email page with zero setup",
         btnSelectUnsent: "Select Unsent",
@@ -2359,6 +2371,7 @@
     const emailBtnLabelInput = document.getElementById("email-btn-label");
     const emailIntroInput = document.getElementById("email-intro");
     const emailReadyPortal = document.getElementById("email-ready-portal");
+    const emailDestGmailSub = document.getElementById("email-dest-gmail-sub");
     const emailSendNowBtn = document.getElementById("email-send-now-btn");
     const emailCopyRichBtn = document.getElementById("email-copy-rich-btn");
     const emailApiSendBtn = document.getElementById("email-api-send-btn");
@@ -2387,6 +2400,7 @@
       emailConfigured: false,
       emailProvider: null,
       emailProviderLabel: "",
+      emailSupportsDraft: false,
       emailFrom: "",
       emailFromName: "Ann & Associates",
     };
@@ -2783,10 +2797,14 @@
             emailConfigured: Boolean(data.emailConfigured),
             emailProvider: data.emailProvider || null,
             emailProviderLabel: data.emailProviderLabel || "",
+            emailSupportsDraft: Boolean(data.emailSupportsDraft),
             emailFrom: data.emailFrom || "",
             emailFromName: data.emailFromName || "Ann & Associates",
           };
           renderProviderChips();
+          if (emailDialog.open && activeEmailEnvelope) {
+            syncEmailTagState();
+          }
         }
       } catch {
         renderProviderChips();
@@ -3410,10 +3428,25 @@
         emailReadyPortal.hidden = true;
       }
 
+      if (emailDestGmailSub) {
+        emailDestGmailSub.textContent =
+          emailConfig.emailConfigured && emailConfig.emailSupportsDraft
+            ? s.destGmailAutoDraft
+            : s.destGmailPasteCard;
+      }
+
       const dest = getSelectedEmailDest();
-      if (dest === "outlook") emailSendNowBtn.textContent = s.btnOpenEmailPageOutlook;
-      else if (dest === "eml") emailSendNowBtn.textContent = s.btnOpenEmailPageEml;
-      else emailSendNowBtn.textContent = s.btnOpenEmailPageGmail;
+      if (dest === "outlook") {
+        emailSendNowBtn.textContent = s.btnOpenEmailPageOutlook;
+      } else if (dest === "eml") {
+        emailSendNowBtn.textContent = s.btnOpenEmailPageEml;
+      } else if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
+        emailSendNowBtn.textContent = s.btnCreateGmailDraftAuto;
+      } else if (emailConfig.emailConfigured) {
+        emailSendNowBtn.textContent = s.btnSendCardDirectNow;
+      } else {
+        emailSendNowBtn.textContent = s.btnOpenEmailPageGmail;
+      }
 
       emailApiSendBtn.hidden = !emailConfig.emailConfigured;
     }
@@ -3456,13 +3489,46 @@
       }
     }
 
+    async function sendOrDraftViaConfiguredProvider(env, { to, mode = "send", layout, language, subject = "", buttonLabel = "", introMessage = "" }) {
+      const resp = await fetch(`/api/envelopes/${encodeURIComponent(env.token)}/send-email`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          to,
+          saveEmail: true,
+          mode,
+          layout,
+          language,
+          subject,
+          buttonLabel,
+          introMessage,
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 401 || data.requiresAdminLogin) {
+        redirectToLogin();
+        return { redirected: true };
+      }
+      if (!resp.ok) {
+        return { ok: false, error: data.error || `HTTP ${resp.status}`, envelope: data.envelope };
+      }
+      return {
+        ok: true,
+        mode: data.mode || mode,
+        draftUrl: data.draftUrl || "https://mail.google.com/mail/u/0/#drafts",
+        envelope: data.envelope || null,
+      };
+    }
+
     async function launchEmailPageReady(env, built, toEmail, dest = "gmail") {
       if (dest === "eml") {
+        const emlHtml = built.layout === "image" && built.gmailHtml ? built.gmailHtml : built.html;
         const emlContent = buildEmlFile({
           to: toEmail,
           from: emailConfig.emailFrom || "",
           subject: built.subject,
-          html: built.html,
+          html: emlHtml,
           text: built.text,
         });
         const safeFileBase = (env.slug || env.token || "envelope")
@@ -3473,12 +3539,13 @@
         return { copied: true, dest: "eml" };
       }
 
-      // Copy full rich HTML email + envelope image FIRST while the tab still has focus
+      // Copy full rich HTML email + clickable card image FIRST while the tab still has focus.
+      // Leave compose URL body empty so Gmail/Outlook NEVER pre-fills plain text + raw URL without the card image.
       const copied = await copyRichHtmlEmail(built.clipboardHtml, built.text);
       const composeUrl =
         dest === "outlook"
-          ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: built.text })
-          : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: built.text });
+          ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: "" })
+          : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
       window.open(composeUrl, "_blank", "noopener,noreferrer");
       return { copied, dest };
     }
@@ -3513,7 +3580,8 @@
         customIntro: emailIntroInput.value.trim(),
       });
 
-      emailPreviewFrame.srcdoc = activeEmailBuilt.html;
+      emailPreviewFrame.srcdoc =
+        layout === "image" && activeEmailBuilt.gmailHtml ? activeEmailBuilt.gmailHtml : activeEmailBuilt.html;
     }
 
     function openEmailStudio(env) {
@@ -3634,6 +3702,68 @@
       if (!activeEmailBuilt) return;
 
       const dest = getSelectedEmailDest();
+
+      // Automatic 1-click Gmail Draft (with clickable card image ALREADY embedded — ZERO Ctrl+V!)
+      if (dest === "gmail" && emailConfig.emailConfigured) {
+        const mode = emailConfig.emailSupportsDraft ? "draft" : "send";
+        const draftTab = mode === "draft" ? window.open("", "_blank") : null;
+        if (draftTab) {
+          try { draftTab.document.title = "Opening Gmail Draft..."; } catch {}
+        }
+
+        emailSendNowBtn.disabled = true;
+        showEmailFeedback(mode === "draft" ? s.msgCreatingGmailDraft : s.msgEmailSending, "info");
+
+        try {
+          const result = await sendOrDraftViaConfiguredProvider(activeEmailEnvelope, {
+            to: cleanEmail,
+            mode,
+            layout: getSelectedEmailLayout(),
+            language: getSelectedEmailLang(),
+            subject: emailSubjectInput.value.trim(),
+            buttonLabel: emailBtnLabelInput.value.trim(),
+            introMessage: emailIntroInput.value.trim(),
+          });
+          if (result.redirected) {
+            if (draftTab && !draftTab.closed) draftTab.close();
+            return;
+          }
+          if (!result.ok) {
+            if (draftTab && !draftTab.closed) draftTab.close();
+            showEmailFeedback(result.error || s.msgNetErr, "error");
+            if (result.envelope) await loadEnvelopes();
+            return;
+          }
+
+          if (result.envelope) {
+            activeEmailEnvelope = result.envelope;
+            highlightedTokens = new Set([result.envelope.token]);
+          }
+
+          if (mode === "draft") {
+            const targetUrl = result.draftUrl || "https://mail.google.com/mail/u/0/#drafts";
+            if (draftTab && !draftTab.closed) {
+              draftTab.opener = null;
+              draftTab.location.replace(targetUrl);
+            } else {
+              window.open(targetUrl, "_blank", "noopener,noreferrer");
+            }
+            showEmailFeedback(s.msgGmailDraftReady(cleanEmail), "success");
+          } else {
+            showEmailFeedback(s.msgEmailSentOk(cleanEmail), "success");
+            showBanner(s.msgEmailSentOk(cleanEmail), "success");
+          }
+          await loadEnvelopes();
+          syncEmailTagState();
+        } catch {
+          if (draftTab && !draftTab.closed) draftTab.close();
+          showEmailFeedback(s.msgNetErr, "error");
+        } finally {
+          emailSendNowBtn.disabled = false;
+        }
+        return;
+      }
+
       await launchEmailPageReady(activeEmailEnvelope, activeEmailBuilt, cleanEmail, dest);
 
       const feedbackMsg =
@@ -3665,31 +3795,25 @@
       showEmailFeedback(s.msgEmailSending, "info");
 
       try {
-        const resp = await fetch(`/api/envelopes/${encodeURIComponent(activeEmailEnvelope.token)}/send-email`, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            to: toVal,
-            saveEmail: true,
-            layout: getSelectedEmailLayout(),
-            language: getSelectedEmailLang(),
-            subject: emailSubjectInput.value.trim(),
-            buttonLabel: emailBtnLabelInput.value.trim(),
-            introMessage: emailIntroInput.value.trim(),
-          }),
+        const result = await sendOrDraftViaConfiguredProvider(activeEmailEnvelope, {
+          to: toVal,
+          mode: "send",
+          layout: getSelectedEmailLayout(),
+          language: getSelectedEmailLang(),
+          subject: emailSubjectInput.value.trim(),
+          buttonLabel: emailBtnLabelInput.value.trim(),
+          introMessage: emailIntroInput.value.trim(),
         });
-        const data = await resp.json().catch(() => ({}));
-        if (resp.status === 401 || data.requiresAdminLogin) { redirectToLogin(); return; }
-        if (!resp.ok) {
-          showEmailFeedback(data.error || `HTTP ${resp.status}`, "error");
-          if (data.envelope) await loadEnvelopes();
+        if (result.redirected) return;
+        if (!result.ok) {
+          showEmailFeedback(result.error || s.msgNetErr, "error");
+          if (result.envelope) await loadEnvelopes();
           return;
         }
 
-        if (data.envelope) {
-          activeEmailEnvelope = data.envelope;
-          highlightedTokens = new Set([data.envelope.token]);
+        if (result.envelope) {
+          activeEmailEnvelope = result.envelope;
+          highlightedTokens = new Set([result.envelope.token]);
         }
         showEmailFeedback(s.msgEmailSentOk(toVal), "success");
         showBanner(s.msgEmailSentOk(toVal), "success");
@@ -3768,6 +3892,49 @@
         openEmailBtn.addEventListener("click", async (ev) => {
           ev.preventDefault();
           ev.stopPropagation();
+          const dest = bulkEmailDest.value || "gmail";
+          const cleanEmail = normalizeEmailInput(env.email);
+          const cur = t();
+
+          if (dest === "gmail" && emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
+            const draftTab = window.open("", "_blank");
+            openEmailBtn.disabled = true;
+            showBulkEmailFeedback(cur.msgCreatingGmailDraft, "info");
+            try {
+              const result = await sendOrDraftViaConfiguredProvider(env, {
+                to: cleanEmail,
+                mode: "draft",
+                layout: bulkEmailLayout.value || "image",
+                language: bulkEmailLang.value || "bilingual",
+              });
+              if (result.redirected) {
+                if (draftTab && !draftTab.closed) draftTab.close();
+                return;
+              }
+              if (!result.ok) {
+                if (draftTab && !draftTab.closed) draftTab.close();
+                showBulkEmailFeedback(result.error || cur.msgNetErr, "error");
+                return;
+              }
+              const targetUrl = result.draftUrl || "https://mail.google.com/mail/u/0/#drafts";
+              if (draftTab && !draftTab.closed) {
+                draftTab.opener = null;
+                draftTab.location.replace(targetUrl);
+              } else {
+                window.open(targetUrl, "_blank", "noopener,noreferrer");
+              }
+              bulkOpenedTokens.add(env.token);
+              renderBulkEmailList();
+              showBulkEmailFeedback(cur.msgGmailDraftReady(cleanEmail), "success");
+            } catch {
+              if (draftTab && !draftTab.closed) draftTab.close();
+              showBulkEmailFeedback(cur.msgNetErr, "error");
+            } finally {
+              openEmailBtn.disabled = false;
+            }
+            return;
+          }
+
           const envWithUrl = {
             ...env,
             shortUrl: env.shortUrl || `${window.location.origin}${env.shortPath}`,
@@ -3777,12 +3944,9 @@
             layout: bulkEmailLayout.value || "image",
             language: bulkEmailLang.value || "bilingual",
           });
-          const dest = bulkEmailDest.value || "gmail";
-          const cleanEmail = normalizeEmailInput(env.email);
           await launchEmailPageReady(envWithUrl, built, cleanEmail, dest);
           bulkOpenedTokens.add(env.token);
           renderBulkEmailList();
-          const cur = t();
           showBulkEmailFeedback(
             dest === "outlook"
               ? cur.msgEmailPageOpenedOutlook(cleanEmail)
