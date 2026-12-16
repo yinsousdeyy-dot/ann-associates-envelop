@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-16-gmail-autofill-v2";
+export const ROUTER_BUILD_VERSION = "2026-12-16-brand-email-v3";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
