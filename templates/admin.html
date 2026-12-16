@@ -2017,11 +2017,14 @@
         emailDestLabel: "ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ",
         destWebCompose: "ទំព័រផ្ញើអ៊ីមែល",
         destGmailAutoDraft: "Draft ស្វ័យប្រវត្តិ (មានកាត)",
+        destGmailAutoFillExt: "បំពេញកាតស្វ័យប្រវត្តិ ✓",
         destGmailPasteCard: "ចុច Ctrl+V ដាក់កាត",
         btnOpenEmailPageGmail: "✉ បើក Gmail & ចម្លងកាត (ចុច Ctrl+V ដើម្បីដាក់កាត)",
+        btnOpenEmailPageGmailAuto: "✉ បើក Gmail (បំពេញកាតស្វ័យប្រវត្តិ — ចុច Send ភ្លាម)",
         btnCreateGmailDraftAuto: "✉ បើក Gmail Draft ជាមួយរូបកាត (រួចរាល់ — មិនបាច់ Ctrl+V)",
         btnSendCardDirectNow: "✉ ផ្ញើអ៊ីមែលជាមួយរូបកាតឥឡូវនេះ",
         btnOpenEmailPageOutlook: "✉ បើក Outlook & ចម្លងកាត (ចុច Ctrl+V ដើម្បីដាក់កាត)",
+        btnOpenEmailPageOutlookAuto: "✉ បើក Outlook (បំពេញកាតស្វ័យប្រវត្តិ — ចុច Send ភ្លាម)",
         btnOpenEmailPageEml: "✉ បើក Draft អ៊ីមែល (.eml) ជាមួយរូបកាត",
         btnCopyEmailAndCard: "📋 ចម្លងអ៊ីមែល & រូបកាត (សម្រាប់ Paste ក្នុងអ៊ីមែល)",
         btnSendEmailApi: "⚡ ផ្ញើផ្ទាល់ពី Gmail ឥឡូវនេះ (1-Click)",
@@ -2036,6 +2039,8 @@
         msgGmailDraftReady: (to) => `✓ បានបង្កើត Gmail Draft ជាមួយរូបសំបុត្រកាតសម្រាប់ ${to} រួចរាល់! សូមពិនិត្យក្នុង Gmail Drafts ហើយចុច Send ភ្លាម។`,
         msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
         msgRichCopied: "បានចម្លងអ៊ីមែល និងរូបសំបុត្ររួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់អ៊ីមែល ដើម្បីបង្ហាញរូបសំបុត្រ និងផ្ញើ។",
+        msgEmailPageOpenedGmailAuto: (to) => `✓ បានបើក Gmail ទៅកាន់ ${to} និងបំពេញសារ + រូបសំបុត្រកាតដោយស្វ័យប្រវត្តិ! សូមចុច Send ភ្លាម។`,
+        msgEmailPageOpenedOutlookAuto: (to) => `✓ បានបើក Outlook ទៅកាន់ ${to} និងបំពេញសារ + រូបសំបុត្រកាតដោយស្វ័យប្រវត្តិ! សូមចុច Send ភ្លាម។`,
         msgEmailPageOpenedGmail: (to) => `✓ បានចម្លងអ៊ីមែល + រូបសំបុត្រកាត និងបើក Gmail ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ ដើម្បីបង្ហាញរូបកាត រួចចុច Send។`,
         msgEmailPageOpenedOutlook: (to) => `✓ បានចម្លងអ៊ីមែល + រូបសំបុត្រកាត និងបើក Outlook ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ ដើម្បីបង្ហាញរូបកាត រួចចុច Send។`,
         msgEmailPageOpenedEml: (to) => `✓ បានបង្កើតឯកសារ .eml Draft ជាមួយរូបកាតសម្រាប់ ${to} រួចរាល់ — ចុចបើកដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។`,
@@ -2220,11 +2225,14 @@
         emailDestLabel: "Choose Email Page",
         destWebCompose: "Web Compose",
         destGmailAutoDraft: "Auto Draft • Card Inside",
+        destGmailAutoFillExt: "Auto-Fill Ready ✓",
         destGmailPasteCard: "Paste Card (Ctrl+V)",
         btnOpenEmailPageGmail: "✉ Open Gmail & Copy Card (Press Ctrl+V)",
+        btnOpenEmailPageGmailAuto: "✉ Open Gmail (Auto-Filled — Ready to Send)",
         btnCreateGmailDraftAuto: "✉ Open Ready Gmail Draft (With Card Image)",
         btnSendCardDirectNow: "✉ Send Card Email Directly Now",
         btnOpenEmailPageOutlook: "✉ Open Outlook & Copy Card (Press Ctrl+V)",
+        btnOpenEmailPageOutlookAuto: "✉ Open Outlook (Auto-Filled — Ready to Send)",
         btnOpenEmailPageEml: "✉ Open Email Draft (.eml) With Card Image",
         btnCopyEmailAndCard: "📋 Copy Email & Card (Paste in Email)",
         btnSendEmailApi: "⚡ Send Directly from Gmail Now (1-Click)",
@@ -2239,6 +2247,8 @@
         msgGmailDraftReady: (to) => `✓ Ready! Created Gmail Draft with the clickable card image for ${to} — open the top draft in Gmail Drafts and click Send.`,
         msgEmailSentOk: (to) => `Sent! Envelope card email delivered to ${to}.`,
         msgRichCopied: "Copied email & envelope card image! Press Ctrl+V inside Gmail or Outlook to paste and send.",
+        msgEmailPageOpenedGmailAuto: (to) => `✓ Opened Gmail for ${to} — your greeting + clickable card image are auto-filled and ready to click Send!`,
+        msgEmailPageOpenedOutlookAuto: (to) => `✓ Opened Outlook for ${to} — your greeting + clickable card image are auto-filled and ready to click Send!`,
         msgEmailPageOpenedGmail: (to) => `✓ Copied greeting + clickable card image and opened Gmail for ${to} — press Ctrl+V in Gmail so the card appears, then click Send.`,
         msgEmailPageOpenedOutlook: (to) => `✓ Copied greeting + clickable card image and opened Outlook for ${to} — press Ctrl+V in Outlook so the card appears, then click Send.`,
         msgEmailPageOpenedEml: (to) => `✓ Ready! Downloaded .eml draft with the clickable card image for ${to} — double-click to open directly in Outlook or Apple Mail.`,
@@ -3428,16 +3438,19 @@
         emailReadyPortal.hidden = true;
       }
 
+      const helperReady = isMailHelperInstalled();
       if (emailDestGmailSub) {
         emailDestGmailSub.textContent =
           emailConfig.emailConfigured && emailConfig.emailSupportsDraft
             ? s.destGmailAutoDraft
-            : s.destGmailPasteCard;
+            : helperReady
+              ? s.destGmailAutoFillExt
+              : s.destGmailPasteCard;
       }
 
       const dest = getSelectedEmailDest();
       if (dest === "outlook") {
-        emailSendNowBtn.textContent = s.btnOpenEmailPageOutlook;
+        emailSendNowBtn.textContent = helperReady ? s.btnOpenEmailPageOutlookAuto : s.btnOpenEmailPageOutlook;
       } else if (dest === "eml") {
         emailSendNowBtn.textContent = s.btnOpenEmailPageEml;
       } else if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
@@ -3445,7 +3458,7 @@
       } else if (emailConfig.emailConfigured) {
         emailSendNowBtn.textContent = s.btnSendCardDirectNow;
       } else {
-        emailSendNowBtn.textContent = s.btnOpenEmailPageGmail;
+        emailSendNowBtn.textContent = helperReady ? s.btnOpenEmailPageGmailAuto : s.btnOpenEmailPageGmail;
       }
 
       emailApiSendBtn.hidden = !emailConfig.emailConfigured;
@@ -3521,6 +3534,40 @@
       };
     }
 
+    function isMailHelperInstalled() {
+      return document.documentElement.dataset.annMailHelper === "1";
+    }
+
+    window.addEventListener("ann-mail-helper-ready", () => {
+      if (emailDialog.open && activeEmailEnvelope) {
+        syncEmailTagState();
+      }
+    });
+
+    function queueEmailToBrowserHelper(payload) {
+      if (!isMailHelperInstalled()) return Promise.resolve(false);
+      return new Promise((resolve) => {
+        const requestId = `ann_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          window.removeEventListener("message", onAck);
+          clearTimeout(timer);
+          resolve(ok);
+        };
+        const onAck = (event) => {
+          if (event.source !== window || event.origin !== window.location.origin) return;
+          if (event.data?.type === "ANN_ENVELOPE_QUEUE_EMAIL_ACK" && event.data.requestId === requestId) {
+            finish(Boolean(event.data.ok));
+          }
+        };
+        window.addEventListener("message", onAck);
+        const timer = setTimeout(() => finish(false), 260);
+        window.postMessage({ type: "ANN_ENVELOPE_QUEUE_EMAIL", requestId, payload }, window.location.origin);
+      });
+    }
+
     async function launchEmailPageReady(env, built, toEmail, dest = "gmail") {
       if (dest === "eml") {
         const emlHtml = built.layout === "image" && built.gmailHtml ? built.gmailHtml : built.html;
@@ -3536,10 +3583,19 @@
           .replace(/^-+|-+$/g, "")
           .slice(0, 48) || "envelope";
         downloadTextFile(`${safeFileBase}-new-year-2027.eml`, emlContent, "message/rfc822;charset=utf-8");
-        return { copied: true, dest: "eml" };
+        return { copied: true, autoFilled: true, dest: "eml" };
       }
 
-      // Copy full rich HTML email + clickable card image FIRST while the tab still has focus.
+      // 1. Queue directly to our Edge/Chrome Auto-Fill Helper Extension if installed (zero Ctrl+V!)
+      const autoFilled = await queueEmailToBrowserHelper({
+        to: toEmail,
+        subject: built.subject,
+        html: built.clipboardHtml,
+        text: built.text,
+        dest,
+      });
+
+      // 2. Also copy rich HTML card email to clipboard as a backup while this tab still has focus.
       // Leave compose URL body empty so Gmail/Outlook NEVER pre-fills plain text + raw URL without the card image.
       const copied = await copyRichHtmlEmail(built.clipboardHtml, built.text);
       const composeUrl =
@@ -3547,7 +3603,7 @@
           ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: "" })
           : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
       window.open(composeUrl, "_blank", "noopener,noreferrer");
-      return { copied, dest };
+      return { copied, autoFilled, dest };
     }
 
     function updateEmailStudioPreview() {
@@ -3764,14 +3820,18 @@
         return;
       }
 
-      await launchEmailPageReady(activeEmailEnvelope, activeEmailBuilt, cleanEmail, dest);
+      const launched = await launchEmailPageReady(activeEmailEnvelope, activeEmailBuilt, cleanEmail, dest);
 
       const feedbackMsg =
         dest === "outlook"
-          ? s.msgEmailPageOpenedOutlook(cleanEmail)
+          ? launched.autoFilled
+            ? s.msgEmailPageOpenedOutlookAuto(cleanEmail)
+            : s.msgEmailPageOpenedOutlook(cleanEmail)
           : dest === "eml"
             ? s.msgEmailPageOpenedEml(cleanEmail)
-            : s.msgEmailPageOpenedGmail(cleanEmail);
+            : launched.autoFilled
+              ? s.msgEmailPageOpenedGmailAuto(cleanEmail)
+              : s.msgEmailPageOpenedGmail(cleanEmail);
       showEmailFeedback(feedbackMsg, "success");
 
       // Automatically persist the tagged receiver email on the client record in the background
@@ -3944,15 +4004,19 @@
             layout: bulkEmailLayout.value || "image",
             language: bulkEmailLang.value || "bilingual",
           });
-          await launchEmailPageReady(envWithUrl, built, cleanEmail, dest);
+          const launched = await launchEmailPageReady(envWithUrl, built, cleanEmail, dest);
           bulkOpenedTokens.add(env.token);
           renderBulkEmailList();
           showBulkEmailFeedback(
             dest === "outlook"
-              ? cur.msgEmailPageOpenedOutlook(cleanEmail)
+              ? launched.autoFilled
+                ? cur.msgEmailPageOpenedOutlookAuto(cleanEmail)
+                : cur.msgEmailPageOpenedOutlook(cleanEmail)
               : dest === "eml"
                 ? cur.msgEmailPageOpenedEml(cleanEmail)
-                : cur.msgEmailPageOpenedGmail(cleanEmail),
+                : launched.autoFilled
+                  ? cur.msgEmailPageOpenedGmailAuto(cleanEmail)
+                  : cur.msgEmailPageOpenedGmail(cleanEmail),
             "success"
           );
         });

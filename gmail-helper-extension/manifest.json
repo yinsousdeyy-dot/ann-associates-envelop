@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ANN & Associates Email Card Auto-Fill",
+  "version": "1.0.0",
+  "description": "Automatically inserts your ANN & Associates clickable New Year wishing card into Gmail and Outlook Compose so it is ready to send with zero copy-paste.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "ANN & Associates Email Card Auto-Fill (Active)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ann-associates-new-year-wishing-card.vercel.app/*",
+        "https://*.ann-associates.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["admin-bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.live.com/*"
+      ],
+      "js": ["mail-autofill.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

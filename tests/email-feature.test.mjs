@@ -368,6 +368,14 @@ test("email-provider detects configured providers and formats Resend, Brevo, Sen
   const gsCode = fs.readFileSync(gsPath, "utf8");
   assert.match(gsCode, /GmailApp\.createDraft/);
   assert.match(gsCode, /GmailApp\.sendEmail/);
+
+  const extDir = path.join(process.cwd(), "gmail-helper-extension");
+  const manifest = JSON.parse(fs.readFileSync(path.join(extDir, "manifest.json"), "utf8"));
+  assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.background.service_worker, "background.js");
+  assert.equal(fs.existsSync(path.join(extDir, "background.js")), true);
+  assert.equal(fs.existsSync(path.join(extDir, "admin-bridge.js")), true);
+  assert.equal(fs.existsSync(path.join(extDir, "mail-autofill.js")), true);
   assert.equal(calls.length, 7); // 5 single-call providers + 2 calls for MS Graph OAuth + sendMail
 });
 
