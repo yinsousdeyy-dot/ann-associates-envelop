@@ -126,11 +126,38 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.match(combined.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(combined.clipboardHtml, /email-envelope-lawfirm\.jpg/);
   assert.match(combined.clipboardHtml, /width="420" height="236"/);
-  assert.match(combined.clipboardHtml, /background-color:#256f1a/);
+  assert.match(combined.clipboardHtml, /background-color:#34b50b/);
   assert.doesNotMatch(combined.clipboardHtml, /\[if mso\]/i);
   assert.match(combined.cardAndButtonHtml, /email-envelope-lawfirm\.jpg/);
   assert.match(combined.cardAndButtonHtml, /Open Your Wishing Card/);
   assert.match(combined.text, /wishing card: https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n/);
+
+  // Default layout ("image"): Card Image Only (NO HTML button!) + official brand colors per entity
+  const defaultLawFirm = buildEnvelopeEmail(
+    { en: "Bong Philen", theme: "lawfirm", shortUrl },
+    { origin: "https://greetings.ann-associates.com", language: "en" }
+  );
+  assert.equal(defaultLawFirm.layout, "image");
+  assert.match(defaultLawFirm.html, /email-envelope-lawfirm\.jpg/);
+  assert.match(defaultLawFirm.html, /#3cc60e/i);
+  assert.doesNotMatch(defaultLawFirm.html, /v:roundrect/);
+  assert.doesNotMatch(defaultLawFirm.clipboardHtml, /Open Your Wishing Card/);
+  assert.match(defaultLawFirm.cardAndButtonHtml, /email-envelope-lawfirm\.jpg/);
+  assert.doesNotMatch(defaultLawFirm.cardAndButtonHtml, /Open Your Wishing Card/);
+
+  const defaultAcademy = buildEnvelopeEmail(
+    { en: "Guest", theme: "academy", shortUrl },
+    { origin: "https://greetings.ann-associates.com", language: "en" }
+  );
+  assert.match(defaultAcademy.html, /email-envelope-academy\.jpg/);
+  assert.match(defaultAcademy.html, /#fc1e26/i);
+
+  const defaultColtd = buildEnvelopeEmail(
+    { en: "Guest", theme: "coltd", shortUrl },
+    { origin: "https://greetings.ann-associates.com", language: "en" }
+  );
+  assert.match(defaultColtd.html, /email-envelope-coltd\.jpg/);
+  assert.match(defaultColtd.html, /#e2725b/i);
 
   // Full Card in Email (inline-card) renders full greeting card directly inside email with zero browser popup needed
   const inlineCardCustom = buildEnvelopeEmail(
@@ -505,6 +532,7 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
     assert.doesNotMatch(receiverPageHtml, /<meta property="og:title" content="[^"]*YIN SOUSDEY[^"]*">/i);
     assert.match(receiverPageHtml, /<meta name="description" content="[^"]*Bong Philen[^"]*">/);
     assert.doesNotMatch(receiverPageHtml, /<meta name="description" content="[^"]*លោក អាន សុវឌ្ឍនា[^"]*">/);
+    assert.match(receiverPageHtml, /<meta property="og:image" content="https:\/\/greetings\.ann-associates\.com\/images\/email-envelope-lawfirm\.jpg">/);
     assert.match(receiverPageHtml, /id="custom-sender-guard-style">\[data-sender-photo-wrap\]/);
     assert.doesNotMatch(receiverPageHtml, /rel="preload"[^>]*founder-portrait\.webp/);
 

@@ -470,7 +470,7 @@ export function validateSendEmailInput(body = {}, { fallbackEmail = "" } = {}) {
     };
   }
 
-  const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "combined";
+  const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "image";
   if (!ALLOWED_EMAIL_LAYOUTS.has(layout)) {
     return {
       ok: false,
@@ -544,7 +544,7 @@ export function validateBulkSendEmailInput(body = {}) {
     }
   }
 
-  const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "combined";
+  const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "image";
   if (!ALLOWED_EMAIL_LAYOUTS.has(layout)) {
     return { ok: false, field: "layout", error: "layout must be 'combined', 'inline-card', 'button', or 'image'." };
   }

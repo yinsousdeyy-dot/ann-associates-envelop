@@ -1503,7 +1503,8 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
       : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
   }
 
-  const ogImageUrl = new URL("/envelope-preview.jpg", reqUrl.origin).toString();
+  const ogThemeKey = ["coltd", "lawfirm", "academy"].includes(serialized.theme) ? serialized.theme : "coltd";
+  const ogImageUrl = new URL(`/images/email-envelope-${ogThemeKey}.jpg`, reqUrl.origin).toString();
 
   html = injectDynamicOgAndBootstrap(html, {
     pageTitle,

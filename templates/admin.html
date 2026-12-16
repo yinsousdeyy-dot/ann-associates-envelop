@@ -1502,10 +1502,10 @@
             <legend class="field-label" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</legend>
             <div class="choice-row">
               <div>
-                <input type="radio" id="email-layout-combined" name="email-layout" value="combined" class="visually-hidden" checked>
-                <label for="email-layout-combined" class="choice-card">
-                  <span class="choice-title" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</span>
-                  <span class="choice-sub" data-i18n="layoutCombinedSub">វិធី ១ &amp; ២</span>
+                <input type="radio" id="email-layout-image" name="email-layout" value="image" class="visually-hidden" checked>
+                <label for="email-layout-image" class="choice-card">
+                  <span class="choice-title" data-i18n="layoutImage">រូបសំបុត្រតែប៉ុណ្ណោះ</span>
+                  <span class="choice-sub" data-i18n="layoutImageSub">វិធីទី ១ (គ្មានប៊ូតុង)</span>
                 </label>
               </div>
               <div>
@@ -1516,17 +1516,17 @@
                 </label>
               </div>
               <div>
+                <input type="radio" id="email-layout-combined" name="email-layout" value="combined" class="visually-hidden">
+                <label for="email-layout-combined" class="choice-card">
+                  <span class="choice-title" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</span>
+                  <span class="choice-sub" data-i18n="layoutCombinedSub">វិធី ១ &amp; ២</span>
+                </label>
+              </div>
+              <div>
                 <input type="radio" id="email-layout-button" name="email-layout" value="button" class="visually-hidden">
                 <label for="email-layout-button" class="choice-card">
                   <span class="choice-title" data-i18n="layoutButton">ប៊ូតុង HTML</span>
                   <span class="choice-sub" data-i18n="layoutButtonSub">វិធីទី ២</span>
-                </label>
-              </div>
-              <div>
-                <input type="radio" id="email-layout-image" name="email-layout" value="image" class="visually-hidden">
-                <label for="email-layout-image" class="choice-card">
-                  <span class="choice-title" data-i18n="layoutImage">រូបសំបុត្រចុចបាន</span>
-                  <span class="choice-sub" data-i18n="layoutImageSub">វិធីទី ១</span>
                 </label>
               </div>
             </div>
@@ -1564,7 +1564,7 @@
             <input id="email-subject" name="subject" type="text" maxlength="180" class="input">
           </div>
 
-          <div class="field-group">
+          <div id="email-btn-label-group" class="field-group" hidden>
             <label class="field-label" for="email-btn-label" data-i18n="emailBtnLabelField">អក្សរលើប៊ូតុងចុចបើកសំបុត្រ</label>
             <input id="email-btn-label" name="buttonLabel" type="text" maxlength="80" class="input">
           </div>
@@ -1583,7 +1583,7 @@
             <span class="field-label" data-i18n="emailManualHeading">ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key</span>
             <div class="email-manual-grid">
               <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyRichEmail">ចម្លងអ៊ីមែលពេញលេញ (Gmail)</button>
-              <button type="button" id="email-copy-card-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyCardOnly">ចម្លងរូបសំបុត្រ + ប៊ូតុង</button>
+              <button type="button" id="email-copy-card-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyCardOnly">ចម្លងរូបសំបុត្រតែប៉ុណ្ណោះ</button>
               <button type="button" id="email-open-gmail-btn" class="btn btn-outline btn-sm" data-i18n="btnOpenGmail">បើក Gmail &amp; ចម្លង</button>
               <button type="button" id="email-download-eml-btn" class="btn btn-ghost btn-sm" data-i18n="btnDownloadEml">ទាញយក .eml Draft</button>
               <button type="button" id="email-copy-html-btn" class="btn btn-ghost btn-sm" style="grid-column: 1 / -1;" data-i18n="btnCopyHtml">ចម្លងកូដ HTML</button>
@@ -1628,10 +1628,10 @@
         <div class="field-group">
           <label class="field-label" for="bulk-email-layout" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</label>
           <select id="bulk-email-layout" class="select">
-            <option value="combined" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</option>
+            <option value="image" data-i18n="layoutImage">រូបសំបុត្រតែប៉ុណ្ណោះ</option>
             <option value="inline-card" data-i18n="layoutInlineCard">កាតពេញក្នុងអ៊ីមែល</option>
+            <option value="combined" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</option>
             <option value="button" data-i18n="layoutButton">ប៊ូតុង HTML</option>
-            <option value="image" data-i18n="layoutImage">រូបសំបុត្រចុចបាន</option>
           </select>
         </div>
         <div class="field-group">
@@ -1835,8 +1835,8 @@
         layoutInlineCardSub: "អានផ្ទាល់ មិនបាច់ចេញក្រៅ",
         layoutButton: "ប៊ូតុង HTML",
         layoutButtonSub: "វិធីទី ២",
-        layoutImage: "រូបសំបុត្រចុចបាន",
-        layoutImageSub: "វិធីទី ១",
+        layoutImage: "រូបសំបុត្រតែប៉ុណ្ណោះ",
+        layoutImageSub: "វិធីទី ១ (គ្មានប៊ូតុង)",
         emailLangLabel: "ភាសាអ៊ីមែល",
         langBilingualSub: "ពីរភាសា",
         emailSubjectLabel: "ចំណងជើងអ៊ីមែល (Subject)",
@@ -1846,7 +1846,7 @@
         btnSendEmailNow: "✉ ផ្ញើអ៊ីមែលដោយផ្ទាល់ (Send Now)",
         emailManualHeading: "ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key",
         btnCopyRichEmail: "ចម្លងអ៊ីមែលពេញលេញ (Gmail)",
-        btnCopyCardOnly: "ចម្លងរូបសំបុត្រ + ប៊ូតុង",
+        btnCopyCardOnly: "ចម្លងរូបសំបុត្រតែប៉ុណ្ណោះ",
         btnOpenGmail: "បើក Gmail & ចម្លង",
         btnDownloadEml: "ទាញយក .eml Draft",
         btnCopyHtml: "ចម្លងកូដ HTML",
@@ -1856,8 +1856,8 @@
         providerManualOnly: "រួចរាល់សម្រាប់ចម្លងដាក់ Gmail / .eml Draft • បន្ថែម Email API Key (Resend / Brevo / Microsoft 365) ដើម្បីផ្ញើដោយផ្ទាល់",
         msgEmailSending: "កំពុងផ្ញើអ៊ីមែល...",
         msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
-        msgRichCopied: "បានចម្លងអ៊ីមែលពេញលេញ (សារ + លីង + រូបសំបុត្រ + ប៊ូតុង)! សូមចុច Ctrl+V ក្នុង Gmail ឬ Outlook ដើម្បីផ្ញើ។",
-        msgCardCopied: "បានចម្លងរូបសំបុត្រចុចបាន + ប៊ូតុង HTML រួចរាល់! សូមចុច Ctrl+V ខាងក្រោមសាររបស់អ្នកក្នុង Gmail ឬ Outlook។",
+        msgRichCopied: "បានចម្លងអ៊ីមែលពេញលេញ (សារ + លីង + រូបសំបុត្រ)! សូមចុច Ctrl+V ក្នុង Gmail ឬ Outlook ដើម្បីផ្ញើ។",
+        msgCardCopied: "បានចម្លងរូបសំបុត្រចុចបានរួចរាល់! សូមចុច Ctrl+V ខាងក្រោមសាររបស់អ្នកក្នុង Gmail ឬ Outlook។",
         msgGmailOpened: "បានចម្លងអ៊ីមែល និងបើកផ្ទាំង Gmail Compose! សូមចុច Ctrl+V ក្នុងប្រអប់ខ្លឹមសារអ៊ីមែល រួចចុច Send។",
         msgEmlDownloaded: "បានទាញយកឯកសារ .eml Draft រួចរាល់ — ចុចបើកពីរដងដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។",
         msgHtmlCopied: "បានចម្លងកូដ HTML អ៊ីមែលរួចរាល់!",
@@ -2022,8 +2022,8 @@
         layoutInlineCardSub: "Read directly in inbox",
         layoutButton: "HTML Button",
         layoutButtonSub: "Method 2",
-        layoutImage: "Clickable Envelope",
-        layoutImageSub: "Method 1",
+        layoutImage: "Card Image Only",
+        layoutImageSub: "Method 1 (No button)",
         emailLangLabel: "Email Language",
         langBilingualSub: "Khmer + English",
         emailSubjectLabel: "Email Subject",
@@ -2033,7 +2033,7 @@
         btnSendEmailNow: "✉ Send Email Directly",
         emailManualHeading: "Or Send via Gmail / Outlook (Zero Setup — No API Key Needed)",
         btnCopyRichEmail: "Copy Full Email (Gmail)",
-        btnCopyCardOnly: "Copy Card + Button Only",
+        btnCopyCardOnly: "Copy Card Image Only",
         btnOpenGmail: "Open Gmail & Copy",
         btnDownloadEml: "Download .eml Draft",
         btnCopyHtml: "Copy HTML Code",
@@ -2043,8 +2043,8 @@
         providerManualOnly: "Gmail Copy & .eml Draft ready now • Add an email API key (Resend / Brevo / Microsoft 365) in env vars for 1-click direct sending",
         msgEmailSending: "Sending email...",
         msgEmailSentOk: (to) => `Sent! Envelope email delivered to ${to}.`,
-        msgRichCopied: "Full email copied (message + wishing card link + clickable envelope + HTML button)! Press Ctrl+V in Gmail or Outlook.",
-        msgCardCopied: "Clickable envelope card + HTML button copied! Place your cursor below your email text in Gmail and press Ctrl+V.",
+        msgRichCopied: "Full email copied (message + wishing card link + clickable envelope image)! Press Ctrl+V in Gmail or Outlook.",
+        msgCardCopied: "Clickable envelope card image copied (no button)! Place your cursor below your email text in Gmail and press Ctrl+V.",
         msgGmailOpened: "Rich email copied and Gmail Compose opened! Press Ctrl+V in the email body and click Send.",
         msgEmlDownloaded: "Downloaded .eml draft — double-click to open directly in Outlook or Apple Mail.",
         msgHtmlCopied: "Email HTML code copied to clipboard!",
@@ -2170,6 +2170,7 @@
     const emailToInput = document.getElementById("email-to");
     const emailSaveAddress = document.getElementById("email-save-address");
     const emailSubjectInput = document.getElementById("email-subject");
+    const emailBtnLabelGroup = document.getElementById("email-btn-label-group");
     const emailBtnLabelInput = document.getElementById("email-btn-label");
     const emailIntroInput = document.getElementById("email-intro");
     const emailSendNowBtn = document.getElementById("email-send-now-btn");
@@ -3145,7 +3146,7 @@
        4. EMAIL & ENVELOPE STUDIO (LIVE PREVIEW, DIRECT SEND, GMAIL / .EML)
        =========================================================== */
     function getSelectedEmailLayout() {
-      return emailSendForm.querySelector('input[name="email-layout"]:checked')?.value || "combined";
+      return emailSendForm.querySelector('input[name="email-layout"]:checked')?.value || "image";
     }
 
     function getSelectedEmailLang() {
@@ -3167,6 +3168,10 @@
       if (!activeEmailEnvelope) return;
       const layout = getSelectedEmailLayout();
       const emailLang = getSelectedEmailLang();
+      const hasBtn = layout === "combined" || layout === "button";
+      if (emailBtnLabelGroup) {
+        emailBtnLabelGroup.hidden = !hasBtn;
+      }
       const envWithUrl = {
         ...activeEmailEnvelope,
         shortUrl: activeEmailEnvelope.shortUrl || `${window.location.origin}${activeEmailEnvelope.shortPath}`,
@@ -3210,7 +3215,7 @@
       emailIntroInput.value = "";
 
       emailSendForm.querySelectorAll('input[name="email-layout"]').forEach((r) => {
-        r.checked = r.value === "combined";
+        r.checked = r.value === "image";
       });
       emailSendForm.querySelectorAll('input[name="email-lang"]').forEach((r) => {
         r.checked = r.value === "bilingual";

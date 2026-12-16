@@ -12,15 +12,18 @@ export const EMAIL_THEME_CONFIG = {
     defaultTitleKm: "ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
     defaultTitleEn: "CEO of Ann & Associates Co., Ltd.",
     logoPath: "/images/logo-coltd-web.png",
-    headerBg: "#4c1e15",
+    // Official Co., Ltd. Carrot Terracotta (#E2725B)
+    brandColor: "#e2725b",
+    linkColor: "#d45a40",
+    headerBg: "#b94a33",
     headerAccent: "#e2725b",
-    btnBg: "#b84a34",
-    btnHoverBg: "#9f3c28",
-    btnBorder: "#e8c670",
-    pillAccent: "#fdf3e7",
-    borderGold: "#d4af5a",
-    goldText: "#f8efc4",
-    cardInk: "#752e1f",
+    btnBg: "#e2725b",
+    btnHoverBg: "#c95840",
+    btnBorder: "#f8efc4",
+    pillAccent: "#fdf3ee",
+    borderGold: "#e2725b",
+    goldText: "#fff7e8",
+    cardInk: "#b8442c",
     imagePath: "/images/email-envelope-coltd.jpg",
   },
   lawfirm: {
@@ -30,15 +33,18 @@ export const EMAIL_THEME_CONFIG = {
     defaultTitleKm: "ស្ថាបនិកក្រុមហ៊ុនមេធាវី អាន & អាសូស៊ីអេត",
     defaultTitleEn: "Founding Partner, Attorney-at-Law",
     logoPath: "/images/logo-law-firm.png",
-    headerBg: "#173c14",
+    // Official Law Firm Leaf Green (#3CC60E)
+    brandColor: "#3cc60e",
+    linkColor: "#2ba308",
+    headerBg: "#248709",
     headerAccent: "#3cc60e",
-    btnBg: "#256f1a",
-    btnHoverBg: "#1d5914",
-    btnBorder: "#e8c670",
-    pillAccent: "#eff8ec",
-    borderGold: "#d4af5a",
-    goldText: "#f8efc4",
-    cardInk: "#1a4f14",
+    btnBg: "#34b50b",
+    btnHoverBg: "#289108",
+    btnBorder: "#f8efc4",
+    pillAccent: "#eefbe9",
+    borderGold: "#3cc60e",
+    goldText: "#f6ffef",
+    cardInk: "#217a09",
     imagePath: "/images/email-envelope-lawfirm.jpg",
   },
   academy: {
@@ -48,15 +54,18 @@ export const EMAIL_THEME_CONFIG = {
     defaultTitleKm: "អគ្គនាយក អាន & អាសូស៊ីអេត អាខេដឺមី",
     defaultTitleEn: "Executive Director of Ann & Associates Academy",
     logoPath: "/images/logo-academy.png",
-    headerBg: "#450810",
+    // Official Academy Imperial Red (#FC1E26)
+    brandColor: "#fc1e26",
+    linkColor: "#dc161d",
+    headerBg: "#c4141b",
     headerAccent: "#fc1e26",
-    btnBg: "#a6131d",
-    btnHoverBg: "#880e16",
-    btnBorder: "#e8c670",
-    pillAccent: "#fdf0f1",
-    borderGold: "#d4af5a",
-    goldText: "#f8efc4",
-    cardInk: "#7a121b",
+    btnBg: "#e81920",
+    btnHoverBg: "#c4141b",
+    btnBorder: "#f8efc4",
+    pillAccent: "#fff0f0",
+    borderGold: "#fc1e26",
+    goldText: "#fff5f5",
+    cardInk: "#b81118",
     imagePath: "/images/email-envelope-academy.jpg",
   },
 };
@@ -292,7 +301,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const themeKey = EMAIL_THEME_CONFIG[envelope.theme] ? envelope.theme : "coltd";
   const themeCfg = getThemeConfig(themeKey);
   const language = ["bilingual", "km", "en"].includes(options.language) ? options.language : "bilingual";
-  const layout = ["combined", "inline-card", "button", "image"].includes(options.layout) ? options.layout : "combined";
+  const layout = ["image", "inline-card", "combined", "button"].includes(options.layout) ? options.layout : "image";
   const origin = String(options.origin || "").trim().replace(/\/+$/, "");
 
   const envelopeUrl = safeHttpUrl(
@@ -330,8 +339,9 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const closingLines = getClosingWishLines(language);
 
   const salutation = buildSalutation(envelope, language);
-  const showImage = layout === "combined" || layout === "image";
-  const showBigButton = layout === "combined" || layout === "button";
+  const showImage = layout === "image" || layout === "combined";
+  const showButton = layout === "combined" || layout === "button";
+  const showBigButton = showButton;
 
   // Luxury Full Greeting Card rendered directly INSIDE the email (zero browser popup needed to view the card!)
   const toneBlessing = EMAIL_CARD_BLESSINGS[envelope.tone === "beloved" ? "beloved" : "collaborator"];
@@ -433,17 +443,23 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
 
   const tapHintText =
     language === "km"
-      ? "ចុចលើសំបុត្រ ឬប៊ូតុងខាងក្រោម — គេហទំព័រសំបុត្រជូនពរនឹងបើកឡើងភ្លាមៗ"
+      ? showButton
+        ? "ចុចលើសំបុត្រ ឬប៊ូតុងខាងក្រោម — គេហទំព័រសំបុត្រជូនពរនឹងបើកឡើងភ្លាមៗ"
+        : "ចុចលើរូបសំបុត្រខាងលើ ដើម្បីបើកសំបុត្រជូនពរឆ្នាំថ្មី"
       : language === "en"
-        ? "Click the envelope image or button below to open your sealed 3D wishing card"
-        : "ចុចលើសំបុត្រ ឬប៊ូតុងខាងក្រោម • Click to open your sealed 3D wishing card";
+        ? showButton
+          ? "Click the envelope image or button below to open your sealed 3D wishing card"
+          : "Click the envelope image above to open your wishing card"
+        : showButton
+          ? "ចុចលើសំបុត្រ ឬប៊ូតុងខាងក្រោម • Click to open your sealed 3D wishing card"
+          : "ចុចលើរូបសំបុត្រខាងលើ • Click the envelope image to open your wishing card";
 
   const fallbackLabel =
     language === "km"
-      ? "ប្រសិនបើប៊ូតុងមិនដំណើរការ សូមចុចលីងផ្ទាល់នេះ៖"
+      ? "លីងផ្ទាល់សម្រាប់បើកសំបុត្រ៖"
       : language === "en"
-        ? "If the button does not open, use this direct link:"
-        : "ប្រសិនបើប៊ូតុងមិនដំណើរការ • Direct link:";
+        ? "Direct link:"
+        : "លីងផ្ទាល់ • Direct link:";
 
   const regardsLabel =
     language === "km"
@@ -468,7 +484,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     const isStandaloneLinkToken = /^\[(?:wishing\s*card|កាតជូនពរ|envelope\s*link)\]$/i.test(line);
     const rendered = renderLineWithClickableLinkHtml(line, {
       envelopeUrl,
-      linkColor: themeCfg.btnBg,
+      linkColor: themeCfg.linkColor,
       linkLabel: inlineLinkLabel,
     });
     if (rendered.matched) hasInlineWishingCardLink = true;
@@ -481,7 +497,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   if (!hasInlineWishingCardLink) {
     const fallbackInline = renderLineWithClickableLinkHtml("[wishing card]", {
       envelopeUrl,
-      linkColor: themeCfg.btnBg,
+      linkColor: themeCfg.linkColor,
       linkLabel: inlineLinkLabel,
     });
     introHtmlParts.push(
@@ -527,14 +543,14 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
       </tr>`
       : "";
 
-  // Bulletproof CTA button (with Outlook MSO VML rounded-rect fallback)
-  // Even in "image" mode, render a compact secondary CTA button so recipients with blocked images always have a clickable button!
-  const ctaPadding = showBigButton ? "14px 32px" : "10px 24px";
-  const ctaFontSize = showBigButton ? 16 : 14;
-  const ctaVmlHeight = showBigButton ? "48px" : "40px";
-  const ctaVmlWidth = showBigButton ? "320px" : "270px";
+  // Bulletproof CTA button (only rendered when layout explicitly includes a button: "combined" or "button")
+  const ctaPadding = "14px 32px";
+  const ctaFontSize = 16;
+  const ctaVmlHeight = "48px";
+  const ctaVmlWidth = "320px";
 
-  const buttonBlock = `
+  const buttonBlock = showButton
+    ? `
       <tr>
         <td align="center" style="padding:${showImage ? "8px 28px 20px" : "18px 28px 24px"};">
           <!--[if mso]>
@@ -566,7 +582,8 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
           </table>
           <!--<![endif]-->
         </td>
-      </tr>`;
+      </tr>`
+    : "";
 
   const cardTableFragment = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f6efe4;padding:20px 10px;border-collapse:collapse;">
   <tr>
@@ -692,14 +709,16 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     themeCfg.firmSignoff,
   ];
 
-  // Clean Gmail / Outlook Compose-native HTML (no MSO comments, direct inline button styling + baseline 16:9 image dimensions)
+  // Clean Gmail / Outlook Compose-native HTML (no button in image/inline-card modes; official brand colors)
   const gmailCardImageHtml = isInlineCard
     ? inlineGreetingCardInnerHtml
     : showImage
-      ? `<p style="margin:16px 0 12px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;"><img src="${escapeEmailHtml(imageUrl)}" alt="${escapeEmailHtml(buttonLabel)}" width="420" height="236" style="display:block;width:420px;max-width:100%;height:auto;border-radius:12px;border:2px solid ${themeCfg.borderGold};"></a></p>`
+      ? `<p style="margin:16px 0 18px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;"><img src="${escapeEmailHtml(imageUrl)}" alt="${escapeEmailHtml(themeCfg.firmName)} — New Year 2027 Wishing Card" width="420" height="236" style="display:block;width:420px;max-width:100%;height:auto;border-radius:12px;border:2px solid ${themeCfg.brandColor};"></a></p>`
       : "";
 
-  const gmailButtonHtml = `<p style="margin:4px 0 18px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:${themeCfg.btnBg};color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;text-decoration:none;padding:${showBigButton ? "12px 28px" : "10px 22px"};border-radius:999px;border:2px solid ${themeCfg.btnBorder};">${escapeEmailHtml(buttonLabel)}</a></p>`;
+  const gmailButtonHtml = showButton
+    ? `<p style="margin:4px 0 18px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:${themeCfg.btnBg};color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;text-decoration:none;padding:12px 28px;border-radius:999px;border:2px solid ${themeCfg.btnBorder};">${escapeEmailHtml(buttonLabel)}</a></p>`
+    : "";
 
   const cardAndButtonHtml = `<div>${gmailCardImageHtml}${gmailButtonHtml}</div>`;
 
