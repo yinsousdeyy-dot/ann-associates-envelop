@@ -459,8 +459,11 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
     );
     assert.equal(receiverPageResp.status, 200);
     const receiverPageHtml = await receiverPageResp.text();
-    assert.match(receiverPageHtml, /<title>[^<]*YIN SOUSDEY<\/title>/);
-    assert.doesNotMatch(receiverPageHtml, /<title>[^<]*(?:លោក អាន សុវឌ្ឍនា|Ann Sovathana)[^<]*<\/title>/);
+    // Gmail Smart Link & <title> / og:title must show ONLY the receiver name (never custom sender name or Ann Sovathana)
+    assert.match(receiverPageHtml, /<title>សួស្តីឆ្នាំថ្មី ២០២៧ • Bong Philen<\/title>/);
+    assert.doesNotMatch(receiverPageHtml, /<title>[^<]*(?:YIN SOUSDEY|លោក អាន សុវឌ្ឍនា|Ann Sovathana)[^<]*<\/title>/i);
+    assert.match(receiverPageHtml, /<meta property="og:title" content="សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • Bong Philen">/);
+    assert.doesNotMatch(receiverPageHtml, /<meta property="og:title" content="[^"]*YIN SOUSDEY[^"]*">/i);
     assert.match(receiverPageHtml, /<meta name="description" content="[^"]*Bong Philen[^"]*">/);
     assert.doesNotMatch(receiverPageHtml, /<meta name="description" content="[^"]*លោក អាន សុវឌ្ឍនា[^"]*">/);
     assert.match(receiverPageHtml, /id="custom-sender-guard-style">\[data-sender-photo-wrap\]/);
@@ -470,7 +473,8 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
       { ...customCreated.envelope, shortUrl: customCreated.shortUrl },
       { origin: "https://greetings.ann-associates.com", layout: "combined", language: "en" }
     );
-    assert.match(customEmail.html, /YIN SOUSDEY/);
+    assert.match(customEmail.html, /Dear Bong Philen,/);
+    assert.doesNotMatch(customEmail.html, /YIN SOUSDEY/i);
     assert.doesNotMatch(customEmail.html, /លោក អាន សុវឌ្ឍនា/);
     assert.doesNotMatch(customEmail.html, /Ann Sovathana/);
   } finally {

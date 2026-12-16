@@ -357,7 +357,8 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     )
     .join("\n");
 
-  const showCustomSenderLine = Boolean(envelope?.hasCustomSender) && (sender.km || sender.en);
+  // Never print custom sender's personal name in the email signature — sign off cleanly with the firm name
+  const showCustomSenderLine = false;
 
   const envelopeImageBlock = showImage
     ? `

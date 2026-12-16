@@ -4268,9 +4268,18 @@
 
       function updateDocumentTitle(profile) {
         const themeCfg = THEMES[profile.theme] || THEMES[DEFAULT_THEME];
-        const senderLabel = profile.hasCustomSender
-          ? profile.senderKm || profile.senderEn || themeCfg.label
-          : profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
+        if (profile.hasCustomSender) {
+          if (profile.isGeneral) {
+            document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${themeCfg.label}`;
+            return;
+          }
+          const titleName = profile.secondaryEn
+            ? `${profile.primaryName} (${profile.secondaryEn})`
+            : profile.primaryName;
+          document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${titleName}`;
+          return;
+        }
+        const senderLabel = profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
         if (profile.isGeneral) {
           document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
           return;
@@ -5615,13 +5624,20 @@
         const shareUrl = lastMintedShortUrl || (await mintSecureShortLink());
         if (!shareUrl) return;
         const draft = buildProfileFromForm();
-        const senderLabel = draft.senderKm || draft.senderEn || DEFAULT_SENDER_KM;
+        const themeCfg = THEMES[draft.theme] || THEMES[DEFAULT_THEME];
+        const senderLabel = draft.hasCustomSender
+          ? themeCfg.label
+          : draft.senderKm || draft.senderEn || DEFAULT_SENDER_KM;
         const shareTitle = draft.isGeneral
           ? `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`
-          : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${draft.km || draft.en || DEFAULT_KM} | ${senderLabel}`;
+          : draft.hasCustomSender
+            ? `សួស្តីឆ្នាំថ្មី ២០២៧ • ${draft.km || draft.en || DEFAULT_KM}`
+            : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${draft.km || draft.en || DEFAULT_KM} | ${senderLabel}`;
         const shareText = draft.isGeneral
           ? `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} — Tap to open your New Year 2027 surprise envelope!`
-          : `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} ជូន ${draft.km || draft.en || DEFAULT_KM} — Tap to open your personal New Year 2027 surprise envelope!`;
+          : draft.hasCustomSender
+            ? `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ជូន ${draft.km || draft.en || DEFAULT_KM} — Tap to open your personal New Year 2027 surprise envelope!`
+            : `សំបុត្រជូនពរឆ្លងឆ្នាំសកល ២០២៧ ពី ${senderLabel} ជូន ${draft.km || draft.en || DEFAULT_KM} — Tap to open your personal New Year 2027 surprise envelope!`;
         try {
           await navigator.share({
             title: shareTitle,

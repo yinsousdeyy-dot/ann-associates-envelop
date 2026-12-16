@@ -1462,10 +1462,11 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   const assetResp = await fetchTemplateHtml("/_envelope-shell", reqUrl, env);
   let html = await assetResp.text();
 
+  const firmLabel = FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates";
   const senderLabel =
     serialized.pageType === "founder"
       ? serialized.hasCustomSender
-        ? serialized.senderKm || serialized.senderEn || FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates"
+        ? firmLabel
         : "លោក អាន សុវឌ្ឍនា"
       : serialized.from || FIRM_DISPLAY_NAMES[serialized.firm] || "Ann & Associates";
 
@@ -1475,7 +1476,7 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   let pageTitle;
 
   if (serialized.isGeneral) {
-    ogSiteName = FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates";
+    ogSiteName = firmLabel;
     ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
     ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពី ${senderLabel} — Tap the gold wax seal to open your New Year 2027 greeting.`;
     pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
@@ -1492,9 +1493,14 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
     const receiverRole = serialized.roleKm || serialized.roleEn;
     const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
 
-    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    // For custom-sender links, show ONLY the receiver name in page <title> & OG title (never custom sender name)
+    ogTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
     ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
-    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
+    pageTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
   }
 
   const ogImageUrl = new URL("/envelope-preview.jpg", reqUrl.origin).toString();
