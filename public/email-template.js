@@ -851,3 +851,14 @@ export function buildGmailComposeUrl({ to = "", subject = "", body = "" } = {}) 
   if (body) params.set("body", String(body).slice(0, 1200));
   return `https://mail.google.com/mail/?${params.toString()}`;
 }
+
+/**
+ * Builds an Outlook Web (Microsoft 365) Compose URL pre-filled with To & Subject.
+ */
+export function buildOutlookWebComposeUrl({ to = "", subject = "", body = "" } = {}) {
+  const params = new URLSearchParams();
+  if (to) params.set("to", cleanSingleLine(to, 254));
+  if (subject) params.set("subject", cleanSingleLine(subject, 180));
+  if (body) params.set("body", String(body).slice(0, 1200));
+  return `https://outlook.office.com/mail/deeplink/compose?${params.toString()}`;
+}

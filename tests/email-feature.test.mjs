@@ -5,7 +5,7 @@ import test from "node:test";
 
 import { handleVercelRequest } from "../api/router.js";
 import { autoDetectColumns, buildEnvelopeDraftFromRow, generateEnvelopesCsvExport, parseDelimitedText } from "../public/csv-utils.js";
-import { buildEmlFile, buildEnvelopeEmail, buildGmailComposeUrl } from "../public/email-template.js";
+import { buildEmlFile, buildEnvelopeEmail, buildGmailComposeUrl, buildOutlookWebComposeUrl } from "../public/email-template.js";
 import { getEmailProviderStatus, sendEmailViaProvider } from "../src/email-provider.js";
 import {
   isValidEmail,
@@ -236,6 +236,9 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
 
   const gmailUrl = buildGmailComposeUrl({ to: "client@abcbank.com", subject: "Happy New Year 2027" });
   assert.match(gmailUrl, /^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&to=client%40abcbank\.com/);
+
+  const outlookUrl = buildOutlookWebComposeUrl({ to: "client@abcbank.com", subject: "Happy New Year 2027" });
+  assert.match(outlookUrl, /^https:\/\/outlook\.office\.com\/mail\/deeplink\/compose\?to=client%40abcbank\.com&subject=Happy\+New\+Year\+2027$/);
 });
 
 test("email-provider detects configured providers and formats Resend, Brevo, SendGrid, Postmark, MS Graph, and Webhook calls accurately", async () => {
@@ -399,9 +402,50 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
     localEnv
   );
   assert.equal(c2.status, 201);
-  const env2 = await c2.json();
+    const env2 = await c2.json();
 
-  // Check /api/config reflects emailConfigured: true
+    // 0. Tag receiver email via partial PATCH (used by Admin Email Studio Tag flow)
+    const tagResp = await handleVercelRequest(
+      new Request(
+        `https://greetings.ann-associates.com/api/router?__route=envelope-get&id=${encodeURIComponent(env2.token)}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Cookie: cookie,
+            "x-forwarded-proto": "https",
+            "x-forwarded-host": "greetings.ann-associates.com",
+          },
+          body: JSON.stringify({ email: "tagged.client@ann-associates.com" }),
+        }
+      ),
+      localEnv
+    );
+    assert.equal(tagResp.status, 200);
+    const taggedJson = await tagResp.json();
+    assert.equal(taggedJson.envelope.email, "tagged.client@ann-associates.com");
+    assert.equal(taggedJson.envelope.en, "Ms. No Email");
+    assert.equal(taggedJson.envelope.theme, "lawfirm");
+
+    // Clear env2 email back so bulk-send skip check below remains intact
+    await handleVercelRequest(
+      new Request(
+        `https://greetings.ann-associates.com/api/router?__route=envelope-get&id=${encodeURIComponent(env2.token)}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Cookie: cookie,
+            "x-forwarded-proto": "https",
+            "x-forwarded-host": "greetings.ann-associates.com",
+          },
+          body: JSON.stringify({ email: "" }),
+        }
+      ),
+      localEnv
+    );
+
+    // Check /api/config reflects emailConfigured: true
   const cfgResp = await handleVercelRequest(
     new Request("https://greetings.ann-associates.com/api/router?__route=config", {
       method: "GET",

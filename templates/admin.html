@@ -576,6 +576,30 @@
         padding: 0.14rem 0.5rem;
       }
 
+      .pill-tagged {
+        border-color: rgba(168, 240, 184, 0.48);
+        background: rgba(24, 96, 46, 0.42);
+        color: #c2f8cf;
+        font-size: 0.73rem;
+        padding: 0.16rem 0.54rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .pill-untagged {
+        border-color: rgba(248, 239, 196, 0.34);
+        background: rgba(201, 155, 60, 0.16);
+        color: var(--gold-bright);
+        font-size: 0.72rem;
+        padding: 0.16rem 0.54rem;
+        cursor: pointer;
+      }
+
+      .pill-untagged:hover {
+        border-color: var(--gold-bright);
+        background: rgba(201, 155, 60, 0.28);
+      }
+
       .pill-failed {
         border-color: rgba(255, 142, 136, 0.48);
         background: var(--danger-bg);
@@ -929,26 +953,83 @@
         color: var(--success);
       }
 
-      .email-manual-box {
+      .email-tag-input-row {
         display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-        padding: 0.8rem;
-        border-radius: 0.7rem;
-        border: 1px solid var(--border-soft);
-        background: rgba(0, 0, 0, 0.22);
-      }
-
-      .email-manual-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
         gap: 0.48rem;
       }
 
-      @media (max-width: 480px) {
-        .email-manual-grid {
-          grid-template-columns: 1fr;
-        }
+      .email-tag-input-row .input {
+        flex: 1;
+        min-inline-size: 0;
+      }
+
+      .email-tag-input-row .btn {
+        flex-shrink: 0;
+        min-block-size: 2.75rem;
+        padding-inline: 0.9rem;
+      }
+
+      .email-tagged-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.42rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid rgba(168, 240, 184, 0.52);
+        background: rgba(24, 96, 46, 0.44);
+        color: #cbfad7;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .email-tagged-chip[hidden] {
+        display: none;
+      }
+
+      .email-tagged-chip-text {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .email-tagged-clear {
+        flex-shrink: 0;
+        inline-size: 1.55rem;
+        block-size: 1.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(203, 250, 215, 0.35);
+        background: rgba(0, 0, 0, 0.22);
+        color: #e6ffec;
+        display: grid;
+        place-items: center;
+        font-size: 0.76rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .email-tagged-clear:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .email-ready-portal {
+        display: flex;
+        flex-direction: column;
+        gap: 0.72rem;
+        padding: 0.85rem;
+        border-radius: 0.78rem;
+        border: 1px solid var(--border-strong);
+        background: linear-gradient(180deg, rgba(201, 155, 60, 0.15) 0%, rgba(28, 10, 7, 0.55) 100%);
+      }
+
+      .email-ready-portal[hidden] {
+        display: none;
+      }
+
+      .email-ready-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
       }
 
       .email-preview-shell {
@@ -1245,7 +1326,7 @@
         <button type="button" id="edit-copy-link-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyLink">ចម្លងលីង</button>
       </div>
 
-      <form id="edit-form" style="display: flex; flex-direction: column; gap: 0.85rem;">
+      <form id="edit-form" autocomplete="off" style="display: flex; flex-direction: column; gap: 0.85rem;">
         <fieldset class="field-group">
           <legend class="field-label" data-i18n="modeLabel">ប្រភេទអ្នកទទួល</legend>
           <div class="choice-row">
@@ -1319,10 +1400,14 @@
           <label class="field-label" for="edit-email" data-i18n="recipientEmailLabel">អ៊ីមែលអ្នកទទួល (ស្រេចចិត្ត — សម្រាប់ផ្ញើសំបុត្រតាមអ៊ីមែល)</label>
           <input
             id="edit-email"
-            name="email"
+            name="recipient_client_email"
             type="email"
+            inputmode="email"
             maxlength="254"
-            autocomplete="email"
+            autocomplete="off"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            data-form-type="other"
             autocorrect="off"
             autocapitalize="none"
             spellcheck="false"
@@ -1457,7 +1542,7 @@
     </div>
   </dialog>
 
-  <!-- Email & Envelope Studio Modal (Both Direct API Send + Copy Rich HTML for Gmail / .eml Draft) -->
+  <!-- Email & Envelope Studio Modal (Zero-Config Receiver Email Tag -> Email Page Portal) -->
   <dialog id="email-dialog" class="admin-dialog is-wide" closedby="any" aria-labelledby="email-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-head">
@@ -1469,34 +1554,40 @@
       </div>
 
       <div class="email-studio-grid">
-        <form id="email-send-form" class="email-controls-col" novalidate>
-          <div id="email-provider-chip" class="provider-chip"></div>
+        <form id="email-send-form" class="email-controls-col" autocomplete="off" novalidate>
+          <div id="email-tag-status" class="provider-chip" role="status" aria-live="polite"></div>
 
           <div class="field-group">
             <label class="field-label" for="email-to" data-i18n="emailToLabel">អ៊ីមែលអ្នកទទួល (To)</label>
-            <input
-              id="email-to"
-              name="to"
-              type="email"
-              required
-              maxlength="254"
-              autocomplete="email"
-              autocorrect="off"
-              autocapitalize="none"
-              spellcheck="false"
-              enterkeyhint="send"
-              autofocus
-              data-error="email-to-error"
-              class="input"
-              placeholder="client@company.com"
-            >
+            <div class="email-tag-input-row">
+              <input
+                id="email-to"
+                name="recipient_tag_addr"
+                type="email"
+                inputmode="email"
+                required
+                maxlength="254"
+                autocomplete="off"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-form-type="other"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                autofocus
+                data-error="email-to-error"
+                class="input"
+                placeholder="client@company.com"
+              >
+              <button type="button" id="email-tag-save-btn" class="btn btn-outline btn-sm" disabled data-i18n="btnTagEmail">ភ្ជាប់ Tag</button>
+            </div>
+            <div id="email-tagged-chip" class="email-tagged-chip" hidden>
+              <span id="email-tagged-chip-text" class="email-tagged-chip-text"></span>
+              <button type="button" id="email-tag-clear-btn" class="email-tagged-clear" aria-label="Clear tagged email">✕</button>
+            </div>
             <span id="email-to-error" class="field-error-msg" data-i18n="invalidEmailMsg">សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ (ឧ. client@company.com)។</span>
           </div>
-
-          <label class="toggle-label" for="email-save-address">
-            <input type="checkbox" id="email-save-address" checked>
-            <span data-i18n="emailSaveAddrLabel">រក្សាទុកអ៊ីមែលនេះលើឈ្មោះភ្ញៀវក្នុងបញ្ជី</span>
-          </label>
 
           <fieldset class="field-group">
             <legend class="field-label" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</legend>
@@ -1561,32 +1652,81 @@
 
           <div class="field-group">
             <label class="field-label" for="email-subject" data-i18n="emailSubjectLabel">ចំណងជើងអ៊ីមែល (Subject)</label>
-            <input id="email-subject" name="subject" type="text" maxlength="180" class="input">
+            <input
+              id="email-subject"
+              name="card_mail_heading"
+              type="text"
+              maxlength="180"
+              autocomplete="off"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-form-type="other"
+              class="input"
+            >
           </div>
 
           <div id="email-btn-label-group" class="field-group" hidden>
             <label class="field-label" for="email-btn-label" data-i18n="emailBtnLabelField">អក្សរលើប៊ូតុងចុចបើកសំបុត្រ</label>
-            <input id="email-btn-label" name="buttonLabel" type="text" maxlength="80" class="input">
+            <input
+              id="email-btn-label"
+              name="card_cta_caption"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              class="input"
+            >
           </div>
 
           <details class="extra-section">
             <summary data-i18n="emailCustomIntroTitle">កែសម្រួលខ្លឹមសារសារក្នុងអ៊ីមែល (ស្រេចចិត្ត)</summary>
             <div class="extra-section-body">
               <p class="panel-sub" data-i18n="emailWishingCardHint">ប្រើ [wishing card] ដើម្បីជំនួសដោយលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ</p>
-              <textarea id="email-intro" name="introMessage" maxlength="1000" class="textarea" style="min-block-size: 7.5rem; font-family: inherit;"></textarea>
+              <textarea
+                id="email-intro"
+                name="card_intro_note"
+                maxlength="1000"
+                autocomplete="off"
+                data-lpignore="true"
+                class="textarea"
+                style="min-block-size: 7.5rem; font-family: inherit;"
+              ></textarea>
             </div>
           </details>
 
-          <button type="submit" id="email-send-now-btn" class="btn btn-gold" data-i18n="btnSendEmailNow">✉ ផ្ញើអ៊ីមែលដោយផ្ទាល់ (Send Now)</button>
+          <div id="email-ready-portal" class="email-ready-portal" hidden>
+            <fieldset class="field-group">
+              <legend class="field-label" data-i18n="emailDestLabel">ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ</legend>
+              <div class="choice-row-3">
+                <div>
+                  <input type="radio" id="email-dest-gmail" name="email-dest" value="gmail" class="visually-hidden" checked>
+                  <label for="email-dest-gmail" class="choice-card">
+                    <span class="choice-title">Gmail</span>
+                    <span class="choice-sub" data-i18n="destWebCompose">ទំព័រផ្ញើអ៊ីមែល</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="email-dest-outlook" name="email-dest" value="outlook" class="visually-hidden">
+                  <label for="email-dest-outlook" class="choice-card">
+                    <span class="choice-title">Outlook</span>
+                    <span class="choice-sub" data-i18n="destWebCompose">ទំព័រផ្ញើអ៊ីមែល</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="email-dest-eml" name="email-dest" value="eml" class="visually-hidden">
+                  <label for="email-dest-eml" class="choice-card">
+                    <span class="choice-title">Mail App</span>
+                    <span class="choice-sub">.eml Draft</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
 
-          <div class="email-manual-box">
-            <span class="field-label" data-i18n="emailManualHeading">ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key</span>
-            <div class="email-manual-grid">
-              <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyRichEmail">ចម្លងអ៊ីមែលពេញលេញ (Gmail)</button>
-              <button type="button" id="email-copy-card-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyCardOnly">ចម្លងរូបសំបុត្រតែប៉ុណ្ណោះ</button>
-              <button type="button" id="email-open-gmail-btn" class="btn btn-outline btn-sm" data-i18n="btnOpenGmail">បើក Gmail &amp; ចម្លង</button>
-              <button type="button" id="email-download-eml-btn" class="btn btn-ghost btn-sm" data-i18n="btnDownloadEml">ទាញយក .eml Draft</button>
-              <button type="button" id="email-copy-html-btn" class="btn btn-ghost btn-sm" style="grid-column: 1 / -1;" data-i18n="btnCopyHtml">ចម្លងកូដ HTML</button>
+            <div class="email-ready-actions">
+              <button type="submit" id="email-send-now-btn" class="btn btn-gold" data-i18n="btnOpenEmailPageGmail">✉ បើកទំព័រ Gmail &amp; ចម្លងកាត (រួចរាល់សម្រាប់ផ្ញើ)</button>
+              <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyEmailAndCard">📋 ចម្លងអ៊ីមែល &amp; រូបកាត (សម្រាប់ Paste ក្នុងអ៊ីមែល)</button>
+              <button type="button" id="email-api-send-btn" class="btn btn-ghost btn-sm" hidden data-i18n="btnSendEmailApi">⚡ ផ្ញើផ្ទាល់តាមប្រព័ន្ធ (API)</button>
             </div>
           </div>
 
@@ -1644,9 +1784,18 @@
         </div>
       </div>
 
+      <div class="field-group">
+        <label class="field-label" for="bulk-email-dest" data-i18n="emailDestLabel">ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ</label>
+        <select id="bulk-email-dest" class="select">
+          <option value="gmail">Gmail (Web Compose)</option>
+          <option value="outlook">Outlook (Web Compose)</option>
+          <option value="eml">Mail App (.eml Draft)</option>
+        </select>
+      </div>
+
       <div class="bulk-email-toolbar">
         <span id="bulk-email-count-label" class="panel-sub"></span>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+        <div id="bulk-select-controls" style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
           <button type="button" id="bulk-select-unsent-btn" class="btn btn-outline btn-sm" data-i18n="btnSelectUnsent">ជ្រើសអ្នកមិនទាន់ផ្ញើ</button>
           <button type="button" id="bulk-select-all-btn" class="btn btn-ghost btn-sm" data-i18n="btnSelectAll">ជ្រើសទាំងអស់</button>
           <button type="button" id="bulk-select-none-btn" class="btn btn-ghost btn-sm" data-i18n="btnSelectNone">ដកចេញទាំងអស់</button>
@@ -1660,7 +1809,7 @@
       <div class="dialog-footer">
         <button type="button" id="bulk-export-csv-btn" class="btn btn-ghost" data-i18n="btnExportCsv">នាំចេញ CSV</button>
         <button type="button" id="bulk-email-cancel-btn" class="btn btn-ghost" data-i18n="btnCancel">បោះបង់</button>
-        <button type="button" id="bulk-email-send-btn" class="btn btn-gold" data-i18n="btnBulkSendNow">✉ ផ្ញើអ៊ីមែលដែលបានជ្រើស</button>
+        <button type="button" id="bulk-email-send-btn" class="btn btn-gold" hidden data-i18n="btnBulkSendNow">✉ ផ្ញើអ៊ីមែលដែលបានជ្រើស</button>
       </div>
     </div>
   </dialog>
@@ -1678,6 +1827,7 @@
       buildEmlFile,
       buildEnvelopeEmail,
       buildGmailComposeUrl,
+      buildOutlookWebComposeUrl,
       getDefaultButtonLabel,
       getDefaultEmailSubject,
       getDefaultIntroLines,
@@ -1685,6 +1835,18 @@
 
     const LANG_KEY = "ann_admin_lang";
     const THEME_LABELS = { coltd: "Co., Ltd.", lawfirm: "Law Firm", academy: "Academy" };
+    const TAGGABLE_EMAIL_REGEX =
+      /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+
+    function normalizeEmailInput(raw) {
+      return String(raw ?? "").trim().toLowerCase();
+    }
+
+    function isTaggableEmail(raw) {
+      const clean = normalizeEmailInput(raw);
+      if (!clean || clean.length > 254 || clean.includes("..")) return false;
+      return TAGGABLE_EMAIL_REGEX.test(clean);
+    }
 
     const I18N = {
       km: {
@@ -1781,7 +1943,9 @@
         opensUnit: "ដង",
         btnCopyLink: "ចម្លងលីង",
         btnCopied: "បានចម្លង ✓",
-        btnEmail: "✉ អ៊ីមែល",
+        btnEmail: "✉ ទំព័រអ៊ីមែល",
+        btnTagEmailRow: "✉ ភ្ជាប់អ៊ីមែល",
+        pillUntagged: "+ ភ្ជាប់អ៊ីមែល (Tag)",
         btnOpen: "បើកមើល",
         btnEdit: "កែប្រែ",
         btnDelete: "លុប",
@@ -1825,9 +1989,16 @@
         emailSentBadge: (n) => (n > 1 ? `ផ្ញើអ៊ីមែលហើយ (${n})` : "ផ្ញើអ៊ីមែលហើយ ✓"),
         emailFailedBadge: "ផ្ញើអ៊ីមែលបរាជ័យ",
         emailStudioTitle: "ផ្ញើសំបុត្រជូនពរតាមអ៊ីមែល",
-        emailStudioSub: (name) => `សម្រាប់ ${name} — ចុចប៊ូតុងក្នុងអ៊ីមែលនឹងបើកសំបុត្រត្រាមាសភ្លាមៗ`,
+        emailStudioSub: (name) => `សម្រាប់ ${name} — ភ្ជាប់អ៊ីមែលអ្នកទទួល រួចចុចបើកទំព័រអ៊ីមែលដើម្បីផ្ញើភ្លាមៗ`,
         emailToLabel: "អ៊ីមែលអ្នកទទួល (To)",
-        emailSaveAddrLabel: "រក្សាទុកអ៊ីមែលនេះលើឈ្មោះភ្ញៀវក្នុងបញ្ជី",
+        btnTagEmail: "ភ្ជាប់ Tag",
+        btnTagSaved: "✓ បាន Tag",
+        emailTagStatusUntagged: "មិនទាន់ភ្ជាប់អ៊ីមែលអ្នកទទួលទេ — សូមវាយអ៊ីមែលអ្នកទទួលខាងក្រោមរហូតដល់បាន Tag",
+        emailTagStatusTagged: (name, email) => `✓ បាន Tag អ្នកទទួល៖ ${name} <${email}> — រួចរាល់សម្រាប់បើកទំព័រអ៊ីមែល`,
+        emailTaggedChipSaved: (name, email) => `🏷 ${name} • ${email} (បានរក្សាទុក)`,
+        emailTaggedChipReady: (name, email) => `🏷 ${name} • ${email} (រួចរាល់)`,
+        msgTagSavedOk: (email) => `បានរក្សាទុក និង Tag អ៊ីមែល ${email} រួចរាល់!`,
+        msgTagEmailFirst: "សូមវាយអាសយដ្ឋានអ៊ីមែលអ្នកទទួលឱ្យត្រឹមត្រូវសិន ដើម្បី Tag និងបើកទំព័រអ៊ីមែល។",
         emailLayoutLabel: "ទម្រង់បង្ហាញក្នុងអ៊ីមែល",
         layoutCombined: "សំបុត្រ + ប៊ូតុង",
         layoutCombinedSub: "វិធី ១ & ២",
@@ -1843,32 +2014,33 @@
         emailBtnLabelField: "អក្សរលើប៊ូតុងចុចបើកសំបុត្រ",
         emailCustomIntroTitle: "កែសម្រួលខ្លឹមសារសារក្នុងអ៊ីមែល (ស្រេចចិត្ត)",
         emailWishingCardHint: "គន្លឹះ៖ ដាក់ [wishing card] កន្លែងណាក៏បានក្នុងសារ ដើម្បីបម្លែងជាលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ។",
-        btnSendEmailNow: "✉ ផ្ញើអ៊ីមែលដោយផ្ទាល់ (Send Now)",
-        emailManualHeading: "ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key",
-        btnCopyRichEmail: "ចម្លងអ៊ីមែលពេញលេញ (Gmail)",
-        btnCopyCardOnly: "ចម្លងរូបសំបុត្រតែប៉ុណ្ណោះ",
-        btnOpenGmail: "បើក Gmail & ចម្លង",
-        btnDownloadEml: "ទាញយក .eml Draft",
-        btnCopyHtml: "ចម្លងកូដ HTML",
+        emailDestLabel: "ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ",
+        destWebCompose: "ទំព័រផ្ញើអ៊ីមែល",
+        btnOpenEmailPageGmail: "✉ បើកទំព័រ Gmail & ចម្លងកាត (រួចរាល់សម្រាប់ផ្ញើ)",
+        btnOpenEmailPageOutlook: "✉ បើកទំព័រ Outlook & ចម្លងកាត (រួចរាល់សម្រាប់ផ្ញើ)",
+        btnOpenEmailPageEml: "✉ បើក Draft អ៊ីមែល (.eml) រួចរាល់សម្រាប់ផ្ញើ",
+        btnCopyEmailAndCard: "📋 ចម្លងអ៊ីមែល & រូបកាត (សម្រាប់ Paste ក្នុងអ៊ីមែល)",
+        btnSendEmailApi: "⚡ ផ្ញើផ្ទាល់តាមប្រព័ន្ធ (API)",
         emailPreviewLabel: "គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)",
-        emailPreviewHint: "ចុចប៊ូតុង ឬសំបុត្រដើម្បីសាកល្បង",
+        emailPreviewHint: "ចុចលើរូបសំបុត្រដើម្បីសាកល្បង",
         providerReady: (label, from) => `✓ ភ្ជាប់ប្រព័ន្ធផ្ញើដោយផ្ទាល់រួចរាល់ • ${label}${from ? ` (${from})` : ""}`,
-        providerManualOnly: "រួចរាល់សម្រាប់ចម្លងដាក់ Gmail / .eml Draft • បន្ថែម Email API Key (Resend / Brevo / Microsoft 365) ដើម្បីផ្ញើដោយផ្ទាល់",
+        bulkZeroConfigHint: "ចុច «បើកអ៊ីមែល» លើឈ្មោះភ្ញៀវដែលបាន Tag ណាមួយ ដើម្បីចម្លងរូបកាត និងបើកទំព័រអ៊ីមែលរួចរាល់សម្រាប់ផ្ញើ។",
+        btnBulkOpenRow: "✉ បើកអ៊ីមែល",
+        pillOpenedEmail: "បានបើក ✓",
         msgEmailSending: "កំពុងផ្ញើអ៊ីមែល...",
         msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
-        msgRichCopied: "បានចម្លងអ៊ីមែលពេញលេញ (សារ + លីង + រូបសំបុត្រ)! សូមចុច Ctrl+V ក្នុង Gmail ឬ Outlook ដើម្បីផ្ញើ។",
-        msgCardCopied: "បានចម្លងរូបសំបុត្រចុចបានរួចរាល់! សូមចុច Ctrl+V ខាងក្រោមសាររបស់អ្នកក្នុង Gmail ឬ Outlook។",
-        msgGmailOpened: "បានចម្លងអ៊ីមែល និងបើកផ្ទាំង Gmail Compose! សូមចុច Ctrl+V ក្នុងប្រអប់ខ្លឹមសារអ៊ីមែល រួចចុច Send។",
-        msgEmlDownloaded: "បានទាញយកឯកសារ .eml Draft រួចរាល់ — ចុចបើកពីរដងដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។",
-        msgHtmlCopied: "បានចម្លងកូដ HTML អ៊ីមែលរួចរាល់!",
-        bulkEmailTitle: "ផ្ញើអ៊ីមែលជូនភ្ញៀវច្រើននាក់ព្រមគ្នា",
-        bulkEmailSub: "ភ្ញៀវម្នាក់ៗនឹងទទួលបានអ៊ីមែលដាច់ដោយឡែក ជាមួយប៊ូតុងបើកសំបុត្រផ្ទាល់ខ្លួន",
+        msgRichCopied: "បានចម្លងអ៊ីមែល និងរូបសំបុត្ររួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់អ៊ីមែល ដើម្បីបង្ហាញរូបសំបុត្រ និងផ្ញើ។",
+        msgEmailPageOpenedGmail: (to) => `✓ បានចម្លងអ៊ីមែល & រូបកាត និងបើកផ្ទាំង Gmail ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ រួចចុច Send។`,
+        msgEmailPageOpenedOutlook: (to) => `✓ បានចម្លងអ៊ីមែល & រូបកាត និងបើកផ្ទាំង Outlook ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ រួចចុច Send។`,
+        msgEmailPageOpenedEml: (to) => `✓ បានបង្កើតឯកសារ .eml Draft សម្រាប់ ${to} រួចរាល់ — ចុចបើកដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។`,
+        bulkEmailTitle: "ផ្ញើអ៊ីមែលជូនភ្ញៀវដែលបាន Tag",
+        bulkEmailSub: "ភ្ញៀវម្នាក់ៗទទួលបានអ៊ីមែល និងរូបសំបុត្រផ្ទាល់ខ្លួន — ចុចបើកទំព័រអ៊ីមែលភ្លាមៗដោយមិនបាច់កំណត់ API Key",
         btnSelectUnsent: "ជ្រើសអ្នកមិនទាន់ផ្ញើ",
         btnSelectAll: "ជ្រើសទាំងអស់",
         btnSelectNone: "ដកចេញទាំងអស់",
         btnBulkSendNow: "✉ ផ្ញើអ៊ីមែលដែលបានជ្រើស",
-        bulkEmailCount: (sel, withEmail, total) => `បានជ្រើស ${sel} នាក់ • មានអ៊ីមែល ${withEmail}/${total} នាក់`,
-        bulkEmailEmpty: "មិនទាន់មានភ្ញៀវណាមានអ៊ីមែលទេ — សូមបន្ថែមអ៊ីមែលតាមរយៈ «កែប្រែ» ឬ «នាំចូល CSV»។",
+        bulkEmailCount: (sel, withEmail, total) => `បាន Tag អ៊ីមែល ${withEmail}/${total} នាក់${emailConfig.emailConfigured ? ` • បានជ្រើស ${sel} នាក់` : ""}`,
+        bulkEmailEmpty: "មិនទាន់មានភ្ញៀវណាបាន Tag អ៊ីមែលទេ — ចុច «+ ភ្ជាប់អ៊ីមែល» លើឈ្មោះភ្ញៀវ ឬនាំចូល CSV។",
         bulkEmailNeedSelect: "សូមជ្រើសរើសអ្នកទទួលយ៉ាងតិច ១ នាក់។",
         bulkEmailSending: (n) => `កំពុងផ្ញើអ៊ីមែលចំនួន ${n} នាក់...`,
         bulkEmailDone: (sent, failed, skipped) =>
@@ -1968,7 +2140,9 @@
         opensUnit: "opens",
         btnCopyLink: "Copy Link",
         btnCopied: "Copied ✓",
-        btnEmail: "✉ Email",
+        btnEmail: "✉ Email Page",
+        btnTagEmailRow: "✉ Tag Email",
+        pillUntagged: "+ Tag Email",
         btnOpen: "Open",
         btnEdit: "Edit",
         btnDelete: "Delete",
@@ -2012,9 +2186,16 @@
         emailSentBadge: (n) => (n > 1 ? `Emailed (${n})` : "Emailed ✓"),
         emailFailedBadge: "Email Failed",
         emailStudioTitle: "Send Envelope via Email",
-        emailStudioSub: (name) => `For ${name} — clicking the button opens their sealed 3D envelope immediately`,
+        emailStudioSub: (name) => `For ${name} — tag the receiver's email, then jump straight to your email page ready to send`,
         emailToLabel: "Recipient Email (To)",
-        emailSaveAddrLabel: "Save this email address on the client record",
+        btnTagEmail: "Tag Email",
+        btnTagSaved: "✓ Tagged",
+        emailTagStatusUntagged: "Receiver email not tagged yet — write the receiver's email below until tagged",
+        emailTagStatusTagged: (name, email) => `✓ Tagged Receiver: ${name} <${email}> — Ready to open email page`,
+        emailTaggedChipSaved: (name, email) => `🏷 ${name} • ${email} (Saved)`,
+        emailTaggedChipReady: (name, email) => `🏷 ${name} • ${email} (Ready)`,
+        msgTagSavedOk: (email) => `Tagged & saved ${email} on this client record!`,
+        msgTagEmailFirst: "Write a valid receiver email first so the recipient gets tagged.",
         emailLayoutLabel: "Email Layout Style",
         layoutCombined: "Envelope + Button",
         layoutCombinedSub: "Method 1 & 2",
@@ -2030,32 +2211,33 @@
         emailBtnLabelField: "CTA Button Label",
         emailCustomIntroTitle: "Customize Email Message (Optional)",
         emailWishingCardHint: "Tip: Use [wishing card] anywhere in your text to insert the clickable wishing card link automatically.",
-        btnSendEmailNow: "✉ Send Email Directly",
-        emailManualHeading: "Or Send via Gmail / Outlook (Zero Setup — No API Key Needed)",
-        btnCopyRichEmail: "Copy Full Email (Gmail)",
-        btnCopyCardOnly: "Copy Card Image Only",
-        btnOpenGmail: "Open Gmail & Copy",
-        btnDownloadEml: "Download .eml Draft",
-        btnCopyHtml: "Copy HTML Code",
+        emailDestLabel: "Choose Email Page",
+        destWebCompose: "Web Compose",
+        btnOpenEmailPageGmail: "✉ Open Gmail & Copy Card (Ready to Send)",
+        btnOpenEmailPageOutlook: "✉ Open Outlook & Copy Card (Ready to Send)",
+        btnOpenEmailPageEml: "✉ Open Email Draft (.eml) Ready to Send",
+        btnCopyEmailAndCard: "📋 Copy Email & Card (Paste in Email)",
+        btnSendEmailApi: "⚡ Send Directly via API",
         emailPreviewLabel: "Live Inbox Preview",
-        emailPreviewHint: "Click the envelope or button to test",
+        emailPreviewHint: "Click the envelope to test",
         providerReady: (label, from) => `✓ Direct Email Ready • ${label}${from ? ` (${from})` : ""}`,
-        providerManualOnly: "Gmail Copy & .eml Draft ready now • Add an email API key (Resend / Brevo / Microsoft 365) in env vars for 1-click direct sending",
+        bulkZeroConfigHint: 'Click "Open Email" on any tagged recipient to copy their envelope card and open your email page ready to send.',
+        btnBulkOpenRow: "✉ Open Email",
+        pillOpenedEmail: "Opened ✓",
         msgEmailSending: "Sending email...",
         msgEmailSentOk: (to) => `Sent! Envelope email delivered to ${to}.`,
-        msgRichCopied: "Full email copied (message + wishing card link + clickable envelope image)! Press Ctrl+V in Gmail or Outlook.",
-        msgCardCopied: "Clickable envelope card image copied (no button)! Place your cursor below your email text in Gmail and press Ctrl+V.",
-        msgGmailOpened: "Rich email copied and Gmail Compose opened! Press Ctrl+V in the email body and click Send.",
-        msgEmlDownloaded: "Downloaded .eml draft — double-click to open directly in Outlook or Apple Mail.",
-        msgHtmlCopied: "Email HTML code copied to clipboard!",
-        bulkEmailTitle: "Bulk Send Envelope Emails",
-        bulkEmailSub: "Each recipient receives an individual email with their own personal open-envelope button",
+        msgRichCopied: "Copied email & envelope card image! Press Ctrl+V inside Gmail or Outlook to paste and send.",
+        msgEmailPageOpenedGmail: (to) => `✓ Copied email & card and opened Gmail Compose for ${to} — press Ctrl+V in Gmail and click Send!`,
+        msgEmailPageOpenedOutlook: (to) => `✓ Copied email & card and opened Outlook Compose for ${to} — press Ctrl+V in Outlook and click Send!`,
+        msgEmailPageOpenedEml: (to) => `✓ Ready! Downloaded .eml draft for ${to} — double-click to open directly in Outlook or Apple Mail.`,
+        bulkEmailTitle: "Email Tagged Recipients",
+        bulkEmailSub: "Each tagged recipient gets their own personalized card email — open directly in your email page with zero setup",
         btnSelectUnsent: "Select Unsent",
         btnSelectAll: "Select All",
         btnSelectNone: "Clear",
         btnBulkSendNow: "✉ Send Selected Emails",
-        bulkEmailCount: (sel, withEmail, total) => `${sel} selected • ${withEmail}/${total} clients have emails`,
-        bulkEmailEmpty: 'No clients have an email address saved yet — add emails via "Edit" or "Import CSV / Excel".',
+        bulkEmailCount: (sel, withEmail, total) => `${withEmail}/${total} clients tagged with email${emailConfig.emailConfigured ? ` • ${sel} selected` : ""}`,
+        bulkEmailEmpty: 'No recipients have a tagged email yet — click "+ Tag Email" on any client row or import a CSV.',
         bulkEmailNeedSelect: "Please select at least one recipient.",
         bulkEmailSending: (n) => `Sending ${n} individual emails...`,
         bulkEmailDone: (sent, failed, skipped) =>
@@ -2166,19 +2348,20 @@
     const emailDialogSubtitle = document.getElementById("email-dialog-subtitle");
     const emailDialogClose = document.getElementById("email-dialog-close");
     const emailSendForm = document.getElementById("email-send-form");
-    const emailProviderChip = document.getElementById("email-provider-chip");
+    const emailTagStatus = document.getElementById("email-tag-status");
     const emailToInput = document.getElementById("email-to");
-    const emailSaveAddress = document.getElementById("email-save-address");
+    const emailTagSaveBtn = document.getElementById("email-tag-save-btn");
+    const emailTaggedChip = document.getElementById("email-tagged-chip");
+    const emailTaggedChipText = document.getElementById("email-tagged-chip-text");
+    const emailTagClearBtn = document.getElementById("email-tag-clear-btn");
     const emailSubjectInput = document.getElementById("email-subject");
     const emailBtnLabelGroup = document.getElementById("email-btn-label-group");
     const emailBtnLabelInput = document.getElementById("email-btn-label");
     const emailIntroInput = document.getElementById("email-intro");
+    const emailReadyPortal = document.getElementById("email-ready-portal");
     const emailSendNowBtn = document.getElementById("email-send-now-btn");
     const emailCopyRichBtn = document.getElementById("email-copy-rich-btn");
-    const emailCopyCardBtn = document.getElementById("email-copy-card-btn");
-    const emailOpenGmailBtn = document.getElementById("email-open-gmail-btn");
-    const emailDownloadEmlBtn = document.getElementById("email-download-eml-btn");
-    const emailCopyHtmlBtn = document.getElementById("email-copy-html-btn");
+    const emailApiSendBtn = document.getElementById("email-api-send-btn");
     const emailDialogFeedback = document.getElementById("email-dialog-feedback");
     const emailPreviewFrame = document.getElementById("email-preview-frame");
 
@@ -2187,7 +2370,9 @@
     const bulkEmailProviderChip = document.getElementById("bulk-email-provider-chip");
     const bulkEmailLayout = document.getElementById("bulk-email-layout");
     const bulkEmailLang = document.getElementById("bulk-email-lang");
+    const bulkEmailDest = document.getElementById("bulk-email-dest");
     const bulkEmailCountLabel = document.getElementById("bulk-email-count-label");
+    const bulkSelectControls = document.getElementById("bulk-select-controls");
     const bulkSelectUnsentBtn = document.getElementById("bulk-select-unsent-btn");
     const bulkSelectAllBtn = document.getElementById("bulk-select-all-btn");
     const bulkSelectNoneBtn = document.getElementById("bulk-select-none-btn");
@@ -2209,7 +2394,9 @@
     let activeEmailBuilt = null;
     let emailSubjectDirty = false;
     let emailBtnDirty = false;
+    let emailUserTyped = false;
     let bulkSelectedTokens = new Set();
+    let bulkOpenedTokens = new Set();
     let highlightedTokens = new Set();
     let parsedCsv = { headers: [], rows: [] };
     let csvMapping = {};
@@ -2418,7 +2605,12 @@
         renderCsvPreviewTable();
       }
       if (emailDialog.open && activeEmailEnvelope) {
+        const displayName = activeEmailEnvelope.isGeneral
+          ? s.generalBadge
+          : activeEmailEnvelope.km || activeEmailEnvelope.en || activeEmailEnvelope.token;
+        emailDialogSubtitle.textContent = s.emailStudioSub(displayName);
         updateEmailStudioPreview();
+        syncEmailTagState();
       }
       if (bulkEmailDialog.open) {
         renderBulkEmailList();
@@ -2561,14 +2753,22 @@
 
     function renderProviderChips() {
       const s = t();
-      const text = emailConfig.emailConfigured
-        ? s.providerReady(emailConfig.emailProviderLabel || emailConfig.emailProvider || "API", emailConfig.emailFrom)
-        : s.providerManualOnly;
-      [emailProviderChip, bulkEmailProviderChip].forEach((chip) => {
-        if (!chip) return;
-        chip.textContent = text;
-        chip.className = `provider-chip${emailConfig.emailConfigured ? " is-ready" : ""}`;
-      });
+      if (bulkEmailProviderChip) {
+        const text = emailConfig.emailConfigured
+          ? s.providerReady(emailConfig.emailProviderLabel || emailConfig.emailProvider || "API", emailConfig.emailFrom)
+          : s.bulkZeroConfigHint;
+        bulkEmailProviderChip.textContent = text;
+        bulkEmailProviderChip.className = `provider-chip${emailConfig.emailConfigured ? " is-ready" : ""}`;
+      }
+      if (emailApiSendBtn) {
+        emailApiSendBtn.hidden = !emailConfig.emailConfigured;
+      }
+      if (bulkEmailSendBtn) {
+        bulkEmailSendBtn.hidden = !emailConfig.emailConfigured;
+      }
+      if (bulkSelectControls) {
+        bulkSelectControls.hidden = !emailConfig.emailConfigured;
+      }
     }
 
     async function loadEmailConfig() {
@@ -2684,20 +2884,23 @@
           }
         }
 
-        if (env.email || Number(env.emailSendCount || 0) > 0 || env.emailLastStatus === "failed") {
-          const metaRow = createEl("div", { className: "cell-meta-row" });
-          if (env.email) {
-            metaRow.appendChild(createEl("span", { className: "cell-email" }, env.email));
-          }
-          if (Number(env.emailSendCount || 0) > 0) {
-            metaRow.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.emailSentBadge(Number(env.emailSendCount))));
-          } else if (env.emailLastStatus === "failed") {
-            metaRow.appendChild(createEl("span", { className: "pill-badge pill-failed" }, s.emailFailedBadge));
-          }
-          thName.appendChild(metaRow);
+        const metaRow = createEl("div", { className: "cell-meta-row" });
+        const hasTaggedEmail = isTaggableEmail(env.email);
+        if (hasTaggedEmail) {
+          metaRow.appendChild(createEl("span", { className: "pill-badge pill-tagged" }, `✓ ✉ ${env.email}`));
+        } else {
+          const tagPillBtn = createEl("button", { type: "button", className: "pill-badge pill-untagged" }, s.pillUntagged);
+          tagPillBtn.addEventListener("click", () => openEmailStudio(env));
+          metaRow.appendChild(tagPillBtn);
         }
+        if (Number(env.emailSendCount || 0) > 0) {
+          metaRow.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.emailSentBadge(Number(env.emailSendCount))));
+        } else if (env.emailLastStatus === "failed") {
+          metaRow.appendChild(createEl("span", { className: "pill-badge pill-failed" }, s.emailFailedBadge));
+        }
+        thName.appendChild(metaRow);
 
-        // Col 3: Clean Actions (Copy Link, Email, Open, Edit, Delete)
+        // Col 3: Clean Actions (Copy Link, Email Page / Tag Email, Open, Edit, Delete)
         const tdActions = document.createElement("td");
         const actionsWrap = createEl("div", { className: "row-actions" });
 
@@ -2709,7 +2912,11 @@
           setTimeout(() => { copyBtn.textContent = t().btnCopyLink; }, 1600);
         });
 
-        const emailBtn = createEl("button", { type: "button", className: "btn btn-outline btn-sm" }, s.btnEmail);
+        const emailBtn = createEl(
+          "button",
+          { type: "button", className: "btn btn-outline btn-sm" },
+          hasTaggedEmail ? s.btnEmail : s.btnTagEmailRow
+        );
         emailBtn.addEventListener("click", () => openEmailStudio(env));
 
         const openLink = createEl(
@@ -3143,7 +3350,7 @@
     });
 
     /* ===========================================================
-       4. EMAIL & ENVELOPE STUDIO (LIVE PREVIEW, DIRECT SEND, GMAIL / .EML)
+       4. EMAIL & ENVELOPE STUDIO (TAG RECEIVER EMAIL -> EMAIL PAGE PORTAL)
        =========================================================== */
     function getSelectedEmailLayout() {
       return emailSendForm.querySelector('input[name="email-layout"]:checked')?.value || "image";
@@ -3151,6 +3358,16 @@
 
     function getSelectedEmailLang() {
       return emailSendForm.querySelector('input[name="email-lang"]:checked')?.value || "bilingual";
+    }
+
+    function getSelectedEmailDest() {
+      return emailSendForm.querySelector('input[name="email-dest"]:checked')?.value || "gmail";
+    }
+
+    function getEmailDisplayName(env) {
+      const s = t();
+      if (!env) return "";
+      return env.isGeneral ? s.generalBadge : env.km || env.en || env.token;
     }
 
     function showEmailFeedback(msg, type = "info") {
@@ -3162,6 +3379,108 @@
       emailDialogFeedback.textContent = msg;
       emailDialogFeedback.className = `status-banner${type === "error" ? " is-error" : type === "success" ? " is-success" : ""}`;
       emailDialogFeedback.hidden = false;
+    }
+
+    function syncEmailTagState() {
+      if (!activeEmailEnvelope) return;
+      const s = t();
+      const displayName = getEmailDisplayName(activeEmailEnvelope);
+      const cleanEmail = normalizeEmailInput(emailToInput.value);
+      const tagged = isTaggableEmail(cleanEmail);
+      const savedEmail = normalizeEmailInput(activeEmailEnvelope.email || "");
+      const isSavedOnRecord = tagged && cleanEmail === savedEmail;
+
+      // Flowchart decision diamond: Is email receiver tagged?
+      if (tagged) {
+        emailTagStatus.textContent = s.emailTagStatusTagged(displayName, cleanEmail);
+        emailTagStatus.className = "provider-chip is-ready";
+        emailTaggedChipText.textContent = isSavedOnRecord
+          ? s.emailTaggedChipSaved(displayName, cleanEmail)
+          : s.emailTaggedChipReady(displayName, cleanEmail);
+        emailTaggedChip.hidden = false;
+        emailTagSaveBtn.disabled = isSavedOnRecord;
+        emailTagSaveBtn.textContent = isSavedOnRecord ? s.btnTagSaved : s.btnTagEmail;
+        emailReadyPortal.hidden = false;
+      } else {
+        emailTagStatus.textContent = s.emailTagStatusUntagged;
+        emailTagStatus.className = "provider-chip";
+        emailTaggedChip.hidden = true;
+        emailTagSaveBtn.disabled = true;
+        emailTagSaveBtn.textContent = s.btnTagEmail;
+        emailReadyPortal.hidden = true;
+      }
+
+      const dest = getSelectedEmailDest();
+      if (dest === "outlook") emailSendNowBtn.textContent = s.btnOpenEmailPageOutlook;
+      else if (dest === "eml") emailSendNowBtn.textContent = s.btnOpenEmailPageEml;
+      else emailSendNowBtn.textContent = s.btnOpenEmailPageGmail;
+
+      emailApiSendBtn.hidden = !emailConfig.emailConfigured;
+    }
+
+    async function saveTaggedEmailForActive(cleanEmail, { silent = false } = {}) {
+      if (!activeEmailEnvelope || !isTaggableEmail(cleanEmail)) return false;
+      const savedEmail = normalizeEmailInput(activeEmailEnvelope.email || "");
+      if (cleanEmail === savedEmail) return true;
+
+      emailTagSaveBtn.disabled = true;
+      try {
+        const resp = await fetch(`/api/envelopes/${encodeURIComponent(activeEmailEnvelope.token)}`, {
+          method: "PATCH",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ email: cleanEmail }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 401 || data.requiresAdminLogin) { redirectToLogin(); return false; }
+        if (!resp.ok) {
+          if (!silent) showEmailFeedback(data.error || `HTTP ${resp.status}`, "error");
+          return false;
+        }
+        const updated = data.envelope ? { ...activeEmailEnvelope, ...data.envelope } : { ...activeEmailEnvelope, email: cleanEmail };
+        activeEmailEnvelope = updated;
+        const idx = savedEnvelopes.findIndex((item) => item.token === updated.token);
+        if (idx >= 0) savedEnvelopes[idx] = { ...savedEnvelopes[idx], ...updated };
+        highlightedTokens = new Set([updated.token]);
+        renderSavedTable();
+        syncEmailTagState();
+        if (!silent) {
+          showEmailFeedback(t().msgTagSavedOk(cleanEmail), "success");
+        }
+        return true;
+      } catch {
+        if (!silent) showEmailFeedback(t().msgNetErr, "error");
+        return false;
+      } finally {
+        syncEmailTagState();
+      }
+    }
+
+    async function launchEmailPageReady(env, built, toEmail, dest = "gmail") {
+      if (dest === "eml") {
+        const emlContent = buildEmlFile({
+          to: toEmail,
+          from: emailConfig.emailFrom || "",
+          subject: built.subject,
+          html: built.html,
+          text: built.text,
+        });
+        const safeFileBase = (env.slug || env.token || "envelope")
+          .replace(/[^a-zA-Z0-9_-]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 48) || "envelope";
+        downloadTextFile(`${safeFileBase}-new-year-2027.eml`, emlContent, "message/rfc822;charset=utf-8");
+        return { copied: true, dest: "eml" };
+      }
+
+      // Copy full rich HTML email + envelope image FIRST while the tab still has focus
+      const copied = await copyRichHtmlEmail(built.clipboardHtml, built.text);
+      const composeUrl =
+        dest === "outlook"
+          ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: "" })
+          : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
+      window.open(composeUrl, "_blank", "noopener,noreferrer");
+      return { copied, dest };
     }
 
     function updateEmailStudioPreview() {
@@ -3202,16 +3521,17 @@
       activeEmailEnvelope = env;
       emailSubjectDirty = false;
       emailBtnDirty = false;
+      emailUserTyped = false;
       showEmailFeedback("");
       renderProviderChips();
 
-      const displayName = env.isGeneral ? s.generalBadge : env.km || env.en || env.token;
+      const displayName = getEmailDisplayName(env);
       emailDialogTitle.textContent = s.emailStudioTitle;
       emailDialogSubtitle.textContent = s.emailStudioSub(displayName);
 
-      emailToInput.value = env.email || "";
+      const expectedEmail = env.email || "";
+      emailToInput.value = expectedEmail;
       resetFieldValidationState(emailToInput);
-      emailSaveAddress.checked = true;
       emailIntroInput.value = "";
 
       emailSendForm.querySelectorAll('input[name="email-layout"]').forEach((r) => {
@@ -3220,15 +3540,67 @@
       emailSendForm.querySelectorAll('input[name="email-lang"]').forEach((r) => {
         r.checked = r.value === "bilingual";
       });
+      emailSendForm.querySelectorAll('input[name="email-dest"]').forEach((r) => {
+        r.checked = r.value === "gmail";
+      });
 
       updateEmailStudioPreview();
+      syncEmailTagState();
       emailDialog.showModal();
+
+      // Guard against aggressive browser autofill injecting the admin's own email into To or Subject
+      const expectedSubject = emailSubjectInput.value;
+      setTimeout(() => {
+        if (!emailDialog.open || emailUserTyped) return;
+        let restored = false;
+        if (emailToInput.value !== expectedEmail) {
+          emailToInput.value = expectedEmail;
+          restored = true;
+        }
+        if (!emailSubjectDirty && emailSubjectInput.value !== expectedSubject) {
+          emailSubjectInput.value = expectedSubject;
+          restored = true;
+        }
+        if (restored) {
+          updateEmailStudioPreview();
+          syncEmailTagState();
+        }
+      }, 60);
     }
 
     emailDialogClose.addEventListener("click", () => emailDialog.close());
+    emailToInput.addEventListener("keydown", () => { emailUserTyped = true; });
+    emailToInput.addEventListener("paste", () => { emailUserTyped = true; });
+    emailToInput.addEventListener("input", () => {
+      syncEmailTagState();
+    });
+    emailTagSaveBtn.addEventListener("click", async () => {
+      const cleanEmail = normalizeEmailInput(emailToInput.value);
+      if (!isTaggableEmail(cleanEmail)) {
+        syncFieldValidationAria(emailToInput, true);
+        showEmailFeedback(t().msgTagEmailFirst, "error");
+        emailToInput.focus();
+        return;
+      }
+      await saveTaggedEmailForActive(cleanEmail, { silent: false });
+    });
+    emailTagClearBtn.addEventListener("click", () => {
+      emailUserTyped = true;
+      emailToInput.value = "";
+      resetFieldValidationState(emailToInput);
+      showEmailFeedback("");
+      syncEmailTagState();
+      emailToInput.focus();
+    });
+
     emailSendForm.querySelectorAll('input[name="email-layout"], input[name="email-lang"]').forEach((r) => {
       r.addEventListener("change", updateEmailStudioPreview);
     });
+    emailSendForm.querySelectorAll('input[name="email-dest"]').forEach((r) => {
+      r.addEventListener("change", syncEmailTagState);
+    });
+    emailSubjectInput.addEventListener("keydown", () => { emailUserTyped = true; });
+    emailSubjectInput.addEventListener("paste", () => { emailUserTyped = true; });
     emailSubjectInput.addEventListener("input", () => {
       emailSubjectDirty = emailSubjectInput.value.trim().length > 0;
       updateEmailStudioPreview();
@@ -3246,65 +3618,50 @@
       showEmailFeedback(ok ? t().msgRichCopied : t().msgNetErr, ok ? "success" : "error");
     });
 
-    emailCopyCardBtn.addEventListener("click", async () => {
-      if (!activeEmailBuilt) updateEmailStudioPreview();
-      if (!activeEmailBuilt) return;
-      const plainFallback = `${activeEmailBuilt.buttonLabel}: ${activeEmailBuilt.envelopeUrl}`;
-      const ok = await copyRichHtmlEmail(activeEmailBuilt.cardAndButtonHtml, plainFallback);
-      showEmailFeedback(ok ? t().msgCardCopied : t().msgNetErr, ok ? "success" : "error");
-    });
-
-    emailOpenGmailBtn.addEventListener("click", async () => {
-      if (!activeEmailBuilt) updateEmailStudioPreview();
-      if (!activeEmailBuilt) return;
-      await copyRichHtmlEmail(activeEmailBuilt.clipboardHtml, activeEmailBuilt.text);
-      const gmailUrl = buildGmailComposeUrl({
-        to: emailToInput.value.trim(),
-        subject: activeEmailBuilt.subject,
-        body: "",
-      });
-      window.open(gmailUrl, "_blank", "noopener,noreferrer");
-      showEmailFeedback(t().msgGmailOpened, "success");
-    });
-
-    emailDownloadEmlBtn.addEventListener("click", () => {
-      if (!activeEmailBuilt || !activeEmailEnvelope) updateEmailStudioPreview();
-      if (!activeEmailBuilt || !activeEmailEnvelope) return;
-      const emlContent = buildEmlFile({
-        to: emailToInput.value.trim(),
-        from: emailConfig.emailFrom || "",
-        subject: activeEmailBuilt.subject,
-        html: activeEmailBuilt.html,
-        text: activeEmailBuilt.text,
-      });
-      const safeFileBase = (activeEmailEnvelope.slug || activeEmailEnvelope.token || "envelope")
-        .replace(/[^a-zA-Z0-9_-]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 48) || "envelope";
-      downloadTextFile(`${safeFileBase}-new-year-2027.eml`, emlContent, "message/rfc822;charset=utf-8");
-      showEmailFeedback(t().msgEmlDownloaded, "success");
-    });
-
-    emailCopyHtmlBtn.addEventListener("click", async () => {
-      if (!activeEmailBuilt) updateEmailStudioPreview();
-      if (!activeEmailBuilt) return;
-      const ok = await copyText(activeEmailBuilt.html);
-      showEmailFeedback(ok ? t().msgHtmlCopied : t().msgNetErr, ok ? "success" : "error");
-    });
-
     emailSendForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeEmailEnvelope) return;
       const s = t();
-      const toVal = emailToInput.value.trim();
-      if (!toVal || !emailToInput.validity.valid) {
+      const cleanEmail = normalizeEmailInput(emailToInput.value);
+      if (!isTaggableEmail(cleanEmail)) {
         syncFieldValidationAria(emailToInput, true);
-        showEmailFeedback(s.invalidEmailMsg, "error");
+        showEmailFeedback(s.msgTagEmailFirst, "error");
         emailToInput.focus();
         return;
       }
 
-      emailSendNowBtn.disabled = true;
+      if (!activeEmailBuilt) updateEmailStudioPreview();
+      if (!activeEmailBuilt) return;
+
+      const dest = getSelectedEmailDest();
+      await launchEmailPageReady(activeEmailEnvelope, activeEmailBuilt, cleanEmail, dest);
+
+      const feedbackMsg =
+        dest === "outlook"
+          ? s.msgEmailPageOpenedOutlook(cleanEmail)
+          : dest === "eml"
+            ? s.msgEmailPageOpenedEml(cleanEmail)
+            : s.msgEmailPageOpenedGmail(cleanEmail);
+      showEmailFeedback(feedbackMsg, "success");
+
+      // Automatically persist the tagged receiver email on the client record in the background
+      if (cleanEmail !== normalizeEmailInput(activeEmailEnvelope.email || "")) {
+        await saveTaggedEmailForActive(cleanEmail, { silent: true });
+      }
+    });
+
+    emailApiSendBtn.addEventListener("click", async () => {
+      if (!activeEmailEnvelope || !emailConfig.emailConfigured) return;
+      const s = t();
+      const toVal = normalizeEmailInput(emailToInput.value);
+      if (!isTaggableEmail(toVal)) {
+        syncFieldValidationAria(emailToInput, true);
+        showEmailFeedback(s.msgTagEmailFirst, "error");
+        emailToInput.focus();
+        return;
+      }
+
+      emailApiSendBtn.disabled = true;
       showEmailFeedback(s.msgEmailSending, "info");
 
       try {
@@ -3314,7 +3671,7 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             to: toVal,
-            saveEmail: emailSaveAddress.checked,
+            saveEmail: true,
             layout: getSelectedEmailLayout(),
             language: getSelectedEmailLang(),
             subject: emailSubjectInput.value.trim(),
@@ -3337,15 +3694,16 @@
         showEmailFeedback(s.msgEmailSentOk(toVal), "success");
         showBanner(s.msgEmailSentOk(toVal), "success");
         await loadEnvelopes();
+        syncEmailTagState();
       } catch {
         showEmailFeedback(s.msgNetErr, "error");
       } finally {
-        emailSendNowBtn.disabled = false;
+        emailApiSendBtn.disabled = false;
       }
     });
 
     /* ===========================================================
-       5. BULK EMAIL SENDER MODAL
+       5. BULK EMAIL MODAL (TAGGED RECIPIENTS -> OPEN EMAIL PAGE)
        =========================================================== */
     function showBulkEmailFeedback(msg, type = "info") {
       if (!msg) {
@@ -3359,7 +3717,7 @@
     }
 
     function getEnvelopesWithEmail() {
-      return savedEnvelopes.filter((env) => String(env.email || "").trim().length > 0);
+      return savedEnvelopes.filter((env) => isTaggableEmail(env.email));
     }
 
     function renderBulkEmailList() {
@@ -3374,32 +3732,69 @@
       }
 
       eligible.forEach((env) => {
-        const label = createEl("label", { className: "bulk-email-item" });
-        const cb = createEl("input", { type: "checkbox" });
-        cb.checked = bulkSelectedTokens.has(env.token);
-        cb.addEventListener("change", () => {
-          if (cb.checked) bulkSelectedTokens.add(env.token);
-          else bulkSelectedTokens.delete(env.token);
-          bulkEmailCountLabel.textContent = t().bulkEmailCount(
-            bulkSelectedTokens.size,
-            eligible.length,
-            savedEnvelopes.length
-          );
-        });
+        const rowTag = emailConfig.emailConfigured ? "label" : "div";
+        const row = createEl(rowTag, { className: "bulk-email-item" });
 
-        const meta = createEl("div", { className: "bulk-email-meta" });
-        const displayName = env.isGeneral ? s.generalBadge : env.km || env.en || env.token;
-        meta.appendChild(createEl("span", { className: "cell-name-km" }, displayName));
-        meta.appendChild(createEl("span", { className: "cell-email" }, env.email));
-
-        label.append(cb, meta);
-        if (Number(env.emailSendCount || 0) > 0) {
-          label.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.emailSentBadge(Number(env.emailSendCount))));
-        } else if (env.emailLastStatus === "failed") {
-          label.appendChild(createEl("span", { className: "pill-badge pill-failed" }, s.emailFailedBadge));
+        if (emailConfig.emailConfigured) {
+          const cb = createEl("input", { type: "checkbox" });
+          cb.checked = bulkSelectedTokens.has(env.token);
+          cb.addEventListener("change", () => {
+            if (cb.checked) bulkSelectedTokens.add(env.token);
+            else bulkSelectedTokens.delete(env.token);
+            bulkEmailCountLabel.textContent = t().bulkEmailCount(
+              bulkSelectedTokens.size,
+              eligible.length,
+              savedEnvelopes.length
+            );
+          });
+          row.appendChild(cb);
         }
 
-        bulkEmailList.appendChild(label);
+        const meta = createEl("div", { className: "bulk-email-meta" });
+        const displayName = getEmailDisplayName(env);
+        meta.appendChild(createEl("span", { className: "cell-name-km" }, displayName));
+        meta.appendChild(createEl("span", { className: "cell-email" }, env.email));
+        row.appendChild(meta);
+
+        if (Number(env.emailSendCount || 0) > 0) {
+          row.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.emailSentBadge(Number(env.emailSendCount))));
+        } else if (bulkOpenedTokens.has(env.token)) {
+          row.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.pillOpenedEmail));
+        } else if (env.emailLastStatus === "failed") {
+          row.appendChild(createEl("span", { className: "pill-badge pill-failed" }, s.emailFailedBadge));
+        }
+
+        const openEmailBtn = createEl("button", { type: "button", className: "btn btn-gold btn-sm" }, s.btnBulkOpenRow);
+        openEmailBtn.addEventListener("click", async (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const envWithUrl = {
+            ...env,
+            shortUrl: env.shortUrl || `${window.location.origin}${env.shortPath}`,
+          };
+          const built = buildEnvelopeEmail(envWithUrl, {
+            origin: window.location.origin,
+            layout: bulkEmailLayout.value || "image",
+            language: bulkEmailLang.value || "bilingual",
+          });
+          const dest = bulkEmailDest.value || "gmail";
+          const cleanEmail = normalizeEmailInput(env.email);
+          await launchEmailPageReady(envWithUrl, built, cleanEmail, dest);
+          bulkOpenedTokens.add(env.token);
+          renderBulkEmailList();
+          const cur = t();
+          showBulkEmailFeedback(
+            dest === "outlook"
+              ? cur.msgEmailPageOpenedOutlook(cleanEmail)
+              : dest === "eml"
+                ? cur.msgEmailPageOpenedEml(cleanEmail)
+                : cur.msgEmailPageOpenedGmail(cleanEmail),
+            "success"
+          );
+        });
+        row.appendChild(openEmailBtn);
+
+        bulkEmailList.appendChild(row);
       });
     }
 
