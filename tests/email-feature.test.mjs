@@ -234,11 +234,23 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.match(eml, /Content-Type: multipart\/alternative;/);
   assert.match(eml, /Content-Type: text\/html; charset="utf-8"/);
 
-  const gmailUrl = buildGmailComposeUrl({ to: "client@abcbank.com", subject: "Happy New Year 2027" });
+  const gmailUrl = buildGmailComposeUrl({
+    to: "client@abcbank.com",
+    subject: "Happy New Year 2027",
+    body: combined.text,
+  });
   assert.match(gmailUrl, /^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&to=client%40abcbank\.com/);
+  assert.match(gmailUrl, /&body=/);
+  assert.match(decodeURIComponent(gmailUrl.replace(/\+/g, " ")), /Happy New Year from all of us/);
+  assert.ok(gmailUrl.length <= 7200);
 
-  const outlookUrl = buildOutlookWebComposeUrl({ to: "client@abcbank.com", subject: "Happy New Year 2027" });
-  assert.match(outlookUrl, /^https:\/\/outlook\.office\.com\/mail\/deeplink\/compose\?to=client%40abcbank\.com&subject=Happy\+New\+Year\+2027$/);
+  const outlookUrl = buildOutlookWebComposeUrl({
+    to: "client@abcbank.com",
+    subject: "Happy New Year 2027",
+    body: combined.text,
+  });
+  assert.match(outlookUrl, /^https:\/\/outlook\.office\.com\/mail\/deeplink\/compose\?to=client%40abcbank\.com&subject=Happy\+New\+Year\+2027&body=/);
+  assert.ok(outlookUrl.length <= 7200);
 });
 
 test("email-provider detects configured providers and formats Resend, Brevo, SendGrid, Postmark, MS Graph, and Webhook calls accurately", async () => {

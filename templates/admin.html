@@ -2030,8 +2030,8 @@
         msgEmailSending: "កំពុងផ្ញើអ៊ីមែល...",
         msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
         msgRichCopied: "បានចម្លងអ៊ីមែល និងរូបសំបុត្ររួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់អ៊ីមែល ដើម្បីបង្ហាញរូបសំបុត្រ និងផ្ញើ។",
-        msgEmailPageOpenedGmail: (to) => `✓ បានចម្លងអ៊ីមែល & រូបកាត និងបើកផ្ទាំង Gmail ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ រួចចុច Send។`,
-        msgEmailPageOpenedOutlook: (to) => `✓ បានចម្លងអ៊ីមែល & រូបកាត និងបើកផ្ទាំង Outlook ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ រួចចុច Send។`,
+        msgEmailPageOpenedGmail: (to) => `✓ បានបំពេញខ្លឹមសារ និងបើកផ្ទាំង Gmail ទៅកាន់ ${to} រួចរាល់! អាចចុច Send ភ្លាម ឬចុច Ctrl+A រួច Ctrl+V ដើម្បីដាក់រូបសំបុត្រកាតចូលផង។`,
+        msgEmailPageOpenedOutlook: (to) => `✓ បានបំពេញខ្លឹមសារ និងបើកផ្ទាំង Outlook ទៅកាន់ ${to} រួចរាល់! អាចចុច Send ភ្លាម ឬចុច Ctrl+A រួច Ctrl+V ដើម្បីដាក់រូបសំបុត្រកាតចូលផង។`,
         msgEmailPageOpenedEml: (to) => `✓ បានបង្កើតឯកសារ .eml Draft សម្រាប់ ${to} រួចរាល់ — ចុចបើកដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។`,
         bulkEmailTitle: "ផ្ញើអ៊ីមែលជូនភ្ញៀវដែលបាន Tag",
         bulkEmailSub: "ភ្ញៀវម្នាក់ៗទទួលបានអ៊ីមែល និងរូបសំបុត្រផ្ទាល់ខ្លួន — ចុចបើកទំព័រអ៊ីមែលភ្លាមៗដោយមិនបាច់កំណត់ API Key",
@@ -2227,8 +2227,8 @@
         msgEmailSending: "Sending email...",
         msgEmailSentOk: (to) => `Sent! Envelope email delivered to ${to}.`,
         msgRichCopied: "Copied email & envelope card image! Press Ctrl+V inside Gmail or Outlook to paste and send.",
-        msgEmailPageOpenedGmail: (to) => `✓ Copied email & card and opened Gmail Compose for ${to} — press Ctrl+V in Gmail and click Send!`,
-        msgEmailPageOpenedOutlook: (to) => `✓ Copied email & card and opened Outlook Compose for ${to} — press Ctrl+V in Outlook and click Send!`,
+        msgEmailPageOpenedGmail: (to) => `✓ Opened Gmail Compose for ${to} with the full content ready! Click Send now, or press Ctrl+A then Ctrl+V to replace with the clickable envelope card image.`,
+        msgEmailPageOpenedOutlook: (to) => `✓ Opened Outlook Compose for ${to} with the full content ready! Click Send now, or press Ctrl+A then Ctrl+V to replace with the clickable envelope card image.`,
         msgEmailPageOpenedEml: (to) => `✓ Ready! Downloaded .eml draft for ${to} — double-click to open directly in Outlook or Apple Mail.`,
         bulkEmailTitle: "Email Tagged Recipients",
         bulkEmailSub: "Each tagged recipient gets their own personalized card email — open directly in your email page with zero setup",
@@ -3477,8 +3477,8 @@
       const copied = await copyRichHtmlEmail(built.clipboardHtml, built.text);
       const composeUrl =
         dest === "outlook"
-          ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: "" })
-          : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
+          ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: built.text })
+          : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: built.text });
       window.open(composeUrl, "_blank", "noopener,noreferrer");
       return { copied, dest };
     }

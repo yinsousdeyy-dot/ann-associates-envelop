@@ -700,7 +700,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     ...salutation.lines,
     ...(salutation.roleLine ? [salutation.roleLine] : []),
     "",
-    ...renderedTextIntro,
+    renderedTextIntro.join("\r\n\r\n"),
     "",
     ...closingLines,
     "",
@@ -839,8 +839,27 @@ export function buildEmlFile({ to = "", from = "", subject = "", html = "", text
   ].join("\r\n");
 }
 
+function normalizeComposeBody(body, maxRawChars = 1800) {
+  return String(body ?? "").replace(/\r\n?/g, "\n").trim().slice(0, maxRawChars);
+}
+
+function fitComposeUrl(baseUrl, baseParams, rawBody, maxUrlLen = 7200) {
+  let cleanBody = normalizeComposeBody(rawBody);
+  const buildWith = (bodyText) => {
+    const params = new URLSearchParams(baseParams);
+    if (bodyText) params.set("body", bodyText);
+    return `${baseUrl}${params.toString()}`;
+  };
+  let url = buildWith(cleanBody);
+  while (cleanBody.length > 80 && url.length > maxUrlLen) {
+    cleanBody = cleanBody.slice(0, Math.floor(cleanBody.length * 0.85)).trimEnd();
+    url = buildWith(cleanBody);
+  }
+  return url;
+}
+
 /**
- * Builds a Gmail Web Compose URL pre-filled with To & Subject (and optional plain fallback text).
+ * Builds a Gmail Web Compose URL pre-filled with To, Subject, and email content body.
  */
 export function buildGmailComposeUrl({ to = "", subject = "", body = "" } = {}) {
   const params = new URLSearchParams();
@@ -848,17 +867,15 @@ export function buildGmailComposeUrl({ to = "", subject = "", body = "" } = {}) 
   params.set("fs", "1");
   if (to) params.set("to", cleanSingleLine(to, 254));
   if (subject) params.set("su", cleanSingleLine(subject, 180));
-  if (body) params.set("body", String(body).slice(0, 1200));
-  return `https://mail.google.com/mail/?${params.toString()}`;
+  return fitComposeUrl("https://mail.google.com/mail/?", params, body);
 }
 
 /**
- * Builds an Outlook Web (Microsoft 365) Compose URL pre-filled with To & Subject.
+ * Builds an Outlook Web (Microsoft 365) Compose URL pre-filled with To, Subject, and email content body.
  */
 export function buildOutlookWebComposeUrl({ to = "", subject = "", body = "" } = {}) {
   const params = new URLSearchParams();
   if (to) params.set("to", cleanSingleLine(to, 254));
   if (subject) params.set("subject", cleanSingleLine(subject, 180));
-  if (body) params.set("body", String(body).slice(0, 1200));
-  return `https://outlook.office.com/mail/deeplink/compose?${params.toString()}`;
+  return fitComposeUrl("https://outlook.office.com/mail/deeplink/compose?", params, body);
 }
