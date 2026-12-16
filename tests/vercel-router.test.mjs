@@ -150,7 +150,7 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(envHtml, /Create &amp; Manage Links/);
   assert.doesNotMatch(envHtml, /id="stage1-create-btn"/);
 
-  // 6. Authenticated GET /admin serves the clean bilingual Admin Page with Create Link, Guest Photo, Custom Sender, and no raw URL column
+  // 6. Authenticated GET /admin serves the minimal bilingual Admin Page (Create Link + ready-to-copy email template, no links list or extra buttons)
   const authedAdmin = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=admin", {
       method: "GET",
@@ -163,32 +163,26 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   const adminHtml = await authedAdmin.text();
   assert.match(adminHtml, /id="lang-km"/);
   assert.match(adminHtml, /id="lang-en"/);
-  assert.match(adminHtml, /id="envelopes-tbody"/);
-  assert.match(adminHtml, /id="generate-bulk-btn"/);
+  assert.match(adminHtml, /id="open-new-btn"/);
+  assert.match(adminHtml, /id="template-subject"/);
+  assert.match(adminHtml, /id="template-body-card"/);
+  assert.match(adminHtml, /id="copy-email-btn"/);
+  assert.match(adminHtml, /id="copy-subject-btn"/);
+  assert.match(adminHtml, /id="copy-link-btn"/);
   assert.match(adminHtml, /id="edit-guest-file"/);
   assert.match(adminHtml, /id="edit-custom-sender"/);
-  assert.match(adminHtml, /id="edit-email"/);
-  assert.match(adminHtml, /id="email-dialog"/);
-  assert.match(adminHtml, /id="email-tag-status"/);
-  assert.match(adminHtml, /id="email-tag-save-btn"/);
-  assert.match(adminHtml, /id="email-tagged-chip"/);
-  assert.match(adminHtml, /id="email-ready-portal"/);
-  assert.match(adminHtml, /id="email-send-now-btn"/);
-  assert.match(adminHtml, /id="email-open-gmail-app-link"/);
-  assert.match(adminHtml, /id="email-connect-phone-btn"/);
-  assert.match(adminHtml, /id="open-gmail-connect-btn"/);
-  assert.match(adminHtml, /id="gmail-connect-dialog"/);
-  assert.match(adminHtml, /id="gmail-copy-script-btn"/);
-  assert.match(adminHtml, /id="gmail-webhook-url"/);
-  assert.match(adminHtml, /id="email-subject"[\s\S]*autocomplete="off"/);
-  assert.doesNotMatch(adminHtml, /id="email-preview-frame"/);
-  assert.doesNotMatch(adminHtml, /id="email-dest-outlook"/);
-  assert.doesNotMatch(adminHtml, /id="email-dest-eml"/);
-  assert.doesNotMatch(adminHtml, /id="email-copy-rich-btn"/);
-  assert.doesNotMatch(adminHtml, /class="email-manual-box"/);
-  assert.doesNotMatch(adminHtml, /id="email-copy-html-btn"/);
-  assert.doesNotMatch(adminHtml, /id="email-download-eml-btn"/);
-  assert.match(adminHtml, /id="bulk-email-dialog"/);
+  // Removed clutter: no Connect Gmail, no CSV import, no + General Wish, no Bulk Email, no stats grid, and no created-links table
+  assert.doesNotMatch(adminHtml, /id="open-gmail-connect-btn"/);
+  assert.doesNotMatch(adminHtml, /id="gmail-connect-dialog"/);
+  assert.doesNotMatch(adminHtml, /id="open-csv-btn"/);
+  assert.doesNotMatch(adminHtml, /id="csv-studio-panel"/);
+  assert.doesNotMatch(adminHtml, /id="generate-bulk-btn"/);
+  assert.doesNotMatch(adminHtml, /id="quick-general-btn"/);
+  assert.doesNotMatch(adminHtml, /id="open-bulk-email-btn"/);
+  assert.doesNotMatch(adminHtml, /id="bulk-email-dialog"/);
+  assert.doesNotMatch(adminHtml, /id="envelopes-tbody"/);
+  assert.doesNotMatch(adminHtml, /id="links-table"/);
+  assert.doesNotMatch(adminHtml, /class="stats-grid"/);
   assert.doesNotMatch(adminHtml, /class="short-link-anchor"/);
 });
 

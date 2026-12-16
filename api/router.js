@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-16-phone-gmail-bridge-v5";
+export const ROUTER_BUILD_VERSION = "2026-12-16-simple-admin-v6";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
