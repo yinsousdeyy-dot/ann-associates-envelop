@@ -347,6 +347,7 @@ async function handleApiConfig(request, env) {
   const emailStatus = getEmailProviderStatus(env);
   return jsonResponse({
     ok: true,
+    buildVersion: env.BUILD_VERSION || "",
     passcodeRequired: !adminAuthenticated,
     adminAuthenticated,
     cfAccessAuthenticated: Boolean(cfEmail),

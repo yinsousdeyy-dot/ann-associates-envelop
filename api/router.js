@@ -2,17 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-const htmlCache = new Map();
-
-function readProjectFile(relativePath) {
-  if (htmlCache.has(relativePath)) {
-    return htmlCache.get(relativePath);
-  }
-  const fullPath = path.join(process.cwd(), relativePath);
-  const content = fs.readFileSync(fullPath, "utf8");
-  htmlCache.set(relativePath, content);
-  return content;
-}
+export const ROUTER_BUILD_VERSION = "2026-12-16-gmail-autofill-v2";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
@@ -21,26 +11,36 @@ function createVercelAssetsBinding(publicOrigin) {
       const pathname = reqUrl.pathname;
 
       if (pathname === "/_login-shell") {
-        const html = readProjectFile(path.join("templates", "login.html"));
+        // Explicit literal path so Vercel @vercel/nft traces template changes into the function build cache
+        const html = fs.readFileSync(path.join(process.cwd(), "templates", "login.html"), "utf8");
         return new Response(html, {
           status: 200,
-          headers: { "Content-Type": "text/html; charset=utf-8" },
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store, max-age=0",
+          },
         });
       }
 
       if (pathname === "/_envelope-shell") {
-        const html = readProjectFile(path.join("templates", "envelope.html"));
+        const html = fs.readFileSync(path.join(process.cwd(), "templates", "envelope.html"), "utf8");
         return new Response(html, {
           status: 200,
-          headers: { "Content-Type": "text/html; charset=utf-8" },
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store, max-age=0",
+          },
         });
       }
 
       if (pathname === "/_admin-shell") {
-        const html = readProjectFile(path.join("templates", "admin.html"));
+        const html = fs.readFileSync(path.join(process.cwd(), "templates", "admin.html"), "utf8");
         return new Response(html, {
           status: 200,
-          headers: { "Content-Type": "text/html; charset=utf-8" },
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store, max-age=0",
+          },
         });
       }
 
@@ -79,6 +79,7 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
     EMAIL_WEBHOOK_URL: processEnv.EMAIL_WEBHOOK_URL || "",
     EMAIL_WEBHOOK_SECRET: processEnv.EMAIL_WEBHOOK_SECRET || "",
     ALLOW_CF_ACCESS: processEnv.ALLOW_CF_ACCESS ?? "false",
+    BUILD_VERSION: processEnv.BUILD_VERSION || ROUTER_BUILD_VERSION,
     ASSETS: createVercelAssetsBinding(publicOrigin),
   };
 }
