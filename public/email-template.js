@@ -15,7 +15,7 @@ export const EMAIL_THEME_CONFIG = {
     // Official Co., Ltd. Carrot Terracotta (#E2725B)
     brandColor: "#e2725b",
     textAccent: "#d45a40",
-    textStrong: "#b94a33",
+    textStrong: "#d45a40",
     linkColor: "#d45a40",
     headerBg: "#b94a33",
     headerAccent: "#e2725b",
@@ -38,7 +38,7 @@ export const EMAIL_THEME_CONFIG = {
     // Official Law Firm Leaf Green (#3CC60E)
     brandColor: "#3cc60e",
     textAccent: "#248709",
-    textStrong: "#1b6b06",
+    textStrong: "#248709",
     linkColor: "#2ba308",
     headerBg: "#248709",
     headerAccent: "#3cc60e",
@@ -61,7 +61,7 @@ export const EMAIL_THEME_CONFIG = {
     // Official Academy Imperial Red (#FC1E26)
     brandColor: "#fc1e26",
     textAccent: "#dc161d",
-    textStrong: "#b81118",
+    textStrong: "#dc161d",
     linkColor: "#dc161d",
     headerBg: "#c4141b",
     headerAccent: "#fc1e26",
@@ -231,15 +231,14 @@ function escapeRegexLiteral(str) {
 }
 
 /**
- * Highlights key festive & brand phrases inside an ALREADY HTML-escaped text segment
- * using a single-pass alternation regex (longest first) so spans never nest or touch user tags.
+ * Highlights ONLY the entity firm name (Khmer & English) inside an ALREADY HTML-escaped text
+ * segment in the official brand color (Law Firm green, Academy red, Co., Ltd. carrot).
  */
-function highlightImportantPhrasesHtml(escapedText, themeCfg) {
+function highlightFirmNameOnlyHtml(escapedText, themeCfg) {
   if (!escapedText) return "";
   const strongColor = themeCfg.textStrong || themeCfg.headerBg;
-  const accentColor = themeCfg.textAccent || themeCfg.linkColor;
 
-  const strongPhrases = [
+  const firmPhrases = [
     escapeEmailHtml(`${themeCfg.firmSignoff}!`),
     escapeEmailHtml(themeCfg.firmSignoff),
     escapeEmailHtml(`${themeCfg.firmName}!`),
@@ -248,41 +247,14 @@ function highlightImportantPhrasesHtml(escapedText, themeCfg) {
     escapeEmailHtml(themeCfg.firmNameKm),
   ].filter(Boolean);
 
-  const accentPhrases = [
-    "សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
-    "សួស្តីឆ្នាំថ្មី ២០២៧",
-    "សុខភាពល្អ សុភមង្គល និងភាពជោគជ័យត្រចះត្រចង់ក្នុងឆ្នាំថ្មី!",
-    "កាតជូនពរឆ្នាំថ្មីដ៏ពិសេស",
-    "joyful, healthy, and prosperous New Year!",
-    "special New Year greeting card",
-    "Happy New Year",
-    "2027",
-    "២០២៧",
-  ];
+  const uniquePhrases = [...new Set(firmPhrases)].sort((a, b) => b.length - a.length);
+  if (uniquePhrases.length === 0) return escapedText;
 
-  const emphasisPhrases = [
-    "sincerely thank you",
-    "trust, support, and connection",
-    "ថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅ",
-    "ថ្លែងអំណរគុណ",
-  ];
-
-  const strongSet = new Set(strongPhrases);
-  const emphasisSet = new Set(emphasisPhrases);
-  const allPhrases = [...new Set([...strongPhrases, ...accentPhrases, ...emphasisPhrases])].sort(
-    (a, b) => b.length - a.length
+  const pattern = new RegExp(uniquePhrases.map(escapeRegexLiteral).join("|"), "g");
+  return escapedText.replace(
+    pattern,
+    (match) => `<strong style="color:${strongColor};font-weight:700;letter-spacing:0.2px;">${match}</strong>`
   );
-
-  const pattern = new RegExp(allPhrases.map(escapeRegexLiteral).join("|"), "g");
-  return escapedText.replace(pattern, (match) => {
-    if (strongSet.has(match)) {
-      return `<strong style="color:${strongColor};font-weight:700;letter-spacing:0.2px;">${match}</strong>`;
-    }
-    if (emphasisSet.has(match)) {
-      return `<strong style="color:#202124;font-weight:700;">${match}</strong>`;
-    }
-    return `<strong style="color:${accentColor};font-weight:700;">${match}</strong>`;
-  });
 }
 
 function renderLineWithClickableLinkHtml(line, { envelopeUrl, linkColor, linkLabel, themeCfg }) {
@@ -298,12 +270,12 @@ function renderLineWithClickableLinkHtml(line, { envelopeUrl, linkColor, linkLab
   while ((m = WISHING_CARD_TOKEN_REGEX.exec(line)) !== null) {
     matched = true;
     const escapedChunk = escapeEmailHtml(line.slice(lastIdx, m.index));
-    out += themeCfg ? highlightImportantPhrasesHtml(escapedChunk, themeCfg) : escapedChunk;
+    out += themeCfg ? highlightFirmNameOnlyHtml(escapedChunk, themeCfg) : escapedChunk;
     out += anchorHtml;
     lastIdx = m.index + m[0].length;
   }
   const tailEscaped = escapeEmailHtml(line.slice(lastIdx));
-  out += themeCfg ? highlightImportantPhrasesHtml(tailEscaped, themeCfg) : tailEscaped;
+  out += themeCfg ? highlightFirmNameOnlyHtml(tailEscaped, themeCfg) : tailEscaped;
   return { html: out, matched };
 }
 
@@ -564,18 +536,17 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const salutationHtml = salutation.entries
     .map(
       (entry, idx) =>
-        `<p style="margin:0 0 ${idx === salutation.entries.length - 1 ? 6 : 4}px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:${idx === 0 ? 17 : 16}px;line-height:1.45;font-weight:500;color:#3c4043;">${escapeEmailHtml(entry.prefix)}<strong style="color:${themeCfg.textStrong};font-size:${idx === 0 ? 19 : 17}px;font-weight:700;">${escapeEmailHtml(entry.name)}</strong>${escapeEmailHtml(entry.suffix)}</p>`
+        `<p style="margin:0 0 ${idx === salutation.entries.length - 1 ? 6 : 4}px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:${idx === 0 ? 17 : 16}px;line-height:1.45;font-weight:400;color:#202124;">${escapeEmailHtml(entry.prefix)}<strong style="font-size:${idx === 0 ? 18 : 17}px;font-weight:700;color:#111111;">${escapeEmailHtml(entry.name)}</strong>${escapeEmailHtml(entry.suffix)}</p>`
     )
     .join("\n");
 
   const roleHtml = salutation.roleLine
-    ? `<p style="margin:0 0 14px;padding-left:10px;border-left:3px solid ${themeCfg.brandColor};font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.5;color:#5f6368;font-weight:600;">${escapeEmailHtml(salutation.roleLine)}</p>`
+    ? `<p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.5;color:#5f6368;font-weight:500;">${escapeEmailHtml(salutation.roleLine)}</p>`
     : `<div style="height:8px;line-height:8px;font-size:8px;">&nbsp;</div>`;
 
   let hasInlineWishingCardLink = false;
   const introHtmlParts = introLines.map((line) => {
     const isStandaloneLinkToken = /^\[(?:wishing\s*card|កាតជូនពរ|envelope\s*link)\]$/i.test(line);
-    const isGreetingHeadline = /^(?:Happy New Year from all of us at|សួស្តីឆ្នាំថ្មី)/i.test(line);
     const rendered = renderLineWithClickableLinkHtml(line, {
       envelopeUrl,
       linkColor: themeCfg.linkColor,
@@ -584,10 +555,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     });
     if (rendered.matched) hasInlineWishingCardLink = true;
     if (isStandaloneLinkToken) {
-      return `<p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;">&#128140; ${rendered.html}</p>`;
-    }
-    if (isGreetingHeadline) {
-      return `<p style="margin:0 0 12px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15.5px;line-height:1.65;color:#202124;">${rendered.html}</p>`;
+      return `<p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.6;">&#128140; ${rendered.html}</p>`;
     }
     return `<p style="margin:0 0 12px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.7;color:#3d2922;">${rendered.html}</p>`;
   });
@@ -608,7 +576,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const closingWishHtml = closingLines
     .map(
       (line) =>
-        `<p style="margin:0 0 10px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.65;color:#3d2922;font-weight:500;">${highlightImportantPhrasesHtml(escapeEmailHtml(line), themeCfg)}</p>`
+        `<p style="margin:0 0 10px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.65;color:#3d2922;font-weight:500;">${escapeEmailHtml(line)}</p>`
     )
     .join("\n");
 
@@ -820,7 +788,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const gmailSalutationHtml = salutation.entries
     .map(
       (entry, idx) =>
-        `<p style="margin:0 0 ${idx === salutation.entries.length - 1 ? 6 : 4}px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#3c4043;">${escapeEmailHtml(entry.prefix)}<strong style="color:${themeCfg.textStrong};font-size:18px;font-weight:700;letter-spacing:0.15px;">${escapeEmailHtml(entry.name)}</strong>${escapeEmailHtml(entry.suffix)}</p>`
+        `<p style="margin:0 0 ${idx === salutation.entries.length - 1 ? 4 : 3}px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#202124;">${escapeEmailHtml(entry.prefix)}<strong style="font-size:17px;font-weight:700;color:#202124;">${escapeEmailHtml(entry.name)}</strong>${escapeEmailHtml(entry.suffix)}</p>`
     )
     .join("");
 
@@ -835,7 +803,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const gmailClosingHtml = closingLines
     .map(
       (line) =>
-        `<p style="margin:0 0 10px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#202124;">${highlightImportantPhrasesHtml(escapeEmailHtml(line), themeCfg)}</p>`
+        `<p style="margin:0 0 10px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#202124;">${escapeEmailHtml(line)}</p>`
     )
     .join("");
 
@@ -844,9 +812,9 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
 
   const gmailClipboardHtml = `<div style="font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#202124;">${gmailSalutationHtml}${
     salutation.roleLine
-      ? `<p style="margin:0 0 14px 0;padding-left:10px;border-left:3px solid ${themeCfg.brandColor};font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:13px;font-weight:600;color:#5f6368;">${escapeEmailHtml(salutation.roleLine)}</p>`
+      ? `<p style="margin:0 0 12px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:13px;color:#202124;">${escapeEmailHtml(salutation.roleLine)}</p>`
       : `<div style="height:6px;line-height:6px;font-size:6px;">&nbsp;</div>`
-  }${gmailIntroHtml}${gmailCardImageHtml}${gmailButtonHtml}${gmailClosingHtml}<div style="width:42px;height:2px;background-color:${themeCfg.brandColor};margin:16px 0 10px 0;font-size:1px;line-height:1px;">&nbsp;</div><p style="margin:0 0 3px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:14px;color:#4a4f54;">${escapeEmailHtml(regardsLabel)}</p><p style="margin:0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:0.3px;color:${themeCfg.textStrong};">${escapeEmailHtml(gmailSignoffText)}</p></div>`;
+  }${gmailIntroHtml}${gmailCardImageHtml}${gmailButtonHtml}${gmailClosingHtml}<p style="margin:14px 0 3px 0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:14px;color:#202124;">${escapeEmailHtml(regardsLabel)}</p><p style="margin:0;font-family:'Kantumruy Pro',Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:${themeCfg.textStrong};">${escapeEmailHtml(gmailSignoffText)}</p></div>`;
 
   const gmailHtml = `<!DOCTYPE html>
 <html lang="${language === "en" ? "en" : "km"}">

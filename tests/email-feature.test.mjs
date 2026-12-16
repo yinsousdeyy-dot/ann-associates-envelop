@@ -144,10 +144,11 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.doesNotMatch(defaultLawFirm.html, /v:roundrect/);
   assert.match(defaultLawFirm.gmailHtml, /email-envelope-lawfirm\.jpg/);
   assert.match(defaultLawFirm.gmailHtml, /#3cc60e/i);
-  assert.match(defaultLawFirm.gmailHtml, /Dear <strong style="color:#1b6b06;[^>]*>Bong Philen<\/strong>,/);
-  assert.match(defaultLawFirm.gmailHtml, /<strong style="color:#248709;[^>]*>Happy New Year<\/strong> from all of us at <strong style="color:#1b6b06;[^>]*>ANN &amp; ASSOCIATES LAW FIRM!<\/strong>/);
-  assert.match(defaultLawFirm.gmailHtml, /<strong style="color:#248709;[^>]*>2027<\/strong>/);
-  assert.match(defaultLawFirm.gmailHtml, /border-left:3px solid #3cc60e/);
+  assert.match(defaultLawFirm.gmailHtml, /Dear <strong style="font-size:17px;font-weight:700;color:#202124;">Bong Philen<\/strong>,/);
+  assert.match(defaultLawFirm.gmailHtml, /Happy New Year from all of us at <strong style="color:#248709;[^>]*>ANN &amp; ASSOCIATES LAW FIRM!<\/strong>/);
+  assert.doesNotMatch(defaultLawFirm.gmailHtml, /<strong[^>]*>2027<\/strong>/);
+  assert.doesNotMatch(defaultLawFirm.gmailHtml, /<strong[^>]*>Happy New Year<\/strong>/);
+  assert.doesNotMatch(defaultLawFirm.gmailHtml, /border-left:3px solid/);
   assert.doesNotMatch(defaultLawFirm.gmailHtml, /Direct link:/i);
   assert.doesNotMatch(defaultLawFirm.gmailHtml, /Open Your Wishing Card/);
   assert.doesNotMatch(defaultLawFirm.clipboardHtml, /Open Your Wishing Card/);
@@ -160,8 +161,8 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   );
   assert.match(defaultAcademy.html, /email-envelope-academy\.jpg/);
   assert.match(defaultAcademy.html, /#fc1e26/i);
-  assert.match(defaultAcademy.gmailHtml, /Dear <strong style="color:#b81118;[^>]*>Guest<\/strong>,/);
-  assert.match(defaultAcademy.gmailHtml, /<strong style="color:#dc161d;[^>]*>Happy New Year<\/strong> from all of us at <strong style="color:#b81118;[^>]*>ANN &amp; ASSOCIATES ACADEMY!<\/strong>/);
+  assert.match(defaultAcademy.gmailHtml, /Dear <strong style="font-size:17px;font-weight:700;color:#202124;">Guest<\/strong>,/);
+  assert.match(defaultAcademy.gmailHtml, /Happy New Year from all of us at <strong style="color:#dc161d;[^>]*>ANN &amp; ASSOCIATES ACADEMY!<\/strong>/);
 
   const defaultColtd = buildEnvelopeEmail(
     { en: "Guest", theme: "coltd", shortUrl },
@@ -169,8 +170,8 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   );
   assert.match(defaultColtd.html, /email-envelope-coltd\.jpg/);
   assert.match(defaultColtd.html, /#e2725b/i);
-  assert.match(defaultColtd.gmailHtml, /Dear <strong style="color:#b94a33;[^>]*>Guest<\/strong>,/);
-  assert.match(defaultColtd.gmailHtml, /<strong style="color:#d45a40;[^>]*>Happy New Year<\/strong> from all of us at <strong style="color:#b94a33;[^>]*>ANN &amp; ASSOCIATES CO\., LTD\.!<\/strong>/);
+  assert.match(defaultColtd.gmailHtml, /Dear <strong style="font-size:17px;font-weight:700;color:#202124;">Guest<\/strong>,/);
+  assert.match(defaultColtd.gmailHtml, /Happy New Year from all of us at <strong style="color:#d45a40;[^>]*>ANN &amp; ASSOCIATES CO\., LTD\.!<\/strong>/);
 
   // Full Card in Email (inline-card) renders full greeting card directly inside email with zero browser popup needed
   const inlineCardCustom = buildEnvelopeEmail(
@@ -212,10 +213,10 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   );
   assert.equal(enLawFirm.subject, "Happy New Year & Warmest Thanks from ANN & Associates Law Firm");
   assert.match(enLawFirm.html, /Dear <strong[^>]*>Valued Partners, Clients, and Friends<\/strong>,/);
-  assert.match(enLawFirm.html, /<strong[^>]*>Happy New Year<\/strong> from all of us at <strong[^>]*>ANN &amp; ASSOCIATES LAW FIRM!<\/strong>/);
+  assert.match(enLawFirm.html, /Happy New Year from all of us at <strong[^>]*>ANN &amp; ASSOCIATES LAW FIRM!<\/strong>/);
   assert.match(enLawFirm.html, /please click the envelope image below or open the link here:/);
   assert.match(enLawFirm.html, /href="https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n"[^>]*>wishing card<\/a>/);
-  assert.match(enLawFirm.html, /Wishing you and your team a <strong[^>]*>joyful, healthy, and prosperous New Year!<\/strong>/);
+  assert.match(enLawFirm.html, /Wishing you and your team a joyful, healthy, and prosperous New Year!/);
   assert.match(enLawFirm.html, /Warmest regards,/);
   assert.match(enLawFirm.html, /ANN &amp; ASSOCIATES LAW FIRM/);
   assert.doesNotMatch(enLawFirm.html, /\[wishing card\]/i);
