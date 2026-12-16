@@ -11,11 +11,39 @@ export const ALLOWED_NORMAL_FROM = new Set([
 
 export const GENERAL_ENVELOPE_SLUG = "happy-new-year-2027";
 export const MAX_BULK_ITEMS = 200;
+export const MAX_BULK_EMAIL_ITEMS = 100;
+export const ALLOWED_EMAIL_LAYOUTS = new Set(["combined", "button", "image"]);
+export const ALLOWED_EMAIL_LANGS = new Set(["bilingual", "km", "en"]);
 
 const TOKEN_REGEX = /^[0-9A-Za-z]{10,32}$/;
+const EMAIL_REGEX = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const DATA_IMAGE_REGEX = /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
 const MAX_IMAGE_DATA_URL_LEN = 65000;
 const MAX_IMAGE_HTTP_URL_LEN = 600;
+
+/**
+ * Validates and normalizes an optional single email address.
+ * Returns "" for empty input, a normalized lowercase email string for valid input,
+ * or null if malformed / containing control or header-injection characters.
+ */
+export function sanitizeEmail(raw) {
+  if (raw === undefined || raw === null) return "";
+  if (typeof raw !== "string") return null;
+  if (/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(raw)) return null;
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed) return "";
+  if (trimmed.length > 254) return null;
+  const atIdx = trimmed.indexOf("@");
+  if (atIdx <= 0 || atIdx > 64 || trimmed.indexOf("@", atIdx + 1) !== -1) return null;
+  if (trimmed.includes("..")) return null;
+  if (!EMAIL_REGEX.test(trimmed)) return null;
+  return trimmed;
+}
+
+export function isValidEmail(raw) {
+  const cleaned = sanitizeEmail(raw);
+  return typeof cleaned === "string" && cleaned.length > 0;
+}
 
 /**
  * Normalizes Khmer/English text to Unicode NFC, strips ASCII control characters
@@ -29,6 +57,25 @@ export function sanitizeText(raw, maxLen) {
     // Strip ASCII control chars, DEL, and Unicode bidi override chars (trojan-source / spoofing defense)
     .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, " ")
     .replace(/\s{2,}/g, " ")
+    .trim()
+    .slice(0, maxLen)
+    .trim();
+}
+
+/**
+ * Preserves intentional line breaks for multi-paragraph email messages while
+ * stripping unsafe control characters and bidi spoofing overrides.
+ */
+export function sanitizeMultilineText(raw, maxLen) {
+  if (typeof raw !== "string") return "";
+  return raw
+    .normalize("NFC")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, " ")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim()
     .slice(0, maxLen)
     .trim();
@@ -195,6 +242,14 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
   const roleKm = isGeneral ? "" : sanitizeText(body.roleKm ?? "", 100);
   const roleEn = isGeneral ? "" : sanitizeText(body.roleEn ?? "", 100);
   const companyName = isGeneral ? "" : sanitizeText(body.companyName ?? "", 120);
+  const email = sanitizeEmail(body.email ?? body.recipientEmail ?? "");
+  if (email === null) {
+    return {
+      ok: false,
+      field: "email",
+      error: "Please enter a valid recipient email address (e.g. client@company.com).",
+    };
+  }
 
   if (!isGeneral && !km && !en) {
     return {
@@ -248,13 +303,20 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
     if (hasCustomSender) {
       senderKm = sanitizeText(body.senderKm ?? "", 64);
       senderEn = sanitizeText(body.senderEn ?? "", 64);
-      hasCustomTitleKm = Boolean(body.hasCustomTitleKm);
-      hasCustomTitleEn = Boolean(body.hasCustomTitleEn);
-      senderTitleKm = hasCustomTitleKm ? sanitizeText(body.senderTitleKm ?? "", 100) : "";
-      senderTitleEn = hasCustomTitleEn ? sanitizeText(body.senderTitleEn ?? "", 100) : "";
-      showSenderPhoto = body.showSenderPhoto === undefined ? true : Boolean(body.showSenderPhoto);
+      if (!senderKm && !senderEn) {
+        return {
+          ok: false,
+          field: "senderKm",
+          error: "Please enter at least a Khmer or English custom sender name.",
+        };
+      }
+      senderTitleKm = sanitizeText(body.senderTitleKm ?? "", 100);
+      senderTitleEn = sanitizeText(body.senderTitleEn ?? "", 100);
+      hasCustomTitleKm = Boolean(senderTitleKm);
+      hasCustomTitleEn = Boolean(senderTitleEn);
 
-      if (showSenderPhoto) {
+      const requestedShowPhoto = body.showSenderPhoto === undefined ? false : Boolean(body.showSenderPhoto);
+      if (requestedShowPhoto) {
         const sanitizedSender = sanitizeImageSrc(body.senderPhoto ?? "");
         if (sanitizedSender === null) {
           return {
@@ -263,8 +325,14 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
             error: "Invalid sender photo format or image exceeds 65KB limit.",
           };
         }
-        senderPhoto = sanitizedSender;
+        // Strictly forbid reusing default founder portrait for a custom sender
+        const isDefaultFounderImg = /founder-portrait\.(?:jpg|jpeg|webp|png)(?:$|[?#])/i.test(sanitizedSender);
+        senderPhoto = isDefaultFounderImg ? "" : sanitizedSender;
+      } else {
+        senderPhoto = "";
       }
+      // Custom sender may ONLY show a portrait if their own custom photo is provided
+      showSenderPhoto = Boolean(requestedShowPhoto && senderPhoto);
     }
   }
 
@@ -330,6 +398,7 @@ export function validateCreateEnvelopeInput(body, { defaultExpiryDays = 90 } = {
       roleKm,
       roleEn,
       companyName,
+      email,
       slug,
       msg,
       guestImg,
@@ -381,4 +450,123 @@ export function validateBulkCreateInput(body, { defaultExpiryDays = 90 } = {}) {
   }
 
   return { ok: true, items: validatedItems };
+}
+
+/**
+ * Validates POST /api/envelopes/:id/send-email payload.
+ */
+export function validateSendEmailInput(body = {}, { fallbackEmail = "" } = {}) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return { ok: false, error: "Request body must be a JSON object." };
+  }
+
+  const rawTo = body.to !== undefined && String(body.to).trim() !== "" ? body.to : fallbackEmail;
+  const to = sanitizeEmail(rawTo);
+  if (!to) {
+    return {
+      ok: false,
+      field: "to",
+      error: "Please enter a valid recipient email address before sending.",
+    };
+  }
+
+  const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "combined";
+  if (!ALLOWED_EMAIL_LAYOUTS.has(layout)) {
+    return {
+      ok: false,
+      field: "layout",
+      error: "layout must be 'combined', 'button', or 'image'.",
+    };
+  }
+
+  const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "bilingual";
+  if (!ALLOWED_EMAIL_LANGS.has(language)) {
+    return {
+      ok: false,
+      field: "language",
+      error: "language must be 'bilingual', 'km', or 'en'.",
+    };
+  }
+
+  const customSubject = sanitizeText(body.subject ?? "", 180);
+  const customIntro = sanitizeMultilineText(body.introMessage ?? "", 1000);
+  const customButtonLabel = sanitizeText(body.buttonLabel ?? "", 80);
+  const saveEmail = body.saveEmail !== false;
+
+  return {
+    ok: true,
+    value: {
+      to,
+      saveEmail,
+      layout,
+      language,
+      customSubject,
+      customIntro,
+      customButtonLabel,
+    },
+  };
+}
+
+/**
+ * Validates POST /api/envelopes/send-email-bulk payload.
+ */
+export function validateBulkSendEmailInput(body = {}) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return { ok: false, error: "Request body must be a JSON object." };
+  }
+
+  if (!Array.isArray(body.tokens) || body.tokens.length === 0) {
+    return { ok: false, field: "tokens", error: "Please select at least one recipient to email." };
+  }
+
+  if (body.tokens.length > MAX_BULK_EMAIL_ITEMS) {
+    return {
+      ok: false,
+      field: "tokens",
+      error: `Maximum ${MAX_BULK_EMAIL_ITEMS} recipients can be emailed per batch.`,
+    };
+  }
+
+  const deduped = [];
+  const seen = new Set();
+  for (let i = 0; i < body.tokens.length; i++) {
+    const parsed = extractTokenFromShortParam(String(body.tokens[i] || ""));
+    if (!parsed) {
+      return {
+        ok: false,
+        field: "tokens",
+        error: `Invalid envelope token at index ${i}.`,
+      };
+    }
+    if (!seen.has(parsed.token)) {
+      seen.add(parsed.token);
+      deduped.push(parsed.token);
+    }
+  }
+
+  const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "combined";
+  if (!ALLOWED_EMAIL_LAYOUTS.has(layout)) {
+    return { ok: false, field: "layout", error: "layout must be 'combined', 'button', or 'image'." };
+  }
+
+  const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "bilingual";
+  if (!ALLOWED_EMAIL_LANGS.has(language)) {
+    return { ok: false, field: "language", error: "language must be 'bilingual', 'km', or 'en'." };
+  }
+
+  const customSubject = sanitizeText(body.subject ?? "", 180);
+  const customIntro = sanitizeMultilineText(body.introMessage ?? "", 1000);
+  const customButtonLabel = sanitizeText(body.buttonLabel ?? "", 80);
+
+  return {
+    ok: true,
+    value: {
+      tokens: deduped,
+      layout,
+      language,
+      customSubject,
+      customIntro,
+      customButtonLabel,
+    },
+  };
 }

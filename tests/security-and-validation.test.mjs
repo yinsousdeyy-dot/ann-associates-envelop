@@ -170,6 +170,62 @@ test("validateCreateEnvelopeInput accepts founder photo/custom sender and normal
   assert.equal(normal.value.fromLabel, "Ann & Associates Academy");
 });
 
+test("Custom sender business rule strictly excludes Ann Sovathana's portrait and name when not default sender", () => {
+  // 1. Custom sender with English-only name & showSenderPhoto=true but NO custom photo -> forces showSenderPhoto=false, senderKm=""
+  const enOnly = validateCreateEnvelopeInput({
+    pageType: "founder",
+    en: "Bong Philen",
+    hasCustomSender: true,
+    senderKm: "",
+    senderEn: "YIN SOUSDEY",
+    showSenderPhoto: true,
+    senderPhoto: "",
+  });
+  assert.equal(enOnly.ok, true);
+  assert.equal(enOnly.value.hasCustomSender, true);
+  assert.equal(enOnly.value.senderKm, "");
+  assert.equal(enOnly.value.senderEn, "YIN SOUSDEY");
+  assert.equal(enOnly.value.senderPhoto, "");
+  assert.equal(enOnly.value.showSenderPhoto, false);
+
+  // 2. Custom sender attempting to reuse default founder-portrait.jpg -> stripped and photo hidden
+  const reuseDefaultPhoto = validateCreateEnvelopeInput({
+    pageType: "founder",
+    en: "Bong Philen",
+    hasCustomSender: true,
+    senderEn: "YIN SOUSDEY",
+    showSenderPhoto: true,
+    senderPhoto: "/images/founder-portrait.jpg",
+  });
+  assert.equal(reuseDefaultPhoto.ok, true);
+  assert.equal(reuseDefaultPhoto.value.senderPhoto, "");
+  assert.equal(reuseDefaultPhoto.value.showSenderPhoto, false);
+
+  // 3. Custom sender with their own custom photo -> allowed
+  const withOwnPhoto = validateCreateEnvelopeInput({
+    pageType: "founder",
+    en: "Bong Philen",
+    hasCustomSender: true,
+    senderEn: "YIN SOUSDEY",
+    showSenderPhoto: true,
+    senderPhoto: "https://example.com/yin-sousdey.jpg",
+  });
+  assert.equal(withOwnPhoto.ok, true);
+  assert.equal(withOwnPhoto.value.senderPhoto, "https://example.com/yin-sousdey.jpg");
+  assert.equal(withOwnPhoto.value.showSenderPhoto, true);
+
+  // 4. Custom sender with empty Khmer & English names -> rejected
+  const emptyCustom = validateCreateEnvelopeInput({
+    pageType: "founder",
+    en: "Bong Philen",
+    hasCustomSender: true,
+    senderKm: "",
+    senderEn: "",
+  });
+  assert.equal(emptyCustom.ok, false);
+  assert.equal(emptyCustom.field, "senderKm");
+});
+
 test("validateCreateEnvelopeInput rejects missing names, unsafe images, and disallowed enums", () => {
   assert.equal(validateCreateEnvelopeInput({ pageType: "normal", firm: "coltd" }).ok, false);
   assert.equal(

@@ -16,9 +16,12 @@ import {
   getEnvelopeByToken,
   listEnvelopes,
   pingDatabase,
+  recordEnvelopeEmailResult,
   recordEnvelopeOpen,
   updateEnvelopeByToken,
 } from "./db.js";
+import { getEmailProviderStatus, sendEmailViaProvider } from "./email-provider.js";
+import { buildEnvelopeEmail } from "../public/email-template.js";
 import {
   applySecurityHeaders,
   escapeHtml,
@@ -32,8 +35,11 @@ import {
   buildReceiverSlug,
   buildShortPath,
   extractTokenFromShortParam,
+  sanitizeEmail,
   validateBulkCreateInput,
+  validateBulkSendEmailInput,
   validateCreateEnvelopeInput,
+  validateSendEmailInput,
 } from "./validation.js";
 
 const MAX_CREATE_BODY_BYTES = 160 * 1024; // 160 KB (accommodates 2 compressed portrait photos + metadata)
@@ -99,6 +105,17 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
       ? Boolean(row.has_custom_sender_photo)
       : Boolean(row.sender_photo);
 
+  const hasCustomSender = Boolean(row.has_custom_sender);
+  const rawSenderPhoto = omitImages ? "" : row.sender_photo || "";
+  const isDefaultFounderImg = /founder-portrait\.(?:jpg|jpeg|webp|png)(?:$|[?#])/i.test(rawSenderPhoto);
+  const effectiveHasCustomSenderPhoto = hasCustomSender
+    ? Boolean(hasCustomSenderPhoto && !isDefaultFounderImg)
+    : false;
+  const effectiveSenderPhoto = hasCustomSender && !isDefaultFounderImg ? rawSenderPhoto : "";
+  const effectiveShowSenderPhoto = hasCustomSender
+    ? Boolean(row.show_sender_photo !== false && effectiveHasCustomSenderPhoto)
+    : row.show_sender_photo !== false;
+
   return {
     token: row.token,
     slug: effectiveSlug,
@@ -115,19 +132,20 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
     roleKm: isGeneral ? "" : row.recipient_role_km || "",
     roleEn: isGeneral ? "" : row.recipient_role_en || "",
     companyName: isGeneral ? "" : row.company_name || "",
+    email: row.recipient_email || "",
     msg: row.personal_note || "",
     guestImg: omitImages || isGeneral ? "" : row.guest_img || "",
     hasGuestImg: isGeneral ? false : hasGuestImg,
-    senderKm: row.sender_km || "",
-    senderEn: row.sender_en || "",
-    senderTitleKm: row.sender_title_km || "",
-    senderTitleEn: row.sender_title_en || "",
-    hasCustomTitleKm: Boolean(row.has_custom_title_km),
-    hasCustomTitleEn: Boolean(row.has_custom_title_en),
-    senderPhoto: omitImages ? "" : row.sender_photo || "",
-    hasCustomSenderPhoto,
-    showSenderPhoto: row.show_sender_photo !== false,
-    hasCustomSender: Boolean(row.has_custom_sender),
+    senderKm: hasCustomSender ? row.sender_km || "" : "",
+    senderEn: hasCustomSender ? row.sender_en || "" : "",
+    senderTitleKm: hasCustomSender ? row.sender_title_km || "" : "",
+    senderTitleEn: hasCustomSender ? row.sender_title_en || "" : "",
+    hasCustomTitleKm: hasCustomSender ? Boolean(row.sender_title_km) : false,
+    hasCustomTitleEn: hasCustomSender ? Boolean(row.sender_title_en) : false,
+    senderPhoto: effectiveSenderPhoto,
+    hasCustomSenderPhoto: effectiveHasCustomSenderPhoto,
+    showSenderPhoto: effectiveShowSenderPhoto,
+    hasCustomSender,
     createdAt: row.created_at,
     createdAtLocal: formatPhnomPenhTime(row.created_at),
     updatedAt: row.updated_at || row.created_at,
@@ -140,6 +158,11 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
     lastOpenedAt: row.last_opened_at,
     lastOpenedAtLocal: row.last_opened_at ? formatPhnomPenhTime(row.last_opened_at) : null,
     openCount: Number(row.open_count ?? 0),
+    emailSentAt: row.email_sent_at || null,
+    emailSentAtLocal: row.email_sent_at ? formatPhnomPenhTime(row.email_sent_at) : null,
+    emailSendCount: Number(row.email_send_count ?? 0),
+    emailLastStatus: row.email_last_status || "",
+    emailLastError: row.email_last_error || "",
     serverNow: row.server_now || new Date().toISOString(),
     isLocked,
     isExpired,
@@ -297,6 +320,7 @@ function injectDynamicOgAndBootstrap(html, { pageTitle, siteName, url, title, de
     out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
   }
 
+  out = upsertMetaTag(out, "name", "description", description);
   out = upsertMetaTag(out, "property", "og:site_name", siteName);
   out = upsertMetaTag(out, "property", "og:url", url);
   out = upsertMetaTag(out, "property", "og:title", title);
@@ -320,12 +344,18 @@ async function handleApiConfig(request, env) {
   }
   const cfEmail = getCfAccessIdentity(request, env);
   const adminAuthenticated = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
+  const emailStatus = getEmailProviderStatus(env);
   return jsonResponse({
     ok: true,
     passcodeRequired: !adminAuthenticated,
     adminAuthenticated,
     cfAccessAuthenticated: Boolean(cfEmail),
     databaseConfigured: Boolean(env.DATABASE_URL),
+    emailConfigured: emailStatus.configured,
+    emailProvider: emailStatus.provider,
+    emailProviderLabel: emailStatus.providerLabel,
+    emailFrom: emailStatus.fromEmail,
+    emailFromName: emailStatus.fromName,
   });
 }
 
@@ -495,6 +525,8 @@ async function handleListEnvelopes(request, env) {
         generalCount: Number(stats.general_count ?? 0),
         totalOpens: Number(stats.total_opens ?? 0),
         openedEnvelopes: Number(stats.opened_envelopes ?? 0),
+        emailedEnvelopes: Number(stats.emailed_envelopes ?? 0),
+        withEmailCount: Number(stats.with_email_count ?? 0),
       },
     });
   } catch (err) {
@@ -829,6 +861,7 @@ async function handleUpdateEnvelopeApi(rawId, request, env) {
     roleKm: body.roleKm !== undefined ? body.roleKm : existing.recipient_role_km ?? "",
     roleEn: body.roleEn !== undefined ? body.roleEn : existing.recipient_role_en ?? "",
     companyName: body.companyName !== undefined ? body.companyName : existing.company_name ?? "",
+    email: body.email !== undefined ? body.email : existing.recipient_email ?? "",
     msg: body.msg !== undefined ? body.msg : existing.personal_note ?? "",
     guestImg:
       body.keepExistingGuestImg === true
@@ -1004,6 +1037,304 @@ async function handleOpenEnvelopeApi(rawId, request, env) {
   );
 }
 
+async function handleSendEnvelopeEmailApi(rawId, request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+
+  const parsed = extractTokenFromShortParam(rawId);
+  if (!parsed) {
+    return jsonResponse({ error: "Invalid envelope token." }, 400);
+  }
+
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  let sql = null;
+  try {
+    sql = createDb(env);
+  } catch {
+    sql = null;
+  }
+
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  const emailLimit = Number(env.RATE_LIMIT_EMAIL_PER_HOUR || 120);
+  const rate = await checkAndIncrementRateLimit(sql, `send-email:${ipHash}`, 3600, emailLimit);
+  if (!rate.allowed) {
+    return jsonResponse(
+      { error: "Email sending rate limit exceeded. Please try again shortly." },
+      429,
+      { "Retry-After": String(rate.retryAfterSeconds) }
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Malformed JSON body." }, 400);
+  }
+
+  const existing = await getEnvelopeByToken(sql, parsed.token);
+  if (!existing) {
+    return jsonResponse({ error: "Envelope not found." }, 404);
+  }
+
+  const serialized = serializeEnvelopeForClient(existing, { omitImages: true });
+  if (serialized.isExpired) {
+    return jsonResponse({ error: "Cannot send an expired envelope link." }, 410);
+  }
+
+  const validated = validateSendEmailInput(body, { fallbackEmail: existing.recipient_email || "" });
+  if (!validated.ok) {
+    return jsonResponse({ error: validated.error, field: validated.field || null }, 400);
+  }
+
+  const providerStatus = getEmailProviderStatus(env);
+  if (!providerStatus.configured) {
+    return jsonResponse(
+      {
+        ok: false,
+        emailConfigured: false,
+        error: providerStatus.missingReason,
+      },
+      503
+    );
+  }
+
+  const origin = new URL(request.url).origin;
+  const shortUrl = `${origin}${serialized.shortPath}`;
+  const built = buildEnvelopeEmail(
+    { ...serialized, shortUrl },
+    {
+      origin,
+      layout: validated.value.layout,
+      language: validated.value.language,
+      customSubject: validated.value.customSubject,
+      customIntro: validated.value.customIntro,
+      customButtonLabel: validated.value.customButtonLabel,
+    }
+  );
+
+  const sendResult = await sendEmailViaProvider(env, {
+    to: validated.value.to,
+    subject: built.subject,
+    html: built.html,
+    text: built.text,
+  });
+
+  const updatedRow = await recordEnvelopeEmailResult(sql, parsed.token, {
+    recipientEmail: validated.value.to,
+    saveEmail: validated.value.saveEmail,
+    ok: sendResult.ok,
+    error: sendResult.ok ? "" : sendResult.error,
+  });
+
+  const updatedSerialized = updatedRow
+    ? {
+        ...serializeEnvelopeForClient(updatedRow, { omitImages: true }),
+        shortUrl,
+      }
+    : { ...serialized, shortUrl };
+
+  if (!sendResult.ok) {
+    return jsonResponse(
+      {
+        ok: false,
+        provider: sendResult.provider,
+        error: sendResult.error || "Failed to send email.",
+        envelope: updatedSerialized,
+      },
+      sendResult.status === 503 ? 503 : 502
+    );
+  }
+
+  return jsonResponse(
+    {
+      ok: true,
+      provider: sendResult.provider,
+      providerLabel: providerStatus.providerLabel,
+      messageId: sendResult.messageId || "",
+      to: validated.value.to,
+      subject: built.subject,
+      envelope: updatedSerialized,
+    },
+    200,
+    { "X-RateLimit-Remaining": String(rate.remaining) }
+  );
+}
+
+async function handleBulkSendEnvelopeEmailsApi(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  let sql = null;
+  try {
+    sql = createDb(env);
+  } catch {
+    sql = null;
+  }
+
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  const bulkEmailLimit = Number(env.RATE_LIMIT_EMAIL_BULK_PER_HOUR || 20);
+  const rate = await checkAndIncrementRateLimit(sql, `send-email-bulk:${ipHash}`, 3600, bulkEmailLimit);
+  if (!rate.allowed) {
+    return jsonResponse(
+      { error: "Bulk email rate limit exceeded. Please try again shortly." },
+      429,
+      { "Retry-After": String(rate.retryAfterSeconds) }
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Malformed JSON body." }, 400);
+  }
+
+  const validated = validateBulkSendEmailInput(body);
+  if (!validated.ok) {
+    return jsonResponse({ error: validated.error, field: validated.field || null }, 400);
+  }
+
+  const providerStatus = getEmailProviderStatus(env);
+  if (!providerStatus.configured) {
+    return jsonResponse(
+      {
+        ok: false,
+        emailConfigured: false,
+        error: providerStatus.missingReason,
+      },
+      503
+    );
+  }
+
+  const origin = new URL(request.url).origin;
+  const results = [];
+  let sentCount = 0;
+  let failedCount = 0;
+  let skippedCount = 0;
+
+  for (const token of validated.value.tokens) {
+    const row = await getEnvelopeByToken(sql, token);
+    if (!row) {
+      skippedCount++;
+      results.push({ token, status: "skipped", error: "Envelope not found." });
+      continue;
+    }
+
+    const serialized = serializeEnvelopeForClient(row, { omitImages: true });
+    if (serialized.isExpired) {
+      skippedCount++;
+      results.push({ token, email: serialized.email, status: "skipped", error: "Envelope expired." });
+      continue;
+    }
+
+    const recipientEmail = sanitizeEmail(row.recipient_email || "");
+    if (!recipientEmail) {
+      skippedCount++;
+      results.push({ token, status: "skipped", error: "No valid email saved on this client." });
+      continue;
+    }
+
+    const shortUrl = `${origin}${serialized.shortPath}`;
+    const built = buildEnvelopeEmail(
+      { ...serialized, shortUrl },
+      {
+        origin,
+        layout: validated.value.layout,
+        language: validated.value.language,
+        customSubject: validated.value.customSubject,
+        customIntro: validated.value.customIntro,
+        customButtonLabel: validated.value.customButtonLabel,
+      }
+    );
+
+    const sendResult = await sendEmailViaProvider(env, {
+      to: recipientEmail,
+      subject: built.subject,
+      html: built.html,
+      text: built.text,
+    });
+
+    await recordEnvelopeEmailResult(sql, token, {
+      recipientEmail,
+      saveEmail: false,
+      ok: sendResult.ok,
+      error: sendResult.ok ? "" : sendResult.error,
+    });
+
+    if (sendResult.ok) {
+      sentCount++;
+      results.push({
+        token,
+        email: recipientEmail,
+        status: "sent",
+        messageId: sendResult.messageId || "",
+      });
+    } else {
+      failedCount++;
+      results.push({
+        token,
+        email: recipientEmail,
+        status: "failed",
+        error: sendResult.error || "Email delivery failed.",
+      });
+    }
+  }
+
+  return jsonResponse(
+    {
+      ok: true,
+      provider: providerStatus.provider,
+      providerLabel: providerStatus.providerLabel,
+      sentCount,
+      failedCount,
+      skippedCount,
+      results,
+    },
+    200,
+    { "X-RateLimit-Remaining": String(rate.remaining) }
+  );
+}
+
 async function fetchTemplateHtml(shellPath, reqUrl, env) {
   const assetUrl = new URL(shellPath, reqUrl.origin);
   let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
@@ -1133,7 +1464,9 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
 
   const senderLabel =
     serialized.pageType === "founder"
-      ? (serialized.hasCustomSender && (serialized.senderKm || serialized.senderEn)) || "លោក អាន សុវឌ្ឍនា"
+      ? serialized.hasCustomSender
+        ? serialized.senderKm || serialized.senderEn || FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates"
+        : "លោក អាន សុវឌ្ឍនា"
       : serialized.from || FIRM_DISPLAY_NAMES[serialized.firm] || "Ann & Associates";
 
   let ogSiteName;
@@ -1176,6 +1509,18 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
     bootstrapData: serialized,
   });
 
+  // Prevent any brief pre-JS flash of Ann Sovathana's portrait or name on custom-sender links
+  if (serialized.hasCustomSender) {
+    html = html
+      .replace(/<link[^>]*href="\/images\/founder-portrait\.webp"[^>]*>\s*/i, "")
+      .replace(
+        /<\/head>/i,
+        serialized.showSenderPhoto && serialized.senderPhoto
+          ? `  <style id="custom-sender-guard-style">[data-sender-name-km],[data-sender-name-en]{visibility:hidden}</style>\n</head>`
+          : `  <style id="custom-sender-guard-style">[data-sender-photo-wrap],#founder-signature-rule{display:none!important}[data-sender-name-km],[data-sender-name-en]{visibility:hidden}</style>\n</head>`
+      );
+  }
+
   const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
   applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
   return new Response(request.method === "HEAD" ? null : html, { status: 200, headers });
@@ -1211,6 +1556,10 @@ export default {
       return handleBulkCreateEnvelopes(request, env);
     }
 
+    if (pathname === "/api/envelopes/send-email-bulk" || pathname === "/api/envelopes/send-email-bulk/") {
+      return handleBulkSendEnvelopeEmailsApi(request, env);
+    }
+
     if (pathname === "/api/envelopes" || pathname === "/api/envelopes/") {
       if (request.method === "GET") {
         return handleListEnvelopes(request, env);
@@ -1224,6 +1573,11 @@ export default {
     const apiOpenMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/open\/?$/);
     if (apiOpenMatch) {
       return handleOpenEnvelopeApi(apiOpenMatch[1], request, env);
+    }
+
+    const apiSendEmailMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/send-email\/?$/);
+    if (apiSendEmailMatch) {
+      return handleSendEnvelopeEmailApi(apiSendEmailMatch[1], request, env);
     }
 
     const apiItemMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/?$/);

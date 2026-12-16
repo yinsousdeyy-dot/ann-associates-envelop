@@ -60,7 +60,24 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
     DEFAULT_EXPIRY_DAYS: processEnv.DEFAULT_EXPIRY_DAYS || "90",
     RATE_LIMIT_CREATE_PER_HOUR: processEnv.RATE_LIMIT_CREATE_PER_HOUR || "100",
     RATE_LIMIT_BULK_PER_HOUR: processEnv.RATE_LIMIT_BULK_PER_HOUR || "30",
+    RATE_LIMIT_EMAIL_PER_HOUR: processEnv.RATE_LIMIT_EMAIL_PER_HOUR || "120",
+    RATE_LIMIT_EMAIL_BULK_PER_HOUR: processEnv.RATE_LIMIT_EMAIL_BULK_PER_HOUR || "20",
     RATE_LIMIT_AUTH_FAIL_PER_15M: processEnv.RATE_LIMIT_AUTH_FAIL_PER_15M || "8",
+    EMAIL_PROVIDER: processEnv.EMAIL_PROVIDER || "",
+    EMAIL_FROM: processEnv.EMAIL_FROM || "",
+    EMAIL_FROM_NAME: processEnv.EMAIL_FROM_NAME || "",
+    EMAIL_REPLY_TO: processEnv.EMAIL_REPLY_TO || "",
+    RESEND_API_KEY: processEnv.RESEND_API_KEY || "",
+    BREVO_API_KEY: processEnv.BREVO_API_KEY || "",
+    POSTMARK_SERVER_TOKEN: processEnv.POSTMARK_SERVER_TOKEN || "",
+    POSTMARK_MESSAGE_STREAM: processEnv.POSTMARK_MESSAGE_STREAM || "",
+    SENDGRID_API_KEY: processEnv.SENDGRID_API_KEY || "",
+    MS_GRAPH_TENANT_ID: processEnv.MS_GRAPH_TENANT_ID || "",
+    MS_GRAPH_CLIENT_ID: processEnv.MS_GRAPH_CLIENT_ID || "",
+    MS_GRAPH_CLIENT_SECRET: processEnv.MS_GRAPH_CLIENT_SECRET || "",
+    MS_GRAPH_SENDER_EMAIL: processEnv.MS_GRAPH_SENDER_EMAIL || "",
+    EMAIL_WEBHOOK_URL: processEnv.EMAIL_WEBHOOK_URL || "",
+    EMAIL_WEBHOOK_SECRET: processEnv.EMAIL_WEBHOOK_SECRET || "",
     ALLOW_CF_ACCESS: processEnv.ALLOW_CF_ACCESS ?? "false",
     ASSETS: createVercelAssetsBinding(publicOrigin),
   };
@@ -78,10 +95,16 @@ function resolveRewrittenPathname(searchParams) {
   if (route === "admin-logout") return "/api/admin/logout";
   if (route === "envelopes") return "/api/envelopes";
   if (route === "envelopes-bulk") return "/api/envelopes/bulk";
+  if (route === "envelopes-send-email-bulk") return "/api/envelopes/send-email-bulk";
 
   if (route === "envelope-open") {
     const id = searchParams.get("id") || "";
     return id ? `/api/envelopes/${encodeURIComponent(id)}/open` : null;
+  }
+
+  if (route === "envelope-send-email") {
+    const id = searchParams.get("id") || "";
+    return id ? `/api/envelopes/${encodeURIComponent(id)}/send-email` : null;
   }
 
   if (route === "envelope-get") {

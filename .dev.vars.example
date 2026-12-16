@@ -12,3 +12,34 @@ CREATOR_PASSCODE=
 # Secret salt used to hash client IPs for distributed rate limiting (never stores raw IPs)
 # Generate: openssl rand -hex 32
 IP_HASH_SALT=change-me-to-a-64-char-hex-secret
+
+# ============================================================================
+# Optional: Automated Direct Email Sending (1-Click & Bulk Send from /admin)
+# Note: Copy Rich Email for Gmail/Outlook and .eml Draft work WITHOUT these keys.
+# Configure ONE provider below + EMAIL_FROM to enable direct automated sending.
+# ============================================================================
+EMAIL_FROM=greetings@ann-associates.com
+EMAIL_FROM_NAME=Ann & Associates
+EMAIL_REPLY_TO=
+
+# Option 1: Resend (https://resend.com) — Recommended for Cloudflare Workers / Vercel
+RESEND_API_KEY=
+
+# Option 2: Brevo (https://brevo.com)
+# BREVO_API_KEY=
+
+# Option 3: Postmark (https://postmarkapp.com)
+# POSTMARK_SERVER_TOKEN=
+
+# Option 4: SendGrid (https://sendgrid.com)
+# SENDGRID_API_KEY=
+
+# Option 5: Microsoft 365 / Graph API
+# MS_GRAPH_TENANT_ID=
+# MS_GRAPH_CLIENT_ID=
+# MS_GRAPH_CLIENT_SECRET=
+# MS_GRAPH_SENDER_EMAIL=greetings@ann-associates.com
+
+# Option 6: Custom Webhook (e.g., Google Workspace Apps Script / Make / n8n)
+# EMAIL_WEBHOOK_URL=
+# EMAIL_WEBHOOK_SECRET=

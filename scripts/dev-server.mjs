@@ -36,12 +36,18 @@ function mapPathnameToRoute(pathname) {
   if (pathname === "/api/envelopes/bulk" || pathname === "/api/envelopes/bulk/") {
     return { __route: "envelopes-bulk" };
   }
+  if (pathname === "/api/envelopes/send-email-bulk" || pathname === "/api/envelopes/send-email-bulk/") {
+    return { __route: "envelopes-send-email-bulk" };
+  }
   if (pathname === "/api/envelopes" || pathname === "/api/envelopes/") {
     return { __route: "envelopes" };
   }
 
   const openMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/open\/?$/);
   if (openMatch) return { __route: "envelope-open", id: decodeURIComponent(openMatch[1]) };
+
+  const sendEmailMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/send-email\/?$/);
+  if (sendEmailMatch) return { __route: "envelope-send-email", id: decodeURIComponent(sendEmailMatch[1]) };
 
   const itemMatch = pathname.match(/^\/api\/envelopes\/([^/]+)\/?$/);
   if (itemMatch) return { __route: "envelope-get", id: decodeURIComponent(itemMatch[1]) };

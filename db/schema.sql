@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS envelopes (
   recipient_role_km   VARCHAR(100) NOT NULL DEFAULT '',
   recipient_role_en   VARCHAR(100) NOT NULL DEFAULT '',
   company_name        VARCHAR(120) NOT NULL DEFAULT '',
+  recipient_email     VARCHAR(254) NOT NULL DEFAULT '',
   personal_note       VARCHAR(220) NOT NULL DEFAULT '',
 
   -- Optional Guest Photo Frame & Custom Founder/Sender Identity (stored server-side so URLs stay clean & short)
@@ -40,7 +41,7 @@ CREATE TABLE IF NOT EXISTS envelopes (
   show_sender_photo   BOOLEAN NOT NULL DEFAULT TRUE,
   has_custom_sender   BOOLEAN NOT NULL DEFAULT FALSE,
 
-  -- Server-authoritative lifecycle & open-tracking timestamps (UTC)
+  -- Server-authoritative lifecycle, email delivery, & open-tracking timestamps (UTC)
   created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   unlock_at           TIMESTAMPTZ NULL,
@@ -48,6 +49,10 @@ CREATE TABLE IF NOT EXISTS envelopes (
   first_opened_at     TIMESTAMPTZ NULL,
   last_opened_at      TIMESTAMPTZ NULL,
   open_count          INTEGER NOT NULL DEFAULT 0 CHECK (open_count >= 0),
+  email_sent_at       TIMESTAMPTZ NULL,
+  email_send_count    INTEGER NOT NULL DEFAULT 0 CHECK (email_send_count >= 0),
+  email_last_status   VARCHAR(24) NOT NULL DEFAULT '',
+  email_last_error    VARCHAR(240) NOT NULL DEFAULT '',
 
   -- Privacy-safe creator metadata (daily-salted SHA-256 IP hash or CF Access actor; no raw IP)
   creator_actor       VARCHAR(128) NOT NULL DEFAULT 'open',

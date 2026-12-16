@@ -400,6 +400,24 @@
         background-color: var(--surface-input-focus);
       }
 
+      /* Defer invalid styling until user has interacted (:user-invalid + progressive fallback) */
+      .input:is(:user-invalid, .user-invalid-fallback) {
+        border-color: var(--danger);
+        background-color: rgba(140, 26, 24, 0.38);
+      }
+
+      .field-error-msg {
+        display: none;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #ffb8b3;
+        line-height: 1.4;
+      }
+
+      .input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+        display: block;
+      }
+
       .select option { background-color: #2b110c; color: #fbf4e9; }
 
       /* CSV Import Studio */
@@ -528,6 +546,8 @@
       .cell-name-km { font-weight: 700; color: var(--gold-bright); display: block; }
       .cell-name-en { font-size: 0.84rem; color: var(--ink-primary); display: block; }
       .cell-sub { font-size: 0.78rem; color: var(--ink-muted); display: block; }
+      .cell-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-block-start: 0.2rem; }
+      .cell-email { font-size: 0.76rem; color: var(--ink-muted); overflow-wrap: anywhere; }
 
       .pill-badge {
         display: inline-flex;
@@ -546,6 +566,22 @@
         border-color: rgba(248, 239, 196, 0.55);
         background: rgba(201, 155, 60, 0.22);
         color: var(--gold-bright);
+      }
+
+      .pill-sent {
+        border-color: rgba(168, 240, 184, 0.45);
+        background: var(--success-bg);
+        color: var(--success);
+        font-size: 0.72rem;
+        padding: 0.14rem 0.5rem;
+      }
+
+      .pill-failed {
+        border-color: rgba(255, 142, 136, 0.48);
+        background: var(--danger-bg);
+        color: #ffd0cd;
+        font-size: 0.72rem;
+        padding: 0.14rem 0.5rem;
       }
 
       .swatch-dot {
@@ -640,6 +676,7 @@
         table.data-table tbody td:nth-child(5)::before { content: var(--col-5); }
         table.data-table tbody td:nth-child(6)::before { content: var(--col-6); }
         table.data-table tbody td:nth-child(7)::before { content: var(--col-7); }
+        table.data-table tbody td:nth-child(8)::before { content: var(--col-8); }
 
         table.data-table.is-links-table tbody td:first-child {
           position: absolute;
@@ -844,6 +881,148 @@
         background: rgba(255, 255, 255, 0.08);
         flex-shrink: 0;
       }
+
+      /* Email Studio & Bulk Email Dialogs */
+      dialog.admin-dialog.is-wide {
+        inline-size: min(calc(100dvw - 1.25rem), 70rem);
+        max-block-size: 92dvh;
+      }
+
+      .email-studio-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+      }
+
+      @media (min-width: 900px) {
+        .email-studio-grid {
+          grid-template-columns: minmax(21rem, 0.95fr) minmax(0, 1.15fr);
+          gap: 1.25rem;
+        }
+      }
+
+      .email-controls-col,
+      .email-preview-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        min-inline-size: 0;
+      }
+
+      .provider-chip {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.6rem 0.8rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(201, 155, 60, 0.14);
+        color: var(--gold-bright);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+
+      .provider-chip.is-ready {
+        border-color: rgba(168, 240, 184, 0.45);
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      .email-manual-box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 0.8rem;
+        border-radius: 0.7rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(0, 0, 0, 0.22);
+      }
+
+      .email-manual-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.48rem;
+      }
+
+      @media (max-width: 480px) {
+        .email-manual-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .email-preview-shell {
+        border-radius: 0.8rem;
+        border: 1px solid var(--border-strong);
+        background: #f6efe4;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .email-preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.55rem 0.85rem;
+        background: rgba(42, 16, 11, 0.94);
+        border-block-end: 1px solid var(--border-soft);
+        font-size: 0.78rem;
+        color: var(--gold-bright);
+      }
+
+      .email-preview-frame {
+        display: block;
+        inline-size: 100%;
+        block-size: clamp(26rem, 60dvh, 38rem);
+        border: 0;
+        background: #f6efe4;
+      }
+
+      .bulk-email-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        max-block-size: min(44dvh, 22rem);
+        overflow: auto;
+        padding: 0.55rem;
+        border-radius: 0.7rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(0, 0, 0, 0.24);
+      }
+
+      .bulk-email-item {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.52rem 0.68rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(248, 239, 196, 0.14);
+        background: rgba(45, 18, 12, 0.72);
+        cursor: pointer;
+      }
+
+      .bulk-email-item input[type="checkbox"] {
+        inline-size: 1.15rem;
+        block-size: 1.15rem;
+        accent-color: #d9b04c;
+        flex-shrink: 0;
+      }
+
+      .bulk-email-meta {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        flex: 1;
+      }
+
+      .bulk-email-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
     }
   </style>
 </head>
@@ -872,6 +1051,7 @@
       <div class="header-actions">
         <a href="/" class="btn btn-ghost" data-i18n="backEnvelope">← មើលសំបុត្រ 3D</a>
         <button type="button" id="open-csv-btn" class="btn btn-outline" data-i18n="btnImportCsv">នាំចូល CSV / Excel</button>
+        <button type="button" id="open-bulk-email-btn" class="btn btn-outline" data-i18n="btnBulkEmail">✉ ផ្ញើអ៊ីមែលច្រើន</button>
         <button type="button" id="quick-general-btn" class="btn btn-outline" data-i18n="btnQuickGeneral">+ សំបុត្រទូទៅ</button>
         <button type="button" id="open-new-btn" class="btn btn-gold" data-i18n="btnNewLink">+ បង្កើតលីងថ្មី</button>
       </div>
@@ -927,7 +1107,7 @@
           <textarea
             id="csv-paste-input"
             class="textarea"
-            placeholder="Name,Position,Company&#10;Mr. Sok Chantrea,Managing Director,ABC Bank&#10;លោកស្រី ចាន់ ដារ៉ា,ប្រធាននាយកដ្ឋាន,ក្រុមហ៊ុន អាន & អាសូស៊ីអេត"
+            placeholder="Name,Position,Company,Email&#10;Mr. Sok Chantrea,Managing Director,ABC Bank,sok.chantrea@abcbank.com&#10;លោកស្រី ចាន់ ដារ៉ា,ប្រធាននាយកដ្ឋាន,ក្រុមហ៊ុន អាន & អាសូស៊ីអេត,dara@ann-associates.com"
           ></textarea>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <button type="button" id="parse-paste-btn" class="btn btn-outline btn-sm" data-i18n="btnParse">អានទិន្នន័យតារាង</button>
@@ -966,6 +1146,10 @@
           <div class="field-group">
             <label class="field-label" for="map-company" data-i18n="mapCompany">ឈ្មោះក្រុមហ៊ុន</label>
             <select id="map-company" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="map-email" data-i18n="mapEmail">អ៊ីមែល (ស្រេចចិត្ត)</label>
+            <select id="map-email" class="select"></select>
           </div>
           <div class="field-group">
             <label class="field-label" for="batch-theme" data-i18n="batchTheme">ពណ៌សំបុត្រលំនាំដើម</label>
@@ -1007,6 +1191,7 @@
                 <th data-i18n="thNameEn">ឈ្មោះអង់គ្លេស</th>
                 <th data-i18n="thRoleKm">តួនាទីខ្មែរ</th>
                 <th data-i18n="thRoleEn">តួនាទីអង់គ្លេស</th>
+                <th data-i18n="thEmail">អ៊ីមែល</th>
                 <th data-i18n="thTheme">ពណ៌សំបុត្រ</th>
                 <th data-i18n="thActions">សកម្មភាព</th>
               </tr>
@@ -1130,6 +1315,25 @@
           </details>
         </div>
 
+        <div class="field-group">
+          <label class="field-label" for="edit-email" data-i18n="recipientEmailLabel">អ៊ីមែលអ្នកទទួល (ស្រេចចិត្ត — សម្រាប់ផ្ញើសំបុត្រតាមអ៊ីមែល)</label>
+          <input
+            id="edit-email"
+            name="email"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="done"
+            data-error="edit-email-error"
+            class="input"
+            placeholder="client@company.com"
+          >
+          <span id="edit-email-error" class="field-error-msg" data-i18n="invalidEmailMsg">សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ (ឧ. client@company.com)។</span>
+        </div>
+
         <fieldset class="field-group">
           <legend class="field-label" data-i18n="thTheme">ពណ៌សំបុត្រ</legend>
           <div class="choice-row-3">
@@ -1191,29 +1395,41 @@
               <span data-i18n="enableCustomSender">ប្រើឈ្មោះអ្នកផ្ញើផ្សេង</span>
             </label>
             <div id="edit-sender-fields" class="edit-personal-fields" hidden>
+              <p class="panel-sub" data-i18n="customSenderRuleNote">ចំណាំ៖ ពេលប្រើអ្នកផ្ញើផ្សេង ឈ្មោះ តួនាទី និងរូបភាពរបស់ លោក អាន សុវឌ្ឍនា នឹងត្រូវលាក់ទាំងស្រុង។</p>
               <div class="form-grid-2">
                 <div class="field-group">
                   <label class="field-label" for="edit-sender-km" data-i18n="senderKmLabel">ឈ្មោះអ្នកផ្ញើ (ខ្មែរ)</label>
-                  <input id="edit-sender-km" type="text" maxlength="64" class="input" placeholder="លោក អាន សុវឌ្ឍនា">
+                  <input id="edit-sender-km" type="text" maxlength="64" class="input" placeholder="ឧ. លោក យិន សួស្តី">
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="edit-sender-en" data-i18n="senderEnLabel">ឈ្មោះអ្នកផ្ញើ (អង់គ្លេស)</label>
-                  <input id="edit-sender-en" type="text" maxlength="64" class="input" placeholder="Ann Sovathana">
+                  <input id="edit-sender-en" type="text" maxlength="64" class="input" placeholder="e.g. Yin Sousdey">
                 </div>
               </div>
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label class="field-label" for="edit-sender-title-km" data-i18n="senderTitleKmLabel">តួនាទីអ្នកផ្ញើ (ខ្មែរ)</label>
+                  <label class="field-label" for="edit-sender-title-km" data-i18n="senderTitleKmLabel">តួនាទីអ្នកផ្ញើ (ខ្មែរ — ស្រេចចិត្ត)</label>
                   <input id="edit-sender-title-km" type="text" maxlength="100" class="input">
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="edit-sender-title-en" data-i18n="senderTitleEnLabel">តួនាទីអ្នកផ្ញើ (អង់គ្លេស)</label>
+                  <label class="field-label" for="edit-sender-title-en" data-i18n="senderTitleEnLabel">តួនាទីអ្នកផ្ញើ (អង់គ្លេស — ស្រេចចិត្ត)</label>
                   <input id="edit-sender-title-en" type="text" maxlength="100" class="input">
                 </div>
               </div>
-              <label class="toggle-label" for="edit-show-sender-photo">
-                <input type="checkbox" id="edit-show-sender-photo" checked>
-                <span data-i18n="showSenderPhotoLabel">បង្ហាញរូបភាពអ្នកផ្ញើ</span>
+              <div class="field-group">
+                <span class="field-label" data-i18n="senderPhotoUploadLabel">រូបភាពអ្នកផ្ញើផ្ទាល់ខ្លួន (ស្រេចចិត្ត — បើមិនបញ្ចូល នឹងមិនបង្ហាញរូបភាពទេ)</span>
+                <div class="photo-row">
+                  <img id="edit-sender-thumb" class="photo-thumb" alt="" hidden>
+                  <label for="edit-sender-file" class="btn btn-outline btn-sm" data-i18n="btnUploadPhoto">ជ្រើសរើសរូបភាព</label>
+                  <input id="edit-sender-file" type="file" accept="image/*" class="visually-hidden">
+                  <button type="button" id="edit-sender-clear" class="btn btn-ghost btn-sm" hidden data-i18n="btnRemovePhoto">លុបរូបភាព</button>
+                </div>
+                <input id="edit-sender-url" type="text" maxlength="500" class="input" placeholder="https://...">
+                <span id="edit-sender-photo-status" class="panel-sub"></span>
+              </div>
+              <label class="toggle-label" for="edit-show-sender-photo" id="edit-show-sender-photo-wrap" hidden>
+                <input type="checkbox" id="edit-show-sender-photo">
+                <span data-i18n="showSenderPhotoLabel">បង្ហាញរូបភាពអ្នកផ្ញើផ្ទាល់ខ្លួន</span>
               </label>
             </div>
           </div>
@@ -1241,6 +1457,205 @@
     </div>
   </dialog>
 
+  <!-- Email & Envelope Studio Modal (Both Direct API Send + Copy Rich HTML for Gmail / .eml Draft) -->
+  <dialog id="email-dialog" class="admin-dialog is-wide" closedby="any" aria-labelledby="email-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h1 id="email-dialog-title" class="dialog-title" data-i18n="emailStudioTitle">ផ្ញើសំបុត្រជូនពរតាមអ៊ីមែល</h1>
+          <p id="email-dialog-subtitle" class="panel-sub"></p>
+        </div>
+        <button type="button" id="email-dialog-close" class="dialog-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="email-studio-grid">
+        <form id="email-send-form" class="email-controls-col" novalidate>
+          <div id="email-provider-chip" class="provider-chip"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="email-to" data-i18n="emailToLabel">អ៊ីមែលអ្នកទទួល (To)</label>
+            <input
+              id="email-to"
+              name="to"
+              type="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="send"
+              autofocus
+              data-error="email-to-error"
+              class="input"
+              placeholder="client@company.com"
+            >
+            <span id="email-to-error" class="field-error-msg" data-i18n="invalidEmailMsg">សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ (ឧ. client@company.com)។</span>
+          </div>
+
+          <label class="toggle-label" for="email-save-address">
+            <input type="checkbox" id="email-save-address" checked>
+            <span data-i18n="emailSaveAddrLabel">រក្សាទុកអ៊ីមែលនេះលើឈ្មោះភ្ញៀវក្នុងបញ្ជី</span>
+          </label>
+
+          <fieldset class="field-group">
+            <legend class="field-label" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</legend>
+            <div class="choice-row-3">
+              <div>
+                <input type="radio" id="email-layout-combined" name="email-layout" value="combined" class="visually-hidden" checked>
+                <label for="email-layout-combined" class="choice-card">
+                  <span class="choice-title" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</span>
+                  <span class="choice-sub" data-i18n="layoutCombinedSub">ល្អបំផុត (ទាំង ២)</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="email-layout-button" name="email-layout" value="button" class="visually-hidden">
+                <label for="email-layout-button" class="choice-card">
+                  <span class="choice-title" data-i18n="layoutButton">ប៊ូតុង HTML</span>
+                  <span class="choice-sub" data-i18n="layoutButtonSub">វិធីទី ២</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="email-layout-image" name="email-layout" value="image" class="visually-hidden">
+                <label for="email-layout-image" class="choice-card">
+                  <span class="choice-title" data-i18n="layoutImage">រូបសំបុត្រចុចបាន</span>
+                  <span class="choice-sub" data-i18n="layoutImageSub">វិធីទី ១</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend class="field-label" data-i18n="emailLangLabel">ភាសាអ៊ីមែល</legend>
+            <div class="choice-row-3">
+              <div>
+                <input type="radio" id="email-lang-bilingual" name="email-lang" value="bilingual" class="visually-hidden" checked>
+                <label for="email-lang-bilingual" class="choice-card">
+                  <span class="choice-title">ខ្មែរ + EN</span>
+                  <span class="choice-sub" data-i18n="langBilingualSub">ពីរភាសា</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="email-lang-km" name="email-lang" value="km" class="visually-hidden">
+                <label for="email-lang-km" class="choice-card">
+                  <span class="choice-title">ខ្មែរ</span>
+                  <span class="choice-sub">Khmer</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="email-lang-en" name="email-lang" value="en" class="visually-hidden">
+                <label for="email-lang-en" class="choice-card">
+                  <span class="choice-title">English</span>
+                  <span class="choice-sub">EN only</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label class="field-label" for="email-subject" data-i18n="emailSubjectLabel">ចំណងជើងអ៊ីមែល (Subject)</label>
+            <input id="email-subject" name="subject" type="text" maxlength="180" class="input">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="email-btn-label" data-i18n="emailBtnLabelField">អក្សរលើប៊ូតុងចុចបើកសំបុត្រ</label>
+            <input id="email-btn-label" name="buttonLabel" type="text" maxlength="80" class="input">
+          </div>
+
+          <details class="extra-section">
+            <summary data-i18n="emailCustomIntroTitle">កែសម្រួលខ្លឹមសារសារក្នុងអ៊ីមែល (ស្រេចចិត្ត)</summary>
+            <div class="extra-section-body">
+              <p class="panel-sub" data-i18n="emailWishingCardHint">ប្រើ [wishing card] ដើម្បីជំនួសដោយលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ</p>
+              <textarea id="email-intro" name="introMessage" maxlength="1000" class="textarea" style="min-block-size: 7.5rem; font-family: inherit;"></textarea>
+            </div>
+          </details>
+
+          <button type="submit" id="email-send-now-btn" class="btn btn-gold" data-i18n="btnSendEmailNow">✉ ផ្ញើអ៊ីមែលដោយផ្ទាល់ (Send Now)</button>
+
+          <div class="email-manual-box">
+            <span class="field-label" data-i18n="emailManualHeading">ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key</span>
+            <div class="email-manual-grid">
+              <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyRichEmail">ចម្លងសម្រាប់ Gmail / Outlook</button>
+              <button type="button" id="email-open-gmail-btn" class="btn btn-outline btn-sm" data-i18n="btnOpenGmail">បើក Gmail &amp; ចម្លង</button>
+              <button type="button" id="email-download-eml-btn" class="btn btn-ghost btn-sm" data-i18n="btnDownloadEml">ទាញយក .eml Draft</button>
+              <button type="button" id="email-copy-html-btn" class="btn btn-ghost btn-sm" data-i18n="btnCopyHtml">ចម្លងកូដ HTML</button>
+            </div>
+          </div>
+
+          <p id="email-dialog-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div class="email-preview-col">
+          <div class="email-preview-shell">
+            <div class="email-preview-bar">
+              <span data-i18n="emailPreviewLabel">គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)</span>
+              <span class="cell-sub" data-i18n="emailPreviewHint">ចុចប៊ូតុង ឬសំបុត្រដើម្បីសាកល្បង</span>
+            </div>
+            <iframe
+              id="email-preview-frame"
+              class="email-preview-frame"
+              title="Email preview"
+              sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Bulk Email Sender Modal -->
+  <dialog id="bulk-email-dialog" class="admin-dialog" style="inline-size: min(calc(100dvw - 1.25rem), 44rem);" closedby="any" aria-labelledby="bulk-email-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h1 id="bulk-email-title" class="dialog-title" data-i18n="bulkEmailTitle">ផ្ញើអ៊ីមែលជូនភ្ញៀវច្រើននាក់ព្រមគ្នា</h1>
+          <p id="bulk-email-sub" class="panel-sub" data-i18n="bulkEmailSub">ភ្ញៀវម្នាក់ៗនឹងទទួលបានអ៊ីមែលដាច់ដោយឡែក ជាមួយប៊ូតុងបើកសំបុត្រផ្ទាល់ខ្លួន</p>
+        </div>
+        <button type="button" id="bulk-email-close" class="dialog-close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="bulk-email-provider-chip" class="provider-chip"></div>
+
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label class="field-label" for="bulk-email-layout" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</label>
+          <select id="bulk-email-layout" class="select">
+            <option value="combined" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</option>
+            <option value="button" data-i18n="layoutButton">ប៊ូតុង HTML</option>
+            <option value="image" data-i18n="layoutImage">រូបសំបុត្រចុចបាន</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="bulk-email-lang" data-i18n="emailLangLabel">ភាសាអ៊ីមែល</label>
+          <select id="bulk-email-lang" class="select">
+            <option value="bilingual">ខ្មែរ + EN</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bulk-email-toolbar">
+        <span id="bulk-email-count-label" class="panel-sub"></span>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+          <button type="button" id="bulk-select-unsent-btn" class="btn btn-outline btn-sm" data-i18n="btnSelectUnsent">ជ្រើសអ្នកមិនទាន់ផ្ញើ</button>
+          <button type="button" id="bulk-select-all-btn" class="btn btn-ghost btn-sm" data-i18n="btnSelectAll">ជ្រើសទាំងអស់</button>
+          <button type="button" id="bulk-select-none-btn" class="btn btn-ghost btn-sm" data-i18n="btnSelectNone">ដកចេញទាំងអស់</button>
+        </div>
+      </div>
+
+      <div id="bulk-email-list" class="bulk-email-list"></div>
+
+      <p id="bulk-email-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+      <div class="dialog-footer">
+        <button type="button" id="bulk-export-csv-btn" class="btn btn-ghost" data-i18n="btnExportCsv">នាំចេញ CSV</button>
+        <button type="button" id="bulk-email-cancel-btn" class="btn btn-ghost" data-i18n="btnCancel">បោះបង់</button>
+        <button type="button" id="bulk-email-send-btn" class="btn btn-gold" data-i18n="btnBulkSendNow">✉ ផ្ញើអ៊ីមែលដែលបានជ្រើស</button>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module">
     import {
       autoDetectColumns,
@@ -1250,6 +1665,14 @@
       generateEnvelopesCsvExport,
       parseDelimitedText,
     } from "/csv-utils.js";
+    import {
+      buildEmlFile,
+      buildEnvelopeEmail,
+      buildGmailComposeUrl,
+      getDefaultButtonLabel,
+      getDefaultEmailSubject,
+      getDefaultIntroLines,
+    } from "/email-template.js";
 
     const LANG_KEY = "ann_admin_lang";
     const THEME_LABELS = { coltd: "Co., Ltd.", lawfirm: "Law Firm", academy: "Academy" };
@@ -1262,6 +1685,7 @@
         signOut: "ចាកចេញ",
         backEnvelope: "← មើលសំបុត្រ 3D",
         btnImportCsv: "នាំចូល CSV / Excel",
+        btnBulkEmail: "✉ ផ្ញើអ៊ីមែលច្រើន",
         btnQuickGeneral: "+ សំបុត្រទូទៅ",
         btnNewLink: "+ បង្កើតលីងសំបុត្រ",
         guestPhotoTitle: "ស៊ុមរូបភាពភ្ញៀវ (ស្រេចចិត្ត)",
@@ -1271,9 +1695,14 @@
         enableCustomSender: "ប្រើឈ្មោះអ្នកផ្ញើផ្សេង",
         senderKmLabel: "ឈ្មោះអ្នកផ្ញើ (ខ្មែរ)",
         senderEnLabel: "ឈ្មោះអ្នកផ្ញើ (អង់គ្លេស)",
-        senderTitleKmLabel: "តួនាទីអ្នកផ្ញើ (ខ្មែរ)",
-        senderTitleEnLabel: "តួនាទីអ្នកផ្ញើ (អង់គ្លេស)",
-        showSenderPhotoLabel: "បង្ហាញរូបភាពអ្នកផ្ញើ",
+        senderTitleKmLabel: "តួនាទីអ្នកផ្ញើ (ខ្មែរ — ស្រេចចិត្ត)",
+        senderTitleEnLabel: "តួនាទីអ្នកផ្ញើ (អង់គ្លេស — ស្រេចចិត្ត)",
+        customSenderRuleNote: "ចំណាំ៖ ពេលប្រើអ្នកផ្ញើផ្សេង ឈ្មោះ តួនាទី និងរូបភាពរបស់ លោក អាន សុវឌ្ឍនា នឹងត្រូវលាក់ទាំងស្រុង។",
+        senderPhotoUploadLabel: "រូបភាពអ្នកផ្ញើផ្ទាល់ខ្លួន (ស្រេចចិត្ត — បើមិនបញ្ចូល នឹងមិនបង្ហាញរូបភាពទេ)",
+        showSenderPhotoLabel: "បង្ហាញរូបភាពអ្នកផ្ញើផ្ទាល់ខ្លួន",
+        senderPhotoReady: "រួចរាល់! រូបភាពអ្នកផ្ញើផ្ទាល់ខ្លួននឹងត្រូវបង្ហាញ។",
+        senderPhotoSaved: "មានរូបភាពអ្នកផ្ញើផ្ទាល់ខ្លួនរួចហើយ (ទុកដដែល ឬជ្រើសថ្មីដើម្បីប្តូរ)។",
+        msgNeedCustomSenderName: "សូមបញ្ចូលឈ្មោះអ្នកផ្ញើផ្សេង (ខ្មែរ ឬអង់គ្លេស) យ៉ាងតិចមួយ។",
         photoReady: "រួចរាល់! រូបភាពភ្ញៀវនឹងបង្ហាញក្នុងស៊ុមមាស។",
         photoSaved: "មានរូបភាពភ្ញៀវរួចហើយ (ទុកដដែល ឬជ្រើសថ្មីដើម្បីប្តូរ)។",
         statTotal: "ភ្ញៀវសរុប",
@@ -1297,6 +1726,7 @@
         mapNameEn: "ឈ្មោះអង់គ្លេស (បើញែក)",
         mapPosition: "តួនាទី",
         mapCompany: "ឈ្មោះក្រុមហ៊ុន",
+        mapEmail: "អ៊ីមែល (ស្រេចចិត្ត)",
         batchTheme: "ពណ៌សំបុត្រលំនាំដើម",
         batchTone: "ទម្រង់សារជូនពរ",
         batchConnector: "ពាក្យភ្ជាប់ភាសាខ្មែរ",
@@ -1306,6 +1736,7 @@
         thNameEn: "ឈ្មោះអង់គ្លេស",
         thRoleKm: "តួនាទីខ្មែរ",
         thRoleEn: "តួនាទីអង់គ្លេស",
+        thEmail: "អ៊ីមែល",
         thTheme: "ពណ៌សំបុត្រ",
         thActions: "សកម្មភាព",
         previewHint: "ពិនិត្យទិន្នន័យរួចចុចប៊ូតុងដើម្បីបង្កើតលីងទាំងអស់។",
@@ -1341,6 +1772,7 @@
         opensUnit: "ដង",
         btnCopyLink: "ចម្លងលីង",
         btnCopied: "បានចម្លង ✓",
+        btnEmail: "✉ អ៊ីមែល",
         btnOpen: "បើកមើល",
         btnEdit: "កែប្រែ",
         btnDelete: "លុប",
@@ -1379,6 +1811,55 @@
         msgNoValidRows: "មិនមានជួរឈ្មោះត្រឹមត្រូវទេ — សូមពិនិត្យជួរឈរឈ្មោះខាងលើ។",
         msgNetErr: "មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។",
         deleteConfirm: (name) => `តើអ្នកប្រាកដជាចង់លុបសំបុត្រសម្រាប់ «${name}» មែនទេ? លីងនេះនឹងមិនអាចបើកបានទៀតទេ។`,
+        recipientEmailLabel: "អ៊ីមែលអ្នកទទួល (ស្រេចចិត្ត — សម្រាប់ផ្ញើសំបុត្រតាមអ៊ីមែល)",
+        invalidEmailMsg: "សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ (ឧ. client@company.com)។",
+        emailSentBadge: (n) => (n > 1 ? `ផ្ញើអ៊ីមែលហើយ (${n})` : "ផ្ញើអ៊ីមែលហើយ ✓"),
+        emailFailedBadge: "ផ្ញើអ៊ីមែលបរាជ័យ",
+        emailStudioTitle: "ផ្ញើសំបុត្រជូនពរតាមអ៊ីមែល",
+        emailStudioSub: (name) => `សម្រាប់ ${name} — ចុចប៊ូតុងក្នុងអ៊ីមែលនឹងបើកសំបុត្រត្រាមាសភ្លាមៗ`,
+        emailToLabel: "អ៊ីមែលអ្នកទទួល (To)",
+        emailSaveAddrLabel: "រក្សាទុកអ៊ីមែលនេះលើឈ្មោះភ្ញៀវក្នុងបញ្ជី",
+        emailLayoutLabel: "ទម្រង់បង្ហាញក្នុងអ៊ីមែល",
+        layoutCombined: "សំបុត្រ + ប៊ូតុង",
+        layoutCombinedSub: "ល្អបំផុត (ទាំង ២)",
+        layoutButton: "ប៊ូតុង HTML",
+        layoutButtonSub: "វិធីទី ២",
+        layoutImage: "រូបសំបុត្រចុចបាន",
+        layoutImageSub: "វិធីទី ១",
+        emailLangLabel: "ភាសាអ៊ីមែល",
+        langBilingualSub: "ពីរភាសា",
+        emailSubjectLabel: "ចំណងជើងអ៊ីមែល (Subject)",
+        emailBtnLabelField: "អក្សរលើប៊ូតុងចុចបើកសំបុត្រ",
+        emailCustomIntroTitle: "កែសម្រួលខ្លឹមសារសារក្នុងអ៊ីមែល (ស្រេចចិត្ត)",
+        emailWishingCardHint: "គន្លឹះ៖ ដាក់ [wishing card] កន្លែងណាក៏បានក្នុងសារ ដើម្បីបម្លែងជាលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ។",
+        btnSendEmailNow: "✉ ផ្ញើអ៊ីមែលដោយផ្ទាល់ (Send Now)",
+        emailManualHeading: "ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key",
+        btnCopyRichEmail: "ចម្លងសម្រាប់ Gmail / Outlook",
+        btnOpenGmail: "បើក Gmail & ចម្លង",
+        btnDownloadEml: "ទាញយក .eml Draft",
+        btnCopyHtml: "ចម្លងកូដ HTML",
+        emailPreviewLabel: "គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)",
+        emailPreviewHint: "ចុចប៊ូតុង ឬសំបុត្រដើម្បីសាកល្បង",
+        providerReady: (label, from) => `✓ ភ្ជាប់ប្រព័ន្ធផ្ញើដោយផ្ទាល់រួចរាល់ • ${label}${from ? ` (${from})` : ""}`,
+        providerManualOnly: "រួចរាល់សម្រាប់ចម្លងដាក់ Gmail / .eml Draft • បន្ថែម Email API Key (Resend / Brevo / Microsoft 365) ដើម្បីផ្ញើដោយផ្ទាល់",
+        msgEmailSending: "កំពុងផ្ញើអ៊ីមែល...",
+        msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
+        msgRichCopied: "បានចម្លងអ៊ីមែលពេញលេញ (មានរូបសំបុត្រ & ប៊ូតុង)! សូមចុច Ctrl+V ក្នុង Gmail ឬ Outlook ដើម្បីផ្ញើ។",
+        msgGmailOpened: "បានចម្លងអ៊ីមែល និងបើកផ្ទាំង Gmail Compose! សូមចុច Ctrl+V ក្នុងប្រអប់ខ្លឹមសារអ៊ីមែល រួចចុច Send។",
+        msgEmlDownloaded: "បានទាញយកឯកសារ .eml Draft រួចរាល់ — ចុចបើកពីរដងដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។",
+        msgHtmlCopied: "បានចម្លងកូដ HTML អ៊ីមែលរួចរាល់!",
+        bulkEmailTitle: "ផ្ញើអ៊ីមែលជូនភ្ញៀវច្រើននាក់ព្រមគ្នា",
+        bulkEmailSub: "ភ្ញៀវម្នាក់ៗនឹងទទួលបានអ៊ីមែលដាច់ដោយឡែក ជាមួយប៊ូតុងបើកសំបុត្រផ្ទាល់ខ្លួន",
+        btnSelectUnsent: "ជ្រើសអ្នកមិនទាន់ផ្ញើ",
+        btnSelectAll: "ជ្រើសទាំងអស់",
+        btnSelectNone: "ដកចេញទាំងអស់",
+        btnBulkSendNow: "✉ ផ្ញើអ៊ីមែលដែលបានជ្រើស",
+        bulkEmailCount: (sel, withEmail, total) => `បានជ្រើស ${sel} នាក់ • មានអ៊ីមែល ${withEmail}/${total} នាក់`,
+        bulkEmailEmpty: "មិនទាន់មានភ្ញៀវណាមានអ៊ីមែលទេ — សូមបន្ថែមអ៊ីមែលតាមរយៈ «កែប្រែ» ឬ «នាំចូល CSV»។",
+        bulkEmailNeedSelect: "សូមជ្រើសរើសអ្នកទទួលយ៉ាងតិច ១ នាក់។",
+        bulkEmailSending: (n) => `កំពុងផ្ញើអ៊ីមែលចំនួន ${n} នាក់...`,
+        bulkEmailDone: (sent, failed, skipped) =>
+          `បញ្ចប់ការផ្ញើ! ជោគជ័យ ${sent} នាក់${failed ? ` • បរាជ័យ ${failed} នាក់` : ""}${skipped ? ` • រំលង ${skipped} នាក់` : ""}។`,
       },
       en: {
         pageTitle: "Manage Client List & CSV",
@@ -1387,6 +1868,7 @@
         signOut: "Sign Out",
         backEnvelope: "← Envelope View",
         btnImportCsv: "Import CSV / Excel",
+        btnBulkEmail: "✉ Bulk Send Email",
         btnQuickGeneral: "+ General Wish",
         btnNewLink: "+ Create Link",
         guestPhotoTitle: "Guest Photo Frame (Optional)",
@@ -1396,9 +1878,14 @@
         enableCustomSender: "Use custom sender name/title",
         senderKmLabel: "Sender Name (Khmer)",
         senderEnLabel: "Sender Name (English)",
-        senderTitleKmLabel: "Sender Title (Khmer)",
-        senderTitleEnLabel: "Sender Title (English)",
-        showSenderPhotoLabel: "Show sender portrait",
+        senderTitleKmLabel: "Sender Title (Khmer — Optional)",
+        senderTitleEnLabel: "Sender Title (English — Optional)",
+        customSenderRuleNote: "Rule: Custom sender never shows Ann Sovathana's name, title, or portrait.",
+        senderPhotoUploadLabel: "Custom Sender Photo (Optional — hidden unless uploaded)",
+        showSenderPhotoLabel: "Show custom sender photo",
+        senderPhotoReady: "Custom sender photo ready.",
+        senderPhotoSaved: "Existing custom sender photo attached (keep or upload new).",
+        msgNeedCustomSenderName: "Please enter at least a Khmer or English custom sender name.",
         photoReady: "Photo ready inside the gold frame.",
         photoSaved: "Existing guest photo attached (keep or upload new).",
         statTotal: "Total Clients",
@@ -1422,6 +1909,7 @@
         mapNameEn: "English Name (If split)",
         mapPosition: "Position",
         mapCompany: "Company Name",
+        mapEmail: "Email (Optional)",
         batchTheme: "Default Envelope Color",
         batchTone: "Greeting Style",
         batchConnector: "Khmer Connector",
@@ -1431,6 +1919,7 @@
         thNameEn: "English Name",
         thRoleKm: "Position (Khmer)",
         thRoleEn: "Position (English)",
+        thEmail: "Email",
         thTheme: "Envelope Color",
         thActions: "Actions",
         previewHint: "Review the formatted rows above, then generate all links.",
@@ -1466,6 +1955,7 @@
         opensUnit: "opens",
         btnCopyLink: "Copy Link",
         btnCopied: "Copied ✓",
+        btnEmail: "✉ Email",
         btnOpen: "Open",
         btnEdit: "Edit",
         btnDelete: "Delete",
@@ -1504,6 +1994,55 @@
         msgNoValidRows: "No valid recipient names found — check your Name column mapping.",
         msgNetErr: "Unable to connect to the server.",
         deleteConfirm: (name) => `Are you sure you want to delete the envelope for "${name}"? Its link will stop working.`,
+        recipientEmailLabel: "Recipient Email (Optional — for sending envelope via email)",
+        invalidEmailMsg: "Please enter a valid email address (e.g. client@company.com).",
+        emailSentBadge: (n) => (n > 1 ? `Emailed (${n})` : "Emailed ✓"),
+        emailFailedBadge: "Email Failed",
+        emailStudioTitle: "Send Envelope via Email",
+        emailStudioSub: (name) => `For ${name} — clicking the button opens their sealed 3D envelope immediately`,
+        emailToLabel: "Recipient Email (To)",
+        emailSaveAddrLabel: "Save this email address on the client record",
+        emailLayoutLabel: "Email Layout Style",
+        layoutCombined: "Envelope + Button",
+        layoutCombinedSub: "Recommended (Both)",
+        layoutButton: "HTML Button",
+        layoutButtonSub: "Method 2",
+        layoutImage: "Clickable Envelope",
+        layoutImageSub: "Method 1",
+        emailLangLabel: "Email Language",
+        langBilingualSub: "Khmer + English",
+        emailSubjectLabel: "Email Subject",
+        emailBtnLabelField: "CTA Button Label",
+        emailCustomIntroTitle: "Customize Email Message (Optional)",
+        emailWishingCardHint: "Tip: Use [wishing card] anywhere in your text to insert the clickable wishing card link automatically.",
+        btnSendEmailNow: "✉ Send Email Directly",
+        emailManualHeading: "Or Send via Gmail / Outlook (Zero Setup — No API Key Needed)",
+        btnCopyRichEmail: "Copy for Gmail / Outlook",
+        btnOpenGmail: "Open Gmail & Copy",
+        btnDownloadEml: "Download .eml Draft",
+        btnCopyHtml: "Copy HTML Code",
+        emailPreviewLabel: "Live Inbox Preview",
+        emailPreviewHint: "Click the envelope or button to test",
+        providerReady: (label, from) => `✓ Direct Email Ready • ${label}${from ? ` (${from})` : ""}`,
+        providerManualOnly: "Gmail Copy & .eml Draft ready now • Add an email API key (Resend / Brevo / Microsoft 365) in env vars for 1-click direct sending",
+        msgEmailSending: "Sending email...",
+        msgEmailSentOk: (to) => `Sent! Envelope email delivered to ${to}.`,
+        msgRichCopied: "Rich email copied (clickable envelope + HTML button)! Paste (Ctrl+V) directly into Gmail or Outlook.",
+        msgGmailOpened: "Rich email copied and Gmail Compose opened! Press Ctrl+V in the email body and click Send.",
+        msgEmlDownloaded: "Downloaded .eml draft — double-click to open directly in Outlook or Apple Mail.",
+        msgHtmlCopied: "Email HTML code copied to clipboard!",
+        bulkEmailTitle: "Bulk Send Envelope Emails",
+        bulkEmailSub: "Each recipient receives an individual email with their own personal open-envelope button",
+        btnSelectUnsent: "Select Unsent",
+        btnSelectAll: "Select All",
+        btnSelectNone: "Clear",
+        btnBulkSendNow: "✉ Send Selected Emails",
+        bulkEmailCount: (sel, withEmail, total) => `${sel} selected • ${withEmail}/${total} clients have emails`,
+        bulkEmailEmpty: 'No clients have an email address saved yet — add emails via "Edit" or "Import CSV / Excel".',
+        bulkEmailNeedSelect: "Please select at least one recipient.",
+        bulkEmailSending: (n) => `Sending ${n} individual emails...`,
+        bulkEmailDone: (sent, failed, skipped) =>
+          `Batch finished: ${sent} sent${failed ? ` • ${failed} failed` : ""}${skipped ? ` • ${skipped} skipped` : ""}.`,
       },
     };
 
@@ -1548,6 +2087,7 @@
       nameEn: document.getElementById("map-name-en"),
       position: document.getElementById("map-position"),
       company: document.getElementById("map-company"),
+      email: document.getElementById("map-email"),
     };
     const batchThemeSelect = document.getElementById("batch-theme");
     const batchToneSelect = document.getElementById("batch-tone");
@@ -1559,6 +2099,7 @@
 
     const quickGeneralBtn = document.getElementById("quick-general-btn");
     const openNewBtn = document.getElementById("open-new-btn");
+    const openBulkEmailBtn = document.getElementById("open-bulk-email-btn");
 
     const editDialog = document.getElementById("edit-dialog");
     const editDialogTitle = document.getElementById("edit-dialog-title");
@@ -1574,6 +2115,7 @@
     const applyFormulaBtn = document.getElementById("apply-formula-btn");
     const editRoleKm = document.getElementById("edit-role-km");
     const editRoleEn = document.getElementById("edit-role-en");
+    const editEmail = document.getElementById("edit-email");
     const editGuestPhotoDetails = document.getElementById("edit-guest-photo-details");
     const editGuestThumb = document.getElementById("edit-guest-thumb");
     const editGuestFile = document.getElementById("edit-guest-file");
@@ -1588,6 +2130,12 @@
     const editSenderEn = document.getElementById("edit-sender-en");
     const editSenderTitleKm = document.getElementById("edit-sender-title-km");
     const editSenderTitleEn = document.getElementById("edit-sender-title-en");
+    const editSenderThumb = document.getElementById("edit-sender-thumb");
+    const editSenderFile = document.getElementById("edit-sender-file");
+    const editSenderClear = document.getElementById("edit-sender-clear");
+    const editSenderUrl = document.getElementById("edit-sender-url");
+    const editSenderPhotoStatus = document.getElementById("edit-sender-photo-status");
+    const editShowSenderPhotoWrap = document.getElementById("edit-show-sender-photo-wrap");
     const editShowSenderPhoto = document.getElementById("edit-show-sender-photo");
     const editFormFeedback = document.getElementById("edit-form-feedback");
     const editCancelBtn = document.getElementById("edit-cancel-btn");
@@ -1596,7 +2144,53 @@
     const deleteDialog = document.getElementById("delete-dialog");
     const deleteDialogDesc = document.getElementById("delete-dialog-desc");
 
+    const emailDialog = document.getElementById("email-dialog");
+    const emailDialogTitle = document.getElementById("email-dialog-title");
+    const emailDialogSubtitle = document.getElementById("email-dialog-subtitle");
+    const emailDialogClose = document.getElementById("email-dialog-close");
+    const emailSendForm = document.getElementById("email-send-form");
+    const emailProviderChip = document.getElementById("email-provider-chip");
+    const emailToInput = document.getElementById("email-to");
+    const emailSaveAddress = document.getElementById("email-save-address");
+    const emailSubjectInput = document.getElementById("email-subject");
+    const emailBtnLabelInput = document.getElementById("email-btn-label");
+    const emailIntroInput = document.getElementById("email-intro");
+    const emailSendNowBtn = document.getElementById("email-send-now-btn");
+    const emailCopyRichBtn = document.getElementById("email-copy-rich-btn");
+    const emailOpenGmailBtn = document.getElementById("email-open-gmail-btn");
+    const emailDownloadEmlBtn = document.getElementById("email-download-eml-btn");
+    const emailCopyHtmlBtn = document.getElementById("email-copy-html-btn");
+    const emailDialogFeedback = document.getElementById("email-dialog-feedback");
+    const emailPreviewFrame = document.getElementById("email-preview-frame");
+
+    const bulkEmailDialog = document.getElementById("bulk-email-dialog");
+    const bulkEmailClose = document.getElementById("bulk-email-close");
+    const bulkEmailProviderChip = document.getElementById("bulk-email-provider-chip");
+    const bulkEmailLayout = document.getElementById("bulk-email-layout");
+    const bulkEmailLang = document.getElementById("bulk-email-lang");
+    const bulkEmailCountLabel = document.getElementById("bulk-email-count-label");
+    const bulkSelectUnsentBtn = document.getElementById("bulk-select-unsent-btn");
+    const bulkSelectAllBtn = document.getElementById("bulk-select-all-btn");
+    const bulkSelectNoneBtn = document.getElementById("bulk-select-none-btn");
+    const bulkEmailList = document.getElementById("bulk-email-list");
+    const bulkEmailFeedback = document.getElementById("bulk-email-feedback");
+    const bulkExportCsvBtn = document.getElementById("bulk-export-csv-btn");
+    const bulkEmailCancelBtn = document.getElementById("bulk-email-cancel-btn");
+    const bulkEmailSendBtn = document.getElementById("bulk-email-send-btn");
+
     let savedEnvelopes = [];
+    let emailConfig = {
+      emailConfigured: false,
+      emailProvider: null,
+      emailProviderLabel: "",
+      emailFrom: "",
+      emailFromName: "Ann & Associates",
+    };
+    let activeEmailEnvelope = null;
+    let activeEmailBuilt = null;
+    let emailSubjectDirty = false;
+    let emailBtnDirty = false;
+    let bulkSelectedTokens = new Set();
     let highlightedTokens = new Set();
     let parsedCsv = { headers: [], rows: [] };
     let csvMapping = {};
@@ -1605,6 +2199,8 @@
     let editingShortUrl = "";
     let uploadedGuestDataUrl = "";
     let keepExistingGuestImg = false;
+    let uploadedSenderDataUrl = "";
+    let keepExistingSenderPhoto = false;
     let pendingDeleteEnvelope = null;
 
     function compressGuestPortrait(file, targetW = 300, targetH = 366) {
@@ -1695,8 +2291,61 @@
       keepExistingGuestImg = false;
       syncGuestPhotoPreview();
     });
+    function syncSenderPhotoPreview() {
+      const src = uploadedSenderDataUrl || editSenderUrl.value.trim();
+      const hasAnyCustomPhoto = Boolean(src || keepExistingSenderPhoto);
+      if (src) {
+        editSenderThumb.src = src;
+        editSenderThumb.hidden = false;
+        editSenderClear.hidden = false;
+        editSenderPhotoStatus.textContent = t().senderPhotoReady;
+      } else if (keepExistingSenderPhoto) {
+        editSenderThumb.hidden = true;
+        editSenderClear.hidden = false;
+        editSenderPhotoStatus.textContent = t().senderPhotoSaved;
+      } else {
+        editSenderThumb.removeAttribute("src");
+        editSenderThumb.hidden = true;
+        editSenderClear.hidden = true;
+        editSenderPhotoStatus.textContent = "";
+      }
+      editShowSenderPhotoWrap.hidden = !hasAnyCustomPhoto;
+      if (!hasAnyCustomPhoto) {
+        editShowSenderPhoto.checked = false;
+      }
+    }
+
+    editSenderFile.addEventListener("change", async () => {
+      const file = editSenderFile.files && editSenderFile.files[0];
+      if (!file) return;
+      try {
+        uploadedSenderDataUrl = await compressGuestPortrait(file, 260, 260);
+        editSenderUrl.value = "";
+        keepExistingSenderPhoto = false;
+        editShowSenderPhoto.checked = true;
+        syncSenderPhotoPreview();
+      } catch {
+        editSenderPhotoStatus.textContent = t().msgNetErr;
+      }
+    });
+    editSenderUrl.addEventListener("input", () => {
+      uploadedSenderDataUrl = "";
+      editSenderFile.value = "";
+      keepExistingSenderPhoto = false;
+      editShowSenderPhoto.checked = Boolean(editSenderUrl.value.trim());
+      syncSenderPhotoPreview();
+    });
+    editSenderClear.addEventListener("click", () => {
+      uploadedSenderDataUrl = "";
+      editSenderUrl.value = "";
+      editSenderFile.value = "";
+      keepExistingSenderPhoto = false;
+      editShowSenderPhoto.checked = false;
+      syncSenderPhotoPreview();
+    });
     editCustomSender.addEventListener("change", () => {
       editSenderFields.hidden = !editCustomSender.checked;
+      syncSenderPhotoPreview();
     });
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -1740,12 +2389,20 @@
       csvPreviewTable.style.setProperty("--col-3", `"${s.thNameEn}"`);
       csvPreviewTable.style.setProperty("--col-4", `"${s.thRoleKm}"`);
       csvPreviewTable.style.setProperty("--col-5", `"${s.thRoleEn}"`);
-      csvPreviewTable.style.setProperty("--col-6", `"${s.thTheme}"`);
-      csvPreviewTable.style.setProperty("--col-7", `"${s.thActions}"`);
+      csvPreviewTable.style.setProperty("--col-6", `"${s.thEmail}"`);
+      csvPreviewTable.style.setProperty("--col-7", `"${s.thTheme}"`);
+      csvPreviewTable.style.setProperty("--col-8", `"${s.thActions}"`);
 
+      renderProviderChips();
       renderSavedTable();
       if (!csvConfigWrap.hidden) {
         renderCsvPreviewTable();
+      }
+      if (emailDialog.open && activeEmailEnvelope) {
+        updateEmailStudioPreview();
+      }
+      if (bulkEmailDialog.open) {
+        renderBulkEmailList();
       }
     }
 
@@ -1764,18 +2421,156 @@
     }
 
     async function copyText(text) {
+      const previousFocus = document.activeElement;
       try {
         await navigator.clipboard.writeText(text);
+        return true;
       } catch {
         const ta = document.createElement("textarea");
         ta.value = text;
         ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
+        ta.style.cssText = "position:fixed;inset-block-start:0;opacity:0;";
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand("copy");
+        try {
+          return document.execCommand("copy");
+        } finally {
+          ta.remove();
+          previousFocus?.focus?.({ preventScroll: true });
+        }
+      }
+    }
+
+    async function copyRichHtmlEmail(htmlFragment, plainText) {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof window.ClipboardItem === "function") {
+          const item = new ClipboardItem({
+            "text/html": new Blob([htmlFragment], { type: "text/html" }),
+            "text/plain": new Blob([plainText], { type: "text/plain" }),
+          });
+          await navigator.clipboard.write([item]);
+          return true;
+        }
+      } catch {
+        // Fall through to synchronous copy-event fallback
+      }
+
+      const previousFocus = document.activeElement;
+      const listener = (event) => {
+        if (!event.clipboardData) return;
+        event.preventDefault();
+        event.clipboardData.setData("text/html", htmlFragment);
+        event.clipboardData.setData("text/plain", plainText);
+      };
+      document.addEventListener("copy", listener, { once: true });
+      const ta = document.createElement("textarea");
+      ta.value = plainText;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;inset-block-start:0;opacity:0;";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        document.removeEventListener("copy", listener);
         ta.remove();
+        previousFocus?.focus?.({ preventScroll: true });
+      }
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Accessible :user-invalid + ARIA error syncing for email inputs (Modern Web Guidance)
+    const supportsUserInvalid = typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("selector(:user-invalid)");
+    function syncFieldValidationAria(input, forceShow = false) {
+      if (!input || !input.matches("input, select, textarea")) return;
+      const errorId = input.dataset.error || "";
+      let isInvalid = false;
+      if (supportsUserInvalid) {
+        isInvalid = forceShow ? !input.validity.valid : input.matches(":user-invalid");
+      } else {
+        isInvalid = forceShow ? !input.validity.valid : input.classList.contains("user-invalid-fallback");
+      }
+      if (!supportsUserInvalid && forceShow) {
+        input.classList.toggle("user-invalid-fallback", !input.validity.valid);
+      }
+      input.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+      if (errorId) {
+        const ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== errorId);
+        if (isInvalid) ids.push(errorId);
+        if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+        else input.removeAttribute("aria-describedby");
+      }
+    }
+
+    function resetFieldValidationState(input) {
+      if (!input) return;
+      input.classList.remove("user-invalid-fallback");
+      input.setAttribute("aria-invalid", "false");
+      const errorId = input.dataset.error || "";
+      if (errorId) {
+        const ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== errorId);
+        if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+        else input.removeAttribute("aria-describedby");
+      }
+    }
+
+    [editEmail, emailToInput].forEach((input) => {
+      if (!input) return;
+      input.setAttribute("aria-invalid", "false");
+      input.addEventListener("blur", () => {
+        if (!supportsUserInvalid && input.value.trim()) {
+          input.classList.toggle("user-invalid-fallback", !input.validity.valid);
+        }
+        syncFieldValidationAria(input);
+      });
+      input.addEventListener("input", () => {
+        if (!supportsUserInvalid && input.classList.contains("user-invalid-fallback")) {
+          input.classList.toggle("user-invalid-fallback", !input.validity.valid);
+        }
+        syncFieldValidationAria(input);
+      });
+    });
+
+    function renderProviderChips() {
+      const s = t();
+      const text = emailConfig.emailConfigured
+        ? s.providerReady(emailConfig.emailProviderLabel || emailConfig.emailProvider || "API", emailConfig.emailFrom)
+        : s.providerManualOnly;
+      [emailProviderChip, bulkEmailProviderChip].forEach((chip) => {
+        if (!chip) return;
+        chip.textContent = text;
+        chip.className = `provider-chip${emailConfig.emailConfigured ? " is-ready" : ""}`;
+      });
+    }
+
+    async function loadEmailConfig() {
+      try {
+        const resp = await fetch("/api/config", {
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok) {
+          emailConfig = {
+            emailConfigured: Boolean(data.emailConfigured),
+            emailProvider: data.emailProvider || null,
+            emailProviderLabel: data.emailProviderLabel || "",
+            emailFrom: data.emailFrom || "",
+            emailFromName: data.emailFromName || "Ann & Associates",
+          };
+          renderProviderChips();
+        }
+      } catch {
+        renderProviderChips();
       }
     }
 
@@ -1870,7 +2665,20 @@
           }
         }
 
-        // Col 3: Clean Actions (Copy Link, Open, Edit, Delete)
+        if (env.email || Number(env.emailSendCount || 0) > 0 || env.emailLastStatus === "failed") {
+          const metaRow = createEl("div", { className: "cell-meta-row" });
+          if (env.email) {
+            metaRow.appendChild(createEl("span", { className: "cell-email" }, env.email));
+          }
+          if (Number(env.emailSendCount || 0) > 0) {
+            metaRow.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.emailSentBadge(Number(env.emailSendCount))));
+          } else if (env.emailLastStatus === "failed") {
+            metaRow.appendChild(createEl("span", { className: "pill-badge pill-failed" }, s.emailFailedBadge));
+          }
+          thName.appendChild(metaRow);
+        }
+
+        // Col 3: Clean Actions (Copy Link, Email, Open, Edit, Delete)
         const tdActions = document.createElement("td");
         const actionsWrap = createEl("div", { className: "row-actions" });
 
@@ -1881,6 +2689,9 @@
           showBanner(t().msgCopied(displayName), "success");
           setTimeout(() => { copyBtn.textContent = t().btnCopyLink; }, 1600);
         });
+
+        const emailBtn = createEl("button", { type: "button", className: "btn btn-outline btn-sm" }, s.btnEmail);
+        emailBtn.addEventListener("click", () => openEmailStudio(env));
 
         const openLink = createEl(
           "a",
@@ -1894,7 +2705,7 @@
         const delBtn = createEl("button", { type: "button", className: "btn btn-danger btn-sm" }, s.btnDelete);
         delBtn.addEventListener("click", () => openDeleteConfirm(env));
 
-        actionsWrap.append(copyBtn, openLink, editBtn, delBtn);
+        actionsWrap.append(copyBtn, emailBtn, openLink, editBtn, delBtn);
         tdActions.appendChild(actionsWrap);
 
         tr.append(tdIdx, thName, tdActions);
@@ -1925,6 +2736,7 @@
         nameEn: Number(mapSelects.nameEn.value),
         position: Number(mapSelects.position.value),
         company: Number(mapSelects.company.value),
+        email: Number(mapSelects.email.value),
         theme: csvMapping.theme ?? -1,
         tone: csvMapping.tone ?? -1,
       };
@@ -1955,7 +2767,7 @@
 
       if (bulkDrafts.length === 0) {
         const tr = document.createElement("tr");
-        tr.appendChild(createEl("td", { colspan: "7", className: "empty-state" }, s.msgNoValidRows));
+        tr.appendChild(createEl("td", { colspan: "8", className: "empty-state" }, s.msgNoValidRows));
         csvPreviewTbody.appendChild(tr);
         return;
       }
@@ -1964,9 +2776,9 @@
         const tr = document.createElement("tr");
         const tdNo = createEl("td", {}, String(idx + 1));
 
-        const makeCellInput = (field, placeholder) => {
+        const makeCellInput = (field, placeholder, inputType = "text") => {
           const td = document.createElement("td");
-          const input = createEl("input", { type: "text", className: "preview-input", placeholder, value: draft[field] || "" });
+          const input = createEl("input", { type: inputType, className: "preview-input", placeholder, value: draft[field] || "" });
           input.addEventListener("input", () => { draft[field] = input.value.trim(); });
           td.appendChild(input);
           return td;
@@ -1976,6 +2788,7 @@
         const tdEn = makeCellInput("en", s.thNameEn);
         const tdRoleKm = makeCellInput("roleKm", s.thRoleKm);
         const tdRoleEn = makeCellInput("roleEn", s.thRoleEn);
+        const tdEmail = makeCellInput("email", "client@company.com", "email");
 
         const tdTheme = document.createElement("td");
         const themeSel = createEl("select", { className: "preview-input" });
@@ -1995,7 +2808,7 @@
         });
         tdDel.appendChild(rmBtn);
 
-        tr.append(tdNo, tdKm, tdEn, tdRoleKm, tdRoleEn, tdTheme, tdDel);
+        tr.append(tdNo, tdKm, tdEn, tdRoleKm, tdRoleEn, tdEmail, tdTheme, tdDel);
         csvPreviewTbody.appendChild(tr);
       });
     }
@@ -2051,17 +2864,11 @@
 
     downloadSampleCsvBtn.addEventListener("click", () => {
       const sample =
-        "\uFEFFName,Position,Company\r\n" +
-        'Mr. Sok Chantrea,Managing Director,"ABC Bank Plc."\r\n' +
-        'Ms. Dara Pisey,Head of Legal,"Cambodia Holdings Co., Ltd."\r\n' +
-        'លោក វង្ស សុខា,អគ្គនាយក,"ក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក."\r\n';
-      const blob = new Blob([sample], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "ann-associates-client-list-sample.csv";
-      a.click();
-      URL.revokeObjectURL(url);
+        "\uFEFFName,Position,Company,Email\r\n" +
+        'Mr. Sok Chantrea,Managing Director,"ABC Bank Plc.",sok.chantrea@abcbank.com\r\n' +
+        'Ms. Dara Pisey,Head of Legal,"Cambodia Holdings Co., Ltd.",dara.pisey@cambodiaholdings.com\r\n' +
+        'លោក វង្ស សុខា,អគ្គនាយក,"ក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",sokha@ann-associates.com\r\n';
+      downloadTextFile("ann-associates-client-list-sample.csv", sample, "text/csv;charset=utf-8");
     });
 
     generateBulkBtn.addEventListener("click", async () => {
@@ -2152,6 +2959,8 @@
       editCompany.value = env ? env.companyName || "" : "";
       editRoleKm.value = env ? env.roleKm || "" : "";
       editRoleEn.value = env ? env.roleEn || "" : "";
+      editEmail.value = env ? env.email || "" : "";
+      resetFieldValidationState(editEmail);
 
       uploadedGuestDataUrl = "";
       editGuestFile.value = "";
@@ -2164,11 +2973,16 @@
       editCustomSender.checked = hasCustSender;
       editSenderFields.hidden = !hasCustSender;
       editSenderDetails.open = hasCustSender;
-      editSenderKm.value = env ? env.senderKm || "" : "";
-      editSenderEn.value = env ? env.senderEn || "" : "";
-      editSenderTitleKm.value = env ? env.senderTitleKm || "" : "";
-      editSenderTitleEn.value = env ? env.senderTitleEn || "" : "";
-      editShowSenderPhoto.checked = env ? env.showSenderPhoto !== false : true;
+      editSenderKm.value = hasCustSender ? env.senderKm || "" : "";
+      editSenderEn.value = hasCustSender ? env.senderEn || "" : "";
+      editSenderTitleKm.value = hasCustSender ? env.senderTitleKm || "" : "";
+      editSenderTitleEn.value = hasCustSender ? env.senderTitleEn || "" : "";
+      uploadedSenderDataUrl = "";
+      editSenderFile.value = "";
+      editSenderUrl.value = "";
+      keepExistingSenderPhoto = Boolean(hasCustSender && env.hasCustomSenderPhoto);
+      editShowSenderPhoto.checked = Boolean(hasCustSender && env.hasCustomSenderPhoto && env.showSenderPhoto !== false);
+      syncSenderPhotoPreview();
 
       const activeTheme = env ? env.theme || "coltd" : "coltd";
       editForm.querySelectorAll('input[name="edit-theme"]').forEach((r) => { r.checked = r.value === activeTheme; });
@@ -2201,9 +3015,26 @@
         return;
       }
 
+      const rawEmail = editEmail.value.trim();
+      if (rawEmail && !editEmail.validity.valid) {
+        syncFieldValidationAria(editEmail, true);
+        showEditFeedback(s.invalidEmailMsg, true);
+        editEmail.focus();
+        return;
+      }
+
       const theme = editForm.querySelector('input[name="edit-theme"]:checked')?.value || "coltd";
       const tone = editForm.querySelector('input[name="edit-tone"]:checked')?.value || "collaborator";
       const customSender = editCustomSender.checked;
+      const customSenderKmVal = customSender ? editSenderKm.value.trim() : "";
+      const customSenderEnVal = customSender ? editSenderEn.value.trim() : "";
+      if (customSender && !customSenderKmVal && !customSenderEnVal) {
+        showEditFeedback(s.msgNeedCustomSenderName, true);
+        editSenderKm.focus();
+        return;
+      }
+      const senderPhotoVal = customSender ? uploadedSenderDataUrl || editSenderUrl.value.trim() : "";
+      const hasEffectiveSenderPhoto = Boolean(customSender && (senderPhotoVal || keepExistingSenderPhoto));
       const guestImgVal = isGeneral ? "" : uploadedGuestDataUrl || editGuestUrl.value.trim();
       const payload = {
         pageType: "founder",
@@ -2213,22 +3044,24 @@
         roleKm: isGeneral ? "" : editRoleKm.value.trim(),
         roleEn: isGeneral ? "" : editRoleEn.value.trim(),
         companyName: isGeneral ? "" : editCompany.value.trim(),
+        email: rawEmail,
         guestImg: guestImgVal,
         theme,
         tone,
         showCorp: editShowCorp.checked,
         hasCustomSender: customSender,
-        senderKm: customSender ? editSenderKm.value.trim() : "",
-        senderEn: customSender ? editSenderEn.value.trim() : "",
+        senderKm: customSenderKmVal,
+        senderEn: customSenderEnVal,
         senderTitleKm: customSender ? editSenderTitleKm.value.trim() : "",
         senderTitleEn: customSender ? editSenderTitleEn.value.trim() : "",
         hasCustomTitleKm: customSender && Boolean(editSenderTitleKm.value.trim()),
         hasCustomTitleEn: customSender && Boolean(editSenderTitleEn.value.trim()),
-        showSenderPhoto: customSender ? editShowSenderPhoto.checked : true,
+        senderPhoto: senderPhotoVal,
+        showSenderPhoto: customSender ? Boolean(editShowSenderPhoto.checked && hasEffectiveSenderPhoto) : true,
       };
       if (editingToken) {
         payload.keepExistingGuestImg = !isGeneral && keepExistingGuestImg && !guestImgVal;
-        payload.keepExistingSenderPhoto = true;
+        payload.keepExistingSenderPhoto = Boolean(customSender && keepExistingSenderPhoto && !senderPhotoVal);
       }
 
       editSaveBtn.disabled = true;
@@ -2290,6 +3123,335 @@
       }
     });
 
+    /* ===========================================================
+       4. EMAIL & ENVELOPE STUDIO (LIVE PREVIEW, DIRECT SEND, GMAIL / .EML)
+       =========================================================== */
+    function getSelectedEmailLayout() {
+      return emailSendForm.querySelector('input[name="email-layout"]:checked')?.value || "combined";
+    }
+
+    function getSelectedEmailLang() {
+      return emailSendForm.querySelector('input[name="email-lang"]:checked')?.value || "bilingual";
+    }
+
+    function showEmailFeedback(msg, type = "info") {
+      if (!msg) {
+        emailDialogFeedback.hidden = true;
+        emailDialogFeedback.textContent = "";
+        return;
+      }
+      emailDialogFeedback.textContent = msg;
+      emailDialogFeedback.className = `status-banner${type === "error" ? " is-error" : type === "success" ? " is-success" : ""}`;
+      emailDialogFeedback.hidden = false;
+    }
+
+    function updateEmailStudioPreview() {
+      if (!activeEmailEnvelope) return;
+      const layout = getSelectedEmailLayout();
+      const emailLang = getSelectedEmailLang();
+      const envWithUrl = {
+        ...activeEmailEnvelope,
+        shortUrl: activeEmailEnvelope.shortUrl || `${window.location.origin}${activeEmailEnvelope.shortPath}`,
+      };
+
+      if (!emailSubjectDirty) {
+        emailSubjectInput.value = getDefaultEmailSubject(envWithUrl, { language: emailLang });
+      }
+      if (!emailBtnDirty) {
+        emailBtnLabelInput.value = getDefaultButtonLabel(emailLang);
+      }
+      emailIntroInput.placeholder = getDefaultIntroLines(envWithUrl, { language: emailLang }).join("\n");
+
+      activeEmailBuilt = buildEnvelopeEmail(envWithUrl, {
+        origin: window.location.origin,
+        layout,
+        language: emailLang,
+        customSubject: emailSubjectInput.value.trim(),
+        customButtonLabel: emailBtnLabelInput.value.trim(),
+        customIntro: emailIntroInput.value.trim(),
+      });
+
+      emailPreviewFrame.srcdoc = activeEmailBuilt.html;
+    }
+
+    function openEmailStudio(env) {
+      const s = t();
+      activeEmailEnvelope = env;
+      emailSubjectDirty = false;
+      emailBtnDirty = false;
+      showEmailFeedback("");
+      renderProviderChips();
+
+      const displayName = env.isGeneral ? s.generalBadge : env.km || env.en || env.token;
+      emailDialogTitle.textContent = s.emailStudioTitle;
+      emailDialogSubtitle.textContent = s.emailStudioSub(displayName);
+
+      emailToInput.value = env.email || "";
+      resetFieldValidationState(emailToInput);
+      emailSaveAddress.checked = true;
+      emailIntroInput.value = "";
+
+      emailSendForm.querySelectorAll('input[name="email-layout"]').forEach((r) => {
+        r.checked = r.value === "combined";
+      });
+      emailSendForm.querySelectorAll('input[name="email-lang"]').forEach((r) => {
+        r.checked = r.value === "bilingual";
+      });
+
+      updateEmailStudioPreview();
+      emailDialog.showModal();
+    }
+
+    emailDialogClose.addEventListener("click", () => emailDialog.close());
+    emailSendForm.querySelectorAll('input[name="email-layout"], input[name="email-lang"]').forEach((r) => {
+      r.addEventListener("change", updateEmailStudioPreview);
+    });
+    emailSubjectInput.addEventListener("input", () => {
+      emailSubjectDirty = emailSubjectInput.value.trim().length > 0;
+      updateEmailStudioPreview();
+    });
+    emailBtnLabelInput.addEventListener("input", () => {
+      emailBtnDirty = emailBtnLabelInput.value.trim().length > 0;
+      updateEmailStudioPreview();
+    });
+    emailIntroInput.addEventListener("input", updateEmailStudioPreview);
+
+    emailCopyRichBtn.addEventListener("click", async () => {
+      if (!activeEmailBuilt) updateEmailStudioPreview();
+      if (!activeEmailBuilt) return;
+      const ok = await copyRichHtmlEmail(activeEmailBuilt.clipboardHtml, activeEmailBuilt.text);
+      showEmailFeedback(ok ? t().msgRichCopied : t().msgNetErr, ok ? "success" : "error");
+    });
+
+    emailOpenGmailBtn.addEventListener("click", async () => {
+      if (!activeEmailBuilt) updateEmailStudioPreview();
+      if (!activeEmailBuilt) return;
+      await copyRichHtmlEmail(activeEmailBuilt.clipboardHtml, activeEmailBuilt.text);
+      const gmailUrl = buildGmailComposeUrl({
+        to: emailToInput.value.trim(),
+        subject: activeEmailBuilt.subject,
+        body: "",
+      });
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      showEmailFeedback(t().msgGmailOpened, "success");
+    });
+
+    emailDownloadEmlBtn.addEventListener("click", () => {
+      if (!activeEmailBuilt || !activeEmailEnvelope) updateEmailStudioPreview();
+      if (!activeEmailBuilt || !activeEmailEnvelope) return;
+      const emlContent = buildEmlFile({
+        to: emailToInput.value.trim(),
+        from: emailConfig.emailFrom || "",
+        subject: activeEmailBuilt.subject,
+        html: activeEmailBuilt.html,
+        text: activeEmailBuilt.text,
+      });
+      const safeFileBase = (activeEmailEnvelope.slug || activeEmailEnvelope.token || "envelope")
+        .replace(/[^a-zA-Z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 48) || "envelope";
+      downloadTextFile(`${safeFileBase}-new-year-2027.eml`, emlContent, "message/rfc822;charset=utf-8");
+      showEmailFeedback(t().msgEmlDownloaded, "success");
+    });
+
+    emailCopyHtmlBtn.addEventListener("click", async () => {
+      if (!activeEmailBuilt) updateEmailStudioPreview();
+      if (!activeEmailBuilt) return;
+      const ok = await copyText(activeEmailBuilt.html);
+      showEmailFeedback(ok ? t().msgHtmlCopied : t().msgNetErr, ok ? "success" : "error");
+    });
+
+    emailSendForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeEmailEnvelope) return;
+      const s = t();
+      const toVal = emailToInput.value.trim();
+      if (!toVal || !emailToInput.validity.valid) {
+        syncFieldValidationAria(emailToInput, true);
+        showEmailFeedback(s.invalidEmailMsg, "error");
+        emailToInput.focus();
+        return;
+      }
+
+      emailSendNowBtn.disabled = true;
+      showEmailFeedback(s.msgEmailSending, "info");
+
+      try {
+        const resp = await fetch(`/api/envelopes/${encodeURIComponent(activeEmailEnvelope.token)}/send-email`, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            to: toVal,
+            saveEmail: emailSaveAddress.checked,
+            layout: getSelectedEmailLayout(),
+            language: getSelectedEmailLang(),
+            subject: emailSubjectInput.value.trim(),
+            buttonLabel: emailBtnLabelInput.value.trim(),
+            introMessage: emailIntroInput.value.trim(),
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 401 || data.requiresAdminLogin) { redirectToLogin(); return; }
+        if (!resp.ok) {
+          showEmailFeedback(data.error || `HTTP ${resp.status}`, "error");
+          if (data.envelope) await loadEnvelopes();
+          return;
+        }
+
+        if (data.envelope) {
+          activeEmailEnvelope = data.envelope;
+          highlightedTokens = new Set([data.envelope.token]);
+        }
+        showEmailFeedback(s.msgEmailSentOk(toVal), "success");
+        showBanner(s.msgEmailSentOk(toVal), "success");
+        await loadEnvelopes();
+      } catch {
+        showEmailFeedback(s.msgNetErr, "error");
+      } finally {
+        emailSendNowBtn.disabled = false;
+      }
+    });
+
+    /* ===========================================================
+       5. BULK EMAIL SENDER MODAL
+       =========================================================== */
+    function showBulkEmailFeedback(msg, type = "info") {
+      if (!msg) {
+        bulkEmailFeedback.hidden = true;
+        bulkEmailFeedback.textContent = "";
+        return;
+      }
+      bulkEmailFeedback.textContent = msg;
+      bulkEmailFeedback.className = `status-banner${type === "error" ? " is-error" : type === "success" ? " is-success" : ""}`;
+      bulkEmailFeedback.hidden = false;
+    }
+
+    function getEnvelopesWithEmail() {
+      return savedEnvelopes.filter((env) => String(env.email || "").trim().length > 0);
+    }
+
+    function renderBulkEmailList() {
+      const s = t();
+      const eligible = getEnvelopesWithEmail();
+      bulkEmailList.replaceChildren();
+      bulkEmailCountLabel.textContent = s.bulkEmailCount(bulkSelectedTokens.size, eligible.length, savedEnvelopes.length);
+
+      if (eligible.length === 0) {
+        bulkEmailList.appendChild(createEl("p", { className: "empty-state" }, s.bulkEmailEmpty));
+        return;
+      }
+
+      eligible.forEach((env) => {
+        const label = createEl("label", { className: "bulk-email-item" });
+        const cb = createEl("input", { type: "checkbox" });
+        cb.checked = bulkSelectedTokens.has(env.token);
+        cb.addEventListener("change", () => {
+          if (cb.checked) bulkSelectedTokens.add(env.token);
+          else bulkSelectedTokens.delete(env.token);
+          bulkEmailCountLabel.textContent = t().bulkEmailCount(
+            bulkSelectedTokens.size,
+            eligible.length,
+            savedEnvelopes.length
+          );
+        });
+
+        const meta = createEl("div", { className: "bulk-email-meta" });
+        const displayName = env.isGeneral ? s.generalBadge : env.km || env.en || env.token;
+        meta.appendChild(createEl("span", { className: "cell-name-km" }, displayName));
+        meta.appendChild(createEl("span", { className: "cell-email" }, env.email));
+
+        label.append(cb, meta);
+        if (Number(env.emailSendCount || 0) > 0) {
+          label.appendChild(createEl("span", { className: "pill-badge pill-sent" }, s.emailSentBadge(Number(env.emailSendCount))));
+        } else if (env.emailLastStatus === "failed") {
+          label.appendChild(createEl("span", { className: "pill-badge pill-failed" }, s.emailFailedBadge));
+        }
+
+        bulkEmailList.appendChild(label);
+      });
+    }
+
+    function openBulkEmailModal() {
+      showBulkEmailFeedback("");
+      renderProviderChips();
+      const eligible = getEnvelopesWithEmail();
+      bulkSelectedTokens = new Set(
+        eligible.filter((env) => Number(env.emailSendCount || 0) === 0).map((env) => env.token)
+      );
+      if (bulkSelectedTokens.size === 0 && eligible.length > 0) {
+        bulkSelectedTokens = new Set(eligible.map((env) => env.token));
+      }
+      renderBulkEmailList();
+      bulkEmailDialog.showModal();
+    }
+
+    openBulkEmailBtn.addEventListener("click", openBulkEmailModal);
+    bulkEmailClose.addEventListener("click", () => bulkEmailDialog.close());
+    bulkEmailCancelBtn.addEventListener("click", () => bulkEmailDialog.close());
+
+    bulkSelectUnsentBtn.addEventListener("click", () => {
+      bulkSelectedTokens = new Set(
+        getEnvelopesWithEmail().filter((env) => Number(env.emailSendCount || 0) === 0).map((env) => env.token)
+      );
+      renderBulkEmailList();
+    });
+    bulkSelectAllBtn.addEventListener("click", () => {
+      bulkSelectedTokens = new Set(getEnvelopesWithEmail().map((env) => env.token));
+      renderBulkEmailList();
+    });
+    bulkSelectNoneBtn.addEventListener("click", () => {
+      bulkSelectedTokens.clear();
+      renderBulkEmailList();
+    });
+
+    bulkExportCsvBtn.addEventListener("click", () => {
+      const csv = generateEnvelopesCsvExport(savedEnvelopes, window.location.origin);
+      downloadTextFile("ann-associates-envelopes-with-emails.csv", csv, "text/csv;charset=utf-8");
+      showBulkEmailFeedback(t().msgExported(savedEnvelopes.length), "success");
+    });
+
+    bulkEmailSendBtn.addEventListener("click", async () => {
+      const s = t();
+      const tokens = Array.from(bulkSelectedTokens);
+      if (tokens.length === 0) {
+        showBulkEmailFeedback(s.bulkEmailNeedSelect, "error");
+        return;
+      }
+
+      bulkEmailSendBtn.disabled = true;
+      showBulkEmailFeedback(s.bulkEmailSending(tokens.length), "info");
+
+      try {
+        const resp = await fetch("/api/envelopes/send-email-bulk", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            tokens,
+            layout: bulkEmailLayout.value,
+            language: bulkEmailLang.value,
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 401 || data.requiresAdminLogin) { redirectToLogin(); return; }
+        if (!resp.ok) {
+          showBulkEmailFeedback(data.error || `HTTP ${resp.status}`, "error");
+          return;
+        }
+
+        const summary = s.bulkEmailDone(data.sentCount || 0, data.failedCount || 0, data.skippedCount || 0);
+        showBulkEmailFeedback(summary, (data.failedCount || 0) > 0 && (data.sentCount || 0) === 0 ? "error" : "success");
+        showBanner(summary, "success");
+        await loadEnvelopes();
+        renderBulkEmailList();
+      } catch {
+        showBulkEmailFeedback(s.msgNetErr, "error");
+      } finally {
+        bulkEmailSendBtn.disabled = false;
+      }
+    });
+
     openCsvBtn.addEventListener("click", () => {
       csvStudioPanel.hidden = !csvStudioPanel.hidden;
       if (!csvStudioPanel.hidden) csvStudioPanel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2299,6 +3461,7 @@
     quickGeneralBtn.addEventListener("click", () => openEditModal(null, { presetGeneral: true }));
 
     applyLanguage(lang);
+    loadEmailConfig();
     loadEnvelopes();
   </script>
 </body>

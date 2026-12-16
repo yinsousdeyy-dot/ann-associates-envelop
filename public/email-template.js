@@ -1,0 +1,642 @@
+/**
+ * Pure ESM email template, rich-clipboard HTML fragment, Gmail compose link,
+ * and RFC-5322 .eml draft generator shared across the Admin UI (/admin),
+ * Cloudflare Worker / Vercel API, and automated tests.
+ */
+
+export const EMAIL_THEME_CONFIG = {
+  coltd: {
+    firmName: "ANN & Associates Co., Ltd.",
+    firmSignoff: "ANN & ASSOCIATES CO., LTD.",
+    firmNameKm: "ក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
+    headerBg: "#4c1e15",
+    headerAccent: "#e2725b",
+    btnBg: "#b84a34",
+    btnHoverBg: "#9f3c28",
+    btnBorder: "#e8c670",
+    pillAccent: "#fdf3e7",
+    borderGold: "#d4af5a",
+    goldText: "#f8efc4",
+    imagePath: "/images/email-envelope-coltd.jpg",
+  },
+  lawfirm: {
+    firmName: "ANN & Associates Law Firm",
+    firmSignoff: "ANN & ASSOCIATES LAW FIRM",
+    firmNameKm: "ការិយាល័យមេធាវី អាន & អាសូស៊ីអេត",
+    headerBg: "#173c14",
+    headerAccent: "#3cc60e",
+    btnBg: "#256f1a",
+    btnHoverBg: "#1d5914",
+    btnBorder: "#e8c670",
+    pillAccent: "#eff8ec",
+    borderGold: "#d4af5a",
+    goldText: "#f8efc4",
+    imagePath: "/images/email-envelope-lawfirm.jpg",
+  },
+  academy: {
+    firmName: "ANN & Associates Academy",
+    firmSignoff: "ANN & ASSOCIATES ACADEMY",
+    firmNameKm: "វិទ្យាស្ថាន អាន & អាសូស៊ីអេត",
+    headerBg: "#450810",
+    headerAccent: "#fc1e26",
+    btnBg: "#a6131d",
+    btnHoverBg: "#880e16",
+    btnBorder: "#e8c670",
+    pillAccent: "#fdf0f1",
+    borderGold: "#d4af5a",
+    goldText: "#f8efc4",
+    imagePath: "/images/email-envelope-academy.jpg",
+  },
+};
+
+const WISHING_CARD_TOKEN_REGEX = /\[(?:wishing\s*card|កាតជូនពរ|envelope\s*link)\]/gi;
+
+function escapeEmailHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function cleanSingleLine(value, maxLen = 200) {
+  return String(value ?? "")
+    .replace(/[\r\n\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function safeHttpUrl(rawUrl, fallback = "https://ann-associates.com") {
+  const s = String(rawUrl ?? "").trim();
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(s)) return s;
+  return fallback;
+}
+
+function resolveAbsoluteUrl(pathOrUrl, origin = "") {
+  const s = String(pathOrUrl ?? "").trim();
+  if (/^https?:\/\//i.test(s)) return safeHttpUrl(s);
+  const cleanOrigin = String(origin ?? "").trim().replace(/\/+$/, "");
+  if (cleanOrigin && /^https?:\/\//i.test(cleanOrigin)) {
+    const cleanPath = s.startsWith("/") ? s : `/${s}`;
+    return safeHttpUrl(`${cleanOrigin}${cleanPath}`);
+  }
+  return s || "/images/email-envelope-coltd.jpg";
+}
+
+function getThemeConfig(theme) {
+  return EMAIL_THEME_CONFIG[theme] || EMAIL_THEME_CONFIG.coltd;
+}
+
+function getSenderDisplay(envelope, themeCfg) {
+  if (envelope?.pageType === "normal") {
+    const firm = cleanSingleLine(envelope.from || themeCfg.firmName, 80);
+    return { km: firm, en: firm, combined: firm };
+  }
+  const hasCustom = Boolean(envelope?.hasCustomSender);
+  if (hasCustom) {
+    // Custom sender rule: NEVER fall back to default founder Ann Sovathana's name
+    const km = cleanSingleLine(envelope?.senderKm || "", 64);
+    const en = cleanSingleLine(envelope?.senderEn || "", 64);
+    const combined =
+      km && en && km.toLowerCase() !== en.toLowerCase()
+        ? `${km} (${en})`
+        : km || en || themeCfg.firmName;
+    return { km, en, combined };
+  }
+  const km = "លោក អាន សុវឌ្ឍនា";
+  const en = "Ann Sovathana";
+  return { km, en, combined: `${km} (${en})` };
+}
+
+export function getDefaultEmailSubject(envelope, { language = "bilingual" } = {}) {
+  const themeCfg = getThemeConfig(envelope?.theme);
+
+  if (language === "km") {
+    return `សួស្តីឆ្នាំថ្មី ២០២៧ និងអំណរគុណដ៏កក់ក្តៅពី ${themeCfg.firmNameKm}`;
+  }
+  if (language === "en") {
+    return `Happy New Year & Warmest Thanks from ${themeCfg.firmName}`;
+  }
+  return `សួស្តីឆ្នាំថ្មី ២០២៧ • Happy New Year & Warmest Thanks from ${themeCfg.firmName}`;
+}
+
+export function getDefaultButtonLabel(language = "bilingual") {
+  if (language === "km") return "បើកសំបុត្រជូនពរឆ្នាំថ្មី ✉";
+  if (language === "en") return "Open Your Wishing Card ✉";
+  return "បើកសំបុត្រជូនពរ • Open Your Wishing Card ✉";
+}
+
+export function getDefaultInlineLinkLabel(language = "bilingual") {
+  if (language === "km") return "កាតជូនពរឆ្នាំថ្មី (wishing card)";
+  return "wishing card";
+}
+
+export function getDefaultIntroLines(envelope, { language = "bilingual" } = {}) {
+  const themeCfg = getThemeConfig(envelope?.theme);
+  const kmLines = [
+    `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ ពីយើងខ្ញុំទាំងអស់គ្នានៅ ${themeCfg.firmNameKm}!`,
+    "ក្នុងឱកាសឈានចូលឆ្នាំថ្មី ២០២៧ យើងខ្ញុំសូមផ្ញើជូននូវពាក្យជូនពរដ៏កក់ក្តៅ និងសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅដែលលោកអ្នកជាផ្នែកដ៏សំខាន់នៃបណ្តាញសហការរបស់យើងខ្ញុំ។ យើងខ្ញុំសង្ឃឹមថានឹងបន្តកិច្ចសហប្រតិបត្តិការដ៏ល្អប្រសើរជាមួយលោកអ្នកក្នុងឆ្នាំថ្មីនេះ។",
+    "យើងខ្ញុំបានរៀបចំកាតជូនពរឆ្នាំថ្មីដ៏ពិសេសសម្រាប់លោកអ្នក — សូមចុចលើរូបសំបុត្រខាងក្រោម ឬបើកលីងទីនេះ៖",
+    "[wishing card]",
+  ];
+
+  const enLines = [
+    `Happy New Year from all of us at ${themeCfg.firmName}!`,
+    "As we welcome 2027, we want to send our warmest greetings and thank you for being part of our professional network. It has been a pleasure connecting with you, and we look forward to staying in touch and exploring opportunities to collaborate in the year ahead.",
+    "We have prepared a special New Year wishing card for you—please click the envelope image below or open the link here:",
+    "[wishing card]",
+  ];
+
+  if (language === "km") return kmLines;
+  if (language === "en") return enLines;
+  return [
+    `សួស្តីឆ្នាំថ្មី ២០២៧ ពី ${themeCfg.firmNameKm}! យើងខ្ញុំសូមថ្លែងអំណរគុណ និងផ្ញើជូនកាតជូនពរឆ្នាំថ្មីដ៏ពិសេសសម្រាប់លោកអ្នក — សូមចុចលើរូបសំបុត្រ ឬលីងខាងក្រោម។`,
+    ...enLines,
+  ];
+}
+
+function getClosingWishLines(language) {
+  const kmLine = "សូមជូនពរលោកអ្នក និងក្រុមការងារ ទទួលបាននូវសុខភាពល្អ សុភមង្គល និងភាពជោគជ័យត្រចះត្រចង់ក្នុងឆ្នាំថ្មី!";
+  const enLine = "Wishing you and your team a joyful, healthy, and prosperous New Year!";
+  if (language === "km") return [kmLine];
+  if (language === "en") return [enLine];
+  return [kmLine, enLine];
+}
+
+function renderLineWithClickableLinkHtml(line, { envelopeUrl, linkColor, linkLabel }) {
+  const safeHref = escapeEmailHtml(envelopeUrl);
+  const safeLabel = escapeEmailHtml(linkLabel);
+  const anchorHtml = `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" style="color:${linkColor};font-weight:700;text-decoration:underline;">${safeLabel}</a>`;
+
+  let out = "";
+  let lastIdx = 0;
+  let matched = false;
+  WISHING_CARD_TOKEN_REGEX.lastIndex = 0;
+  let m;
+  while ((m = WISHING_CARD_TOKEN_REGEX.exec(line)) !== null) {
+    matched = true;
+    out += escapeEmailHtml(line.slice(lastIdx, m.index));
+    out += anchorHtml;
+    lastIdx = m.index + m[0].length;
+  }
+  out += escapeEmailHtml(line.slice(lastIdx));
+  return { html: out, matched };
+}
+
+function renderLineWithClickableLinkText(line, { envelopeUrl, linkLabel }) {
+  WISHING_CARD_TOKEN_REGEX.lastIndex = 0;
+  if (!WISHING_CARD_TOKEN_REGEX.test(line)) return { text: line, matched: false };
+  WISHING_CARD_TOKEN_REGEX.lastIndex = 0;
+  return {
+    text: line.replace(WISHING_CARD_TOKEN_REGEX, `${linkLabel}: ${envelopeUrl}`),
+    matched: true,
+  };
+}
+
+function buildSalutation(envelope, language) {
+  const isGeneral = Boolean(envelope?.isGeneral);
+  const km = cleanSingleLine(envelope?.km || "", 64);
+  const en = cleanSingleLine(envelope?.en || "", 64);
+  const roleKm = cleanSingleLine(envelope?.roleKm || "", 100);
+  const roleEn = cleanSingleLine(envelope?.roleEn || "", 100);
+
+  if (isGeneral) {
+    if (language === "km") {
+      return { lines: ["សូមគោរពជូន ដៃគូសហការ អតិថិជន និងមិត្តភក្តិជាទីគោរព,"], roleLine: "" };
+    }
+    if (language === "en") {
+      return { lines: ["Dear Valued Partner, Client, and Friend,"], roleLine: "" };
+    }
+    return {
+      lines: ["សូមគោរពជូន ដៃគូសហការ អតិថិជន និងមិត្តភក្តិជាទីគោរព", "Dear Valued Partner, Client, and Friend,"],
+      roleLine: "",
+    };
+  }
+
+  const lines = [];
+  if (language === "km") {
+    lines.push(`សូមគោរពជូន ${km || en}`);
+  } else if (language === "en") {
+    lines.push(`Dear ${en || km},`);
+  } else {
+    if (km) lines.push(`សូមគោរពជូន ${km}`);
+    if (en) lines.push(`Dear ${en},`);
+    if (lines.length === 0) lines.push("Dear Valued Partner, Client, and Friend,");
+  }
+
+  const roleLine =
+    language === "km"
+      ? roleKm || roleEn
+      : language === "en"
+        ? roleEn || roleKm
+        : roleKm && roleEn && roleKm.toLowerCase() !== roleEn.toLowerCase()
+          ? `${roleKm} • ${roleEn}`
+          : roleKm || roleEn;
+
+  return { lines, roleLine };
+}
+
+/**
+ * Generates a luxury, email-client-safe HTML email (table-based inline CSS + Outlook VML
+ * button fallback), a Gmail/Outlook rich-clipboard HTML fragment, and a plain-text fallback.
+ */
+export function buildEnvelopeEmail(envelope = {}, options = {}) {
+  const themeKey = EMAIL_THEME_CONFIG[envelope.theme] ? envelope.theme : "coltd";
+  const themeCfg = getThemeConfig(themeKey);
+  const language = ["bilingual", "km", "en"].includes(options.language) ? options.language : "bilingual";
+  const layout = ["combined", "button", "image"].includes(options.layout) ? options.layout : "combined";
+  const origin = String(options.origin || "").trim().replace(/\/+$/, "");
+
+  const envelopeUrl = safeHttpUrl(
+    envelope.shortUrl || (origin && envelope.shortPath ? `${origin}${envelope.shortPath}` : ""),
+    "https://ann-associates.com"
+  );
+  const imageUrl = resolveAbsoluteUrl(themeCfg.imagePath, origin);
+  const sender = getSenderDisplay(envelope, themeCfg);
+
+  const subject = cleanSingleLine(
+    options.customSubject || getDefaultEmailSubject(envelope, { language }),
+    180
+  );
+  const buttonLabel = cleanSingleLine(
+    options.customButtonLabel || getDefaultButtonLabel(language),
+    80
+  );
+
+  const customIntro = String(options.customIntro || "").trim();
+  const introLines = customIntro
+    ? customIntro
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .slice(0, 10)
+    : getDefaultIntroLines(envelope, { language });
+
+  const inlineLinkLabel = cleanSingleLine(
+    options.customLinkLabel || getDefaultInlineLinkLabel(language),
+    60
+  );
+  const closingLines = getClosingWishLines(language);
+
+  const salutation = buildSalutation(envelope, language);
+  const showImage = layout === "combined" || layout === "image";
+  const showBigButton = layout === "combined" || layout === "button";
+
+  const eyebrowText =
+    language === "km"
+      ? "សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧"
+      : language === "en"
+        ? "HAPPY NEW YEAR 2027"
+        : "សួស្តីឆ្នាំថ្មី ២០២៧ • HAPPY NEW YEAR 2027";
+
+  const tapHintText =
+    language === "km"
+      ? "ចុចលើសំបុត្រ ឬប៊ូតុងខាងក្រោម — គេហទំព័រសំបុត្រជូនពរនឹងបើកឡើងភ្លាមៗ"
+      : language === "en"
+        ? "Click the envelope image or button below to open your sealed 3D wishing card"
+        : "ចុចលើសំបុត្រ ឬប៊ូតុងខាងក្រោម • Click to open your sealed 3D wishing card";
+
+  const fallbackLabel =
+    language === "km"
+      ? "ប្រសិនបើប៊ូតុងមិនដំណើរការ សូមចុចលីងផ្ទាល់នេះ៖"
+      : language === "en"
+        ? "If the button does not open, use this direct link:"
+        : "ប្រសិនបើប៊ូតុងមិនដំណើរការ • Direct link:";
+
+  const regardsLabel =
+    language === "km"
+      ? "ដោយក្តីគោរពដ៏ខ្ពង់ខ្ពស់,"
+      : language === "en"
+        ? "Warmest regards,"
+        : "ដោយក្តីគោរពដ៏ខ្ពង់ខ្ពស់ • Warmest regards,";
+
+  const salutationHtml = salutation.lines
+    .map(
+      (line, idx) =>
+        `<p style="margin:0 0 ${idx === salutation.lines.length - 1 ? 6 : 4}px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:${idx === 0 ? 18 : 16}px;line-height:1.45;font-weight:700;color:${themeCfg.headerBg};">${escapeEmailHtml(line)}</p>`
+    )
+    .join("\n");
+
+  const roleHtml = salutation.roleLine
+    ? `<p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.5;color:#6e5544;font-weight:500;">${escapeEmailHtml(salutation.roleLine)}</p>`
+    : `<div style="height:8px;line-height:8px;font-size:8px;">&nbsp;</div>`;
+
+  let hasInlineWishingCardLink = false;
+  const introHtmlParts = introLines.map((line) => {
+    const isStandaloneLinkToken = /^\[(?:wishing\s*card|កាតជូនពរ|envelope\s*link)\]$/i.test(line);
+    const rendered = renderLineWithClickableLinkHtml(line, {
+      envelopeUrl,
+      linkColor: themeCfg.btnBg,
+      linkLabel: inlineLinkLabel,
+    });
+    if (rendered.matched) hasInlineWishingCardLink = true;
+    if (isStandaloneLinkToken) {
+      return `<p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;">&#128140; ${rendered.html}</p>`;
+    }
+    return `<p style="margin:0 0 12px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.7;color:#3d2922;">${rendered.html}</p>`;
+  });
+
+  if (!hasInlineWishingCardLink) {
+    const fallbackInline = renderLineWithClickableLinkHtml("[wishing card]", {
+      envelopeUrl,
+      linkColor: themeCfg.btnBg,
+      linkLabel: inlineLinkLabel,
+    });
+    introHtmlParts.push(
+      `<p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;">&#128140; ${fallbackInline.html}</p>`
+    );
+  }
+  const introHtml = introHtmlParts.join("\n");
+
+  const closingWishHtml = closingLines
+    .map(
+      (line) =>
+        `<p style="margin:0 0 10px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.65;color:#3d2922;font-weight:500;">${escapeEmailHtml(line)}</p>`
+    )
+    .join("\n");
+
+  const showCustomSenderLine = Boolean(envelope?.hasCustomSender) && (sender.km || sender.en);
+
+  const envelopeImageBlock = showImage
+    ? `
+      <tr>
+        <td align="center" style="padding:10px 28px 12px;">
+          <a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;">
+            <img
+              src="${escapeEmailHtml(imageUrl)}"
+              alt="${escapeEmailHtml(buttonLabel)}"
+              width="480"
+              style="display:block;width:100%;max-width:480px;height:auto;border-radius:12px;border:2px solid ${themeCfg.borderGold};box-shadow:0 8px 24px rgba(0,0,0,0.16);"
+            >
+          </a>
+          <p style="margin:10px 0 0;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.5;color:#7a604e;">
+            ${escapeEmailHtml(tapHintText)}
+          </p>
+        </td>
+      </tr>`
+    : "";
+
+  // Bulletproof CTA button (with Outlook MSO VML rounded-rect fallback)
+  // Even in "image" mode, render a compact secondary CTA button so recipients with blocked images always have a clickable button!
+  const ctaPadding = showBigButton ? "14px 32px" : "10px 24px";
+  const ctaFontSize = showBigButton ? 16 : 14;
+  const ctaVmlHeight = showBigButton ? "48px" : "40px";
+  const ctaVmlWidth = showBigButton ? "320px" : "270px";
+
+  const buttonBlock = `
+      <tr>
+        <td align="center" style="padding:${showImage ? "8px 28px 20px" : "18px 28px 24px"};">
+          <!--[if mso]>
+          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word"
+            href="${escapeEmailHtml(envelopeUrl)}"
+            style="height:${ctaVmlHeight};v-text-anchor:middle;width:${ctaVmlWidth};"
+            arcsize="50%"
+            strokecolor="${themeCfg.btnBorder}"
+            strokeweight="1.5pt"
+            fillcolor="${themeCfg.btnBg}">
+            <w:anchorlock/>
+            <center style="color:#ffffff;font-family:'Segoe UI',Arial,sans-serif;font-size:${ctaFontSize}px;font-weight:bold;">
+              ${escapeEmailHtml(buttonLabel)}
+            </center>
+          </v:roundrect>
+          <![endif]-->
+          <!--[if !mso]><!-- -->
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+            <tr>
+              <td align="center" bgcolor="${themeCfg.btnBg}" style="border-radius:999px;background-color:${themeCfg.btnBg};border:2px solid ${themeCfg.btnBorder};">
+                <a
+                  href="${escapeEmailHtml(envelopeUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="display:inline-block;padding:${ctaPadding};font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;color:#ffffff;text-decoration:none;border-radius:999px;mso-padding-alt:0;"
+                >${escapeEmailHtml(buttonLabel)}</a>
+              </td>
+            </tr>
+          </table>
+          <!--<![endif]-->
+        </td>
+      </tr>`;
+
+  const cardTableFragment = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f6efe4;padding:20px 10px;border-collapse:collapse;">
+  <tr>
+    <td align="center">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;background-color:#fffdf9;border:1px solid ${themeCfg.borderGold};border-radius:14px;overflow:hidden;border-collapse:separate;">
+        <!-- Brand Header -->
+        <tr>
+          <td align="center" bgcolor="${themeCfg.headerBg}" style="background-color:${themeCfg.headerBg};padding:22px 24px 20px;border-bottom:3px solid ${themeCfg.borderGold};">
+            <p style="margin:0 0 6px;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;letter-spacing:1.4px;color:${themeCfg.goldText};text-transform:uppercase;">
+              ${escapeEmailHtml(themeCfg.firmName)}
+            </p>
+            <p style="margin:0;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:12px;letter-spacing:0.6px;color:#f2e2c6;">
+              ${escapeEmailHtml(eyebrowText)}
+            </p>
+          </td>
+        </tr>
+
+        <!-- Greeting & Message -->
+        <tr>
+          <td style="padding:26px 28px 10px;">
+            ${salutationHtml}
+            ${roleHtml}
+            ${introHtml}
+          </td>
+        </tr>
+
+        <!-- Method 1: Clickable Sealed Envelope Image -->
+        ${envelopeImageBlock}
+
+        <!-- Method 2: Bulletproof HTML CTA Button -->
+        ${buttonBlock}
+
+        <!-- Closing Wish -->
+        <tr>
+          <td style="padding:4px 28px 10px;">
+            ${closingWishHtml}
+          </td>
+        </tr>
+
+        <!-- Divider -->
+        <tr>
+          <td style="padding:0 28px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+              <tr>
+                <td style="border-top:1px solid #eadcc5;font-size:1px;line-height:1px;">&nbsp;</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Sender Signature & Verified Link Fallback -->
+        <tr>
+          <td style="padding:18px 28px 24px;">
+            <p style="margin:0 0 4px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:14px;color:#6e5544;">
+              ${escapeEmailHtml(regardsLabel)}
+            </p>
+            ${
+              showCustomSenderLine
+                ? `<p style="margin:0 0 2px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;font-weight:700;color:${themeCfg.headerBg};">${escapeEmailHtml(sender.combined)}</p>`
+                : ""
+            }
+            <p style="margin:0 0 14px;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:14px;font-weight:700;letter-spacing:0.6px;color:${themeCfg.headerBg};">
+              ${escapeEmailHtml(language === "km" ? `${themeCfg.firmNameKm} (${themeCfg.firmSignoff})` : themeCfg.firmSignoff)}
+            </p>
+            <p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:11px;line-height:1.5;color:#8a7260;word-break:break-all;">
+              ${escapeEmailHtml(fallbackLabel)}
+              <a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="color:${themeCfg.btnBg};text-decoration:underline;">${escapeEmailHtml(envelopeUrl)}</a>
+            </p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+
+  const preheaderText = `${eyebrowText} — ${buttonLabel}`;
+  const html = `<!DOCTYPE html>
+<html lang="${language === "en" ? "en" : "km"}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>${escapeEmailHtml(subject)}</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+</head>
+<body style="margin:0;padding:0;background-color:#f6efe4;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
+    ${escapeEmailHtml(preheaderText)}
+  </div>
+  ${cardTableFragment}
+</body>
+</html>`;
+
+  let matchedTextLink = false;
+  const renderedTextIntro = introLines.map((line) => {
+    const res = renderLineWithClickableLinkText(line, { envelopeUrl, linkLabel: inlineLinkLabel });
+    if (res.matched) matchedTextLink = true;
+    return res.text;
+  });
+  if (!matchedTextLink) {
+    renderedTextIntro.push(`${inlineLinkLabel}: ${envelopeUrl}`);
+  }
+
+  const textParts = [
+    ...salutation.lines,
+    ...(salutation.roleLine ? [salutation.roleLine] : []),
+    "",
+    ...renderedTextIntro,
+    "",
+    ...closingLines,
+    "",
+    regardsLabel,
+    ...(showCustomSenderLine ? [sender.combined] : []),
+    themeCfg.firmSignoff,
+  ];
+
+  return {
+    subject,
+    html,
+    clipboardHtml: cardTableFragment,
+    text: textParts.join("\r\n"),
+    envelopeUrl,
+    imageUrl,
+    buttonLabel,
+    layout,
+    language,
+    theme: themeKey,
+  };
+}
+
+function encodeUtf8ToBase64(text) {
+  const bytes = new TextEncoder().encode(String(text ?? ""));
+  if (typeof Buffer !== "undefined") {
+    return Buffer.from(bytes).toString("base64");
+  }
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function wrapBase64(b64, lineLen = 76) {
+  const chunks = [];
+  for (let i = 0; i < b64.length; i += lineLen) {
+    chunks.push(b64.slice(i, i + lineLen));
+  }
+  return chunks.join("\r\n");
+}
+
+function encodeRfc2047Header(value) {
+  const clean = cleanSingleLine(value, 240);
+  if (/^[\x20-\x7E]*$/.test(clean)) return clean;
+  return `=?UTF-8?B?${encodeUtf8ToBase64(clean)}?=`;
+}
+
+/**
+ * Generates an RFC-5322 compliant .eml draft file (`X-Unsent: 1`) with UTF-8 Base64
+ * encoding so Khmer & English render crisply when opened in Outlook, Apple Mail, or Thunderbird.
+ */
+export function buildEmlFile({ to = "", from = "", subject = "", html = "", text = "" } = {}) {
+  const boundary = `----=_AnnAssociates_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  const cleanTo = cleanSingleLine(to, 254);
+  const cleanFrom = cleanSingleLine(from, 254);
+  const encodedSubject = encodeRfc2047Header(subject || "Happy New Year 2027");
+  const dateHeader = new Date().toUTCString();
+
+  const headers = [
+    "X-Unsent: 1",
+    `Date: ${dateHeader}`,
+    ...(cleanFrom ? [`From: ${cleanFrom}`] : []),
+    ...(cleanTo ? [`To: ${cleanTo}`] : []),
+    `Subject: ${encodedSubject}`,
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+  ];
+
+  const textBody = wrapBase64(encodeUtf8ToBase64(text || ""));
+  const htmlBody = wrapBase64(encodeUtf8ToBase64(html || ""));
+
+  return [
+    ...headers,
+    "",
+    `--${boundary}`,
+    'Content-Type: text/plain; charset="utf-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    textBody,
+    "",
+    `--${boundary}`,
+    'Content-Type: text/html; charset="utf-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    htmlBody,
+    "",
+    `--${boundary}--`,
+    "",
+  ].join("\r\n");
+}
+
+/**
+ * Builds a Gmail Web Compose URL pre-filled with To & Subject (and optional plain fallback text).
+ */
+export function buildGmailComposeUrl({ to = "", subject = "", body = "" } = {}) {
+  const params = new URLSearchParams();
+  params.set("view", "cm");
+  params.set("fs", "1");
+  if (to) params.set("to", cleanSingleLine(to, 254));
+  if (subject) params.set("su", cleanSingleLine(subject, 180));
+  if (body) params.set("body", String(body).slice(0, 1200));
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}

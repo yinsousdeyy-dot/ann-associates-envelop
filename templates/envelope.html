@@ -579,6 +579,7 @@
       }
 
       .founder-avatar-frame[hidden],
+      .founder-crest-name[hidden],
       .founder-crest-en[hidden],
       .letter-portrait-mini[hidden] {
         display: none;
@@ -1728,6 +1729,7 @@
 
       .founder-medallion[hidden],
       .founder-signature-rule[hidden],
+      .founder-name-km[hidden],
       .founder-name-en[hidden],
       .founder-title-km[hidden],
       .founder-title-en[hidden] {
@@ -4010,6 +4012,10 @@
         return `data:image/svg+xml,${encodeURIComponent(svg)}`;
       }
 
+      function isDefaultFounderPhotoSrc(src) {
+        return /founder-portrait\.(?:jpg|jpeg|webp|png)(?:$|[?#])/i.test(String(src || ""));
+      }
+
       function readProfileFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const hashParams = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : "");
@@ -4034,17 +4040,30 @@
         const hasSen = params.has("sen");
         const hasStkm = params.has("stkm");
         const hasSten = params.has("sten");
-        const senderKm = hasSkm ? cleanParam(params.get("skm") ?? "", 64) : DEFAULT_SENDER_KM;
-        const senderEn = hasSen ? cleanParam(params.get("sen") ?? "", 64) : DEFAULT_SENDER_EN;
-        const senderTitleKm = hasStkm ? cleanParam(params.get("stkm") ?? "", 100) : themeCfg.defaultTitleKm;
-        const senderTitleEn = hasSten ? cleanParam(params.get("sten") ?? "", 100) : themeCfg.defaultTitleEn;
-        const customSenderPhoto = sanitizeImageSrc(hashParams.get("simg") ?? params.get("simg") ?? "");
+        const rawCustomPhoto = sanitizeImageSrc(hashParams.get("simg") ?? params.get("simg") ?? "");
+        const customSenderPhoto = isDefaultFounderPhotoSrc(rawCustomPhoto) ? "" : rawCustomPhoto;
         const sphotoParam = params.get("sphoto");
-        const showSenderPhoto = sphotoParam !== "0" && sphotoParam !== "false";
-        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
         const hasCustomSender = Boolean(
-          hasSkm || hasSen || hasStkm || hasSten || customSenderPhoto || !showSenderPhoto
+          hasSkm || hasSen || hasStkm || hasSten || customSenderPhoto || sphotoParam === "0" || sphotoParam === "false"
         );
+
+        // Strict business rule: custom sender NEVER falls back to Ann Sovathana's name, title, or portrait
+        const senderKm = hasCustomSender
+          ? (hasSkm ? cleanParam(params.get("skm") ?? "", 64) : "")
+          : DEFAULT_SENDER_KM;
+        const senderEn = hasCustomSender
+          ? (hasSen ? cleanParam(params.get("sen") ?? "", 64) : "")
+          : DEFAULT_SENDER_EN;
+        const senderTitleKm = hasCustomSender
+          ? (hasStkm ? cleanParam(params.get("stkm") ?? "", 100) : "")
+          : themeCfg.defaultTitleKm;
+        const senderTitleEn = hasCustomSender
+          ? (hasSten ? cleanParam(params.get("sten") ?? "", 100) : "")
+          : themeCfg.defaultTitleEn;
+        const showSenderPhoto = hasCustomSender
+          ? Boolean(sphotoParam !== "0" && sphotoParam !== "false" && customSenderPhoto)
+          : true;
+        const senderPhoto = hasCustomSender ? customSenderPhoto : DEFAULT_SENDER_PHOTO;
 
         const isPersonalized = Boolean(isGeneral || km || en || fallbackSingle || roleKm || roleEn || guestImg);
         const primaryName = isGeneral ? "" : km || fallbackSingle || en || DEFAULT_KM;
@@ -4063,12 +4082,12 @@
           roleKm,
           roleEn,
           guestImg,
-          senderKm: senderKm || DEFAULT_SENDER_KM,
+          senderKm,
           senderEn,
           senderTitleKm,
           senderTitleEn,
-          hasCustomTitleKm: hasStkm,
-          hasCustomTitleEn: hasSten,
+          hasCustomTitleKm: hasCustomSender ? Boolean(senderTitleKm) : false,
+          hasCustomTitleEn: hasCustomSender ? Boolean(senderTitleEn) : false,
           senderPhoto,
           customSenderPhoto,
           showSenderPhoto,
@@ -4143,23 +4162,27 @@
         const showCorp = envData.showCorp !== false;
         const guestImg = isGeneral ? "" : sanitizeImageSrc(envData.guestImg || "");
         const hasCustomSender = Boolean(envData.hasCustomSender);
-        const hasCustomTitleKm = hasCustomSender && Boolean(envData.hasCustomTitleKm);
-        const hasCustomTitleEn = hasCustomSender && Boolean(envData.hasCustomTitleEn);
+        // Strict business rule: if not default sender Ann Sovathana, NEVER include his name, title, or portrait
         const senderKm = hasCustomSender
-          ? cleanParam(envData.senderKm || "", 64) || DEFAULT_SENDER_KM
+          ? cleanParam(envData.senderKm || "", 64)
           : DEFAULT_SENDER_KM;
         const senderEn = hasCustomSender
           ? cleanParam(envData.senderEn || "", 64)
           : DEFAULT_SENDER_EN;
-        const senderTitleKm = hasCustomTitleKm
+        const senderTitleKm = hasCustomSender
           ? cleanParam(envData.senderTitleKm || "", 100)
           : themeCfg.defaultTitleKm;
-        const senderTitleEn = hasCustomTitleEn
+        const senderTitleEn = hasCustomSender
           ? cleanParam(envData.senderTitleEn || "", 100)
           : themeCfg.defaultTitleEn;
-        const customSenderPhoto = hasCustomSender ? sanitizeImageSrc(envData.senderPhoto || "") : "";
-        const showSenderPhoto = hasCustomSender ? envData.showSenderPhoto !== false : true;
-        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
+        const hasCustomTitleKm = hasCustomSender && Boolean(senderTitleKm);
+        const hasCustomTitleEn = hasCustomSender && Boolean(senderTitleEn);
+        const rawSenderPhoto = hasCustomSender ? sanitizeImageSrc(envData.senderPhoto || "") : "";
+        const customSenderPhoto = isDefaultFounderPhotoSrc(rawSenderPhoto) ? "" : rawSenderPhoto;
+        const showSenderPhoto = hasCustomSender
+          ? Boolean(envData.showSenderPhoto !== false && customSenderPhoto)
+          : true;
+        const senderPhoto = hasCustomSender ? customSenderPhoto : DEFAULT_SENDER_PHOTO;
         const primaryName = isGeneral ? "" : km || en || DEFAULT_KM;
         const secondaryEn = !isGeneral && km && en && en.toLowerCase() !== primaryName.toLowerCase() ? en : "";
 
@@ -4244,7 +4267,10 @@
       });
 
       function updateDocumentTitle(profile) {
-        const senderLabel = profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
+        const themeCfg = THEMES[profile.theme] || THEMES[DEFAULT_THEME];
+        const senderLabel = profile.hasCustomSender
+          ? profile.senderKm || profile.senderEn || themeCfg.label
+          : profile.senderKm || profile.senderEn || DEFAULT_SENDER_KM;
         if (profile.isGeneral) {
           document.title = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
           return;
@@ -4257,8 +4283,13 @@
 
       function applySenderTitlesForTheme(profile) {
         const theme = THEMES[profile.theme] || THEMES[DEFAULT_THEME];
-        const titleKm = profile.hasCustomTitleKm ? profile.senderTitleKm : theme.defaultTitleKm;
-        const titleEn = profile.hasCustomTitleEn ? profile.senderTitleEn : theme.defaultTitleEn;
+        // Custom senders only show titles they explicitly entered (never default Founder CEO titles)
+        const titleKm = profile.hasCustomSender
+          ? profile.senderTitleKm || ""
+          : theme.defaultTitleKm;
+        const titleEn = profile.hasCustomSender
+          ? profile.senderTitleEn || ""
+          : theme.defaultTitleEn;
 
         founderTitleKmEl.textContent = titleKm;
         founderTitleKmEl.hidden = !titleKm;
@@ -4415,35 +4446,78 @@
           wrap.hidden = !hasGuestPhoto;
         });
 
-        /* Sender Identity (Default Founder or Custom Sender) */
-        const senderAlt = profile.senderEn
-          ? `${profile.senderKm} • ${profile.senderEn}`
-          : profile.senderKm;
+        /* Sender Identity (Default Founder or Custom Sender — strict isolation) */
+        const primarySenderName = profile.hasCustomSender
+          ? profile.senderKm || profile.senderEn || ""
+          : profile.senderKm || DEFAULT_SENDER_KM;
+        const secondarySenderName = profile.hasCustomSender
+          ? profile.senderKm &&
+            profile.senderEn &&
+            profile.senderEn.toLowerCase() !== profile.senderKm.toLowerCase()
+            ? profile.senderEn
+            : ""
+          : profile.senderEn || "";
+        const senderAlt = secondarySenderName
+          ? `${primarySenderName} • ${secondarySenderName}`
+          : primarySenderName;
+
         senderNameKmEls.forEach((el) => {
-          el.textContent = profile.senderKm;
+          el.textContent = primarySenderName;
+          el.hidden = !primarySenderName;
+          if (profile.hasCustomSender && !profile.senderKm && profile.senderEn) {
+            el.setAttribute("lang", "en");
+          } else {
+            el.removeAttribute("lang");
+          }
         });
         senderNameEnEls.forEach((el) => {
-          if (profile.senderEn) {
-            el.textContent = profile.senderEn;
+          if (secondarySenderName) {
+            el.textContent = secondarySenderName;
             el.hidden = false;
           } else {
             el.textContent = "";
             el.hidden = true;
           }
         });
+
+        const validCustomPhoto =
+          profile.hasCustomSender && profile.customSenderPhoto && !isDefaultFounderPhotoSrc(profile.customSenderPhoto)
+            ? profile.customSenderPhoto
+            : "";
+        const effectiveShowPhoto = profile.hasCustomSender
+          ? Boolean(profile.showSenderPhoto && validCustomPhoto)
+          : Boolean(profile.showSenderPhoto);
+        const effectivePhotoSrc = profile.hasCustomSender
+          ? validCustomPhoto
+          : profile.senderPhoto || DEFAULT_SENDER_PHOTO;
+
         senderPhotoWraps.forEach((wrap) => {
-          wrap.hidden = !profile.showSenderPhoto;
+          wrap.hidden = !effectiveShowPhoto;
         });
         senderPhotoEls.forEach((img) => {
-          if (profile.showSenderPhoto) {
-            setSenderPhotoImg(img, profile.senderPhoto || DEFAULT_SENDER_PHOTO, senderAlt);
+          if (effectiveShowPhoto && effectivePhotoSrc) {
+            setSenderPhotoImg(img, effectivePhotoSrc, senderAlt);
+          } else {
+            const picture = img.closest("picture");
+            const webpSource = picture ? picture.querySelector('source[type="image/webp"]') : null;
+            if (webpSource) {
+              webpSource.media = "not all";
+              webpSource.removeAttribute("srcset");
+            }
+            img.removeAttribute("src");
+            img.alt = "";
           }
         });
         if (founderSignatureRule) {
-          founderSignatureRule.hidden = !profile.showSenderPhoto;
+          founderSignatureRule.hidden = !effectiveShowPhoto;
         }
         if (founderProfileHero) {
-          founderProfileHero.classList.toggle("no-photo", !profile.showSenderPhoto);
+          founderProfileHero.classList.toggle("no-photo", !effectiveShowPhoto);
+        }
+
+        const guardStyle = document.getElementById("custom-sender-guard-style");
+        if (guardStyle) {
+          guardStyle.remove();
         }
 
         applySenderTitlesForTheme(profile);
@@ -5009,24 +5083,26 @@
         const customMode = isCustomSenderMode();
         senderCustomPanel.hidden = !customMode;
 
-        const customPhoto = getActiveCustomSenderPhoto();
-        const showPhoto = customMode ? inputSenderPhoto.checked : true;
-        const effectivePhoto = customMode && customPhoto ? customPhoto : DEFAULT_SENDER_PHOTO;
+        const rawCustomPhoto = getActiveCustomSenderPhoto();
+        const customPhoto = isDefaultFounderPhotoSrc(rawCustomPhoto) ? "" : rawCustomPhoto;
+        // Custom sender never falls back to Ann Sovathana's portrait
+        const showPhoto = customMode ? Boolean(inputSenderPhoto.checked && customPhoto) : true;
+        const effectivePhoto = customMode ? customPhoto : DEFAULT_SENDER_PHOTO;
 
         senderPreviewCircle.hidden = !showPhoto;
-        if (showPhoto) {
+        if (showPhoto && effectivePhoto) {
           setSenderPhotoImg(senderPreviewImg, effectivePhoto);
         }
         clearSenderPhotoBtn.hidden = !customPhoto;
 
         if (dialogSenderAvatar) {
           dialogSenderAvatar.hidden = !showPhoto;
-          if (showPhoto) setSenderPhotoImg(dialogSenderAvatar, effectivePhoto);
+          if (showPhoto && effectivePhoto) setSenderPhotoImg(dialogSenderAvatar, effectivePhoto);
         }
         if (dialogSubtitle) {
           const activeEn = customMode ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
           const activeKm = customMode ? cleanParam(inputSenderKm.value, 64) : DEFAULT_SENDER_KM;
-          const label = activeEn || activeKm || DEFAULT_SENDER_EN;
+          const label = customMode ? (activeEn || activeKm || "Custom Sender") : DEFAULT_SENDER_EN;
           dialogSubtitle.textContent = `From ${label} — Write the receiver's name & share`;
         }
       }
@@ -5075,22 +5151,15 @@
         const rawSenderEn = customSender ? cleanParam(inputSenderEn.value, 64) : DEFAULT_SENDER_EN;
         const rawTitleKm = customSender ? cleanParam(inputSenderTitleKm.value, 100) : themeCfg.defaultTitleKm;
         const rawTitleEn = customSender ? cleanParam(inputSenderTitleEn.value, 100) : themeCfg.defaultTitleEn;
-        const senderKm = rawSenderKm || DEFAULT_SENDER_KM;
-        const senderEn = rawSenderEn;
-        const hasCustomTitleKm = customSender && rawTitleKm !== themeCfg.defaultTitleKm;
-        const hasCustomTitleEn = customSender && rawTitleEn !== themeCfg.defaultTitleEn;
-        const customSenderPhoto = customSender ? getActiveCustomSenderPhoto() : "";
-        const showSenderPhoto = customSender ? inputSenderPhoto.checked : true;
-        const senderPhoto = customSenderPhoto || DEFAULT_SENDER_PHOTO;
-        const hasCustomSender = Boolean(
-          customSender &&
-          (senderKm !== DEFAULT_SENDER_KM ||
-            senderEn !== DEFAULT_SENDER_EN ||
-            hasCustomTitleKm ||
-            hasCustomTitleEn ||
-            customSenderPhoto ||
-            !showSenderPhoto)
-        );
+        const senderKm = customSender ? rawSenderKm : DEFAULT_SENDER_KM;
+        const senderEn = customSender ? rawSenderEn : DEFAULT_SENDER_EN;
+        const hasCustomTitleKm = customSender && Boolean(rawTitleKm);
+        const hasCustomTitleEn = customSender && Boolean(rawTitleEn);
+        const rawCustomPhoto = customSender ? getActiveCustomSenderPhoto() : "";
+        const customSenderPhoto = isDefaultFounderPhotoSrc(rawCustomPhoto) ? "" : rawCustomPhoto;
+        const showSenderPhoto = customSender ? Boolean(inputSenderPhoto.checked && customSenderPhoto) : true;
+        const senderPhoto = customSender ? customSenderPhoto : DEFAULT_SENDER_PHOTO;
+        const hasCustomSender = Boolean(customSender);
 
         const isPersonalized = Boolean(isGeneral || km || en || roleKm || roleEn || guestImg);
         const primaryName = isGeneral ? "" : km || en || DEFAULT_KM;
@@ -5317,18 +5386,16 @@
         senderModeRadios.forEach((radio) => {
           radio.checked = radio.value === (currentProfile.hasCustomSender ? "custom" : "default");
         });
-        inputSenderKm.value = currentProfile.senderKm || DEFAULT_SENDER_KM;
-        inputSenderEn.value = currentProfile.senderEn ?? DEFAULT_SENDER_EN;
-        inputSenderTitleKm.value = currentProfile.hasCustomTitleKm
-          ? currentProfile.senderTitleKm
-          : themeCfg.defaultTitleKm;
-        inputSenderTitleEn.value = currentProfile.hasCustomTitleEn
-          ? currentProfile.senderTitleEn
-          : themeCfg.defaultTitleEn;
-        userEditedSenderTitleKm = currentProfile.hasCustomTitleKm;
-        userEditedSenderTitleEn = currentProfile.hasCustomTitleEn;
-        inputSenderPhoto.checked = currentProfile.showSenderPhoto;
-        userToggledSenderPhoto = !currentProfile.showSenderPhoto;
+        inputSenderKm.value = currentProfile.hasCustomSender ? currentProfile.senderKm || "" : "";
+        inputSenderEn.value = currentProfile.hasCustomSender ? currentProfile.senderEn || "" : "";
+        inputSenderTitleKm.value = currentProfile.hasCustomSender ? currentProfile.senderTitleKm || "" : "";
+        inputSenderTitleEn.value = currentProfile.hasCustomSender ? currentProfile.senderTitleEn || "" : "";
+        userEditedSenderTitleKm = Boolean(currentProfile.hasCustomSender && currentProfile.senderTitleKm);
+        userEditedSenderTitleEn = Boolean(currentProfile.hasCustomSender && currentProfile.senderTitleEn);
+        inputSenderPhoto.checked = currentProfile.hasCustomSender
+          ? Boolean(currentProfile.showSenderPhoto && currentProfile.customSenderPhoto)
+          : false;
+        userToggledSenderPhoto = false;
 
         if (currentProfile.customSenderPhoto && currentProfile.customSenderPhoto.startsWith("data:")) {
           uploadedSenderDataUrl = currentProfile.customSenderPhoto;
@@ -5375,14 +5442,7 @@
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
           const themeKey = normalizeTheme(radio.value);
-          const nextThemeCfg = THEMES[themeKey] || THEMES[DEFAULT_THEME];
           applyTheme(themeKey);
-          if (!userEditedSenderTitleKm) {
-            inputSenderTitleKm.value = nextThemeCfg.defaultTitleKm;
-          }
-          if (!userEditedSenderTitleEn) {
-            inputSenderTitleEn.value = nextThemeCfg.defaultTitleEn;
-          }
           if (!currentProfile.isPersonalized) {
             currentProfile = { ...currentProfile, theme: themeKey };
             applySenderTitlesForTheme(currentProfile);
@@ -5448,13 +5508,9 @@
       });
 
       function maybeAutoHideFounderPhoto() {
-        if (userToggledSenderPhoto || getActiveCustomSenderPhoto()) return;
-        const kmVal = cleanParam(inputSenderKm.value, 64);
-        const enVal = cleanParam(inputSenderEn.value, 64);
-        const isDifferentPerson =
-          (kmVal && kmVal !== DEFAULT_SENDER_KM) ||
-          (enVal && enVal.toLowerCase() !== DEFAULT_SENDER_EN.toLowerCase());
-        inputSenderPhoto.checked = !isDifferentPerson;
+        if (!getActiveCustomSenderPhoto()) {
+          inputSenderPhoto.checked = false;
+        }
       }
 
       inputSenderKm.addEventListener("input", () => {
@@ -5524,15 +5580,14 @@
       });
 
       resetSenderBtn.addEventListener("click", () => {
-        const themeCfg = THEMES[getSelectedModalTheme()] || THEMES[DEFAULT_THEME];
-        inputSenderKm.value = DEFAULT_SENDER_KM;
-        inputSenderEn.value = DEFAULT_SENDER_EN;
-        inputSenderTitleKm.value = themeCfg.defaultTitleKm;
-        inputSenderTitleEn.value = themeCfg.defaultTitleEn;
+        inputSenderKm.value = "";
+        inputSenderEn.value = "";
+        inputSenderTitleKm.value = "";
+        inputSenderTitleEn.value = "";
         uploadedSenderDataUrl = "";
         inputSenderUrl.value = "";
         inputSenderFile.value = "";
-        inputSenderPhoto.checked = true;
+        inputSenderPhoto.checked = false;
         userEditedSenderTitleKm = false;
         userEditedSenderTitleEn = false;
         userToggledSenderPhoto = false;

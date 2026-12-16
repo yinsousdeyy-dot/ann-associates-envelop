@@ -198,6 +198,7 @@ export function autoDetectColumns(headers) {
     honorific: -1,
     position: -1,
     company: -1,
+    email: -1,
     theme: -1,
     tone: -1,
   };
@@ -272,6 +273,19 @@ export function autoDetectColumns(headers) {
         h.includes("តំណែង"))
     ) {
       mapping.position = idx;
+      return;
+    }
+
+    // Email address column
+    if (
+      mapping.email === -1 &&
+      (h.includes("email") ||
+        h.includes("e-mail") ||
+        h === "mail" ||
+        h.includes("អ៊ីមែល") ||
+        h.includes("សារអេឡិចត្រូនិក"))
+    ) {
+      mapping.email = idx;
       return;
     }
 
@@ -391,6 +405,7 @@ export function buildEnvelopeDraftFromRow(row, mapping, options = {}) {
 
   const rawPosition = getVal(mapping.position);
   const companyName = cleanCell(getVal(mapping.company), 120);
+  const email = cleanCell(getVal(mapping.email), 254).toLowerCase();
   const formattedPosition = formatPositionWithCompany(rawPosition, companyName, {
     enConnector,
     kmConnector,
@@ -417,6 +432,7 @@ export function buildEnvelopeDraftFromRow(row, mapping, options = {}) {
     roleKm,
     roleEn,
     companyName,
+    email,
     theme,
     tone,
     showCorp: Boolean(showCorp),
@@ -450,6 +466,8 @@ export function generateEnvelopesCsvExport(envelopes, origin = "") {
     "Position (Khmer)",
     "Position (English)",
     "Company",
+    "Email",
+    "Email Status",
     "Envelope Color",
     "Greeting Style",
     "Generated Link",
@@ -460,6 +478,12 @@ export function generateEnvelopesCsvExport(envelopes, origin = "") {
   const lines = [headers.map(escapeCsvCell).join(",")];
   envelopes.forEach((env, idx) => {
     const fullUrl = env.shortUrl || (origin && env.shortPath ? `${origin}${env.shortPath}` : env.shortPath || "");
+    const emailStatus =
+      Number(env.emailSendCount ?? 0) > 0
+        ? `Sent (${Number(env.emailSendCount)})`
+        : env.emailLastStatus === "failed"
+          ? "Failed"
+          : "";
     const row = [
       idx + 1,
       env.isGeneral ? "General (ទូទៅ)" : "Personalized",
@@ -468,6 +492,8 @@ export function generateEnvelopesCsvExport(envelopes, origin = "") {
       env.roleKm || "",
       env.roleEn || "",
       env.companyName || "",
+      env.email || "",
+      emailStatus,
       env.theme || "coltd",
       env.tone || "collaborator",
       fullUrl,

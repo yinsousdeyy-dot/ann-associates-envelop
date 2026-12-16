@@ -33,8 +33,10 @@ test("vercel.json routes / through auth-aware router, includes templates/*.html,
     "/api/admin/login",
     "/api/admin/logout",
     "/api/envelopes/bulk",
+    "/api/envelopes/send-email-bulk",
     "/api/envelopes",
     "/api/envelopes/:id/open",
+    "/api/envelopes/:id/send-email",
     "/api/envelopes/:id",
     "/to/:slugAndToken",
     "/e/:token",
@@ -164,6 +166,12 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(adminHtml, /id="generate-bulk-btn"/);
   assert.match(adminHtml, /id="edit-guest-file"/);
   assert.match(adminHtml, /id="edit-custom-sender"/);
+  assert.match(adminHtml, /id="edit-email"/);
+  assert.match(adminHtml, /id="email-dialog"/);
+  assert.match(adminHtml, /id="email-preview-frame"/);
+  assert.match(adminHtml, /id="email-copy-rich-btn"/);
+  assert.match(adminHtml, /id="email-download-eml-btn"/);
+  assert.match(adminHtml, /id="bulk-email-dialog"/);
   assert.doesNotMatch(adminHtml, /class="short-link-anchor"/);
 });
 

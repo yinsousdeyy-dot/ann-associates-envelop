@@ -25,8 +25,10 @@
     { "source": "/api/admin/login", "destination": "/api/router?__route=admin-login" },
     { "source": "/api/admin/logout", "destination": "/api/router?__route=admin-logout" },
     { "source": "/api/envelopes/bulk", "destination": "/api/router?__route=envelopes-bulk" },
+    { "source": "/api/envelopes/send-email-bulk", "destination": "/api/router?__route=envelopes-send-email-bulk" },
     { "source": "/api/envelopes", "destination": "/api/router?__route=envelopes" },
     { "source": "/api/envelopes/:id/open", "destination": "/api/router?__route=envelope-open&id=:id" },
+    { "source": "/api/envelopes/:id/send-email", "destination": "/api/router?__route=envelope-send-email&id=:id" },
     { "source": "/api/envelopes/:id", "destination": "/api/router?__route=envelope-get&id=:id" },
     { "source": "/to/:slugAndToken", "destination": "/api/router?__route=to&param=:slugAndToken" },
     { "source": "/e/:token", "destination": "/api/router?__route=e&param=:token" }

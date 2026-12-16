@@ -24,6 +24,7 @@ function toLocalRow(data, existing = null) {
     recipient_role_km: data.roleKm || "",
     recipient_role_en: data.roleEn || "",
     company_name: data.companyName || "",
+    recipient_email: data.email || "",
     personal_note: data.msg || "",
     guest_img: data.guestImg || "",
     sender_km: data.senderKm || "",
@@ -42,6 +43,10 @@ function toLocalRow(data, existing = null) {
     first_opened_at: existing ? existing.first_opened_at : null,
     last_opened_at: existing ? existing.last_opened_at : null,
     open_count: existing ? existing.open_count : 0,
+    email_sent_at: existing ? existing.email_sent_at : null,
+    email_send_count: existing ? Number(existing.email_send_count || 0) : 0,
+    email_last_status: existing ? existing.email_last_status || "" : "",
+    email_last_error: existing ? existing.email_last_error || "" : "",
     server_now: nowIso,
   };
 }
@@ -86,6 +91,7 @@ export async function ensureSchema(sql) {
             recipient_role_km   VARCHAR(100) NOT NULL DEFAULT '',
             recipient_role_en   VARCHAR(100) NOT NULL DEFAULT '',
             company_name        VARCHAR(120) NOT NULL DEFAULT '',
+            recipient_email     VARCHAR(254) NOT NULL DEFAULT '',
             personal_note       VARCHAR(220) NOT NULL DEFAULT '',
             guest_img           TEXT NOT NULL DEFAULT '',
             sender_km           VARCHAR(64) NOT NULL DEFAULT '',
@@ -104,6 +110,10 @@ export async function ensureSchema(sql) {
             first_opened_at     TIMESTAMPTZ NULL,
             last_opened_at      TIMESTAMPTZ NULL,
             open_count          INTEGER NOT NULL DEFAULT 0 CHECK (open_count >= 0),
+            email_sent_at       TIMESTAMPTZ NULL,
+            email_send_count    INTEGER NOT NULL DEFAULT 0 CHECK (email_send_count >= 0),
+            email_last_status   VARCHAR(24) NOT NULL DEFAULT '',
+            email_last_error    VARCHAR(240) NOT NULL DEFAULT '',
             creator_actor       VARCHAR(128) NOT NULL DEFAULT 'open',
             creator_ip_hash     VARCHAR(64) NOT NULL DEFAULT '',
             CONSTRAINT chk_receiver_name_present CHECK (
@@ -119,6 +129,11 @@ export async function ensureSchema(sql) {
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_role_km VARCHAR(100) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_role_en VARCHAR(100) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS company_name VARCHAR(120) NOT NULL DEFAULT ''`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS recipient_email VARCHAR(254) NOT NULL DEFAULT ''`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS email_sent_at TIMESTAMPTZ NULL`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS email_send_count INTEGER NOT NULL DEFAULT 0`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS email_last_status VARCHAR(24) NOT NULL DEFAULT ''`,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS email_last_error VARCHAR(240) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS guest_img TEXT NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_km VARCHAR(64) NOT NULL DEFAULT ''`,
         sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS sender_en VARCHAR(64) NOT NULL DEFAULT ''`,
@@ -223,6 +238,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       recipient_role_km,
       recipient_role_en,
       company_name,
+      recipient_email,
       personal_note,
       guest_img,
       sender_km,
@@ -254,6 +270,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       ${data.roleKm || ""},
       ${data.roleEn || ""},
       ${data.companyName || ""},
+      ${data.email || ""},
       ${data.msg},
       ${data.guestImg},
       ${data.senderKm},
@@ -286,6 +303,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       recipient_role_km,
       recipient_role_en,
       company_name,
+      recipient_email,
       personal_note,
       guest_img,
       sender_km,
@@ -304,6 +322,10 @@ function buildInsertEnvelopeQuery(sql, data) {
       first_opened_at,
       last_opened_at,
       open_count,
+      email_sent_at,
+      email_send_count,
+      email_last_status,
+      email_last_error,
       NOW() AS server_now
   `;
 }
@@ -354,7 +376,7 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
       if (filterType === "personal" && r.is_general) return false;
       if (["coltd", "lawfirm", "academy"].includes(filterTheme) && r.theme !== filterTheme) return false;
       if (needle) {
-        const hay = `${r.recipient_km} ${r.recipient_en} ${r.recipient_role_km} ${r.recipient_role_en} ${r.company_name} ${r.slug} ${r.token}`.toLowerCase();
+        const hay = `${r.recipient_km} ${r.recipient_en} ${r.recipient_role_km} ${r.recipient_role_en} ${r.company_name} ${r.recipient_email || ""} ${r.slug} ${r.token}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
@@ -372,6 +394,8 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
       personal_count: all.filter((r) => !r.is_general).length,
       total_opens: all.reduce((sum, r) => sum + Number(r.open_count || 0), 0),
       opened_envelopes: all.filter((r) => Number(r.open_count || 0) > 0).length,
+      emailed_envelopes: all.filter((r) => Number(r.email_send_count || 0) > 0).length,
+      with_email_count: all.filter((r) => String(r.recipient_email || "").trim().length > 0).length,
     };
     return { rows, stats };
   }
@@ -398,6 +422,7 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
         recipient_role_km,
         recipient_role_en,
         company_name,
+        recipient_email,
         personal_note,
         (LENGTH(guest_img) > 0) AS has_guest_img,
         sender_km,
@@ -416,6 +441,10 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
         first_opened_at,
         last_opened_at,
         open_count,
+        email_sent_at,
+        email_send_count,
+        email_last_status,
+        email_last_error,
         NOW() AS server_now
       FROM envelopes
       WHERE
@@ -429,6 +458,7 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
           OR recipient_role_km ILIKE ${searchPattern}
           OR recipient_role_en ILIKE ${searchPattern}
           OR company_name ILIKE ${searchPattern}
+          OR recipient_email ILIKE ${searchPattern}
           OR slug ILIKE ${searchPattern}
           OR token ILIKE ${searchPattern})
       ORDER BY created_at DESC, id DESC
@@ -441,7 +471,9 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
         COUNT(*) FILTER (WHERE is_general = TRUE)::int AS general_count,
         COUNT(*) FILTER (WHERE is_general = FALSE)::int AS personal_count,
         COALESCE(SUM(open_count), 0)::int AS total_opens,
-        COUNT(*) FILTER (WHERE open_count > 0)::int AS opened_envelopes
+        COUNT(*) FILTER (WHERE open_count > 0)::int AS opened_envelopes,
+        COUNT(*) FILTER (WHERE email_send_count > 0)::int AS emailed_envelopes,
+        COUNT(*) FILTER (WHERE LENGTH(TRIM(recipient_email)) > 0)::int AS with_email_count
       FROM envelopes
     `,
   ]);
@@ -452,6 +484,8 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
     personal_count: 0,
     total_opens: 0,
     opened_envelopes: 0,
+    emailed_envelopes: 0,
+    with_email_count: 0,
   };
 
   return { rows, stats };
@@ -483,6 +517,7 @@ export async function getEnvelopeByToken(sql, token) {
       recipient_role_km,
       recipient_role_en,
       company_name,
+      recipient_email,
       personal_note,
       guest_img,
       sender_km,
@@ -501,6 +536,10 @@ export async function getEnvelopeByToken(sql, token) {
       first_opened_at,
       last_opened_at,
       open_count,
+      email_sent_at,
+      email_send_count,
+      email_last_status,
+      email_last_error,
       NOW() AS server_now
     FROM envelopes
     WHERE token = ${token}
@@ -538,6 +577,7 @@ export async function updateEnvelopeByToken(sql, token, data) {
       recipient_role_km = ${data.roleKm || ""},
       recipient_role_en = ${data.roleEn || ""},
       company_name = ${data.companyName || ""},
+      recipient_email = ${data.email || ""},
       personal_note = ${data.msg},
       guest_img = ${data.guestImg},
       sender_km = ${data.senderKm},
@@ -567,6 +607,7 @@ export async function updateEnvelopeByToken(sql, token, data) {
       recipient_role_km,
       recipient_role_en,
       company_name,
+      recipient_email,
       personal_note,
       guest_img,
       sender_km,
@@ -585,9 +626,101 @@ export async function updateEnvelopeByToken(sql, token, data) {
       first_opened_at,
       last_opened_at,
       open_count,
+      email_sent_at,
+      email_send_count,
+      email_last_status,
+      email_last_error,
       NOW() AS server_now
   `;
 
+  return rows[0] ?? null;
+}
+
+/**
+ * Records an email delivery attempt (success or failure) on an envelope row.
+ * Optionally updates `recipient_email` when `saveEmail` is true.
+ */
+export async function recordEnvelopeEmailResult(
+  sql,
+  token,
+  { recipientEmail = "", saveEmail = false, ok = true, error = "" } = {}
+) {
+  const cleanEmail = String(recipientEmail || "").trim().slice(0, 254);
+  const cleanError = ok ? "" : String(error || "Email delivery failed.").trim().slice(0, 240);
+  const status = ok ? "sent" : "failed";
+
+  if (sql?.__isLocalStore) {
+    const row = localEnvelopeStore.get(token);
+    if (!row) return null;
+    const nowIso = new Date().toISOString();
+    if (saveEmail && cleanEmail) {
+      row.recipient_email = cleanEmail;
+    }
+    if (ok) {
+      row.email_sent_at = nowIso;
+      row.email_send_count = Number(row.email_send_count || 0) + 1;
+    }
+    row.email_last_status = status;
+    row.email_last_error = cleanError;
+    row.updated_at = nowIso;
+    return { ...row, server_now: nowIso };
+  }
+
+  await ensureSchema(sql);
+  const rows = await sql`
+    UPDATE envelopes
+    SET
+      recipient_email = CASE
+        WHEN ${Boolean(saveEmail)} AND LENGTH(${cleanEmail}) > 0 THEN ${cleanEmail}
+        ELSE recipient_email
+      END,
+      email_sent_at = CASE WHEN ${Boolean(ok)} THEN NOW() ELSE email_sent_at END,
+      email_send_count = CASE WHEN ${Boolean(ok)} THEN email_send_count + 1 ELSE email_send_count END,
+      email_last_status = ${status},
+      email_last_error = ${cleanError},
+      updated_at = NOW()
+    WHERE token = ${token}
+    RETURNING
+      id,
+      token,
+      slug,
+      page_type,
+      is_general,
+      firm,
+      theme,
+      tone,
+      show_corp,
+      from_label,
+      recipient_km,
+      recipient_en,
+      recipient_role_km,
+      recipient_role_en,
+      company_name,
+      recipient_email,
+      personal_note,
+      guest_img,
+      sender_km,
+      sender_en,
+      sender_title_km,
+      sender_title_en,
+      has_custom_title_km,
+      has_custom_title_en,
+      sender_photo,
+      show_sender_photo,
+      has_custom_sender,
+      created_at,
+      updated_at,
+      unlock_at,
+      expires_at,
+      first_opened_at,
+      last_opened_at,
+      open_count,
+      email_sent_at,
+      email_send_count,
+      email_last_status,
+      email_last_error,
+      NOW() AS server_now
+  `;
   return rows[0] ?? null;
 }
 
