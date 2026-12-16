@@ -14,6 +14,7 @@ function toLocalRow(data, existing = null) {
     token: existing ? existing.token : data.token,
     slug: data.slug || "",
     page_type: data.pageType || "founder",
+    template_version: existing ? existing.template_version || "version1" : data.templateVersion || "version2",
     is_general: Boolean(data.isGeneral),
     firm: data.firm || "coltd",
     theme: data.theme || "coltd",
@@ -81,6 +82,7 @@ export async function ensureSchema(sql) {
             token               VARCHAR(32) NOT NULL UNIQUE,
             slug                VARCHAR(80) NOT NULL DEFAULT '',
             page_type           VARCHAR(16) NOT NULL CHECK (page_type IN ('normal', 'founder')),
+            template_version    VARCHAR(32) NOT NULL DEFAULT 'version2',
             is_general          BOOLEAN NOT NULL DEFAULT FALSE,
             firm                VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (firm IN ('coltd', 'academy', 'lawfirm')),
             theme               VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx')),
@@ -169,6 +171,22 @@ export async function ensureSchema(sql) {
             updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
           )
         `,
+        sql`ALTER TABLE envelopes ADD COLUMN IF NOT EXISTS template_version VARCHAR(32) NOT NULL DEFAULT 'version1'`,
+        sql`ALTER TABLE envelopes ALTER COLUMN template_version SET DEFAULT 'version2'`,
+        sql`
+          UPDATE envelopes
+          SET template_version = 'version1'
+          WHERE id <= 27
+            AND template_version IS DISTINCT FROM 'version1'
+            AND NOT EXISTS (
+              SELECT 1 FROM app_settings WHERE key = 'migration_freeze_version1_2026_12_16'
+            )
+        `,
+        sql`
+          INSERT INTO app_settings (key, value)
+          VALUES ('migration_freeze_version1_2026_12_16', '2026-12-16T16:35:00+07:00')
+          ON CONFLICT (key) DO NOTHING
+        `,
       ]);
     })().catch((err) => {
       schemaReadyPromise = null;
@@ -235,6 +253,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       token,
       slug,
       page_type,
+      template_version,
       is_general,
       firm,
       theme,
@@ -267,6 +286,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       ${data.token},
       ${data.slug},
       ${data.pageType},
+      ${data.templateVersion || "version2"},
       ${Boolean(data.isGeneral)},
       ${data.firm},
       ${data.theme},
@@ -300,6 +320,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       token,
       slug,
       page_type,
+      template_version,
       is_general,
       firm,
       theme,
@@ -419,6 +440,7 @@ export async function listEnvelopes(sql, { q = "", filterType = "all", filterThe
         token,
         slug,
         page_type,
+        template_version,
         is_general,
         firm,
         theme,
@@ -514,6 +536,7 @@ export async function getEnvelopeByToken(sql, token) {
       token,
       slug,
       page_type,
+      template_version,
       is_general,
       firm,
       theme,
@@ -604,6 +627,7 @@ export async function updateEnvelopeByToken(sql, token, data) {
       token,
       slug,
       page_type,
+      template_version,
       is_general,
       firm,
       theme,
@@ -695,6 +719,7 @@ export async function recordEnvelopeEmailResult(
       token,
       slug,
       page_type,
+      template_version,
       is_general,
       firm,
       theme,

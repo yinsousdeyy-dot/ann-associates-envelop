@@ -56,6 +56,68 @@ const FIRM_DISPLAY_NAMES = {
   academy: "Ann & Associates Academy",
 };
 
+const CURRENT_TEMPLATE_VERSION = "version2";
+
+const FROZEN_VERSION1_ASSET_PATHS = new Set([
+  "/fonts/MiSansKhmer-Bold.ttf",
+  "/fonts/MiSansKhmer-Medium.ttf",
+  "/paper-pattern.png",
+  "/paper-pattern.webp",
+  "/envelope-preview.jpg",
+  "/images/corner-ornament.png",
+  "/images/corner-ornament.webp",
+  "/images/founder-portrait.jpg",
+  "/images/founder-portrait.webp",
+  "/images/guest-frame.png",
+  "/images/guest-frame.webp",
+  "/images/logo-academy.png",
+  "/images/logo-academy.webp",
+  "/images/logo-coltd-web.png",
+  "/images/logo-coltd-web.webp",
+  "/images/logo-law-firm.png",
+  "/images/logo-law-firm.webp",
+  "/images/email-envelope-academy.jpg",
+  "/images/email-envelope-coltd.jpg",
+  "/images/email-envelope-lawfirm.jpg",
+]);
+
+const FROZEN_TEMPLATE_VERSIONS = Object.freeze({
+  version1: Object.freeze({
+    version: "version1",
+    frozen: true,
+    shellPath: "/_envelope-shell-version1",
+    assetPrefix: "/frozen/version1",
+    assetPaths: FROZEN_VERSION1_ASSET_PATHS,
+  }),
+});
+
+function isFrozenTemplateVersion(version) {
+  return typeof version === "string" && Object.prototype.hasOwnProperty.call(FROZEN_TEMPLATE_VERSIONS, version);
+}
+
+function resolveTemplateConfig(version) {
+  const clean = typeof version === "string" ? version.trim() : "";
+  if (isFrozenTemplateVersion(clean)) {
+    return FROZEN_TEMPLATE_VERSIONS[clean];
+  }
+  return {
+    version: CURRENT_TEMPLATE_VERSION,
+    frozen: false,
+    shellPath: "/_envelope-shell",
+    assetPrefix: "",
+    assetPaths: null,
+  };
+}
+
+function remapFrozenAssetSrc(src, templateCfg) {
+  if (!src || !templateCfg?.frozen || !templateCfg.assetPrefix || !templateCfg.assetPaths) {
+    return src;
+  }
+  const clean = String(src).trim();
+  if (clean.startsWith(`${templateCfg.assetPrefix}/`)) return clean;
+  return templateCfg.assetPaths.has(clean) ? `${templateCfg.assetPrefix}${clean}` : clean;
+}
+
 function applyPrivateNoIndexHeaders(headers, opts = {}) {
   applySecurityHeaders(headers, opts);
   headers.set("X-Robots-Tag", NOINDEX_HEADER_VALUE);
@@ -120,11 +182,17 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
     ? Boolean(row.show_sender_photo !== false && effectiveHasCustomSenderPhoto)
     : row.show_sender_photo !== false;
 
+  const templateCfg = resolveTemplateConfig(row.template_version);
+  const rawGuestImg = omitImages || isGeneral ? "" : row.guest_img || "";
+  const effectiveGuestImg = remapFrozenAssetSrc(rawGuestImg, templateCfg);
+
   return {
     token: row.token,
     slug: effectiveSlug,
     shortPath: buildShortPath(row.token, effectiveSlug),
     pageType: row.page_type,
+    templateVersion: templateCfg.version,
+    isFrozen: templateCfg.frozen,
     isGeneral,
     firm: row.firm,
     theme: row.theme,
@@ -138,7 +206,7 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
     companyName: isGeneral ? "" : row.company_name || "",
     email: row.recipient_email || "",
     msg: row.personal_note || "",
-    guestImg: omitImages || isGeneral ? "" : row.guest_img || "",
+    guestImg: effectiveGuestImg,
     hasGuestImg: isGeneral ? false : hasGuestImg,
     senderKm: hasCustomSender ? row.sender_km || "" : "",
     senderEn: hasCustomSender ? row.sender_en || "" : "",
@@ -146,7 +214,7 @@ function serializeEnvelopeForClient(row, { omitImages = false } = {}) {
     senderTitleEn: hasCustomSender ? row.sender_title_en || "" : "",
     hasCustomTitleKm: hasCustomSender ? Boolean(row.sender_title_km) : false,
     hasCustomTitleEn: hasCustomSender ? Boolean(row.sender_title_en) : false,
-    senderPhoto: effectiveSenderPhoto,
+    senderPhoto: remapFrozenAssetSrc(effectiveSenderPhoto, templateCfg),
     hasCustomSenderPhoto: effectiveHasCustomSenderPhoto,
     showSenderPhoto: effectiveShowSenderPhoto,
     hasCustomSender,
@@ -789,6 +857,7 @@ async function handleCreateEnvelope(request, env) {
   try {
     row = await createEnvelope(sql, {
       ...validated.value,
+      templateVersion: CURRENT_TEMPLATE_VERSION,
       token,
       creatorActor: auth.actor,
       creatorIpHash: ipHash,
@@ -899,6 +968,7 @@ async function handleBulkCreateEnvelopes(request, env) {
 
   const preparedItems = validated.items.map((item) => ({
     ...item,
+    templateVersion: CURRENT_TEMPLATE_VERSION,
     token: generateOpaqueToken(12),
     creatorActor: auth.actor,
     creatorIpHash: ipHash,
@@ -1023,6 +1093,17 @@ async function handleUpdateEnvelopeApi(rawId, request, env) {
     return jsonResponse({ error: "Envelope not found." }, 404);
   }
 
+  if (isFrozenTemplateVersion(existing.template_version)) {
+    return jsonResponse(
+      {
+        error: `This envelope is frozen on ${existing.template_version} and cannot be modified.`,
+        frozen: true,
+        templateVersion: existing.template_version,
+      },
+      403
+    );
+  }
+
   const mergedBody = {
     pageType: body.pageType ?? existing.page_type ?? "founder",
     isGeneral: body.isGeneral !== undefined ? Boolean(body.isGeneral) : Boolean(existing.is_general),
@@ -1137,6 +1218,20 @@ async function handleDeleteEnvelopeApi(rawId, request, env) {
   }
 
   try {
+    const existing = await getEnvelopeByToken(sql, parsed.token);
+    if (!existing) {
+      return jsonResponse({ error: "Envelope not found." }, 404);
+    }
+    if (isFrozenTemplateVersion(existing.template_version)) {
+      return jsonResponse(
+        {
+          error: `This envelope is frozen on ${existing.template_version} and cannot be deleted.`,
+          frozen: true,
+          templateVersion: existing.template_version,
+        },
+        403
+      );
+    }
     const deleted = await deleteEnvelopeByToken(sql, parsed.token);
     if (!deleted) {
       return jsonResponse({ error: "Envelope not found." }, 404);
@@ -1323,7 +1418,7 @@ async function handleSendEnvelopeEmailApi(rawId, request, env) {
   const effectiveMode = sendResult.mode || validated.value.mode || "send";
   const updatedRow = await recordEnvelopeEmailResult(sql, parsed.token, {
     recipientEmail: validated.value.to,
-    saveEmail: validated.value.saveEmail,
+    saveEmail: validated.value.saveEmail && !isFrozenTemplateVersion(existing.template_version),
     ok: sendResult.ok,
     error: sendResult.ok ? "" : sendResult.error,
     mode: effectiveMode,
@@ -1594,6 +1689,109 @@ async function handleAdminPage(request, env) {
   });
 }
 
+/**
+ * Frozen page <title> & Open Graph metadata builder for immutable `version1` links
+ * (snapshotted 2026-12-16 from commit eff90d4). Do NOT edit; modify
+ * `buildEnvelopePageMetaLive` for version2+ changes instead.
+ */
+function buildEnvelopePageMetaVersion1(serialized, origin, assetPrefix) {
+  const firmNamesV1 = {
+    coltd: "Ann & Associates Co., Ltd.",
+    lawfirm: "Ann & Associates Law Firm",
+    academy: "Ann & Associates Academy",
+  };
+  const firmLabel = firmNamesV1[serialized.theme] || "Ann & Associates";
+  const senderLabel =
+    serialized.pageType === "founder"
+      ? serialized.hasCustomSender
+        ? firmLabel
+        : "លោក អាន សុវឌ្ឍនា"
+      : serialized.from || firmNamesV1[serialized.firm] || "Ann & Associates";
+
+  let ogSiteName;
+  let ogTitle;
+  let ogDesc;
+  let pageTitle;
+
+  if (serialized.isGeneral) {
+    ogSiteName = firmLabel;
+    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពី ${senderLabel} — Tap the gold wax seal to open your New Year 2027 greeting.`;
+    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
+  } else {
+    const receiverPrimary = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
+    const hasDistinctEn =
+      Boolean(serialized.km) &&
+      Boolean(serialized.en) &&
+      serialized.km.toLowerCase() !== serialized.en.toLowerCase();
+
+    const combinedReceiver = hasDistinctEn ? `${serialized.km} • ${serialized.en}` : receiverPrimary;
+    ogSiteName = combinedReceiver.length <= 48 ? combinedReceiver : receiverPrimary;
+
+    const receiverRole = serialized.roleKm || serialized.roleEn;
+    const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
+
+    ogTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
+    pageTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
+  }
+
+  const ogThemeKey = ["coltd", "lawfirm", "academy"].includes(serialized.theme) ? serialized.theme : "coltd";
+  const ogImageUrl = new URL(`${assetPrefix}/images/email-envelope-${ogThemeKey}.jpg`, origin).toString();
+  return { pageTitle, ogSiteName, ogTitle, ogDesc, ogImageUrl };
+}
+
+function buildEnvelopePageMetaLive(serialized, origin) {
+  const firmLabel = FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates";
+  const senderLabel =
+    serialized.pageType === "founder"
+      ? serialized.hasCustomSender
+        ? firmLabel
+        : "លោក អាន សុវឌ្ឍនា"
+      : serialized.from || FIRM_DISPLAY_NAMES[serialized.firm] || "Ann & Associates";
+
+  let ogSiteName;
+  let ogTitle;
+  let ogDesc;
+  let pageTitle;
+
+  if (serialized.isGeneral) {
+    ogSiteName = firmLabel;
+    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពី ${senderLabel} — Tap the gold wax seal to open your New Year 2027 greeting.`;
+    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
+  } else {
+    const receiverPrimary = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
+    const hasDistinctEn =
+      Boolean(serialized.km) &&
+      Boolean(serialized.en) &&
+      serialized.km.toLowerCase() !== serialized.en.toLowerCase();
+
+    const combinedReceiver = hasDistinctEn ? `${serialized.km} • ${serialized.en}` : receiverPrimary;
+    ogSiteName = combinedReceiver.length <= 48 ? combinedReceiver : receiverPrimary;
+
+    const receiverRole = serialized.roleKm || serialized.roleEn;
+    const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
+
+    // For custom-sender links, show ONLY the receiver name in page <title> & OG title (never custom sender name)
+    ogTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
+    pageTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
+  }
+
+  const ogThemeKey = ["coltd", "lawfirm", "academy"].includes(serialized.theme) ? serialized.theme : "coltd";
+  const ogImageUrl = new URL(`/images/email-envelope-${ogThemeKey}.jpg`, origin).toString();
+  return { pageTitle, ogSiteName, ogTitle, ogDesc, ogImageUrl };
+}
+
 async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlug = false } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -1652,52 +1850,14 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
     return Response.redirect(canonicalUrl, 302);
   }
 
-  const assetResp = await fetchTemplateHtml("/_envelope-shell", reqUrl, env);
+  const templateCfg = resolveTemplateConfig(serialized.templateVersion);
+  const assetResp = await fetchTemplateHtml(templateCfg.shellPath, reqUrl, env);
   let html = await assetResp.text();
 
-  const firmLabel = FIRM_DISPLAY_NAMES[serialized.theme] || "Ann & Associates";
-  const senderLabel =
-    serialized.pageType === "founder"
-      ? serialized.hasCustomSender
-        ? firmLabel
-        : "លោក អាន សុវឌ្ឍនា"
-      : serialized.from || FIRM_DISPLAY_NAMES[serialized.firm] || "Ann & Associates";
-
-  let ogSiteName;
-  let ogTitle;
-  let ogDesc;
-  let pageTitle;
-
-  if (serialized.isGeneral) {
-    ogSiteName = firmLabel;
-    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
-    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពី ${senderLabel} — Tap the gold wax seal to open your New Year 2027 greeting.`;
-    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
-  } else {
-    const receiverPrimary = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
-    const hasDistinctEn =
-      Boolean(serialized.km) &&
-      Boolean(serialized.en) &&
-      serialized.km.toLowerCase() !== serialized.en.toLowerCase();
-
-    const combinedReceiver = hasDistinctEn ? `${serialized.km} • ${serialized.en}` : receiverPrimary;
-    ogSiteName = combinedReceiver.length <= 48 ? combinedReceiver : receiverPrimary;
-
-    const receiverRole = serialized.roleKm || serialized.roleEn;
-    const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
-
-    // For custom-sender links, show ONLY the receiver name in page <title> & OG title (never custom sender name)
-    ogTitle = serialized.hasCustomSender
-      ? `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${receiverPrimary}`
-      : `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
-    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
-    pageTitle = serialized.hasCustomSender
-      ? `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary}`
-      : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
-  }
-
-  const ogThemeKey = ["coltd", "lawfirm", "academy"].includes(serialized.theme) ? serialized.theme : "coltd";
-  const ogImageUrl = new URL(`/images/email-envelope-${ogThemeKey}.jpg`, reqUrl.origin).toString();
+  const { pageTitle, ogSiteName, ogTitle, ogDesc, ogImageUrl } =
+    templateCfg.version === "version1"
+      ? buildEnvelopePageMetaVersion1(serialized, reqUrl.origin, templateCfg.assetPrefix)
+      : buildEnvelopePageMetaLive(serialized, reqUrl.origin);
 
   html = injectDynamicOgAndBootstrap(html, {
     pageTitle,
@@ -1712,7 +1872,7 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   // Prevent any brief pre-JS flash of Ann Sovathana's portrait or name on custom-sender links
   if (serialized.hasCustomSender) {
     html = html
-      .replace(/<link[^>]*href="\/images\/founder-portrait\.webp"[^>]*>\s*/i, "")
+      .replace(/<link[^>]*href="(?:\/frozen\/[A-Za-z0-9_-]+)?\/images\/founder-portrait\.webp"[^>]*>\s*/i, "")
       .replace(
         /<\/head>/i,
         serialized.showSenderPhoto && serialized.senderPhoto
@@ -1721,7 +1881,10 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
       );
   }
 
-  const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
+  const headers = new Headers({
+    "Content-Type": "text/html; charset=utf-8",
+    "X-Envelope-Template-Version": templateCfg.version,
+  });
   applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
   return new Response(request.method === "HEAD" ? null : html, { status: 200, headers });
 }

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-16-remove-eve-date-v7";
+export const ROUTER_BUILD_VERSION = "2026-12-16-template-version2-v8";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
@@ -22,7 +22,19 @@ function createVercelAssetsBinding(publicOrigin) {
         });
       }
 
-      if (pathname === "/_envelope-shell") {
+      if (pathname === "/_envelope-shell-version1") {
+        // Immutable frozen version1 snapshot (commit eff90d4, 2026-12-16)
+        const html = fs.readFileSync(path.join(process.cwd(), "templates", "envelope-version1.html"), "utf8");
+        return new Response(html, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store, max-age=0",
+          },
+        });
+      }
+
+      if (pathname === "/_envelope-shell" || pathname === "/_envelope-shell-version2") {
         const html = fs.readFileSync(path.join(process.cwd(), "templates", "envelope.html"), "utf8");
         return new Response(html, {
           status: 200,

@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 import { buildVercelEnv, handleVercelRequest } from "../api/router.js";
+import { createEnvelope, updateEnvelopeByToken } from "../src/db.js";
 
 test("vercel.json routes / through auth-aware router, includes templates/*.html, and sets global noindex + robots.txt", () => {
   const raw = fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8");
@@ -261,4 +262,240 @@ test("Private envelope template preserves all quality, accessibility, and Genera
   assert.doesNotMatch(homeHtml, /tryEncode\("image\/webp",\s*0\.56\)/);
   assert.match(homeHtml, /id="recipient-mode-general"/);
   assert.match(homeHtml, /id="poster-recipient-block"/);
+});
+
+test("Frozen version1 snapshot is self-contained and isolated from version2 Khmer update", async () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8"));
+  const frozenHeader = cfg.headers.find((h) => h.source === "/frozen/:path*");
+  assert.ok(frozenHeader, "vercel.json must configure immutable cache header for /frozen/:path*");
+  assert.match(frozenHeader.headers[0].value, /immutable/);
+
+  const env = buildVercelEnv({}, "https://card.ann-associates.com");
+  const [v1Resp, v2DefaultResp, v2AliasResp] = await Promise.all([
+    env.ASSETS.fetch(new Request("https://card.ann-associates.com/_envelope-shell-version1")),
+    env.ASSETS.fetch(new Request("https://card.ann-associates.com/_envelope-shell")),
+    env.ASSETS.fetch(new Request("https://card.ann-associates.com/_envelope-shell-version2")),
+  ]);
+  assert.equal(v1Resp.status, 200);
+  assert.equal(v2DefaultResp.status, 200);
+  assert.equal(v2AliasResp.status, 200);
+
+  const v1Html = await v1Resp.text();
+  const v2Html = await v2DefaultResp.text();
+  const v2AliasHtml = await v2AliasResp.text();
+
+  assert.equal(v2Html, v2AliasHtml);
+  // version1 keeps the original Khmer text untouched
+  assert.match(v1Html, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.doesNotMatch(v1Html, /សំបុត្រភ្ាកផ្អើល/);
+  // version2 applies the requested Khmer text change
+  assert.match(v2Html, /សំបុត្រភ្ាកផ្អើល/);
+  assert.doesNotMatch(v2Html, /សំបុត្រភ្ញាក់ផ្អើល/);
+
+  // Every local static asset inside version1 must point under /frozen/version1/ and exist on disk
+  const unversioned = v1Html.match(
+    /(["'(])\/(?!frozen\/)[^"')\s]+\.(?:png|jpe?g|webp|svg|gif|ttf|woff2?|css|js|ico)/gi
+  );
+  assert.equal(unversioned, null, `Found unversioned local assets in version1: ${unversioned}`);
+
+  const referenced = new Set(
+    (v1Html.match(/\/frozen\/version1\/[^"')\s]+\.(?:png|jpe?g|webp|ttf)/gi) || []).concat([
+      "/frozen/version1/envelope-preview.jpg",
+      "/frozen/version1/images/email-envelope-coltd.jpg",
+      "/frozen/version1/images/email-envelope-lawfirm.jpg",
+      "/frozen/version1/images/email-envelope-academy.jpg",
+    ])
+  );
+  assert.equal(referenced.size, 20);
+  for (const relUrl of referenced) {
+    const diskPath = path.join(process.cwd(), "public", relUrl.replace(/^\//, ""));
+    assert.equal(fs.existsSync(diskPath), true, `Missing frozen asset on disk: ${relUrl}`);
+  }
+});
+
+test("version1 links stay frozen, resist edit/delete, and coexist with new version2 links", async () => {
+  const localEnv = { LOCAL_DEV_STORE: "true" };
+  const localSql = { __isLocalStore: true };
+
+  // Seed a frozen version1 row simulating an existing DB row (including capitalized slug like id 27)
+  await createEnvelope(localSql, {
+    token: "V1FrozenTest1",
+    slug: "Yin-Sousdey",
+    pageType: "founder",
+    templateVersion: "version1",
+    isGeneral: false,
+    firm: "coltd",
+    theme: "coltd",
+    tone: "collaborator",
+    showCorp: true,
+    en: "Yin Sousdey",
+    guestImg: "/images/logo-coltd-web.png",
+  });
+
+  // Seed a frozen version1 custom-sender row to ensure frozen preload link is stripped
+  await createEnvelope(localSql, {
+    token: "V1FrozenCust2",
+    slug: "custom-guest",
+    pageType: "founder",
+    templateVersion: "version1",
+    isGeneral: false,
+    firm: "coltd",
+    theme: "coltd",
+    tone: "collaborator",
+    showCorp: true,
+    en: "Custom Guest",
+    hasCustomSender: true,
+    senderEn: "Partner Sender",
+    showSenderPhoto: false,
+  });
+
+  // 1. Sign in as Admin
+  const loginResp = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=admin-login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "card.ann-associates.com",
+      },
+      body: JSON.stringify({ password: "firmAdmin@123" }),
+    }),
+    localEnv
+  );
+  assert.equal(loginResp.status, 200);
+  const cookie = (loginResp.headers.get("Set-Cookie") || "").split(";")[0];
+
+  // 2. Create a brand-new envelope -> must be stamped version2
+  const createResp = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=envelopes", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: cookie,
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "card.ann-associates.com",
+      },
+      body: JSON.stringify({ en: "New Guest V2", theme: "coltd", pageType: "founder" }),
+    }),
+    localEnv
+  );
+  assert.equal(createResp.status, 201);
+  const created = await createResp.json();
+  assert.equal(created.envelope.templateVersion, "version2");
+  assert.equal(created.envelope.isFrozen, false);
+
+  // 3. Opening version1 link renders frozen version1 template, frozen OG image, and remapped relative asset
+  const v1Page = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=to&param=Yin-Sousdey-V1FrozenTest1", {
+      method: "GET",
+      headers: {
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "card.ann-associates.com",
+      },
+    }),
+    localEnv
+  );
+  assert.equal(v1Page.status, 200);
+  assert.equal(v1Page.headers.get("X-Envelope-Template-Version"), "version1");
+  const v1Body = await v1Page.text();
+  assert.match(v1Body, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.doesNotMatch(v1Body, /សំបុត្រភ្ាកផ្អើល/);
+  assert.match(
+    v1Body,
+    /property="og:image" content="https:\/\/card\.ann-associates\.com\/frozen\/version1\/images\/email-envelope-coltd\.jpg"/
+  );
+  assert.match(v1Body, /"guestImg":"\/frozen\/version1\/images\/logo-coltd-web\.png"/);
+  assert.match(v1Body, /"templateVersion":"version1"/);
+  assert.match(v1Body, /"isFrozen":true/);
+
+  // 4. Custom-sender version1 strips the frozen founder-portrait preload link
+  const v1CustomPage = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=to&param=custom-guest-V1FrozenCust2", {
+      method: "GET",
+    }),
+    localEnv
+  );
+  assert.equal(v1CustomPage.status, 200);
+  const v1CustomBody = await v1CustomPage.text();
+  assert.doesNotMatch(v1CustomBody, /<link[^>]*founder-portrait\.webp/);
+
+  // 5. Opening newly created version2 link renders version2 template and live OG image
+  const v2Param = `${created.slug}-${created.token}`;
+  const v2Page = await handleVercelRequest(
+    new Request(`https://card.ann-associates.com/api/router?__route=to&param=${encodeURIComponent(v2Param)}`, {
+      method: "GET",
+      headers: {
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "card.ann-associates.com",
+      },
+    }),
+    localEnv
+  );
+  assert.equal(v2Page.status, 200);
+  assert.equal(v2Page.headers.get("X-Envelope-Template-Version"), "version2");
+  const v2Body = await v2Page.text();
+  assert.match(v2Body, /សំបុត្រភ្ាកផ្អើល/);
+  assert.doesNotMatch(v2Body, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.match(
+    v2Body,
+    /property="og:image" content="https:\/\/card\.ann-associates\.com\/images\/email-envelope-coltd\.jpg"/
+  );
+
+  // 6. Open-tracking still works on frozen version1 links
+  const openResp = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=envelope-open&id=V1FrozenTest1", {
+      method: "POST",
+    }),
+    localEnv
+  );
+  assert.equal(openResp.status, 200);
+  const openData = await openResp.json();
+  assert.equal(openData.openCount, 1);
+
+  // 7. Unauthenticated DELETE returns 401 (does not leak frozen status); authenticated PATCH & DELETE return 403
+  const unauthDel = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=envelope-get&id=V1FrozenTest1", {
+      method: "DELETE",
+    }),
+    localEnv
+  );
+  assert.equal(unauthDel.status, 401);
+
+  const patchV1 = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=envelope-get&id=V1FrozenTest1", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ en: "Tampered" }),
+    }),
+    localEnv
+  );
+  assert.equal(patchV1.status, 403);
+
+  const delV1 = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=envelope-get&id=V1FrozenTest1", {
+      method: "DELETE",
+      headers: { Cookie: cookie },
+    }),
+    localEnv
+  );
+  assert.equal(delV1.status, 403);
+
+  // 8. Defense-in-depth: direct DB update preserves existing template_version
+  const updatedDirect = await updateEnvelopeByToken(localSql, "V1FrozenTest1", {
+    slug: "Yin-Sousdey",
+    pageType: "founder",
+    templateVersion: "version2",
+    en: "Yin Sousdey",
+  });
+  assert.equal(updatedDirect.template_version, "version1");
+
+  // 9. Unfrozen version2 row can still be deleted normally
+  const delV2 = await handleVercelRequest(
+    new Request(`https://card.ann-associates.com/api/router?__route=envelope-get&id=${created.token}`, {
+      method: "DELETE",
+      headers: { Cookie: cookie },
+    }),
+    localEnv
+  );
+  assert.equal(delV2.status, 200);
 });
