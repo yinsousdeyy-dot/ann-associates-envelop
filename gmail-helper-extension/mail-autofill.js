@@ -6,6 +6,7 @@
     'div[role="textbox"][contenteditable="true"][g_editable="true"]',
     'div.Am.Al.editable[contenteditable="true"]',
     'div[role="textbox"][contenteditable="true"][aria-multiline="true"]',
+    'div[contenteditable="true"][aria-label*="Message Body" i]',
   ];
 
   const OUTLOOK_EDITORS = [
@@ -158,7 +159,7 @@
       const peek = await chrome.runtime.sendMessage({ type: "PEEK_EMAIL", dest: hostDest });
       if (!peek || !peek.hasPending) return;
 
-      const editor = await waitForComposeEditor(15000);
+      const editor = await waitForComposeEditor(25000);
       if (!editor) return;
 
       // Allow Gmail/Outlook ~250ms to finish initializing compose editor & any default signature

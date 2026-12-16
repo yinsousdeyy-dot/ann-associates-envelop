@@ -907,27 +907,7 @@
       }
 
       /* Email Studio & Bulk Email Dialogs */
-      dialog.admin-dialog.is-wide {
-        inline-size: min(calc(100dvw - 1.25rem), 70rem);
-        max-block-size: 92dvh;
-      }
-
-      .email-studio-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
-        align-items: start;
-      }
-
-      @media (min-width: 900px) {
-        .email-studio-grid {
-          grid-template-columns: minmax(21rem, 0.95fr) minmax(0, 1.15fr);
-          gap: 1.25rem;
-        }
-      }
-
-      .email-controls-col,
-      .email-preview-col {
+      .email-controls-col {
         display: flex;
         flex-direction: column;
         gap: 0.85rem;
@@ -1030,34 +1010,6 @@
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-      }
-
-      .email-preview-shell {
-        border-radius: 0.8rem;
-        border: 1px solid var(--border-strong);
-        background: #f6efe4;
-        overflow: hidden;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      }
-
-      .email-preview-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        padding: 0.55rem 0.85rem;
-        background: rgba(42, 16, 11, 0.94);
-        border-block-end: 1px solid var(--border-soft);
-        font-size: 0.78rem;
-        color: var(--gold-bright);
-      }
-
-      .email-preview-frame {
-        display: block;
-        inline-size: 100%;
-        block-size: clamp(26rem, 60dvh, 38rem);
-        border: 0;
-        background: #f6efe4;
       }
 
       .bulk-email-list {
@@ -1542,8 +1494,8 @@
     </div>
   </dialog>
 
-  <!-- Email & Envelope Studio Modal (Zero-Config Receiver Email Tag -> Email Page Portal) -->
-  <dialog id="email-dialog" class="admin-dialog is-wide" closedby="any" aria-labelledby="email-dialog-title">
+  <!-- Email & Envelope Studio Modal (Receiver Email Tag -> Direct Gmail Auto-Fill) -->
+  <dialog id="email-dialog" class="admin-dialog" closedby="any" aria-labelledby="email-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-head">
         <div>
@@ -1553,8 +1505,7 @@
         <button type="button" id="email-dialog-close" class="dialog-close" aria-label="Close">✕</button>
       </div>
 
-      <div class="email-studio-grid">
-        <form id="email-send-form" class="email-controls-col" autocomplete="off" novalidate>
+      <form id="email-send-form" class="email-controls-col" autocomplete="off" novalidate>
           <div id="email-tag-status" class="provider-chip" role="status" aria-live="polite"></div>
 
           <div class="field-group">
@@ -1696,58 +1647,14 @@
           </details>
 
           <div id="email-ready-portal" class="email-ready-portal" hidden>
-            <fieldset class="field-group">
-              <legend class="field-label" data-i18n="emailDestLabel">ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ</legend>
-              <div class="choice-row-3">
-                <div>
-                  <input type="radio" id="email-dest-gmail" name="email-dest" value="gmail" class="visually-hidden" checked>
-                  <label for="email-dest-gmail" class="choice-card">
-                    <span class="choice-title">Gmail</span>
-                    <span id="email-dest-gmail-sub" class="choice-sub" data-i18n="destWebCompose">ទំព័រផ្ញើអ៊ីមែល</span>
-                  </label>
-                </div>
-                <div>
-                  <input type="radio" id="email-dest-outlook" name="email-dest" value="outlook" class="visually-hidden">
-                  <label for="email-dest-outlook" class="choice-card">
-                    <span class="choice-title">Outlook</span>
-                    <span class="choice-sub" data-i18n="destWebCompose">ទំព័រផ្ញើអ៊ីមែល</span>
-                  </label>
-                </div>
-                <div>
-                  <input type="radio" id="email-dest-eml" name="email-dest" value="eml" class="visually-hidden">
-                  <label for="email-dest-eml" class="choice-card">
-                    <span class="choice-title">Mail App</span>
-                    <span class="choice-sub">.eml Draft</span>
-                  </label>
-                </div>
-              </div>
-            </fieldset>
-
             <div class="email-ready-actions">
-              <button type="submit" id="email-send-now-btn" class="btn btn-gold" data-i18n="btnOpenEmailPageGmail">✉ បើកទំព័រ Gmail &amp; ចម្លងកាត (រួចរាល់សម្រាប់ផ្ញើ)</button>
-              <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyEmailAndCard">📋 ចម្លងអ៊ីមែល &amp; រូបកាត (សម្រាប់ Paste ក្នុងអ៊ីមែល)</button>
-              <button type="button" id="email-api-send-btn" class="btn btn-ghost btn-sm" hidden data-i18n="btnSendEmailApi">⚡ ផ្ញើផ្ទាល់តាមប្រព័ន្ធ (API)</button>
+              <button type="submit" id="email-send-now-btn" class="btn btn-gold" data-i18n="btnOpenEmailPageGmailAuto">✉ បើកទំព័រអ៊ីមែល (រួចរាល់សម្រាប់ផ្ញើ)</button>
+              <button type="button" id="email-api-send-btn" class="btn btn-ghost btn-sm" hidden data-i18n="btnSendEmailApi">⚡ ផ្ញើផ្ទាល់ពី Gmail ឥឡូវនេះ (1-Click)</button>
             </div>
           </div>
 
           <p id="email-dialog-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
         </form>
-
-        <div class="email-preview-col">
-          <div class="email-preview-shell">
-            <div class="email-preview-bar">
-              <span data-i18n="emailPreviewLabel">គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)</span>
-              <span class="cell-sub" data-i18n="emailPreviewHint">ចុចប៊ូតុង ឬសំបុត្រដើម្បីសាកល្បង</span>
-            </div>
-            <iframe
-              id="email-preview-frame"
-              class="email-preview-frame"
-              title="Email preview"
-              sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin"
-            ></iframe>
-          </div>
-        </div>
-      </div>
     </div>
   </dialog>
 
@@ -1784,15 +1691,6 @@
         </div>
       </div>
 
-      <div class="field-group">
-        <label class="field-label" for="bulk-email-dest" data-i18n="emailDestLabel">ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ</label>
-        <select id="bulk-email-dest" class="select">
-          <option value="gmail">Gmail (Web Compose)</option>
-          <option value="outlook">Outlook (Web Compose)</option>
-          <option value="eml">Mail App (.eml Draft)</option>
-        </select>
-      </div>
-
       <div class="bulk-email-toolbar">
         <span id="bulk-email-count-label" class="panel-sub"></span>
         <div id="bulk-select-controls" style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
@@ -1824,10 +1722,8 @@
       parseDelimitedText,
     } from "/csv-utils.js";
     import {
-      buildEmlFile,
       buildEnvelopeEmail,
       buildGmailComposeUrl,
-      buildOutlookWebComposeUrl,
       getDefaultButtonLabel,
       getDefaultEmailSubject,
       getDefaultIntroLines,
@@ -2016,17 +1912,10 @@
         emailWishingCardHint: "គន្លឹះ៖ ដាក់ [wishing card] កន្លែងណាក៏បានក្នុងសារ ដើម្បីបម្លែងជាលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ។",
         emailDestLabel: "ជ្រើសរើសទំព័រអ៊ីមែលសម្រាប់ផ្ញើ",
         destWebCompose: "ទំព័រផ្ញើអ៊ីមែល",
-        destGmailAutoDraft: "Draft ស្វ័យប្រវត្តិ (មានកាត)",
-        destGmailAutoFillExt: "បំពេញកាតស្វ័យប្រវត្តិ ✓",
-        destGmailPasteCard: "ចុច Ctrl+V ដាក់កាត",
-        btnOpenEmailPageGmail: "✉ បើក Gmail & ចម្លងកាត (ចុច Ctrl+V ដើម្បីដាក់កាត)",
-        btnOpenEmailPageGmailAuto: "✉ បើក Gmail (បំពេញកាតស្វ័យប្រវត្តិ — ចុច Send ភ្លាម)",
-        btnCreateGmailDraftAuto: "✉ បើក Gmail Draft ជាមួយរូបកាត (រួចរាល់ — មិនបាច់ Ctrl+V)",
+        btnOpenEmailPageGmail: "✉ បើកទំព័រអ៊ីមែល (រួចរាល់សម្រាប់ផ្ញើ)",
+        btnOpenEmailPageGmailAuto: "✉ បើកទំព័រអ៊ីមែល (រួចរាល់សម្រាប់ផ្ញើ)",
+        btnCreateGmailDraftAuto: "✉ បើក Gmail Draft ជាមួយរូបកាត (រួចរាល់)",
         btnSendCardDirectNow: "✉ ផ្ញើអ៊ីមែលជាមួយរូបកាតឥឡូវនេះ",
-        btnOpenEmailPageOutlook: "✉ បើក Outlook & ចម្លងកាត (ចុច Ctrl+V ដើម្បីដាក់កាត)",
-        btnOpenEmailPageOutlookAuto: "✉ បើក Outlook (បំពេញកាតស្វ័យប្រវត្តិ — ចុច Send ភ្លាម)",
-        btnOpenEmailPageEml: "✉ បើក Draft អ៊ីមែល (.eml) ជាមួយរូបកាត",
-        btnCopyEmailAndCard: "📋 ចម្លងអ៊ីមែល & រូបកាត (សម្រាប់ Paste ក្នុងអ៊ីមែល)",
         btnSendEmailApi: "⚡ ផ្ញើផ្ទាល់ពី Gmail ឥឡូវនេះ (1-Click)",
         emailPreviewLabel: "គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)",
         emailPreviewHint: "ចុចលើរូបសំបុត្រដើម្បីសាកល្បង",
@@ -2224,17 +2113,10 @@
         emailWishingCardHint: "Tip: Use [wishing card] anywhere in your text to insert the clickable wishing card link automatically.",
         emailDestLabel: "Choose Email Page",
         destWebCompose: "Web Compose",
-        destGmailAutoDraft: "Auto Draft • Card Inside",
-        destGmailAutoFillExt: "Auto-Fill Ready ✓",
-        destGmailPasteCard: "Paste Card (Ctrl+V)",
-        btnOpenEmailPageGmail: "✉ Open Gmail & Copy Card (Press Ctrl+V)",
-        btnOpenEmailPageGmailAuto: "✉ Open Gmail (Auto-Filled — Ready to Send)",
+        btnOpenEmailPageGmail: "✉ Open Email (Ready to Send)",
+        btnOpenEmailPageGmailAuto: "✉ Open Email (Ready to Send)",
         btnCreateGmailDraftAuto: "✉ Open Ready Gmail Draft (With Card Image)",
         btnSendCardDirectNow: "✉ Send Card Email Directly Now",
-        btnOpenEmailPageOutlook: "✉ Open Outlook & Copy Card (Press Ctrl+V)",
-        btnOpenEmailPageOutlookAuto: "✉ Open Outlook (Auto-Filled — Ready to Send)",
-        btnOpenEmailPageEml: "✉ Open Email Draft (.eml) With Card Image",
-        btnCopyEmailAndCard: "📋 Copy Email & Card (Paste in Email)",
         btnSendEmailApi: "⚡ Send Directly from Gmail Now (1-Click)",
         emailPreviewLabel: "Live Inbox Preview",
         emailPreviewHint: "Click the envelope to test",
@@ -2381,19 +2263,15 @@
     const emailBtnLabelInput = document.getElementById("email-btn-label");
     const emailIntroInput = document.getElementById("email-intro");
     const emailReadyPortal = document.getElementById("email-ready-portal");
-    const emailDestGmailSub = document.getElementById("email-dest-gmail-sub");
     const emailSendNowBtn = document.getElementById("email-send-now-btn");
-    const emailCopyRichBtn = document.getElementById("email-copy-rich-btn");
     const emailApiSendBtn = document.getElementById("email-api-send-btn");
     const emailDialogFeedback = document.getElementById("email-dialog-feedback");
-    const emailPreviewFrame = document.getElementById("email-preview-frame");
 
     const bulkEmailDialog = document.getElementById("bulk-email-dialog");
     const bulkEmailClose = document.getElementById("bulk-email-close");
     const bulkEmailProviderChip = document.getElementById("bulk-email-provider-chip");
     const bulkEmailLayout = document.getElementById("bulk-email-layout");
     const bulkEmailLang = document.getElementById("bulk-email-lang");
-    const bulkEmailDest = document.getElementById("bulk-email-dest");
     const bulkEmailCountLabel = document.getElementById("bulk-email-count-label");
     const bulkSelectControls = document.getElementById("bulk-select-controls");
     const bulkSelectUnsentBtn = document.getElementById("bulk-select-unsent-btn");
@@ -3388,10 +3266,6 @@
       return emailSendForm.querySelector('input[name="email-lang"]:checked')?.value || "bilingual";
     }
 
-    function getSelectedEmailDest() {
-      return emailSendForm.querySelector('input[name="email-dest"]:checked')?.value || "gmail";
-    }
-
     function getEmailDisplayName(env) {
       const s = t();
       if (!env) return "";
@@ -3439,21 +3313,7 @@
       }
 
       const helperReady = isMailHelperInstalled();
-      if (emailDestGmailSub) {
-        emailDestGmailSub.textContent =
-          emailConfig.emailConfigured && emailConfig.emailSupportsDraft
-            ? s.destGmailAutoDraft
-            : helperReady
-              ? s.destGmailAutoFillExt
-              : s.destGmailPasteCard;
-      }
-
-      const dest = getSelectedEmailDest();
-      if (dest === "outlook") {
-        emailSendNowBtn.textContent = helperReady ? s.btnOpenEmailPageOutlookAuto : s.btnOpenEmailPageOutlook;
-      } else if (dest === "eml") {
-        emailSendNowBtn.textContent = s.btnOpenEmailPageEml;
-      } else if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
+      if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
         emailSendNowBtn.textContent = s.btnCreateGmailDraftAuto;
       } else if (emailConfig.emailConfigured) {
         emailSendNowBtn.textContent = s.btnSendCardDirectNow;
@@ -3568,42 +3428,22 @@
       });
     }
 
-    async function launchEmailPageReady(env, built, toEmail, dest = "gmail") {
-      if (dest === "eml") {
-        const emlHtml = built.layout === "image" && built.gmailHtml ? built.gmailHtml : built.html;
-        const emlContent = buildEmlFile({
-          to: toEmail,
-          from: emailConfig.emailFrom || "",
-          subject: built.subject,
-          html: emlHtml,
-          text: built.text,
-        });
-        const safeFileBase = (env.slug || env.token || "envelope")
-          .replace(/[^a-zA-Z0-9_-]+/g, "-")
-          .replace(/^-+|-+$/g, "")
-          .slice(0, 48) || "envelope";
-        downloadTextFile(`${safeFileBase}-new-year-2027.eml`, emlContent, "message/rfc822;charset=utf-8");
-        return { copied: true, autoFilled: true, dest: "eml" };
-      }
-
-      // 1. Queue directly to our Edge/Chrome Auto-Fill Helper Extension if installed (zero Ctrl+V!)
+    async function launchEmailPageReady(env, built, toEmail) {
+      // 1. Queue directly to our Edge/Chrome Auto-Fill Helper Extension (zero copy-paste!)
       const autoFilled = await queueEmailToBrowserHelper({
         to: toEmail,
         subject: built.subject,
         html: built.clipboardHtml,
         text: built.text,
-        dest,
+        dest: "gmail",
       });
 
       // 2. Also copy rich HTML card email to clipboard as a backup while this tab still has focus.
-      // Leave compose URL body empty so Gmail/Outlook NEVER pre-fills plain text + raw URL without the card image.
+      // Leave compose URL body empty so Gmail NEVER pre-fills plain text + raw URL without the card image.
       const copied = await copyRichHtmlEmail(built.clipboardHtml, built.text);
-      const composeUrl =
-        dest === "outlook"
-          ? buildOutlookWebComposeUrl({ to: toEmail, subject: built.subject, body: "" })
-          : buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
+      const composeUrl = buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
       window.open(composeUrl, "_blank", "noopener,noreferrer");
-      return { copied, autoFilled, dest };
+      return { copied, autoFilled, dest: "gmail" };
     }
 
     function updateEmailStudioPreview() {
@@ -3635,9 +3475,6 @@
         customButtonLabel: emailBtnLabelInput.value.trim(),
         customIntro: emailIntroInput.value.trim(),
       });
-
-      emailPreviewFrame.srcdoc =
-        layout === "image" && activeEmailBuilt.gmailHtml ? activeEmailBuilt.gmailHtml : activeEmailBuilt.html;
     }
 
     function openEmailStudio(env) {
@@ -3663,9 +3500,6 @@
       });
       emailSendForm.querySelectorAll('input[name="email-lang"]').forEach((r) => {
         r.checked = r.value === "bilingual";
-      });
-      emailSendForm.querySelectorAll('input[name="email-dest"]').forEach((r) => {
-        r.checked = r.value === "gmail";
       });
 
       updateEmailStudioPreview();
@@ -3720,9 +3554,6 @@
     emailSendForm.querySelectorAll('input[name="email-layout"], input[name="email-lang"]').forEach((r) => {
       r.addEventListener("change", updateEmailStudioPreview);
     });
-    emailSendForm.querySelectorAll('input[name="email-dest"]').forEach((r) => {
-      r.addEventListener("change", syncEmailTagState);
-    });
     emailSubjectInput.addEventListener("keydown", () => { emailUserTyped = true; });
     emailSubjectInput.addEventListener("paste", () => { emailUserTyped = true; });
     emailSubjectInput.addEventListener("input", () => {
@@ -3734,13 +3565,6 @@
       updateEmailStudioPreview();
     });
     emailIntroInput.addEventListener("input", updateEmailStudioPreview);
-
-    emailCopyRichBtn.addEventListener("click", async () => {
-      if (!activeEmailBuilt) updateEmailStudioPreview();
-      if (!activeEmailBuilt) return;
-      const ok = await copyRichHtmlEmail(activeEmailBuilt.clipboardHtml, activeEmailBuilt.text);
-      showEmailFeedback(ok ? t().msgRichCopied : t().msgNetErr, ok ? "success" : "error");
-    });
 
     emailSendForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -3757,10 +3581,8 @@
       if (!activeEmailBuilt) updateEmailStudioPreview();
       if (!activeEmailBuilt) return;
 
-      const dest = getSelectedEmailDest();
-
       // Automatic 1-click Gmail Draft (with clickable card image ALREADY embedded — ZERO Ctrl+V!)
-      if (dest === "gmail" && emailConfig.emailConfigured) {
+      if (emailConfig.emailConfigured) {
         const mode = emailConfig.emailSupportsDraft ? "draft" : "send";
         const draftTab = mode === "draft" ? window.open("", "_blank") : null;
         if (draftTab) {
@@ -3820,18 +3642,11 @@
         return;
       }
 
-      const launched = await launchEmailPageReady(activeEmailEnvelope, activeEmailBuilt, cleanEmail, dest);
+      const launched = await launchEmailPageReady(activeEmailEnvelope, activeEmailBuilt, cleanEmail);
 
-      const feedbackMsg =
-        dest === "outlook"
-          ? launched.autoFilled
-            ? s.msgEmailPageOpenedOutlookAuto(cleanEmail)
-            : s.msgEmailPageOpenedOutlook(cleanEmail)
-          : dest === "eml"
-            ? s.msgEmailPageOpenedEml(cleanEmail)
-            : launched.autoFilled
-              ? s.msgEmailPageOpenedGmailAuto(cleanEmail)
-              : s.msgEmailPageOpenedGmail(cleanEmail);
+      const feedbackMsg = launched.autoFilled
+        ? s.msgEmailPageOpenedGmailAuto(cleanEmail)
+        : s.msgEmailPageOpenedGmail(cleanEmail);
       showEmailFeedback(feedbackMsg, "success");
 
       // Automatically persist the tagged receiver email on the client record in the background
@@ -3952,11 +3767,10 @@
         openEmailBtn.addEventListener("click", async (ev) => {
           ev.preventDefault();
           ev.stopPropagation();
-          const dest = bulkEmailDest.value || "gmail";
           const cleanEmail = normalizeEmailInput(env.email);
           const cur = t();
 
-          if (dest === "gmail" && emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
+          if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
             const draftTab = window.open("", "_blank");
             openEmailBtn.disabled = true;
             showBulkEmailFeedback(cur.msgCreatingGmailDraft, "info");
@@ -4004,19 +3818,13 @@
             layout: bulkEmailLayout.value || "image",
             language: bulkEmailLang.value || "bilingual",
           });
-          const launched = await launchEmailPageReady(envWithUrl, built, cleanEmail, dest);
+          const launched = await launchEmailPageReady(envWithUrl, built, cleanEmail);
           bulkOpenedTokens.add(env.token);
           renderBulkEmailList();
           showBulkEmailFeedback(
-            dest === "outlook"
-              ? launched.autoFilled
-                ? cur.msgEmailPageOpenedOutlookAuto(cleanEmail)
-                : cur.msgEmailPageOpenedOutlook(cleanEmail)
-              : dest === "eml"
-                ? cur.msgEmailPageOpenedEml(cleanEmail)
-                : launched.autoFilled
-                  ? cur.msgEmailPageOpenedGmailAuto(cleanEmail)
-                  : cur.msgEmailPageOpenedGmail(cleanEmail),
+            launched.autoFilled
+              ? cur.msgEmailPageOpenedGmailAuto(cleanEmail)
+              : cur.msgEmailPageOpenedGmail(cleanEmail),
             "success"
           );
         });
