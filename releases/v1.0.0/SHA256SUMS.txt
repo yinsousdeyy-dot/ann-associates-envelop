@@ -1,0 +1,24 @@
+# SHA-256 checksums for immutable release v1.0.0 (template_version = version1)
+# Text files (.html, .sql) are hashed with canonical LF line endings matching the Git index.
+91f950630a36c93b3010674a43d666042b2979d4034dce91a3bb44e4cb74ed01  templates/envelope-version1.html
+7df5b0bc88f0e09d6861ed2aa5d36c74021ffc2528b42cdada8b451a92925e72  db/migration-freeze-version1-2026-12-16.sql
+588388dfe422aae59f887fbdf6fd53d4c1fecd592f2939848917ef38f95fe98f  public/frozen/version1/envelope-preview.jpg
+5a1b8bcb4ada89f3859250d743a2a08fd4119a9d965390ef949444ed64dfae58  public/frozen/version1/fonts/MiSansKhmer-Bold.ttf
+42b5de1e53af78746b2a44c27d1f615b03393ff8c78deaddb070fd4591f972db  public/frozen/version1/fonts/MiSansKhmer-Medium.ttf
+2be46c95d79607a7013e0de9d18e5bcf0fec2469d3f6d227726221fae433763a  public/frozen/version1/images/corner-ornament.png
+7148a067b27e9d5d4389bea84969dc275e6dcbf861f9fbda039d8697d89cb401  public/frozen/version1/images/corner-ornament.webp
+c6a87bd6f52913cf64b4949adc308530f71dcc6f11697eabdf43bb5432b04a91  public/frozen/version1/images/email-envelope-academy.jpg
+dd30308b0001878787673e38b722eb22743788d054a4bfc82cb583e9784b9744  public/frozen/version1/images/email-envelope-coltd.jpg
+2211e528c570504316c7e7c67517f2f8e01bf947070e8cff8a2cb00cbaa1be29  public/frozen/version1/images/email-envelope-lawfirm.jpg
+bdda1d72a863dd4083af798a1f0e530c1139c58f4fea64f7b073d21adcf623bb  public/frozen/version1/images/founder-portrait.jpg
+2e034c63cd758cf94ff7a352fac04b2a93646819582a6a1aabc58be25537e68a  public/frozen/version1/images/founder-portrait.webp
+578f6f2c9418d40d97dc0420482d281f23c52fd11b62b3bad5d51bddacd07f78  public/frozen/version1/images/guest-frame.png
+d7cc5f2149994ecf1f61fd5297c6736295d83528f401c5e6d1fa4b9b1ba36a99  public/frozen/version1/images/guest-frame.webp
+1216067b6903c8cc06a41263812e2f6f5229c0616d8ead0100141a19869d3846  public/frozen/version1/images/logo-academy.png
+029e5dc3d9ea64fafd3af9d9bb52989eaad4de310ed2f203c06a2a8f10925dc5  public/frozen/version1/images/logo-academy.webp
+ecb351ef56afe824e6da4817142d4bcc84be95bc9fcf0033e30d205d6dbd71f3  public/frozen/version1/images/logo-coltd-web.png
+88bd8db4f326555a096b9db2268db0ad63e16e7237cc7982afe087e6f9fd7ae1  public/frozen/version1/images/logo-coltd-web.webp
+160e369ea3281a714269491ae70fd1394ad3f61a541c8a5a2e8d6658524283c7  public/frozen/version1/images/logo-law-firm.png
+644cf9dd1af6b05f572fe0bed81775d36bfba4742584337e83c0144765efaa7a  public/frozen/version1/images/logo-law-firm.webp
+aedebff5d13a6e7e39719b5bc161a8bbade929aecc9d6176d62d71b160150973  public/frozen/version1/paper-pattern.png
+88bc9f1f8afa9ad2f5595305eee10df048128c4ab385d76fc05dd3658fcf38bf  public/frozen/version1/paper-pattern.webp

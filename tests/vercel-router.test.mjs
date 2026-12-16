@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -498,4 +499,35 @@ test("version1 links stay frozen, resist edit/delete, and coexist with new versi
     localEnv
   );
   assert.equal(delV2.status, 200);
+});
+
+test("Immutable release v1.0.0 files match pinned SHA-256 checksums in manifest and SHA256SUMS.txt", () => {
+  const root = process.cwd();
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "releases", "v1.0.0", "manifest.json"), "utf8"));
+  const sumsRaw = fs.readFileSync(path.join(root, "releases", "v1.0.0", "SHA256SUMS.txt"), "utf8");
+  const sumLines = sumsRaw
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+
+  assert.equal(manifest.releaseTag, "v1.0.0");
+  assert.equal(manifest.templateVersion, "version1");
+  assert.equal(manifest.fileCount, manifest.files.length);
+  assert.equal(sumLines.length, manifest.files.length);
+
+  for (let i = 0; i < manifest.files.length; i++) {
+    const entry = manifest.files[i];
+    const [expectedHash, expectedPath] = sumLines[i].split(/\s{2,}/);
+    assert.equal(expectedPath, entry.path);
+    assert.equal(expectedHash, entry.sha256);
+
+    const abs = path.join(root, entry.path);
+    const buf =
+      entry.encoding === "utf8-lf"
+        ? Buffer.from(fs.readFileSync(abs, "utf8").replaceAll("\r\n", "\n"), "utf8")
+        : fs.readFileSync(abs);
+    const actualHash = crypto.createHash("sha256").update(buf).digest("hex");
+    assert.equal(buf.length, entry.bytes, `Byte length changed for frozen file ${entry.path}`);
+    assert.equal(actualHash, entry.sha256, `SHA-256 mismatch for frozen file ${entry.path}`);
+  }
 });
