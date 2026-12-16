@@ -1575,10 +1575,11 @@
           <div class="email-manual-box">
             <span class="field-label" data-i18n="emailManualHeading">ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key</span>
             <div class="email-manual-grid">
-              <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyRichEmail">ចម្លងសម្រាប់ Gmail / Outlook</button>
+              <button type="button" id="email-copy-rich-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyRichEmail">ចម្លងអ៊ីមែលពេញលេញ (Gmail)</button>
+              <button type="button" id="email-copy-card-btn" class="btn btn-outline btn-sm" data-i18n="btnCopyCardOnly">ចម្លងរូបសំបុត្រ + ប៊ូតុង</button>
               <button type="button" id="email-open-gmail-btn" class="btn btn-outline btn-sm" data-i18n="btnOpenGmail">បើក Gmail &amp; ចម្លង</button>
               <button type="button" id="email-download-eml-btn" class="btn btn-ghost btn-sm" data-i18n="btnDownloadEml">ទាញយក .eml Draft</button>
-              <button type="button" id="email-copy-html-btn" class="btn btn-ghost btn-sm" data-i18n="btnCopyHtml">ចម្លងកូដ HTML</button>
+              <button type="button" id="email-copy-html-btn" class="btn btn-ghost btn-sm" style="grid-column: 1 / -1;" data-i18n="btnCopyHtml">ចម្លងកូដ HTML</button>
             </div>
           </div>
 
@@ -1834,7 +1835,8 @@
         emailWishingCardHint: "គន្លឹះ៖ ដាក់ [wishing card] កន្លែងណាក៏បានក្នុងសារ ដើម្បីបម្លែងជាលីងចុចបើកសំបុត្រដោយស្វ័យប្រវត្តិ។",
         btnSendEmailNow: "✉ ផ្ញើអ៊ីមែលដោយផ្ទាល់ (Send Now)",
         emailManualHeading: "ឬ ផ្ញើតាម Gmail / Outlook ដោយមិនបាច់ប្រើ API Key",
-        btnCopyRichEmail: "ចម្លងសម្រាប់ Gmail / Outlook",
+        btnCopyRichEmail: "ចម្លងអ៊ីមែលពេញលេញ (Gmail)",
+        btnCopyCardOnly: "ចម្លងរូបសំបុត្រ + ប៊ូតុង",
         btnOpenGmail: "បើក Gmail & ចម្លង",
         btnDownloadEml: "ទាញយក .eml Draft",
         btnCopyHtml: "ចម្លងកូដ HTML",
@@ -1844,7 +1846,8 @@
         providerManualOnly: "រួចរាល់សម្រាប់ចម្លងដាក់ Gmail / .eml Draft • បន្ថែម Email API Key (Resend / Brevo / Microsoft 365) ដើម្បីផ្ញើដោយផ្ទាល់",
         msgEmailSending: "កំពុងផ្ញើអ៊ីមែល...",
         msgEmailSentOk: (to) => `ជោគជ័យ! បានផ្ញើអ៊ីមែលសំបុត្រជូនពរទៅកាន់ ${to} រួចរាល់។`,
-        msgRichCopied: "បានចម្លងអ៊ីមែលពេញលេញ (មានរូបសំបុត្រ & ប៊ូតុង)! សូមចុច Ctrl+V ក្នុង Gmail ឬ Outlook ដើម្បីផ្ញើ។",
+        msgRichCopied: "បានចម្លងអ៊ីមែលពេញលេញ (សារ + លីង + រូបសំបុត្រ + ប៊ូតុង)! សូមចុច Ctrl+V ក្នុង Gmail ឬ Outlook ដើម្បីផ្ញើ។",
+        msgCardCopied: "បានចម្លងរូបសំបុត្រចុចបាន + ប៊ូតុង HTML រួចរាល់! សូមចុច Ctrl+V ខាងក្រោមសាររបស់អ្នកក្នុង Gmail ឬ Outlook។",
         msgGmailOpened: "បានចម្លងអ៊ីមែល និងបើកផ្ទាំង Gmail Compose! សូមចុច Ctrl+V ក្នុងប្រអប់ខ្លឹមសារអ៊ីមែល រួចចុច Send។",
         msgEmlDownloaded: "បានទាញយកឯកសារ .eml Draft រួចរាល់ — ចុចបើកពីរដងដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។",
         msgHtmlCopied: "បានចម្លងកូដ HTML អ៊ីមែលរួចរាល់!",
@@ -2017,7 +2020,8 @@
         emailWishingCardHint: "Tip: Use [wishing card] anywhere in your text to insert the clickable wishing card link automatically.",
         btnSendEmailNow: "✉ Send Email Directly",
         emailManualHeading: "Or Send via Gmail / Outlook (Zero Setup — No API Key Needed)",
-        btnCopyRichEmail: "Copy for Gmail / Outlook",
+        btnCopyRichEmail: "Copy Full Email (Gmail)",
+        btnCopyCardOnly: "Copy Card + Button Only",
         btnOpenGmail: "Open Gmail & Copy",
         btnDownloadEml: "Download .eml Draft",
         btnCopyHtml: "Copy HTML Code",
@@ -2027,7 +2031,8 @@
         providerManualOnly: "Gmail Copy & .eml Draft ready now • Add an email API key (Resend / Brevo / Microsoft 365) in env vars for 1-click direct sending",
         msgEmailSending: "Sending email...",
         msgEmailSentOk: (to) => `Sent! Envelope email delivered to ${to}.`,
-        msgRichCopied: "Rich email copied (clickable envelope + HTML button)! Paste (Ctrl+V) directly into Gmail or Outlook.",
+        msgRichCopied: "Full email copied (message + wishing card link + clickable envelope + HTML button)! Press Ctrl+V in Gmail or Outlook.",
+        msgCardCopied: "Clickable envelope card + HTML button copied! Place your cursor below your email text in Gmail and press Ctrl+V.",
         msgGmailOpened: "Rich email copied and Gmail Compose opened! Press Ctrl+V in the email body and click Send.",
         msgEmlDownloaded: "Downloaded .eml draft — double-click to open directly in Outlook or Apple Mail.",
         msgHtmlCopied: "Email HTML code copied to clipboard!",
@@ -2157,6 +2162,7 @@
     const emailIntroInput = document.getElementById("email-intro");
     const emailSendNowBtn = document.getElementById("email-send-now-btn");
     const emailCopyRichBtn = document.getElementById("email-copy-rich-btn");
+    const emailCopyCardBtn = document.getElementById("email-copy-card-btn");
     const emailOpenGmailBtn = document.getElementById("email-open-gmail-btn");
     const emailDownloadEmlBtn = document.getElementById("email-download-eml-btn");
     const emailCopyHtmlBtn = document.getElementById("email-copy-html-btn");
@@ -3221,6 +3227,14 @@
       if (!activeEmailBuilt) return;
       const ok = await copyRichHtmlEmail(activeEmailBuilt.clipboardHtml, activeEmailBuilt.text);
       showEmailFeedback(ok ? t().msgRichCopied : t().msgNetErr, ok ? "success" : "error");
+    });
+
+    emailCopyCardBtn.addEventListener("click", async () => {
+      if (!activeEmailBuilt) updateEmailStudioPreview();
+      if (!activeEmailBuilt) return;
+      const plainFallback = `${activeEmailBuilt.buttonLabel}: ${activeEmailBuilt.envelopeUrl}`;
+      const ok = await copyRichHtmlEmail(activeEmailBuilt.cardAndButtonHtml, plainFallback);
+      showEmailFeedback(ok ? t().msgCardCopied : t().msgNetErr, ok ? "success" : "error");
     });
 
     emailOpenGmailBtn.addEventListener("click", async () => {

@@ -143,10 +143,9 @@ export function getDefaultIntroLines(envelope, { language = "bilingual" } = {}) 
   ];
 
   const enLines = [
-    `Happy New Year from all of us at ${themeCfg.firmName}!`,
-    "As we welcome 2027, we want to send our warmest greetings and thank you for being part of our professional network. It has been a pleasure connecting with you, and we look forward to staying in touch and exploring opportunities to collaborate in the year ahead.",
-    "We have prepared a special New Year wishing card for you—please click the envelope image below or open the link here:",
-    "[wishing card]",
+    `Happy New Year from all of us at ${themeCfg.firmSignoff}!`,
+    "As we welcome 2027, we want to sincerely thank you for your trust, support, and connection over the past year. Whether we have worked closely together or had the pleasure of meeting at recent events, we truly value having you in our network and look forward to staying connected and collaborating in the year ahead.",
+    "We have prepared a special New Year greeting card for you—please click the envelope image below or open the link here: [wishing card] to view your card.",
   ];
 
   if (language === "km") return kmLines;
@@ -207,10 +206,10 @@ function buildSalutation(envelope, language) {
       return { lines: ["សូមគោរពជូន ដៃគូសហការ អតិថិជន និងមិត្តភក្តិជាទីគោរព,"], roleLine: "" };
     }
     if (language === "en") {
-      return { lines: ["Dear Valued Partner, Client, and Friend,"], roleLine: "" };
+      return { lines: ["Dear Valued Partners, Clients, and Friends,"], roleLine: "" };
     }
     return {
-      lines: ["សូមគោរពជូន ដៃគូសហការ អតិថិជន និងមិត្តភក្តិជាទីគោរព", "Dear Valued Partner, Client, and Friend,"],
+      lines: ["សូមគោរពជូន ដៃគូសហការ អតិថិជន និងមិត្តភក្តិជាទីគោរព", "Dear Valued Partners, Clients, and Friends,"],
       roleLine: "",
     };
   }
@@ -411,7 +410,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
                   href="${escapeEmailHtml(envelopeUrl)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style="display:inline-block;padding:${ctaPadding};font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;color:#ffffff;text-decoration:none;border-radius:999px;mso-padding-alt:0;"
+                  style="display:inline-block;background-color:${themeCfg.btnBg};padding:${ctaPadding};font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;color:#ffffff;text-decoration:none;border-radius:999px;mso-padding-alt:0;"
                 >${escapeEmailHtml(buttonLabel)}</a>
               </td>
             </tr>
@@ -544,10 +543,51 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     themeCfg.firmSignoff,
   ];
 
+  // Clean Gmail / Outlook Compose-native HTML (no MSO comments, direct inline button styling + clickable Method 1 envelope image)
+  const gmailCardImageHtml = showImage
+    ? `<p style="margin:16px 0 12px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;"><img src="${escapeEmailHtml(imageUrl)}" alt="${escapeEmailHtml(buttonLabel)}" width="420" style="display:block;width:420px;max-width:100%;height:auto;border-radius:12px;border:2px solid ${themeCfg.borderGold};"></a></p>`
+    : "";
+
+  const gmailButtonHtml = `<p style="margin:4px 0 18px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:${themeCfg.btnBg};color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;text-decoration:none;padding:${showBigButton ? "12px 28px" : "10px 22px"};border-radius:999px;border:2px solid ${themeCfg.btnBorder};">${escapeEmailHtml(buttonLabel)}</a></p>`;
+
+  const cardAndButtonHtml = `<div>${gmailCardImageHtml}${gmailButtonHtml}</div>`;
+
+  const gmailSalutationHtml = salutation.lines
+    .map(
+      (line) =>
+        `<p style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#202124;">${escapeEmailHtml(line)}</p>`
+    )
+    .join("");
+
+  const gmailIntroHtml = introHtmlParts
+    .map((p) =>
+      p
+        .replace(/font-size:15px/g, "font-size:14px")
+        .replace(/color:#3d2922/g, "color:#202124")
+    )
+    .join("");
+
+  const gmailClosingHtml = closingLines
+    .map(
+      (line) =>
+        `<p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#202124;">${escapeEmailHtml(line)}</p>`
+    )
+    .join("");
+
+  const gmailSignoffText =
+    language === "km" ? `${themeCfg.firmNameKm} (${themeCfg.firmSignoff})` : themeCfg.firmSignoff;
+
+  const gmailClipboardHtml = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#202124;">${gmailSalutationHtml}${
+    salutation.roleLine
+      ? `<p style="margin:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5f6368;">${escapeEmailHtml(salutation.roleLine)}</p>`
+      : ""
+  }${gmailIntroHtml}${gmailCardImageHtml}${gmailButtonHtml}${gmailClosingHtml}<p style="margin:14px 0 2px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#202124;">${escapeEmailHtml(regardsLabel)}</p><p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:${themeCfg.headerBg};">${escapeEmailHtml(gmailSignoffText)}</p></div>`;
+
   return {
     subject,
     html,
-    clipboardHtml: cardTableFragment,
+    clipboardHtml: gmailClipboardHtml,
+    cardAndButtonHtml,
     text: textParts.join("\r\n"),
     envelopeUrl,
     imageUrl,

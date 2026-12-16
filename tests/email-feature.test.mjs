@@ -124,7 +124,11 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.doesNotMatch(combined.html, /autoopen=/i);
   assert.doesNotMatch(combined.html, /<script>alert\(1\)<\/script>/);
   assert.match(combined.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
-  assert.match(combined.clipboardHtml, /<table role="presentation"/);
+  assert.match(combined.clipboardHtml, /email-envelope-lawfirm\.jpg/);
+  assert.match(combined.clipboardHtml, /background-color:#256f1a/);
+  assert.doesNotMatch(combined.clipboardHtml, /\[if mso\]/i);
+  assert.match(combined.cardAndButtonHtml, /email-envelope-lawfirm\.jpg/);
+  assert.match(combined.cardAndButtonHtml, /Open Your Wishing Card/);
   assert.match(combined.text, /wishing card: https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n/);
 
   const enLawFirm = buildEnvelopeEmail(
@@ -132,8 +136,8 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
     { origin: "https://greetings.ann-associates.com", layout: "combined", language: "en" }
   );
   assert.equal(enLawFirm.subject, "Happy New Year & Warmest Thanks from ANN & Associates Law Firm");
-  assert.match(enLawFirm.html, /Dear Valued Partner, Client, and Friend,/);
-  assert.match(enLawFirm.html, /Happy New Year from all of us at ANN &amp; Associates Law Firm!/);
+  assert.match(enLawFirm.html, /Dear Valued Partners, Clients, and Friends,/);
+  assert.match(enLawFirm.html, /Happy New Year from all of us at ANN &amp; ASSOCIATES LAW FIRM!/);
   assert.match(enLawFirm.html, /please click the envelope image below or open the link here:/);
   assert.match(enLawFirm.html, /href="https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n"[^>]*>wishing card<\/a>/);
   assert.match(enLawFirm.html, /Wishing you and your team a joyful, healthy, and prosperous New Year!/);
