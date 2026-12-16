@@ -9,6 +9,9 @@ export const EMAIL_THEME_CONFIG = {
     firmName: "ANN & Associates Co., Ltd.",
     firmSignoff: "ANN & ASSOCIATES CO., LTD.",
     firmNameKm: "ក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
+    defaultTitleKm: "ប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន អាន & អាសូស៊ីអេត ឯ.ក.",
+    defaultTitleEn: "CEO of Ann & Associates Co., Ltd.",
+    logoPath: "/images/logo-coltd-web.png",
     headerBg: "#4c1e15",
     headerAccent: "#e2725b",
     btnBg: "#b84a34",
@@ -17,12 +20,16 @@ export const EMAIL_THEME_CONFIG = {
     pillAccent: "#fdf3e7",
     borderGold: "#d4af5a",
     goldText: "#f8efc4",
+    cardInk: "#752e1f",
     imagePath: "/images/email-envelope-coltd.jpg",
   },
   lawfirm: {
     firmName: "ANN & Associates Law Firm",
     firmSignoff: "ANN & ASSOCIATES LAW FIRM",
     firmNameKm: "ការិយាល័យមេធាវី អាន & អាសូស៊ីអេត",
+    defaultTitleKm: "ស្ថាបនិកក្រុមហ៊ុនមេធាវី អាន & អាសូស៊ីអេត",
+    defaultTitleEn: "Founding Partner, Attorney-at-Law",
+    logoPath: "/images/logo-law-firm.png",
     headerBg: "#173c14",
     headerAccent: "#3cc60e",
     btnBg: "#256f1a",
@@ -31,12 +38,16 @@ export const EMAIL_THEME_CONFIG = {
     pillAccent: "#eff8ec",
     borderGold: "#d4af5a",
     goldText: "#f8efc4",
+    cardInk: "#1a4f14",
     imagePath: "/images/email-envelope-lawfirm.jpg",
   },
   academy: {
     firmName: "ANN & Associates Academy",
     firmSignoff: "ANN & ASSOCIATES ACADEMY",
     firmNameKm: "វិទ្យាស្ថាន អាន & អាសូស៊ីអេត",
+    defaultTitleKm: "អគ្គនាយក អាន & អាសូស៊ីអេត អាខេដឺមី",
+    defaultTitleEn: "Executive Director of Ann & Associates Academy",
+    logoPath: "/images/logo-academy.png",
     headerBg: "#450810",
     headerAccent: "#fc1e26",
     btnBg: "#a6131d",
@@ -45,7 +56,43 @@ export const EMAIL_THEME_CONFIG = {
     pillAccent: "#fdf0f1",
     borderGold: "#d4af5a",
     goldText: "#f8efc4",
+    cardInk: "#7a121b",
     imagePath: "/images/email-envelope-academy.jpg",
+  },
+};
+
+const EMAIL_CARD_BLESSINGS = {
+  collaborator: {
+    forKm: "សូមគោរពជូន",
+    forEn: "SPECIALLY FOR",
+    fromKm: "គោរពជូនពរពី",
+    fromEn: "Warm Wishes From",
+    kmLead: "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧",
+    kmLines: [
+      "សូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ",
+      "សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ",
+      "ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
+    ],
+    enParagraphs: [
+      "Wishing you abundant blessings, prosperity, and happiness.",
+      "May you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
+    ],
+  },
+  beloved: {
+    forKm: "ជូនចំពោះ",
+    forEn: "WITH LOVE FOR",
+    fromKm: "ពីខ្ញុំបាទ",
+    fromEn: "With Love From",
+    kmLead: "ក្នុងឱកាសឆ្នាំថ្មី ឆ្នាំសកល២០២៧",
+    kmLines: [
+      "ខ្ញុំបាទសូមគោរពជូនពរជ័យ សិរីសួស្ដី ជ័យមង្គល វិបុលសុខមហាប្រសើរ",
+      "សូមទទួលបាននូវសុខភាពល្អបរិបូរណ៍ កាយពលមាំមួន ប្រាជ្ញាឈ្លាសវៃ អាយុយឺនយូរ",
+      "ជោគជ័យគ្រប់ភារកិច្ច និងសូមមានសុខសុភមង្គលជានិរន្តរ៍។",
+    ],
+    enParagraphs: [
+      "Wishing you abundant blessings, prosperity, and happiness.",
+      "May you be blessed with excellent health, physical strength and vitality, wisdom, longevity, success in all your endeavours, and everlasting happiness.",
+    ],
   },
 };
 
@@ -245,7 +292,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const themeKey = EMAIL_THEME_CONFIG[envelope.theme] ? envelope.theme : "coltd";
   const themeCfg = getThemeConfig(themeKey);
   const language = ["bilingual", "km", "en"].includes(options.language) ? options.language : "bilingual";
-  const layout = ["combined", "button", "image"].includes(options.layout) ? options.layout : "combined";
+  const layout = ["combined", "inline-card", "button", "image"].includes(options.layout) ? options.layout : "combined";
   const origin = String(options.origin || "").trim().replace(/\/+$/, "");
 
   const envelopeUrl = safeHttpUrl(
@@ -253,7 +300,10 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     "https://ann-associates.com"
   );
   const imageUrl = resolveAbsoluteUrl(themeCfg.imagePath, origin);
+  const logoUrl = resolveAbsoluteUrl(themeCfg.logoPath, origin);
+  const founderPhotoUrl = resolveAbsoluteUrl("/images/founder-portrait.jpg", origin);
   const sender = getSenderDisplay(envelope, themeCfg);
+  const isInlineCard = layout === "inline-card";
 
   const subject = cleanSingleLine(
     options.customSubject || getDefaultEmailSubject(envelope, { language }),
@@ -282,6 +332,97 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const salutation = buildSalutation(envelope, language);
   const showImage = layout === "combined" || layout === "image";
   const showBigButton = layout === "combined" || layout === "button";
+
+  // Luxury Full Greeting Card rendered directly INSIDE the email (zero browser popup needed to view the card!)
+  const toneBlessing = EMAIL_CARD_BLESSINGS[envelope.tone === "beloved" ? "beloved" : "collaborator"];
+  const isGeneral = Boolean(envelope.isGeneral);
+  const cardRecipKm = isGeneral ? "" : cleanSingleLine(envelope.km || "", 64);
+  const cardRecipEn = isGeneral ? "" : cleanSingleLine(envelope.en || "", 64);
+  const cardRoleKm = isGeneral ? "" : cleanSingleLine(envelope.roleKm || "", 100);
+  const cardRoleEn = isGeneral ? "" : cleanSingleLine(envelope.roleEn || "", 100);
+  const isDefaultFounder = !envelope.hasCustomSender && envelope.pageType !== "normal";
+  const showCorp = envelope.showCorp !== false;
+
+  const inlineCardRecipientHtml = !isGeneral && (cardRecipKm || cardRecipEn)
+    ? `
+        <p style="margin:0 0 6px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:12px;letter-spacing:1.2px;color:#7a5a26;text-transform:uppercase;text-align:center;">
+          ${escapeEmailHtml(toneBlessing.forKm)} &bull; ${escapeEmailHtml(toneBlessing.forEn)}
+        </p>
+        ${
+          cardRecipKm
+            ? `<p style="margin:0 0 4px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:22px;line-height:1.35;font-weight:700;color:${themeCfg.cardInk};text-align:center;">${escapeEmailHtml(cardRecipKm)}</p>`
+            : ""
+        }
+        ${
+          cardRecipEn
+            ? `<p style="margin:0 0 4px;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:${cardRecipKm ? 16 : 21}px;line-height:1.35;font-weight:700;color:${themeCfg.cardInk};text-align:center;">${escapeEmailHtml(cardRecipEn)}</p>`
+            : ""
+        }
+        ${
+          cardRoleKm || cardRoleEn
+            ? `<p style="margin:2px 0 0;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.45;color:#6e5544;text-align:center;">${escapeEmailHtml(
+                cardRoleKm && cardRoleEn && cardRoleKm.toLowerCase() !== cardRoleEn.toLowerCase()
+                  ? `${cardRoleKm} • ${cardRoleEn}`
+                  : cardRoleKm || cardRoleEn
+              )}</p>`
+            : ""
+        }`
+    : "";
+
+  const inlineCardSignatureHtml = isDefaultFounder
+    ? `
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+          <tr>
+            <td align="center" style="padding:0 0 8px;">
+              <img src="${escapeEmailHtml(founderPhotoUrl)}" alt="Ann Sovathana" width="64" height="64" style="display:block;width:64px;height:64px;border-radius:50%;border:2px solid #c59d45;object-fit:cover;margin:0 auto;">
+            </td>
+          </tr>
+          <tr>
+            <td align="center">
+              <p style="margin:0 0 2px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:11px;letter-spacing:0.8px;color:#7a5a26;">${escapeEmailHtml(toneBlessing.fromKm)} &bull; ${escapeEmailHtml(toneBlessing.fromEn)}</p>
+              <p style="margin:0 0 2px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:15px;font-weight:700;color:${themeCfg.cardInk};">លោក អាន សុវឌ្ឍនា</p>
+              <p style="margin:0 0 4px;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#5a4128;text-transform:uppercase;">ANN SOVATHANA</p>
+              ${
+                showCorp
+                  ? `<p style="margin:0;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:11px;line-height:1.45;color:#7a5a26;">${escapeEmailHtml(themeCfg.defaultTitleKm)}<br>${escapeEmailHtml(themeCfg.defaultTitleEn)}</p>`
+                  : ""
+              }
+            </td>
+          </tr>
+        </table>`
+    : `
+        <p style="margin:0 0 2px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:11px;letter-spacing:0.8px;color:#7a5a26;text-align:center;">${escapeEmailHtml(toneBlessing.fromKm)} &bull; ${escapeEmailHtml(toneBlessing.fromEn)}</p>
+        <p style="margin:0;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:14px;font-weight:700;letter-spacing:1px;color:${themeCfg.cardInk};text-align:center;">${escapeEmailHtml(themeCfg.firmSignoff)}</p>`;
+
+  const inlineGreetingCardInnerHtml = `
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:540px;margin:14px auto 18px;background-color:#fdf9f0;border:2px solid #c59d45;border-radius:14px;border-collapse:separate;">
+      <tr>
+        <td style="padding:10px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#fdf9f0;border:1px solid #e2ca87;border-radius:10px;border-collapse:separate;">
+            <tr>
+              <td align="center" style="padding:22px 20px 14px;">
+                ${
+                  showCorp
+                    ? `<img src="${escapeEmailHtml(logoUrl)}" alt="${escapeEmailHtml(themeCfg.firmName)}" width="190" style="display:block;width:190px;max-width:80%;height:auto;margin:0 auto 14px;">`
+                    : ""
+                }
+                <p style="margin:0 0 4px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:24px;line-height:1.35;font-weight:700;color:${themeCfg.cardInk};text-align:center;">សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧</p>
+                <p style="margin:0 0 14px;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-size:14px;font-weight:700;letter-spacing:2.4px;color:#8a6216;text-transform:uppercase;text-align:center;">HAPPY NEW YEAR 2027</p>
+                <div style="width:90px;height:2px;background-color:#d4af5a;margin:0 auto 16px;font-size:1px;line-height:1px;">&nbsp;</div>
+                ${inlineCardRecipientHtml}
+                <div style="padding:14px 4px 12px;">
+                  <p style="margin:0 0 6px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.75;font-weight:700;color:${themeCfg.cardInk};text-align:center;">${escapeEmailHtml(toneBlessing.kmLead)}</p>
+                  <p style="margin:0 0 14px;font-family:'Kantumruy Pro','Segoe UI',Arial,sans-serif;font-size:13.5px;line-height:1.85;color:#4a2b20;text-align:center;">${toneBlessing.kmLines.map(escapeEmailHtml).join("<br>")}</p>
+                  <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:13.5px;line-height:1.7;color:#4a2b20;text-align:center;">${toneBlessing.enParagraphs.map(escapeEmailHtml).join("<br>")}</p>
+                </div>
+                <div style="width:72px;height:1px;background-color:#dfcb96;margin:10px auto 14px;font-size:1px;line-height:1px;">&nbsp;</div>
+                ${inlineCardSignatureHtml}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>`;
 
   const eyebrowText =
     language === "km"
@@ -359,8 +500,15 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
   // Never print custom sender's personal name in the email signature — sign off cleanly with the firm name
   const showCustomSenderLine = false;
 
-  const envelopeImageBlock = showImage
+  const envelopeImageBlock = isInlineCard
     ? `
+      <tr>
+        <td align="center" style="padding:6px 20px 8px;">
+          ${inlineGreetingCardInnerHtml}
+        </td>
+      </tr>`
+    : showImage
+      ? `
       <tr>
         <td align="center" style="padding:10px 28px 12px;">
           <a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;">
@@ -368,6 +516,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
               src="${escapeEmailHtml(imageUrl)}"
               alt="${escapeEmailHtml(buttonLabel)}"
               width="480"
+              height="270"
               style="display:block;width:100%;max-width:480px;height:auto;border-radius:12px;border:2px solid ${themeCfg.borderGold};box-shadow:0 8px 24px rgba(0,0,0,0.16);"
             >
           </a>
@@ -376,7 +525,7 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
           </p>
         </td>
       </tr>`
-    : "";
+      : "";
 
   // Bulletproof CTA button (with Outlook MSO VML rounded-rect fallback)
   // Even in "image" mode, render a compact secondary CTA button so recipients with blocked images always have a clickable button!
@@ -543,10 +692,12 @@ export function buildEnvelopeEmail(envelope = {}, options = {}) {
     themeCfg.firmSignoff,
   ];
 
-  // Clean Gmail / Outlook Compose-native HTML (no MSO comments, direct inline button styling + clickable Method 1 envelope image)
-  const gmailCardImageHtml = showImage
-    ? `<p style="margin:16px 0 12px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;"><img src="${escapeEmailHtml(imageUrl)}" alt="${escapeEmailHtml(buttonLabel)}" width="420" style="display:block;width:420px;max-width:100%;height:auto;border-radius:12px;border:2px solid ${themeCfg.borderGold};"></a></p>`
-    : "";
+  // Clean Gmail / Outlook Compose-native HTML (no MSO comments, direct inline button styling + baseline 16:9 image dimensions)
+  const gmailCardImageHtml = isInlineCard
+    ? inlineGreetingCardInnerHtml
+    : showImage
+      ? `<p style="margin:16px 0 12px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;"><img src="${escapeEmailHtml(imageUrl)}" alt="${escapeEmailHtml(buttonLabel)}" width="420" height="236" style="display:block;width:420px;max-width:100%;height:auto;border-radius:12px;border:2px solid ${themeCfg.borderGold};"></a></p>`
+      : "";
 
   const gmailButtonHtml = `<p style="margin:4px 0 18px 0;"><a href="${escapeEmailHtml(envelopeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:${themeCfg.btnBg};color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:${ctaFontSize}px;font-weight:700;line-height:1.3;text-decoration:none;padding:${showBigButton ? "12px 28px" : "10px 22px"};border-radius:999px;border:2px solid ${themeCfg.btnBorder};">${escapeEmailHtml(buttonLabel)}</a></p>`;
 

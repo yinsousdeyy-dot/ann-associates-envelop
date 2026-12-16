@@ -12,7 +12,7 @@ export const ALLOWED_NORMAL_FROM = new Set([
 export const GENERAL_ENVELOPE_SLUG = "happy-new-year-2027";
 export const MAX_BULK_ITEMS = 200;
 export const MAX_BULK_EMAIL_ITEMS = 100;
-export const ALLOWED_EMAIL_LAYOUTS = new Set(["combined", "button", "image"]);
+export const ALLOWED_EMAIL_LAYOUTS = new Set(["combined", "inline-card", "button", "image"]);
 export const ALLOWED_EMAIL_LANGS = new Set(["bilingual", "km", "en"]);
 
 const TOKEN_REGEX = /^[0-9A-Za-z]{10,32}$/;
@@ -475,7 +475,7 @@ export function validateSendEmailInput(body = {}, { fallbackEmail = "" } = {}) {
     return {
       ok: false,
       field: "layout",
-      error: "layout must be 'combined', 'button', or 'image'.",
+      error: "layout must be 'combined', 'inline-card', 'button', or 'image'.",
     };
   }
 
@@ -546,7 +546,7 @@ export function validateBulkSendEmailInput(body = {}) {
 
   const layout = typeof body.layout === "string" ? body.layout.trim().toLowerCase() : "combined";
   if (!ALLOWED_EMAIL_LAYOUTS.has(layout)) {
-    return { ok: false, field: "layout", error: "layout must be 'combined', 'button', or 'image'." };
+    return { ok: false, field: "layout", error: "layout must be 'combined', 'inline-card', 'button', or 'image'." };
   }
 
   const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "bilingual";

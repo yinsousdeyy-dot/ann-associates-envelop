@@ -1500,12 +1500,19 @@
 
           <fieldset class="field-group">
             <legend class="field-label" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</legend>
-            <div class="choice-row-3">
+            <div class="choice-row">
               <div>
                 <input type="radio" id="email-layout-combined" name="email-layout" value="combined" class="visually-hidden" checked>
                 <label for="email-layout-combined" class="choice-card">
                   <span class="choice-title" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</span>
-                  <span class="choice-sub" data-i18n="layoutCombinedSub">ល្អបំផុត (ទាំង ២)</span>
+                  <span class="choice-sub" data-i18n="layoutCombinedSub">វិធី ១ &amp; ២</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="email-layout-inline-card" name="email-layout" value="inline-card" class="visually-hidden">
+                <label for="email-layout-inline-card" class="choice-card">
+                  <span class="choice-title" data-i18n="layoutInlineCard">កាតពេញក្នុងអ៊ីមែល</span>
+                  <span class="choice-sub" data-i18n="layoutInlineCardSub">អានផ្ទាល់ មិនបាច់ចេញក្រៅ</span>
                 </label>
               </div>
               <div>
@@ -1622,6 +1629,7 @@
           <label class="field-label" for="bulk-email-layout" data-i18n="emailLayoutLabel">ទម្រង់បង្ហាញក្នុងអ៊ីមែល</label>
           <select id="bulk-email-layout" class="select">
             <option value="combined" data-i18n="layoutCombined">សំបុត្រ + ប៊ូតុង</option>
+            <option value="inline-card" data-i18n="layoutInlineCard">កាតពេញក្នុងអ៊ីមែល</option>
             <option value="button" data-i18n="layoutButton">ប៊ូតុង HTML</option>
             <option value="image" data-i18n="layoutImage">រូបសំបុត្រចុចបាន</option>
           </select>
@@ -1822,7 +1830,9 @@
         emailSaveAddrLabel: "រក្សាទុកអ៊ីមែលនេះលើឈ្មោះភ្ញៀវក្នុងបញ្ជី",
         emailLayoutLabel: "ទម្រង់បង្ហាញក្នុងអ៊ីមែល",
         layoutCombined: "សំបុត្រ + ប៊ូតុង",
-        layoutCombinedSub: "ល្អបំផុត (ទាំង ២)",
+        layoutCombinedSub: "វិធី ១ & ២",
+        layoutInlineCard: "កាតពេញក្នុងអ៊ីមែល",
+        layoutInlineCardSub: "អានផ្ទាល់ មិនបាច់ចេញក្រៅ",
         layoutButton: "ប៊ូតុង HTML",
         layoutButtonSub: "វិធីទី ២",
         layoutImage: "រូបសំបុត្រចុចបាន",
@@ -2007,7 +2017,9 @@
         emailSaveAddrLabel: "Save this email address on the client record",
         emailLayoutLabel: "Email Layout Style",
         layoutCombined: "Envelope + Button",
-        layoutCombinedSub: "Recommended (Both)",
+        layoutCombinedSub: "Method 1 & 2",
+        layoutInlineCard: "Full Card in Email",
+        layoutInlineCardSub: "Read directly in inbox",
         layoutButton: "HTML Button",
         layoutButtonSub: "Method 2",
         layoutImage: "Clickable Envelope",

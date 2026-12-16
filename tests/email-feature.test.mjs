@@ -125,11 +125,46 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.doesNotMatch(combined.html, /<script>alert\(1\)<\/script>/);
   assert.match(combined.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(combined.clipboardHtml, /email-envelope-lawfirm\.jpg/);
+  assert.match(combined.clipboardHtml, /width="420" height="236"/);
   assert.match(combined.clipboardHtml, /background-color:#256f1a/);
   assert.doesNotMatch(combined.clipboardHtml, /\[if mso\]/i);
   assert.match(combined.cardAndButtonHtml, /email-envelope-lawfirm\.jpg/);
   assert.match(combined.cardAndButtonHtml, /Open Your Wishing Card/);
   assert.match(combined.text, /wishing card: https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n/);
+
+  // Full Card in Email (inline-card) renders full greeting card directly inside email with zero browser popup needed
+  const inlineCardCustom = buildEnvelopeEmail(
+    {
+      en: "Bong Philen",
+      theme: "lawfirm",
+      tone: "collaborator",
+      hasCustomSender: true,
+      senderEn: "YIN SOUSDEY",
+      shortUrl,
+    },
+    { origin: "https://greetings.ann-associates.com", layout: "inline-card", language: "en" }
+  );
+  assert.match(inlineCardCustom.html, /HAPPY NEW YEAR 2027/);
+  assert.match(inlineCardCustom.html, /សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧/);
+  assert.match(inlineCardCustom.html, /Bong Philen/);
+  assert.match(inlineCardCustom.html, /Wishing you abundant blessings, prosperity, and happiness\./);
+  assert.match(inlineCardCustom.clipboardHtml, /HAPPY NEW YEAR 2027/);
+  assert.doesNotMatch(inlineCardCustom.html, /founder-portrait\.jpg/i);
+  assert.doesNotMatch(inlineCardCustom.html, /Ann Sovathana/i);
+  assert.doesNotMatch(inlineCardCustom.html, /YIN SOUSDEY/i);
+
+  const inlineCardFounder = buildEnvelopeEmail(
+    {
+      en: "Bong Philen",
+      theme: "lawfirm",
+      tone: "collaborator",
+      hasCustomSender: false,
+      shortUrl,
+    },
+    { origin: "https://greetings.ann-associates.com", layout: "inline-card", language: "en" }
+  );
+  assert.match(inlineCardFounder.html, /founder-portrait\.jpg/);
+  assert.match(inlineCardFounder.html, /ANN SOVATHANA/);
 
   const enLawFirm = buildEnvelopeEmail(
     { isGeneral: true, theme: "lawfirm", shortUrl },
