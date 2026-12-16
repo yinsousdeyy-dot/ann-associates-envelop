@@ -225,6 +225,7 @@ test("Private envelope template preserves all quality, accessibility, and Genera
   assert.equal(shellResp.status, 200);
   const homeHtml = await shellResp.text();
   assert.match(homeHtml, /Ann Sovathana/);
+  assert.doesNotMatch(homeHtml, /New Year's Eve/i);
   assert.doesNotMatch(homeHtml, /\/firmfounder\//);
   assert.doesNotMatch(homeHtml, /(?<![\w-])src="\/images\/guest-frame\.png"/);
   assert.match(homeHtml, /data-srcset="\/images\/guest-frame\.webp"/);
