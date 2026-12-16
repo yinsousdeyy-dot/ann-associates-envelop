@@ -5,13 +5,21 @@ import test from "node:test";
 
 import { handleVercelRequest } from "../api/router.js";
 import { autoDetectColumns, buildEnvelopeDraftFromRow, generateEnvelopesCsvExport, parseDelimitedText } from "../public/csv-utils.js";
-import { buildEmlFile, buildEnvelopeEmail, buildGmailComposeUrl, buildOutlookWebComposeUrl } from "../public/email-template.js";
+import {
+  buildEmlFile,
+  buildEnvelopeEmail,
+  buildGmailComposeUrl,
+  buildGoogleAppsScriptSource,
+  buildMobileGmailAppUrl,
+  buildOutlookWebComposeUrl,
+} from "../public/email-template.js";
 import { getEmailProviderStatus, sendEmailViaProvider } from "../src/email-provider.js";
 import {
   isValidEmail,
   sanitizeEmail,
   validateBulkSendEmailInput,
   validateCreateEnvelopeInput,
+  validateGmailBridgeInput,
   validateSendEmailInput,
 } from "../src/validation.js";
 
@@ -689,6 +697,288 @@ test("End-to-end API flow: admin auth, create with email, single send, bulk send
     assert.doesNotMatch(customEmail.html, /YIN SOUSDEY/i);
     assert.doesNotMatch(customEmail.html, /លោក អាន សុវឌ្ឍនា/);
     assert.doesNotMatch(customEmail.html, /Ann Sovathana/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("Mobile Gmail App deep links, pre-filled Apps Script generator, and SSRF-safe Gmail Bridge validator", () => {
+  // iOS Gmail App links
+  assert.equal(buildMobileGmailAppUrl({ mode: "drafts", platform: "ios" }), "googlegmail:///");
+  assert.equal(
+    buildMobileGmailAppUrl({
+      to: "client@abcbank.com",
+      subject: "Happy New Year 2027",
+      mode: "compose",
+      platform: "ios",
+    }),
+    "googlegmail:///co?to=client%40abcbank.com&subject=Happy%20New%20Year%202027"
+  );
+
+  // Android Gmail App intent links with mobile web fallback
+  const androidDrafts = buildMobileGmailAppUrl({ mode: "drafts", platform: "android" });
+  assert.match(androidDrafts, /^intent:\/\/#Intent;scheme=googlegmail;package=com\.google\.android\.gm;/);
+  assert.match(androidDrafts, /S\.browser_fallback_url=/);
+
+  const androidCompose = buildMobileGmailAppUrl({
+    to: "client@abcbank.com",
+    subject: "Happy New Year 2027",
+    mode: "compose",
+    platform: "android",
+  });
+  assert.match(androidCompose, /^intent:\/\/co\?to=client%40abcbank\.com&subject=Happy%20New%20Year%202027#Intent;scheme=googlegmail;package=com\.google\.android\.gm;/);
+
+  // Desktop fallback URLs
+  assert.equal(
+    buildMobileGmailAppUrl({ mode: "drafts", platform: "desktop" }),
+    "https://mail.google.com/mail/u/0/#drafts"
+  );
+  assert.match(
+    buildMobileGmailAppUrl({ to: "client@abcbank.com", subject: "Hi", mode: "compose", platform: "desktop" }),
+    /^https:\/\/mail\.google\.com\/mail\/\?view=cm/
+  );
+
+  // Pre-filled Google Apps Script generator
+  const scriptSrc = buildGoogleAppsScriptSource("ann2027_secret99");
+  assert.match(scriptSrc, /var WEBHOOK_SECRET = "ann2027_secret99";/);
+  assert.match(scriptSrc, /function doGet\(\)/);
+  assert.match(scriptSrc, /GmailApp\.createDraft/);
+  assert.match(scriptSrc, /GmailApp\.sendEmail/);
+
+  // Strict SSRF-safe Apps Script URL validation
+  const okStd = validateGmailBridgeInput({
+    webhookUrl: "https://script.google.com/macros/s/AKfycbx1234567890abcdef/exec",
+    webhookSecret: "ann2027_secret99",
+    fromEmail: "yinsousdeyy@gmail.com",
+  });
+  assert.equal(okStd.ok, true);
+  assert.equal(okStd.value.fromEmail, "yinsousdeyy@gmail.com");
+
+  const okWorkspace = validateGmailBridgeInput({
+    webhookUrl: "https://script.google.com/a/macros/ann-associates.com/s/AKfycbx1234567890abcdef/exec",
+  });
+  assert.equal(okWorkspace.ok, true);
+
+  for (const badUrl of [
+    "",
+    "http://script.google.com/macros/s/AKfycbx1234567890abcdef/exec",
+    "https://script.google.com/macros/s/AKfycbx1234567890abcdef/dev",
+    "https://evil.example/macros/s/AKfycbx1234567890abcdef/exec",
+    "http://127.0.0.1:8080/exec",
+    "https://169.254.169.254/latest/meta-data/",
+  ]) {
+    const res = validateGmailBridgeInput({ webhookUrl: badUrl });
+    assert.equal(res.ok, false, `Should reject ${badUrl}`);
+    assert.equal(res.field, "webhookUrl");
+  }
+
+  const badEmailRes = validateGmailBridgeInput({
+    webhookUrl: "https://script.google.com/macros/s/AKfycbx1234567890abcdef/exec",
+    fromEmail: "not-an-email",
+  });
+  assert.equal(badEmailRes.ok, false);
+  assert.equal(badEmailRes.field, "fromEmail");
+});
+
+test("End-to-end in-/admin Gmail Bridge API: save in DB (zero env vars), verify probe, create draft, and disconnect", async () => {
+  // Note: NO EMAIL_WEBHOOK_URL env var — stored entirely via /api/admin/gmail-bridge!
+  const localEnv = { LOCAL_DEV_STORE: "true" };
+  const scriptUrl = "https://script.google.com/macros/s/AKfycbzPhoneGmailBridgeTest99/exec";
+
+  // 1. Unauthenticated requests must be rejected with 401
+  const unauthGet = await handleVercelRequest(
+    new Request("https://greetings.ann-associates.com/api/router?__route=admin-gmail-bridge", { method: "GET" }),
+    localEnv
+  );
+  assert.equal(unauthGet.status, 401);
+
+  const unauthPut = await handleVercelRequest(
+    new Request("https://greetings.ann-associates.com/api/router?__route=admin-gmail-bridge", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ webhookUrl: scriptUrl }),
+    }),
+    localEnv
+  );
+  assert.equal(unauthPut.status, 401);
+
+  // 2. Sign in as admin
+  const loginResp = await handleVercelRequest(
+    new Request("https://greetings.ann-associates.com/api/router?__route=admin-login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "greetings.ann-associates.com",
+      },
+      body: JSON.stringify({ password: "firmAdmin@123", remember: true }),
+    }),
+    localEnv
+  );
+  assert.equal(loginResp.status, 200);
+  const cookie = (loginResp.headers.get("Set-Cookie") || "").split(";")[0];
+
+  // Clean slate
+  await handleVercelRequest(
+    new Request("https://greetings.ann-associates.com/api/router?__route=admin-gmail-bridge", {
+      method: "DELETE",
+      headers: { Cookie: cookie },
+    }),
+    localEnv
+  );
+
+  // Create an envelope to test draft creation with the DB-saved Gmail Bridge
+  const createResp = await handleVercelRequest(
+    new Request("https://greetings.ann-associates.com/api/router?__route=envelopes", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: cookie,
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "greetings.ann-associates.com",
+      },
+      body: JSON.stringify({
+        pageType: "founder",
+        en: "Bong Philen",
+        email: "nheik.philen@ann-associates.com",
+        theme: "lawfirm",
+      }),
+    }),
+    localEnv
+  );
+  assert.equal(createResp.status, 201);
+  const created = await createResp.json();
+
+  const originalFetch = globalThis.fetch;
+  let probeShouldReturnLoginHtml = true;
+  const receivedDraftPayloads = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (String(url) === scriptUrl) {
+      if ((init.method || "GET").toUpperCase() === "GET") {
+        if (probeShouldReturnLoginHtml) {
+          return new Response("<html><title>Sign in - Google Accounts</title></html>", { status: 200 });
+        }
+        return new Response(JSON.stringify({ ok: true, service: "ann-associates-gmail-bridge" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      const payload = JSON.parse(init.body);
+      receivedDraftPayloads.push(payload);
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          mode: payload.mode,
+          id: "draft_phone_01",
+          draftUrl: "https://mail.google.com/mail/u/0/#drafts",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    return originalFetch(url, init);
+  };
+
+  try {
+    // 3. Probe catches misconfigured Apps Script ("Anyone" access not enabled -> Google login HTML)
+    const badAccessPut = await handleVercelRequest(
+      new Request("https://greetings.ann-associates.com/api/router?__route=admin-gmail-bridge", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({
+          webhookUrl: scriptUrl,
+          webhookSecret: "ann2027_phone123",
+          fromEmail: "yinsousdeyy@gmail.com",
+          verifyConnection: true,
+        }),
+      }),
+      localEnv
+    );
+    assert.equal(badAccessPut.status, 400);
+    const badAccessJson = await badAccessPut.json();
+    assert.match(badAccessJson.error, /Anyone/i);
+
+    // 4. Probe succeeds -> saves Gmail Bridge into DB settings
+    probeShouldReturnLoginHtml = false;
+    const goodPut = await handleVercelRequest(
+      new Request("https://greetings.ann-associates.com/api/router?__route=admin-gmail-bridge", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({
+          webhookUrl: scriptUrl,
+          webhookSecret: "ann2027_phone123",
+          fromEmail: "yinsousdeyy@gmail.com",
+          verifyConnection: true,
+        }),
+      }),
+      localEnv
+    );
+    assert.equal(goodPut.status, 200);
+    const goodPutJson = await goodPut.json();
+    assert.equal(goodPutJson.ok, true);
+    assert.equal(goodPutJson.configured, true);
+    assert.equal(goodPutJson.source, "database");
+    assert.equal(goodPutJson.fromEmail, "yinsousdeyy@gmail.com");
+
+    // 5. /api/config now reports emailConfigured: true from database
+    const cfgResp = await handleVercelRequest(
+      new Request("https://greetings.ann-associates.com/api/router?__route=config", {
+        method: "GET",
+        headers: { Cookie: cookie },
+      }),
+      localEnv
+    );
+    const cfgJson = await cfgResp.json();
+    assert.equal(cfgJson.emailConfigured, true);
+    assert.equal(cfgJson.emailConfigSource, "database");
+    assert.equal(cfgJson.emailSupportsDraft, true);
+    assert.equal(cfgJson.emailFrom, "yinsousdeyy@gmail.com");
+
+    // 6. Creating a Gmail draft uses the DB-saved Apps Script URL & secret
+    const draftResp = await handleVercelRequest(
+      new Request(
+        `https://greetings.ann-associates.com/api/router?__route=envelope-send-email&id=${encodeURIComponent(created.token)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Cookie: cookie,
+            "x-forwarded-proto": "https",
+            "x-forwarded-host": "greetings.ann-associates.com",
+          },
+          body: JSON.stringify({ mode: "draft", layout: "image", language: "en" }),
+        }
+      ),
+      localEnv
+    );
+    assert.equal(draftResp.status, 200);
+    const draftJson = await draftResp.json();
+    assert.equal(draftJson.ok, true);
+    assert.equal(draftJson.mode, "draft");
+    assert.equal(receivedDraftPayloads.length, 1);
+    assert.equal(receivedDraftPayloads[0].secret, "ann2027_phone123");
+    assert.equal(receivedDraftPayloads[0].to, "nheik.philen@ann-associates.com");
+    assert.match(receivedDraftPayloads[0].html, /email-envelope-lawfirm\.jpg/);
+
+    // 7. Disconnect via DELETE clears DB bridge and resets /api/config
+    const delResp = await handleVercelRequest(
+      new Request("https://greetings.ann-associates.com/api/router?__route=admin-gmail-bridge", {
+        method: "DELETE",
+        headers: { Cookie: cookie },
+      }),
+      localEnv
+    );
+    assert.equal(delResp.status, 200);
+
+    const cfgAfterResp = await handleVercelRequest(
+      new Request("https://greetings.ann-associates.com/api/router?__route=config", {
+        method: "GET",
+        headers: { Cookie: cookie },
+      }),
+      localEnv
+    );
+    const cfgAfterJson = await cfgAfterResp.json();
+    assert.equal(cfgAfterJson.emailConfigured, false);
+    assert.equal(cfgAfterJson.emailConfigSource, null);
   } finally {
     globalThis.fetch = originalFetch;
   }

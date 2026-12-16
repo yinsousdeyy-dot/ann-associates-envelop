@@ -9,15 +9,18 @@ import {
 } from "./admin-auth.js";
 import {
   checkAndIncrementRateLimit,
+  clearGmailBridgeSettings,
   createDb,
   createEnvelope,
   createEnvelopesBulk,
   deleteEnvelopeByToken,
   getEnvelopeByToken,
+  getGmailBridgeSettings,
   listEnvelopes,
   pingDatabase,
   recordEnvelopeEmailResult,
   recordEnvelopeOpen,
+  saveGmailBridgeSettings,
   updateEnvelopeByToken,
 } from "./db.js";
 import { getEmailProviderStatus, sendEmailViaProvider } from "./email-provider.js";
@@ -39,6 +42,7 @@ import {
   validateBulkCreateInput,
   validateBulkSendEmailInput,
   validateCreateEnvelopeInput,
+  validateGmailBridgeInput,
   validateSendEmailInput,
 } from "./validation.js";
 
@@ -338,13 +342,55 @@ function injectDynamicOgAndBootstrap(html, { pageTitle, siteName, url, title, de
   return out;
 }
 
+function maskWebhookUrl(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  if (s.length <= 48) return s;
+  return `${s.slice(0, 38)}...${s.slice(-12)}`;
+}
+
+async function resolveEffectiveEmailEnv(env, sql) {
+  const envStatus = getEmailProviderStatus(env);
+  if (envStatus.configured) {
+    return { effectiveEnv: env, status: envStatus, source: "env", savedBridge: null };
+  }
+  if (!sql) {
+    return { effectiveEnv: env, status: envStatus, source: null, savedBridge: null };
+  }
+  try {
+    const saved = await getGmailBridgeSettings(sql);
+    if (saved && saved.webhookUrl) {
+      const mergedEnv = {
+        ...env,
+        EMAIL_WEBHOOK_URL: saved.webhookUrl,
+        EMAIL_WEBHOOK_SECRET: saved.webhookSecret || "",
+        ...(saved.fromEmail ? { EMAIL_FROM: saved.fromEmail } : {}),
+        ...(saved.fromName ? { EMAIL_FROM_NAME: saved.fromName } : {}),
+      };
+      const mergedStatus = getEmailProviderStatus(mergedEnv);
+      if (mergedStatus.configured) {
+        return { effectiveEnv: mergedEnv, status: mergedStatus, source: "database", savedBridge: saved };
+      }
+    }
+  } catch {
+    // Fall back cleanly if DB is temporarily unreachable on /api/config
+  }
+  return { effectiveEnv: env, status: envStatus, source: null, savedBridge: null };
+}
+
 async function handleApiConfig(request, env) {
   if (request.method !== "GET") {
     return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET" });
   }
   const cfEmail = getCfAccessIdentity(request, env);
   const adminAuthenticated = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
-  const emailStatus = getEmailProviderStatus(env);
+  let sql = null;
+  try {
+    sql = createDb(env);
+  } catch {
+    sql = null;
+  }
+  const { status: emailStatus, source: emailConfigSource } = await resolveEffectiveEmailEnv(env, sql);
   return jsonResponse({
     ok: true,
     buildVersion: env.BUILD_VERSION || "",
@@ -353,11 +399,138 @@ async function handleApiConfig(request, env) {
     cfAccessAuthenticated: Boolean(cfEmail),
     databaseConfigured: Boolean(env.DATABASE_URL),
     emailConfigured: emailStatus.configured,
+    emailConfigSource,
     emailProvider: emailStatus.provider,
     emailProviderLabel: emailStatus.providerLabel,
     emailSupportsDraft: emailStatus.provider === "webhook",
     emailFrom: emailStatus.fromEmail,
     emailFromName: emailStatus.fromName,
+  });
+}
+
+async function handleAdminGmailBridgeApi(request, env) {
+  if (!["GET", "PUT", "DELETE"].includes(request.method)) {
+    return jsonResponse({ error: "Method not allowed." }, 405, { Allow: "GET, PUT, DELETE" });
+  }
+
+  let sql = null;
+  try {
+    sql = createDb(env);
+  } catch {
+    sql = null;
+  }
+
+  const ipHash = await hashClientIp(getClientIp(request), env.IP_HASH_SALT || "");
+  const auth = await authorizeAdmin(request, env, sql, ipHash);
+  if (!auth.authorized) {
+    const extraHeaders = auth.retryAfter ? { "Retry-After": String(auth.retryAfter) } : {};
+    return jsonResponse(
+      { error: auth.error, requiresAdminLogin: Boolean(auth.requiresAdminLogin) },
+      auth.status,
+      extraHeaders
+    );
+  }
+
+  if (!sql) {
+    return jsonResponse({ error: "Backend database is not configured." }, 503);
+  }
+
+  if (request.method === "GET") {
+    const { status, source, savedBridge } = await resolveEffectiveEmailEnv(env, sql);
+    return jsonResponse({
+      ok: true,
+      configured: status.configured,
+      source,
+      provider: status.provider,
+      providerLabel: status.providerLabel,
+      supportsDraft: status.provider === "webhook",
+      webhookUrlMasked: savedBridge ? maskWebhookUrl(savedBridge.webhookUrl) : "",
+      hasSecret: Boolean(savedBridge?.webhookSecret),
+      fromEmail: savedBridge?.fromEmail || status.fromEmail || "",
+      fromName: savedBridge?.fromName || "",
+    });
+  }
+
+  if (request.method === "DELETE") {
+    await clearGmailBridgeSettings(sql);
+    const { status, source } = await resolveEffectiveEmailEnv(env, sql);
+    return jsonResponse({
+      ok: true,
+      configured: status.configured,
+      source,
+      provider: status.provider,
+      providerLabel: status.providerLabel,
+      supportsDraft: status.provider === "webhook",
+    });
+  }
+
+  // PUT: Validate, verify Apps Script health check, and save to DB
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse({ error: "Content-Type must be application/json." }, 415);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Malformed JSON body." }, 400);
+  }
+
+  const validated = validateGmailBridgeInput(body);
+  if (!validated.ok) {
+    return jsonResponse({ error: validated.error, field: validated.field || null }, 400);
+  }
+
+  if (validated.value.verifyConnection) {
+    try {
+      const probe = await fetch(validated.value.webhookUrl, {
+        method: "GET",
+        redirect: "follow",
+        headers: { Accept: "application/json" },
+      });
+      const probeText = await probe.text();
+      let probeJson = null;
+      try {
+        probeJson = JSON.parse(probeText);
+      } catch {
+        probeJson = null;
+      }
+      if (!probe.ok || !probeJson || probeJson.ok !== true) {
+        const looksLikeGoogleLogin = /accounts\.google\.com|ServiceLogin|Sign in/i.test(probeText);
+        return jsonResponse(
+          {
+            ok: false,
+            error: looksLikeGoogleLogin
+              ? 'Google Apps Script returned a login page. In script.google.com → Deploy → Manage deployments, set "Who has access" to "Anyone" and deploy again.'
+              : `Could not verify Apps Script URL (HTTP ${probe.status}). Confirm you copied the Web App URL ending in /exec.`,
+          },
+          400
+        );
+      }
+    } catch {
+      return jsonResponse(
+        {
+          ok: false,
+          error: "Unable to reach your Google Apps Script URL. Check the URL ending in /exec and try again.",
+        },
+        502
+      );
+    }
+  }
+
+  const saved = await saveGmailBridgeSettings(sql, validated.value);
+  return jsonResponse({
+    ok: true,
+    configured: true,
+    source: "database",
+    provider: "webhook",
+    providerLabel: "Gmail (Google Apps Script)",
+    supportsDraft: true,
+    webhookUrlMasked: maskWebhookUrl(saved.webhookUrl),
+    hasSecret: Boolean(saved.webhookSecret),
+    fromEmail: saved.fromEmail,
+    fromName: saved.fromName,
   });
 }
 
@@ -1108,7 +1281,7 @@ async function handleSendEnvelopeEmailApi(rawId, request, env) {
     return jsonResponse({ error: validated.error, field: validated.field || null }, 400);
   }
 
-  const providerStatus = getEmailProviderStatus(env);
+  const { effectiveEnv, status: providerStatus } = await resolveEffectiveEmailEnv(env, sql);
   if (!providerStatus.configured) {
     return jsonResponse(
       {
@@ -1139,7 +1312,7 @@ async function handleSendEnvelopeEmailApi(rawId, request, env) {
       ? built.gmailHtml
       : built.html;
 
-  const sendResult = await sendEmailViaProvider(env, {
+  const sendResult = await sendEmailViaProvider(effectiveEnv, {
     to: validated.value.to,
     subject: built.subject,
     html: emailHtmlBody,
@@ -1246,7 +1419,7 @@ async function handleBulkSendEnvelopeEmailsApi(request, env) {
     return jsonResponse({ error: validated.error, field: validated.field || null }, 400);
   }
 
-  const providerStatus = getEmailProviderStatus(env);
+  const { effectiveEnv, status: providerStatus } = await resolveEffectiveEmailEnv(env, sql);
   if (!providerStatus.configured) {
     return jsonResponse(
       {
@@ -1304,7 +1477,7 @@ async function handleBulkSendEnvelopeEmailsApi(request, env) {
         ? built.gmailHtml
         : built.html;
 
-    const sendResult = await sendEmailViaProvider(env, {
+    const sendResult = await sendEmailViaProvider(effectiveEnv, {
       to: recipientEmail,
       subject: built.subject,
       html: emailHtmlBody,
@@ -1577,6 +1750,10 @@ export default {
 
     if (pathname === "/api/admin/logout") {
       return handleAdminLogout(request);
+    }
+
+    if (pathname === "/api/admin/gmail-bridge" || pathname === "/api/admin/gmail-bridge/") {
+      return handleAdminGmailBridgeApi(request, env);
     }
 
     if (pathname === "/api/envelopes/bulk" || pathname === "/api/envelopes/bulk/") {

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-16-brand-email-v4";
+export const ROUTER_BUILD_VERSION = "2026-12-16-phone-gmail-bridge-v5";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
@@ -94,6 +94,7 @@ function resolveRewrittenPathname(searchParams) {
   if (route === "admin-session") return "/api/admin/session";
   if (route === "admin-login") return "/api/admin/login";
   if (route === "admin-logout") return "/api/admin/logout";
+  if (route === "admin-gmail-bridge") return "/api/admin/gmail-bridge";
   if (route === "envelopes") return "/api/envelopes";
   if (route === "envelopes-bulk") return "/api/envelopes/bulk";
   if (route === "envelopes-send-email-bulk") return "/api/envelopes/send-email-bulk";

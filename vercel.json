@@ -24,6 +24,7 @@
     { "source": "/api/admin/session", "destination": "/api/router?__route=admin-session" },
     { "source": "/api/admin/login", "destination": "/api/router?__route=admin-login" },
     { "source": "/api/admin/logout", "destination": "/api/router?__route=admin-logout" },
+    { "source": "/api/admin/gmail-bridge", "destination": "/api/router?__route=admin-gmail-bridge" },
     { "source": "/api/envelopes/bulk", "destination": "/api/router?__route=envelopes-bulk" },
     { "source": "/api/envelopes/send-email-bulk", "destination": "/api/router?__route=envelopes-send-email-bulk" },
     { "source": "/api/envelopes", "destination": "/api/router?__route=envelopes" },

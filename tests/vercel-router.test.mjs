@@ -32,6 +32,7 @@ test("vercel.json routes / through auth-aware router, includes templates/*.html,
     "/api/admin/session",
     "/api/admin/login",
     "/api/admin/logout",
+    "/api/admin/gmail-bridge",
     "/api/envelopes/bulk",
     "/api/envelopes/send-email-bulk",
     "/api/envelopes",
@@ -173,6 +174,12 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(adminHtml, /id="email-tagged-chip"/);
   assert.match(adminHtml, /id="email-ready-portal"/);
   assert.match(adminHtml, /id="email-send-now-btn"/);
+  assert.match(adminHtml, /id="email-open-gmail-app-link"/);
+  assert.match(adminHtml, /id="email-connect-phone-btn"/);
+  assert.match(adminHtml, /id="open-gmail-connect-btn"/);
+  assert.match(adminHtml, /id="gmail-connect-dialog"/);
+  assert.match(adminHtml, /id="gmail-copy-script-btn"/);
+  assert.match(adminHtml, /id="gmail-webhook-url"/);
   assert.match(adminHtml, /id="email-subject"[\s\S]*autocomplete="off"/);
   assert.doesNotMatch(adminHtml, /id="email-preview-frame"/);
   assert.doesNotMatch(adminHtml, /id="email-dest-outlook"/);

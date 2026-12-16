@@ -33,6 +33,7 @@ function mapPathnameToRoute(pathname) {
   if (pathname === "/api/admin/session") return { __route: "admin-session" };
   if (pathname === "/api/admin/login") return { __route: "admin-login" };
   if (pathname === "/api/admin/logout") return { __route: "admin-logout" };
+  if (pathname === "/api/admin/gmail-bridge") return { __route: "admin-gmail-bridge" };
   if (pathname === "/api/envelopes/bulk" || pathname === "/api/envelopes/bulk/") {
     return { __route: "envelopes-bulk" };
   }

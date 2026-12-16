@@ -81,3 +81,12 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 );
 
 CREATE INDEX IF NOT EXISTS idx_rate_limits_window_start ON rate_limits (window_start);
+
+-- ============================================================================
+-- Admin Application Settings (e.g. In-Admin Gmail Apps Script Bridge Config)
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS app_settings (
+  key         VARCHAR(80) PRIMARY KEY,
+  value       TEXT NOT NULL DEFAULT '',
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

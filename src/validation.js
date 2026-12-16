@@ -576,3 +576,56 @@ export function validateBulkSendEmailInput(body = {}) {
     },
   };
 }
+
+const APPS_SCRIPT_EXEC_REGEX =
+  /^https:\/\/script\.google\.com\/(?:a\/macros\/[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|macros)\/s\/[A-Za-z0-9_-]{16,180}\/exec$/i;
+
+/**
+ * Strictly validates an admin-submitted Google Apps Script Web App URL + optional secret
+ * for the in-/admin Gmail Bridge (prevents SSRF by restricting host to script.google.com).
+ */
+export function validateGmailBridgeInput(body = {}) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return { ok: false, error: "Request body must be a JSON object." };
+  }
+
+  const webhookUrl = String(body.webhookUrl ?? "").trim();
+  if (!webhookUrl) {
+    return {
+      ok: false,
+      field: "webhookUrl",
+      error: "Please paste your Google Apps Script Web App URL (ending with /exec).",
+    };
+  }
+  if (webhookUrl.length > 320 || !APPS_SCRIPT_EXEC_REGEX.test(webhookUrl)) {
+    return {
+      ok: false,
+      field: "webhookUrl",
+      error: "URL must be a Google Apps Script Web App URL like https://script.google.com/macros/s/.../exec",
+    };
+  }
+
+  const webhookSecret = sanitizeText(body.webhookSecret ?? "", 128);
+  const rawFromEmail = body.fromEmail ?? "";
+  const fromEmail = sanitizeEmail(rawFromEmail);
+  if (fromEmail === null) {
+    return {
+      ok: false,
+      field: "fromEmail",
+      error: "Please enter a valid Gmail address (or leave blank).",
+    };
+  }
+  const fromName = sanitizeText(body.fromName ?? "", 100);
+  const verifyConnection = body.verifyConnection !== false;
+
+  return {
+    ok: true,
+    value: {
+      webhookUrl,
+      webhookSecret,
+      fromEmail,
+      fromName,
+      verifyConnection,
+    },
+  };
+}

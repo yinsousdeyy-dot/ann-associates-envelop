@@ -4,6 +4,7 @@ let schemaReadyPromise = null;
 
 const localEnvelopeStore = new Map();
 const localRateLimitStore = new Map();
+const localSettingsStore = new Map();
 let localSeqId = 1;
 
 function toLocalRow(data, existing = null) {
@@ -161,6 +162,13 @@ export async function ensureSchema(sql) {
           )
         `,
         sql`CREATE INDEX IF NOT EXISTS idx_rate_limits_window_start ON rate_limits (window_start)`,
+        sql`
+          CREATE TABLE IF NOT EXISTS app_settings (
+            key         VARCHAR(80) PRIMARY KEY,
+            value       TEXT NOT NULL DEFAULT '',
+            updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          )
+        `,
       ]);
     })().catch((err) => {
       schemaReadyPromise = null;
@@ -784,4 +792,97 @@ export async function recordEnvelopeOpen(sql, token) {
   `;
 
   return rows[0] ?? null;
+}
+
+const GMAIL_BRIDGE_SETTING_KEYS = [
+  "gmail_bridge_webhook_url",
+  "gmail_bridge_webhook_secret",
+  "gmail_bridge_from_email",
+  "gmail_bridge_from_name",
+];
+
+/**
+ * Reads optional admin-configured Google Apps Script Gmail Bridge settings from DB.
+ */
+export async function getGmailBridgeSettings(sql) {
+  if (!sql) {
+    return { webhookUrl: "", webhookSecret: "", fromEmail: "", fromName: "", updatedAt: null };
+  }
+  if (sql?.__isLocalStore) {
+    return {
+      webhookUrl: localSettingsStore.get("gmail_bridge_webhook_url")?.value || "",
+      webhookSecret: localSettingsStore.get("gmail_bridge_webhook_secret")?.value || "",
+      fromEmail: localSettingsStore.get("gmail_bridge_from_email")?.value || "",
+      fromName: localSettingsStore.get("gmail_bridge_from_name")?.value || "",
+      updatedAt: localSettingsStore.get("gmail_bridge_webhook_url")?.updatedAt || null,
+    };
+  }
+  await ensureSchema(sql);
+  const rows = await sql`
+    SELECT key, value, updated_at
+    FROM app_settings
+    WHERE key = ANY(${GMAIL_BRIDGE_SETTING_KEYS})
+  `;
+  const map = new Map(rows.map((r) => [r.key, r]));
+  return {
+    webhookUrl: map.get("gmail_bridge_webhook_url")?.value || "",
+    webhookSecret: map.get("gmail_bridge_webhook_secret")?.value || "",
+    fromEmail: map.get("gmail_bridge_from_email")?.value || "",
+    fromName: map.get("gmail_bridge_from_name")?.value || "",
+    updatedAt: map.get("gmail_bridge_webhook_url")?.updated_at || null,
+  };
+}
+
+/**
+ * Saves admin-configured Google Apps Script Gmail Bridge settings into DB (zero Vercel redeploy).
+ */
+export async function saveGmailBridgeSettings(
+  sql,
+  { webhookUrl = "", webhookSecret = "", fromEmail = "", fromName = "" } = {}
+) {
+  const entries = [
+    ["gmail_bridge_webhook_url", String(webhookUrl || "").trim()],
+    ["gmail_bridge_webhook_secret", String(webhookSecret || "").trim()],
+    ["gmail_bridge_from_email", String(fromEmail || "").trim().toLowerCase()],
+    ["gmail_bridge_from_name", String(fromName || "").trim()],
+  ];
+
+  if (sql?.__isLocalStore) {
+    const nowIso = new Date().toISOString();
+    for (const [k, v] of entries) {
+      localSettingsStore.set(k, { value: v, updatedAt: nowIso });
+    }
+    return getGmailBridgeSettings(sql);
+  }
+
+  await ensureSchema(sql);
+  await sql.transaction(
+    entries.map(
+      ([k, v]) => sql`
+        INSERT INTO app_settings (key, value, updated_at)
+        VALUES (${k}, ${v}, NOW())
+        ON CONFLICT (key)
+        DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()
+      `
+    )
+  );
+  return getGmailBridgeSettings(sql);
+}
+
+/**
+ * Clears DB-saved Gmail Bridge settings.
+ */
+export async function clearGmailBridgeSettings(sql) {
+  if (!sql) return;
+  if (sql?.__isLocalStore) {
+    for (const k of GMAIL_BRIDGE_SETTING_KEYS) {
+      localSettingsStore.delete(k);
+    }
+    return;
+  }
+  await ensureSchema(sql);
+  await sql`
+    DELETE FROM app_settings
+    WHERE key = ANY(${GMAIL_BRIDGE_SETTING_KEYS})
+  `;
 }

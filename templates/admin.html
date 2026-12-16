@@ -1056,6 +1056,51 @@
         justify-content: space-between;
         gap: 0.5rem;
       }
+
+      .gmail-steps-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0.8rem 0.95rem 0.8rem 1.85rem;
+        border-radius: 0.7rem;
+        border: 1px solid var(--border-soft);
+        background: rgba(0, 0, 0, 0.24);
+        font-size: 0.83rem;
+        line-height: 1.55;
+        color: var(--ink-primary);
+      }
+
+      .gmail-steps-list li::marker {
+        color: var(--gold-bright);
+        font-weight: 700;
+      }
+
+      .gmail-step-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .btn-connected {
+        border-color: rgba(168, 240, 184, 0.55);
+        background: rgba(24, 96, 46, 0.44);
+        color: #c7fad4;
+      }
+
+      .btn-connected:hover {
+        border-color: #a8f0b8;
+        background: rgba(24, 96, 46, 0.62);
+      }
+
+      .phone-connect-link {
+        align-self: flex-start;
+        padding: 0.15rem 0;
+        font-size: 0.78rem;
+        color: var(--gold-bright);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
     }
   </style>
 </head>
@@ -1084,6 +1129,7 @@
       <div class="header-actions">
         <a href="/" class="btn btn-ghost" data-i18n="backEnvelope">← មើលសំបុត្រ 3D</a>
         <button type="button" id="open-csv-btn" class="btn btn-outline" data-i18n="btnImportCsv">នាំចូល CSV / Excel</button>
+        <button type="button" id="open-gmail-connect-btn" class="btn btn-outline" data-i18n="btnConnectGmail">⚡ ភ្ជាប់ Gmail (ទូរស័ព្ទ &amp; កុំព្យូទ័រ)</button>
         <button type="button" id="open-bulk-email-btn" class="btn btn-outline" data-i18n="btnBulkEmail">✉ ផ្ញើអ៊ីមែលច្រើន</button>
         <button type="button" id="quick-general-btn" class="btn btn-outline" data-i18n="btnQuickGeneral">+ សំបុត្រទូទៅ</button>
         <button type="button" id="open-new-btn" class="btn btn-gold" data-i18n="btnNewLink">+ បង្កើតលីងថ្មី</button>
@@ -1650,6 +1696,8 @@
             <div class="email-ready-actions">
               <button type="submit" id="email-send-now-btn" class="btn btn-gold" data-i18n="btnOpenEmailPageGmailAuto">✉ បើកទំព័រអ៊ីមែល (រួចរាល់សម្រាប់ផ្ញើ)</button>
               <button type="button" id="email-api-send-btn" class="btn btn-ghost btn-sm" hidden data-i18n="btnSendEmailApi">⚡ ផ្ញើផ្ទាល់ពី Gmail ឥឡូវនេះ (1-Click)</button>
+              <a id="email-open-gmail-app-link" class="btn btn-outline btn-sm" hidden data-i18n="btnLaunchGmailApp">📱 បើកកម្មវិធី Gmail App ↗</a>
+              <button type="button" id="email-connect-phone-btn" class="phone-connect-link" hidden data-i18n="linkConnectPhoneGmail">📱 ប្រើលើទូរស័ព្ទ? ភ្ជាប់ Gmail ម្តង (៩០ វិនាទី) ដើម្បីបើកកាតស្វ័យប្រវត្តិក្នុង Gmail App →</button>
             </div>
           </div>
 
@@ -1712,6 +1760,72 @@
     </div>
   </dialog>
 
+  <!-- One-Time In-Admin Gmail Connection Modal (Phone & Laptop Support — Zero Vercel Setup) -->
+  <dialog id="gmail-connect-dialog" class="admin-dialog" closedby="any" aria-labelledby="gmail-connect-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h1 id="gmail-connect-title" class="dialog-title" data-i18n="gmailConnectTitle">ភ្ជាប់ Gmail សម្រាប់ទូរស័ព្ទ &amp; កុំព្យូទ័រ</h1>
+          <p class="panel-sub" data-i18n="gmailConnectSub">ភ្ជាប់តែម្តងគត់ (ឥតគិតថ្លៃ) — ចុចបើកអ៊ីមែលលើទូរស័ព្ទ ឬកុំព្យូទ័រ នឹងបង្កើត Gmail Draft ជាមួយរូបកាតដោយស្វ័យប្រវត្តិ (មិនបាច់ Copy Paste)</p>
+        </div>
+        <button type="button" id="gmail-connect-close" class="dialog-close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="gmail-connect-status-chip" class="provider-chip"></div>
+
+      <ol class="gmail-steps-list">
+        <li data-i18n="gmailStep1">ចុច «ចម្លងកូដ Gmail Script» ខាងក្រោម (មានពាក្យសម្ងាត់រួចជាស្រេច)។</li>
+        <li data-i18n="gmailStep2">បើក script.google.com → ចុច New project → លុបកូដចាស់ រួចបិទភ្ជាប់ (Paste) កូដដែលបានចម្លង។</li>
+        <li data-i18n="gmailStep3">ចុច Deploy → New deployment → Web app → ជ្រើស Execute as: Me និង Who has access: Anyone → ចុច Deploy → ចម្លង Web app URL (/exec)។</li>
+        <li data-i18n="gmailStep4">បិទភ្ជាប់ Web app URL ខាងក្រោម រួចចុច «សាកល្បង &amp; ភ្ជាប់ Gmail» — រួចរាល់សម្រាប់គ្រប់ទូរស័ព្ទ!</li>
+      </ol>
+
+      <div class="gmail-step-actions">
+        <button type="button" id="gmail-copy-script-btn" class="btn btn-gold btn-sm" data-i18n="btnCopyGmailScript">📋 ចម្លងកូដ Gmail Script</button>
+        <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btnOpenAppsScript">បើក script.google.com ↗</a>
+      </div>
+
+      <form id="gmail-connect-form" autocomplete="off" style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div class="field-group">
+          <label class="field-label" for="gmail-webhook-url" data-i18n="gmailUrlLabel">Google Apps Script Web App URL (បញ្ចប់ដោយ /exec)</label>
+          <input
+            id="gmail-webhook-url"
+            name="gmail_bridge_exec_url"
+            type="url"
+            required
+            maxlength="320"
+            autocomplete="off"
+            spellcheck="false"
+            class="input"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          >
+        </div>
+
+        <details class="extra-section">
+          <summary data-i18n="gmailAdvancedTitle">ព័ត៌មានសុវត្ថិភាព (បានបង្កើតស្វ័យប្រវត្តិ)</summary>
+          <div class="extra-section-body">
+            <div class="field-group">
+              <label class="field-label" for="gmail-webhook-secret" data-i18n="gmailSecretLabel">Webhook Secret (ដូចគ្នាក្នុង Script)</label>
+              <input id="gmail-webhook-secret" name="gmail_bridge_secret" type="text" maxlength="128" autocomplete="off" class="input">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gmail-from-email" data-i18n="gmailFromLabel">អ៊ីមែល Gmail របស់អ្នក (ស្រេចចិត្ត)</label>
+              <input id="gmail-from-email" name="gmail_bridge_from" type="email" maxlength="254" autocomplete="off" class="input" placeholder="yinsousdeyy@gmail.com">
+            </div>
+          </div>
+        </details>
+
+        <p id="gmail-connect-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+        <div class="dialog-footer">
+          <button type="button" id="gmail-disconnect-btn" class="btn btn-danger btn-sm" hidden data-i18n="btnDisconnectGmail">ផ្តាច់ការភ្ជាប់</button>
+          <button type="button" id="gmail-connect-cancel-btn" class="btn btn-ghost" data-i18n="btnCancel">បោះបង់</button>
+          <button type="submit" id="gmail-connect-save-btn" class="btn btn-gold" data-i18n="btnSaveGmailBridge">✓ សាកល្បង &amp; ភ្ជាប់ Gmail</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <script type="module">
     import {
       autoDetectColumns,
@@ -1724,6 +1838,8 @@
     import {
       buildEnvelopeEmail,
       buildGmailComposeUrl,
+      buildGoogleAppsScriptSource,
+      buildMobileGmailAppUrl,
       getDefaultButtonLabel,
       getDefaultEmailSubject,
       getDefaultIntroLines,
@@ -1752,6 +1868,8 @@
         signOut: "ចាកចេញ",
         backEnvelope: "← មើលសំបុត្រ 3D",
         btnImportCsv: "នាំចូល CSV / Excel",
+        btnConnectGmail: "⚡ ភ្ជាប់ Gmail (ទូរស័ព្ទ)",
+        btnGmailConnected: "✓ បានភ្ជាប់ Gmail",
         btnBulkEmail: "✉ ផ្ញើអ៊ីមែលច្រើន",
         btnQuickGeneral: "+ សំបុត្រទូទៅ",
         btnNewLink: "+ បង្កើតលីងសំបុត្រ",
@@ -1915,8 +2033,32 @@
         btnOpenEmailPageGmail: "✉ បើកទំព័រអ៊ីមែល (រួចរាល់សម្រាប់ផ្ញើ)",
         btnOpenEmailPageGmailAuto: "✉ បើកទំព័រអ៊ីមែល (រួចរាល់សម្រាប់ផ្ញើ)",
         btnCreateGmailDraftAuto: "✉ បើក Gmail Draft ជាមួយរូបកាត (រួចរាល់)",
+        btnCreateGmailDraftPhone: "📱 បើកក្នុង Gmail App (មានរូបកាតរួចរាល់)",
         btnSendCardDirectNow: "✉ ផ្ញើអ៊ីមែលជាមួយរូបកាតឥឡូវនេះ",
         btnSendEmailApi: "⚡ ផ្ញើផ្ទាល់ពី Gmail ឥឡូវនេះ (1-Click)",
+        btnLaunchGmailApp: "📱 បើកកម្មវិធី Gmail App ↗",
+        linkConnectPhoneGmail: "📱 ប្រើលើទូរស័ព្ទ? ភ្ជាប់ Gmail ម្តង (៩០ វិនាទី) ដើម្បីបើកកាតស្វ័យប្រវត្តិក្នុង Gmail App →",
+        gmailConnectTitle: "ភ្ជាប់ Gmail សម្រាប់ទូរស័ព្ទ & កុំព្យូទ័រ",
+        gmailConnectSub: "ភ្ជាប់តែម្តងគត់ (ឥតគិតថ្លៃ) — ចុចបើកអ៊ីមែលលើទូរស័ព្ទ ឬកុំព្យូទ័រ នឹងបង្កើត Gmail Draft ជាមួយរូបកាតដោយស្វ័យប្រវត្តិ (មិនបាច់ Copy Paste)",
+        gmailStep1: "ចុច «ចម្លងកូដ Gmail Script» ខាងក្រោម (មានពាក្យសម្ងាត់រួចជាស្រេច)។",
+        gmailStep2: "បើក script.google.com → ចុច New project → លុបកូដចាស់ រួចបិទភ្ជាប់ (Paste) កូដដែលបានចម្លង។",
+        gmailStep3: "ចុច Deploy → New deployment → Web app → ជ្រើស Execute as: Me និង Who has access: Anyone → ចុច Deploy → ចម្លង Web app URL (/exec)។",
+        gmailStep4: "បិទភ្ជាប់ Web app URL ខាងក្រោម រួចចុច «សាកល្បង & ភ្ជាប់ Gmail» — រួចរាល់សម្រាប់គ្រប់ទូរស័ព្ទ!",
+        btnCopyGmailScript: "📋 ចម្លងកូដ Gmail Script",
+        btnOpenAppsScript: "បើក script.google.com ↗",
+        gmailUrlLabel: "Google Apps Script Web App URL (បញ្ចប់ដោយ /exec)",
+        gmailAdvancedTitle: "ព័ត៌មានសុវត្ថិភាព (បានបង្កើតស្វ័យប្រវត្តិ)",
+        gmailSecretLabel: "Webhook Secret (ដូចគ្នាក្នុង Script)",
+        gmailFromLabel: "អ៊ីមែល Gmail របស់អ្នក (ស្រេចចិត្ត)",
+        btnDisconnectGmail: "ផ្តាច់ការភ្ជាប់",
+        btnSaveGmailBridge: "✓ សាកល្បង & ភ្ជាប់ Gmail",
+        gmailStatusConnected: (info) => `✓ បានភ្ជាប់ Gmail រួចរាល់${info ? ` (${info})` : ""} — ដំណើរការលើគ្រប់ទូរស័ព្ទ និងកុំព្យូទ័រ!`,
+        gmailStatusNotConnected: "មិនទាន់បានភ្ជាប់ Gmail ទេ — ធ្វើតាម ៤ ជំហានខាងក្រោម (៩០ វិនាទី) ដើម្បីប្រើលើទូរស័ព្ទ និងកុំព្យូទ័រ។",
+        msgGmailScriptCopied: "✓ បានចម្លងកូដ Gmail Script រួចរាល់! សូមបើក script.google.com ហើយ Paste។",
+        msgGmailVerifying: "កំពុងសាកល្បងភ្ជាប់ទៅ Google Apps Script...",
+        msgGmailConnectedOk: "✓ ភ្ជាប់ Gmail ជោគជ័យ! ឥឡូវនេះគ្រប់ទូរស័ព្ទ និងកុំព្យូទ័រអាចបើក Gmail ជាមួយរូបកាតដោយស្វ័យប្រវត្តិ។",
+        msgGmailDisconnected: "បានផ្តាច់ការភ្ជាប់ Gmail រួចរាល់។",
+        msgGmailDraftReadyPhone: (to) => `✓ បានបង្កើត Draft ជាមួយរូបកាតសម្រាប់ ${to}! កំពុងបើក Gmail App — ចូល Drafts ជួរលើគេ រួចចុច Send។`,
         emailPreviewLabel: "គំរូអ៊ីមែលដែលអ្នកទទួលនឹងឃើញ (Live Preview)",
         emailPreviewHint: "ចុចលើរូបសំបុត្រដើម្បីសាកល្បង",
         providerReady: (label, from) => `✓ ភ្ជាប់ប្រព័ន្ធផ្ញើដោយផ្ទាល់រួចរាល់ • ${label}${from ? ` (${from})` : ""}`,
@@ -1931,6 +2073,7 @@
         msgEmailPageOpenedGmailAuto: (to) => `✓ បានបើក Gmail ទៅកាន់ ${to} និងបំពេញសារ + រូបសំបុត្រកាតដោយស្វ័យប្រវត្តិ! សូមចុច Send ភ្លាម។`,
         msgEmailPageOpenedOutlookAuto: (to) => `✓ បានបើក Outlook ទៅកាន់ ${to} និងបំពេញសារ + រូបសំបុត្រកាតដោយស្វ័យប្រវត្តិ! សូមចុច Send ភ្លាម។`,
         msgEmailPageOpenedGmail: (to) => `✓ បានចម្លងអ៊ីមែល + រូបសំបុត្រកាត និងបើក Gmail ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ ដើម្បីបង្ហាញរូបកាត រួចចុច Send។`,
+        msgEmailPageOpenedGmailPhone: (to) => `✓ បានចម្លងរូបកាត និងបើក Gmail App សម្រាប់ ${to}! ចុចសង្កត់ក្នុងប្រអប់សារ រួចចុច Paste (ឬភ្ជាប់ Gmail ម្តង ដើម្បីបង្កើត Draft ស្វ័យប្រវត្តិ)។`,
         msgEmailPageOpenedOutlook: (to) => `✓ បានចម្លងអ៊ីមែល + រូបសំបុត្រកាត និងបើក Outlook ទៅកាន់ ${to} រួចរាល់! សូមចុច Ctrl+V ក្នុងប្រអប់សារ ដើម្បីបង្ហាញរូបកាត រួចចុច Send។`,
         msgEmailPageOpenedEml: (to) => `✓ បានបង្កើតឯកសារ .eml Draft ជាមួយរូបកាតសម្រាប់ ${to} រួចរាល់ — ចុចបើកដើម្បីផ្ញើតាម Outlook ឬ Apple Mail។`,
         bulkEmailTitle: "ផ្ញើអ៊ីមែលជូនភ្ញៀវដែលបាន Tag",
@@ -1953,6 +2096,8 @@
         signOut: "Sign Out",
         backEnvelope: "← Envelope View",
         btnImportCsv: "Import CSV / Excel",
+        btnConnectGmail: "⚡ Connect Gmail (Phone)",
+        btnGmailConnected: "✓ Gmail Connected",
         btnBulkEmail: "✉ Bulk Send Email",
         btnQuickGeneral: "+ General Wish",
         btnNewLink: "+ Create Link",
@@ -2116,8 +2261,32 @@
         btnOpenEmailPageGmail: "✉ Open Email (Ready to Send)",
         btnOpenEmailPageGmailAuto: "✉ Open Email (Ready to Send)",
         btnCreateGmailDraftAuto: "✉ Open Ready Gmail Draft (With Card Image)",
+        btnCreateGmailDraftPhone: "📱 Open in Gmail App (Card Ready in Drafts)",
         btnSendCardDirectNow: "✉ Send Card Email Directly Now",
         btnSendEmailApi: "⚡ Send Directly from Gmail Now (1-Click)",
+        btnLaunchGmailApp: "📱 Open Gmail App ↗",
+        linkConnectPhoneGmail: "📱 Using a phone? Connect Gmail once (90 sec) so the card opens automatically in Gmail App →",
+        gmailConnectTitle: "Connect Gmail for Phone & Laptop",
+        gmailConnectSub: "One-time free setup (no Vercel dashboard needed) — tapping Open Email on iPhone, Android, or laptop creates the real Gmail Draft with your card image automatically (zero copy-paste).",
+        gmailStep1: 'Click "Copy Gmail Script" below (your unique secret is already built in).',
+        gmailStep2: "Open script.google.com → New project → delete sample code → Paste.",
+        gmailStep3: 'Click Deploy → New deployment → Web app → set Execute as: "Me" and Who has access: "Anyone" → Deploy → copy the Web app URL (/exec).',
+        gmailStep4: 'Paste the Web app URL below and click "Test & Connect Gmail" — every phone & laptop works immediately!',
+        btnCopyGmailScript: "📋 Copy Gmail Script",
+        btnOpenAppsScript: "Open script.google.com ↗",
+        gmailUrlLabel: "Google Apps Script Web App URL (ends with /exec)",
+        gmailAdvancedTitle: "Security Details (Auto-Generated)",
+        gmailSecretLabel: "Webhook Secret (matches script)",
+        gmailFromLabel: "Your Gmail Address (Optional)",
+        btnDisconnectGmail: "Disconnect",
+        btnSaveGmailBridge: "✓ Test & Connect Gmail",
+        gmailStatusConnected: (info) => `✓ Gmail Connected${info ? ` (${info})` : ""} — Ready on all phones & laptops!`,
+        gmailStatusNotConnected: "Not connected yet — follow the 4 quick steps below (90 seconds) so iPhone, Android, and laptops all work automatically.",
+        msgGmailScriptCopied: "✓ Copied ready-to-paste Gmail Script! Open script.google.com and Paste.",
+        msgGmailVerifying: "Testing connection to your Google Apps Script...",
+        msgGmailConnectedOk: "✓ Gmail connected! Now iPhone, Android, and laptops open Gmail with your clickable card image automatically.",
+        msgGmailDisconnected: "Disconnected Gmail bridge.",
+        msgGmailDraftReadyPhone: (to) => `✓ Created Gmail Draft with your card image for ${to}! Opening Gmail App — tap the top email in Drafts and tap Send.`,
         emailPreviewLabel: "Live Inbox Preview",
         emailPreviewHint: "Click the envelope to test",
         providerReady: (label, from) => `✓ Direct Email Ready • ${label}${from ? ` (${from})` : ""}`,
@@ -2132,6 +2301,7 @@
         msgEmailPageOpenedGmailAuto: (to) => `✓ Opened Gmail for ${to} — your greeting + clickable card image are auto-filled and ready to click Send!`,
         msgEmailPageOpenedOutlookAuto: (to) => `✓ Opened Outlook for ${to} — your greeting + clickable card image are auto-filled and ready to click Send!`,
         msgEmailPageOpenedGmail: (to) => `✓ Copied greeting + clickable card image and opened Gmail for ${to} — press Ctrl+V in Gmail so the card appears, then click Send.`,
+        msgEmailPageOpenedGmailPhone: (to) => `✓ Copied card & opened Gmail App for ${to}! Tap and hold in the message body → Paste (or connect Gmail once for automatic drafts).`,
         msgEmailPageOpenedOutlook: (to) => `✓ Copied greeting + clickable card image and opened Outlook for ${to} — press Ctrl+V in Outlook so the card appears, then click Send.`,
         msgEmailPageOpenedEml: (to) => `✓ Ready! Downloaded .eml draft with the clickable card image for ${to} — double-click to open directly in Outlook or Apple Mail.`,
         bulkEmailTitle: "Email Tagged Recipients",
@@ -2202,6 +2372,7 @@
 
     const quickGeneralBtn = document.getElementById("quick-general-btn");
     const openNewBtn = document.getElementById("open-new-btn");
+    const openGmailConnectBtn = document.getElementById("open-gmail-connect-btn");
     const openBulkEmailBtn = document.getElementById("open-bulk-email-btn");
 
     const editDialog = document.getElementById("edit-dialog");
@@ -2265,7 +2436,22 @@
     const emailReadyPortal = document.getElementById("email-ready-portal");
     const emailSendNowBtn = document.getElementById("email-send-now-btn");
     const emailApiSendBtn = document.getElementById("email-api-send-btn");
+    const emailOpenGmailAppLink = document.getElementById("email-open-gmail-app-link");
+    const emailConnectPhoneBtn = document.getElementById("email-connect-phone-btn");
     const emailDialogFeedback = document.getElementById("email-dialog-feedback");
+
+    const gmailConnectDialog = document.getElementById("gmail-connect-dialog");
+    const gmailConnectClose = document.getElementById("gmail-connect-close");
+    const gmailConnectCancelBtn = document.getElementById("gmail-connect-cancel-btn");
+    const gmailConnectStatusChip = document.getElementById("gmail-connect-status-chip");
+    const gmailCopyScriptBtn = document.getElementById("gmail-copy-script-btn");
+    const gmailConnectForm = document.getElementById("gmail-connect-form");
+    const gmailWebhookUrlInput = document.getElementById("gmail-webhook-url");
+    const gmailWebhookSecretInput = document.getElementById("gmail-webhook-secret");
+    const gmailFromEmailInput = document.getElementById("gmail-from-email");
+    const gmailConnectFeedback = document.getElementById("gmail-connect-feedback");
+    const gmailDisconnectBtn = document.getElementById("gmail-disconnect-btn");
+    const gmailConnectSaveBtn = document.getElementById("gmail-connect-save-btn");
 
     const bulkEmailDialog = document.getElementById("bulk-email-dialog");
     const bulkEmailClose = document.getElementById("bulk-email-close");
@@ -2286,6 +2472,7 @@
     let savedEnvelopes = [];
     let emailConfig = {
       emailConfigured: false,
+      emailConfigSource: null,
       emailProvider: null,
       emailProviderLabel: "",
       emailSupportsDraft: false,
@@ -2517,6 +2704,11 @@
       if (bulkEmailDialog.open) {
         renderBulkEmailList();
       }
+      if (gmailConnectDialog.open) {
+        gmailConnectStatusChip.textContent = emailConfig.emailConfigured
+          ? s.gmailStatusConnected(emailConfig.emailFrom || emailConfig.emailProviderLabel)
+          : s.gmailStatusNotConnected;
+      }
     }
 
     btnLangKm.addEventListener("click", () => applyLanguage("km"));
@@ -2655,6 +2847,10 @@
 
     function renderProviderChips() {
       const s = t();
+      if (openGmailConnectBtn) {
+        openGmailConnectBtn.textContent = emailConfig.emailConfigured ? s.btnGmailConnected : s.btnConnectGmail;
+        openGmailConnectBtn.className = emailConfig.emailConfigured ? "btn btn-outline btn-connected" : "btn btn-outline";
+      }
       if (bulkEmailProviderChip) {
         const text = emailConfig.emailConfigured
           ? s.providerReady(emailConfig.emailProviderLabel || emailConfig.emailProvider || "API", emailConfig.emailFrom)
@@ -2683,6 +2879,7 @@
         if (resp.ok && data.ok) {
           emailConfig = {
             emailConfigured: Boolean(data.emailConfigured),
+            emailConfigSource: data.emailConfigSource || null,
             emailProvider: data.emailProvider || null,
             emailProviderLabel: data.emailProviderLabel || "",
             emailSupportsDraft: Boolean(data.emailSupportsDraft),
@@ -3313,8 +3510,10 @@
       }
 
       const helperReady = isMailHelperInstalled();
+      const platform = detectMobilePlatform();
+      const isPhone = platform === "ios" || platform === "android";
       if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
-        emailSendNowBtn.textContent = s.btnCreateGmailDraftAuto;
+        emailSendNowBtn.textContent = isPhone ? s.btnCreateGmailDraftPhone : s.btnCreateGmailDraftAuto;
       } else if (emailConfig.emailConfigured) {
         emailSendNowBtn.textContent = s.btnSendCardDirectNow;
       } else {
@@ -3322,6 +3521,9 @@
       }
 
       emailApiSendBtn.hidden = !emailConfig.emailConfigured;
+      if (emailConnectPhoneBtn) {
+        emailConnectPhoneBtn.hidden = Boolean(emailConfig.emailConfigured || (!isPhone && helperReady));
+      }
     }
 
     async function saveTaggedEmailForActive(cleanEmail, { silent = false } = {}) {
@@ -3394,6 +3596,15 @@
       };
     }
 
+    function detectMobilePlatform() {
+      const ua = String(navigator.userAgent || "");
+      if (/Android/i.test(ua)) return "android";
+      if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+        return "ios";
+      }
+      return "desktop";
+    }
+
     function isMailHelperInstalled() {
       return document.documentElement.dataset.annMailHelper === "1";
     }
@@ -3429,21 +3640,43 @@
     }
 
     async function launchEmailPageReady(env, built, toEmail) {
-      // 1. Queue directly to our Edge/Chrome Auto-Fill Helper Extension (zero copy-paste!)
-      const autoFilled = await queueEmailToBrowserHelper({
-        to: toEmail,
-        subject: built.subject,
-        html: built.clipboardHtml,
-        text: built.text,
-        dest: "gmail",
-      });
+      const platform = detectMobilePlatform();
+      const isPhone = platform === "ios" || platform === "android";
 
-      // 2. Also copy rich HTML card email to clipboard as a backup while this tab still has focus.
-      // Leave compose URL body empty so Gmail NEVER pre-fills plain text + raw URL without the card image.
+      // 1. On desktop, queue directly to our Edge/Chrome Auto-Fill Helper Extension (zero copy-paste!)
+      const autoFilled = isPhone
+        ? false
+        : await queueEmailToBrowserHelper({
+            to: toEmail,
+            subject: built.subject,
+            html: built.clipboardHtml,
+            text: built.text,
+            dest: "gmail",
+          });
+
+      // 2. Copy rich HTML card email to clipboard as backup while tab has focus.
       const copied = await copyRichHtmlEmail(built.clipboardHtml, built.text);
+
+      // 3. On phones, open the native Gmail App compose screen directly instead of desktop web Gmail!
+      if (isPhone) {
+        const appUrl = buildMobileGmailAppUrl({
+          to: toEmail,
+          subject: built.subject,
+          body: "",
+          mode: "compose",
+          platform,
+        });
+        if (emailOpenGmailAppLink) {
+          emailOpenGmailAppLink.href = appUrl;
+          emailOpenGmailAppLink.hidden = false;
+        }
+        window.location.href = appUrl;
+        return { copied, autoFilled: false, isPhone: true, appUrl, dest: "gmail" };
+      }
+
       const composeUrl = buildGmailComposeUrl({ to: toEmail, subject: built.subject, body: "" });
       window.open(composeUrl, "_blank", "noopener,noreferrer");
-      return { copied, autoFilled, dest: "gmail" };
+      return { copied, autoFilled, isPhone: false, dest: "gmail" };
     }
 
     function updateEmailStudioPreview() {
@@ -3484,6 +3717,10 @@
       emailBtnDirty = false;
       emailUserTyped = false;
       showEmailFeedback("");
+      if (emailOpenGmailAppLink) {
+        emailOpenGmailAppLink.hidden = true;
+        emailOpenGmailAppLink.removeAttribute("href");
+      }
       renderProviderChips();
 
       const displayName = getEmailDisplayName(env);
@@ -3581,10 +3818,12 @@
       if (!activeEmailBuilt) updateEmailStudioPreview();
       if (!activeEmailBuilt) return;
 
-      // Automatic 1-click Gmail Draft (with clickable card image ALREADY embedded — ZERO Ctrl+V!)
+      // Automatic 1-click Gmail Draft (with clickable card image ALREADY embedded — works on iPhone, Android & Laptop!)
       if (emailConfig.emailConfigured) {
         const mode = emailConfig.emailSupportsDraft ? "draft" : "send";
-        const draftTab = mode === "draft" ? window.open("", "_blank") : null;
+        const platform = detectMobilePlatform();
+        const isPhone = platform === "ios" || platform === "android";
+        const draftTab = mode === "draft" && !isPhone ? window.open("", "_blank") : null;
         if (draftTab) {
           try { draftTab.document.title = "Opening Gmail Draft..."; } catch {}
         }
@@ -3619,14 +3858,24 @@
           }
 
           if (mode === "draft") {
-            const targetUrl = result.draftUrl || "https://mail.google.com/mail/u/0/#drafts";
-            if (draftTab && !draftTab.closed) {
-              draftTab.opener = null;
-              draftTab.location.replace(targetUrl);
+            if (isPhone) {
+              const appDraftsUrl = buildMobileGmailAppUrl({ mode: "drafts", platform });
+              if (emailOpenGmailAppLink) {
+                emailOpenGmailAppLink.href = appDraftsUrl;
+                emailOpenGmailAppLink.hidden = false;
+              }
+              showEmailFeedback(s.msgGmailDraftReadyPhone(cleanEmail), "success");
+              window.location.href = appDraftsUrl;
             } else {
-              window.open(targetUrl, "_blank", "noopener,noreferrer");
+              const targetUrl = result.draftUrl || "https://mail.google.com/mail/u/0/#drafts";
+              if (draftTab && !draftTab.closed) {
+                draftTab.opener = null;
+                draftTab.location.replace(targetUrl);
+              } else {
+                window.open(targetUrl, "_blank", "noopener,noreferrer");
+              }
+              showEmailFeedback(s.msgGmailDraftReady(cleanEmail), "success");
             }
-            showEmailFeedback(s.msgGmailDraftReady(cleanEmail), "success");
           } else {
             showEmailFeedback(s.msgEmailSentOk(cleanEmail), "success");
             showBanner(s.msgEmailSentOk(cleanEmail), "success");
@@ -3646,6 +3895,8 @@
 
       const feedbackMsg = launched.autoFilled
         ? s.msgEmailPageOpenedGmailAuto(cleanEmail)
+        : launched.isPhone
+        ? s.msgEmailPageOpenedGmailPhone(cleanEmail)
         : s.msgEmailPageOpenedGmail(cleanEmail);
       showEmailFeedback(feedbackMsg, "success");
 
@@ -3771,7 +4022,9 @@
           const cur = t();
 
           if (emailConfig.emailConfigured && emailConfig.emailSupportsDraft) {
-            const draftTab = window.open("", "_blank");
+            const platform = detectMobilePlatform();
+            const isPhone = platform === "ios" || platform === "android";
+            const draftTab = !isPhone ? window.open("", "_blank") : null;
             openEmailBtn.disabled = true;
             showBulkEmailFeedback(cur.msgCreatingGmailDraft, "info");
             try {
@@ -3790,16 +4043,24 @@
                 showBulkEmailFeedback(result.error || cur.msgNetErr, "error");
                 return;
               }
-              const targetUrl = result.draftUrl || "https://mail.google.com/mail/u/0/#drafts";
-              if (draftTab && !draftTab.closed) {
-                draftTab.opener = null;
-                draftTab.location.replace(targetUrl);
+              if (isPhone) {
+                const appDraftsUrl = buildMobileGmailAppUrl({ mode: "drafts", platform });
+                bulkOpenedTokens.add(env.token);
+                renderBulkEmailList();
+                showBulkEmailFeedback(cur.msgGmailDraftReadyPhone(cleanEmail), "success");
+                window.location.href = appDraftsUrl;
               } else {
-                window.open(targetUrl, "_blank", "noopener,noreferrer");
+                const targetUrl = result.draftUrl || "https://mail.google.com/mail/u/0/#drafts";
+                if (draftTab && !draftTab.closed) {
+                  draftTab.opener = null;
+                  draftTab.location.replace(targetUrl);
+                } else {
+                  window.open(targetUrl, "_blank", "noopener,noreferrer");
+                }
+                bulkOpenedTokens.add(env.token);
+                renderBulkEmailList();
+                showBulkEmailFeedback(cur.msgGmailDraftReady(cleanEmail), "success");
               }
-              bulkOpenedTokens.add(env.token);
-              renderBulkEmailList();
-              showBulkEmailFeedback(cur.msgGmailDraftReady(cleanEmail), "success");
             } catch {
               if (draftTab && !draftTab.closed) draftTab.close();
               showBulkEmailFeedback(cur.msgNetErr, "error");
@@ -3824,6 +4085,8 @@
           showBulkEmailFeedback(
             launched.autoFilled
               ? cur.msgEmailPageOpenedGmailAuto(cleanEmail)
+              : launched.isPhone
+              ? cur.msgEmailPageOpenedGmailPhone(cleanEmail)
               : cur.msgEmailPageOpenedGmail(cleanEmail),
             "success"
           );
@@ -3911,6 +4174,140 @@
         showBulkEmailFeedback(s.msgNetErr, "error");
       } finally {
         bulkEmailSendBtn.disabled = false;
+      }
+    });
+
+    /* ===========================================================
+       6. IN-ADMIN GMAIL BRIDGE CONNECTION (PHONE & LAPTOP SUPPORT)
+       =========================================================== */
+    function generateGmailBridgeSecret() {
+      const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      return "ann2027_" + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
+    }
+
+    function showGmailConnectFeedback(msg, type = "info") {
+      if (!msg) {
+        gmailConnectFeedback.hidden = true;
+        gmailConnectFeedback.textContent = "";
+        return;
+      }
+      gmailConnectFeedback.textContent = msg;
+      gmailConnectFeedback.className = `status-banner${type === "error" ? " is-error" : type === "success" ? " is-success" : ""}`;
+      gmailConnectFeedback.hidden = false;
+    }
+
+    async function openGmailConnectModal() {
+      const s = t();
+      showGmailConnectFeedback("");
+      if (!gmailWebhookSecretInput.value.trim()) {
+        gmailWebhookSecretInput.value = generateGmailBridgeSecret();
+      }
+      gmailWebhookUrlInput.value = "";
+      gmailDisconnectBtn.hidden = true;
+      gmailConnectStatusChip.textContent = emailConfig.emailConfigured
+        ? s.gmailStatusConnected(emailConfig.emailFrom || emailConfig.emailProviderLabel)
+        : s.gmailStatusNotConnected;
+      gmailConnectStatusChip.className = `provider-chip${emailConfig.emailConfigured ? " is-ready" : ""}`;
+      gmailConnectDialog.showModal();
+
+      try {
+        const resp = await fetch("/api/admin/gmail-bridge", {
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 401 || data.requiresAdminLogin) { redirectToLogin(); return; }
+        if (resp.ok && data.ok) {
+          gmailConnectStatusChip.textContent = data.configured
+            ? s.gmailStatusConnected(data.fromEmail || data.webhookUrlMasked || data.providerLabel)
+            : s.gmailStatusNotConnected;
+          gmailConnectStatusChip.className = `provider-chip${data.configured ? " is-ready" : ""}`;
+          gmailDisconnectBtn.hidden = data.source !== "database";
+          if (data.fromEmail) gmailFromEmailInput.value = data.fromEmail;
+        }
+      } catch {}
+    }
+
+    openGmailConnectBtn.addEventListener("click", openGmailConnectModal);
+    emailConnectPhoneBtn.addEventListener("click", () => {
+      if (emailDialog.open) emailDialog.close();
+      openGmailConnectModal();
+    });
+    gmailConnectClose.addEventListener("click", () => gmailConnectDialog.close());
+    gmailConnectCancelBtn.addEventListener("click", () => gmailConnectDialog.close());
+
+    gmailCopyScriptBtn.addEventListener("click", async () => {
+      if (!gmailWebhookSecretInput.value.trim()) {
+        gmailWebhookSecretInput.value = generateGmailBridgeSecret();
+      }
+      const scriptSource = buildGoogleAppsScriptSource(gmailWebhookSecretInput.value.trim());
+      const ok = await copyText(scriptSource);
+      showGmailConnectFeedback(ok ? t().msgGmailScriptCopied : t().msgNetErr, ok ? "success" : "error");
+    });
+
+    gmailConnectForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const s = t();
+      const webhookUrl = gmailWebhookUrlInput.value.trim();
+      const webhookSecret = gmailWebhookSecretInput.value.trim();
+      const fromEmail = gmailFromEmailInput.value.trim();
+
+      gmailConnectSaveBtn.disabled = true;
+      showGmailConnectFeedback(s.msgGmailVerifying, "info");
+
+      try {
+        const resp = await fetch("/api/admin/gmail-bridge", {
+          method: "PUT",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            webhookUrl,
+            webhookSecret,
+            fromEmail,
+            verifyConnection: true,
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 401 || data.requiresAdminLogin) { redirectToLogin(); return; }
+        if (!resp.ok) {
+          showGmailConnectFeedback(data.error || `HTTP ${resp.status}`, "error");
+          return;
+        }
+
+        await loadEmailConfig();
+        gmailConnectStatusChip.textContent = s.gmailStatusConnected(data.fromEmail || data.webhookUrlMasked);
+        gmailConnectStatusChip.className = "provider-chip is-ready";
+        gmailDisconnectBtn.hidden = false;
+        showGmailConnectFeedback(s.msgGmailConnectedOk, "success");
+        showBanner(s.msgGmailConnectedOk, "success");
+      } catch {
+        showGmailConnectFeedback(s.msgNetErr, "error");
+      } finally {
+        gmailConnectSaveBtn.disabled = false;
+      }
+    });
+
+    gmailDisconnectBtn.addEventListener("click", async () => {
+      gmailDisconnectBtn.disabled = true;
+      try {
+        const resp = await fetch("/api/admin/gmail-bridge", {
+          method: "DELETE",
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+        });
+        if (resp.status === 401) { redirectToLogin(); return; }
+        await loadEmailConfig();
+        gmailDisconnectBtn.hidden = true;
+        gmailWebhookUrlInput.value = "";
+        gmailConnectStatusChip.textContent = t().gmailStatusNotConnected;
+        gmailConnectStatusChip.className = "provider-chip";
+        showGmailConnectFeedback(t().msgGmailDisconnected, "info");
+      } catch {
+        showGmailConnectFeedback(t().msgNetErr, "error");
+      } finally {
+        gmailDisconnectBtn.disabled = false;
       }
     });
 

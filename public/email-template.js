@@ -955,3 +955,90 @@ export function buildOutlookWebComposeUrl({ to = "", subject = "", body = "" } =
   if (subject) params.set("subject", cleanSingleLine(subject, 180));
   return fitComposeUrl("https://outlook.office.com/mail/deeplink/compose?", params, body);
 }
+
+/**
+ * Builds platform-native Gmail App deep links for iOS (`googlegmail://`), Android (`intent://`),
+ * and desktop Gmail Web, supporting both `drafts` (after server-side Gmail Draft creation) and `compose`.
+ */
+export function buildMobileGmailAppUrl({ to = "", subject = "", body = "", mode = "compose", platform = "desktop" } = {}) {
+  const cleanTo = cleanSingleLine(to, 254);
+  const cleanSubject = cleanSingleLine(subject, 180);
+  const cleanBody = normalizeComposeBody(body, 1400);
+
+  if (platform === "ios") {
+    if (mode === "drafts") {
+      return "googlegmail:///";
+    }
+    const qs = [];
+    if (cleanTo) qs.push(`to=${encodeURIComponent(cleanTo)}`);
+    if (cleanSubject) qs.push(`subject=${encodeURIComponent(cleanSubject)}`);
+    if (cleanBody) qs.push(`body=${encodeURIComponent(cleanBody)}`);
+    return qs.length ? `googlegmail:///co?${qs.join("&")}` : "googlegmail:///co";
+  }
+
+  if (platform === "android") {
+    if (mode === "drafts") {
+      const fallback = encodeURIComponent("https://mail.google.com/mail/mu/mp/#tl/Drafts");
+      return `intent://#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=${fallback};end`;
+    }
+    const qs = [];
+    if (cleanTo) qs.push(`to=${encodeURIComponent(cleanTo)}`);
+    if (cleanSubject) qs.push(`subject=${encodeURIComponent(cleanSubject)}`);
+    if (cleanBody) qs.push(`body=${encodeURIComponent(cleanBody)}`);
+    const query = qs.length ? `?${qs.join("&")}` : "";
+    const fallback = encodeURIComponent("https://mail.google.com/mail/mu/mp/#co");
+    return `intent://co${query}#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=${fallback};end`;
+  }
+
+  if (mode === "drafts") {
+    return "https://mail.google.com/mail/u/0/#drafts";
+  }
+  return buildGmailComposeUrl({ to: cleanTo, subject: cleanSubject, body: cleanBody });
+}
+
+/**
+ * Generates the ready-to-paste Google Apps Script source with the chosen secret pre-filled
+ * so admins can connect Gmail once for all phones & laptops without editing any code.
+ */
+export function buildGoogleAppsScriptSource(secret = "") {
+  const cleanSecret = cleanSingleLine(secret, 128).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  return [
+    `var WEBHOOK_SECRET = "${cleanSecret}";`,
+    "",
+    "function doGet() {",
+    '  return jsonOut({ ok: true, service: "ann-associates-gmail-bridge" });',
+    "}",
+    "",
+    "function doPost(e) {",
+    "  try {",
+    '    var raw = e && e.postData && e.postData.contents ? e.postData.contents : "{}";',
+    "    var payload = JSON.parse(raw);",
+    "    if (WEBHOOK_SECRET && String(payload.secret || \"\") !== WEBHOOK_SECRET) {",
+    '      return jsonOut({ ok: false, error: "Unauthorized webhook secret." });',
+    "    }",
+    '    var to = String(payload.to || "").trim();',
+    '    var subject = String(payload.subject || "Happy New Year 2027").trim();',
+    '    var html = String(payload.html || "");',
+    '    var text = String(payload.text || "");',
+    '    var mode = payload.mode === "draft" ? "draft" : "send";',
+    '    if (!to || to.indexOf("@") === -1) return jsonOut({ ok: false, error: "Missing recipient email." });',
+    '    if (!html) return jsonOut({ ok: false, error: "Missing HTML body." });',
+    "    var options = { htmlBody: html };",
+    "    if (payload.fromName) options.name = String(payload.fromName).trim();",
+    "    if (payload.replyTo) options.replyTo = String(payload.replyTo).trim();",
+    '    if (mode === "draft") {',
+    '      var draft = GmailApp.createDraft(to, subject, text || "Happy New Year 2027", options);',
+    '      return jsonOut({ ok: true, mode: "draft", id: draft.getId(), draftId: draft.getId(), draftUrl: "https://mail.google.com/mail/u/0/#drafts" });',
+    "    }",
+    '    GmailApp.sendEmail(to, subject, text || "Happy New Year 2027", options);',
+    '    return jsonOut({ ok: true, mode: "send", id: "gmail-" + Date.now() });',
+    "  } catch (err) {",
+    "    return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });",
+    "  }",
+    "}",
+    "",
+    "function jsonOut(data) {",
+    "  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);",
+    "}",
+  ].join("\n");
+}
