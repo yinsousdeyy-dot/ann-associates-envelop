@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-17-version2-admin-create-modal-v10";
+export const ROUTER_BUILD_VERSION = "2026-12-17-version2-admin-visual-v11";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
