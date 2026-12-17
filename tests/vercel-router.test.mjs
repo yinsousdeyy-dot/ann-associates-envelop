@@ -91,13 +91,23 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(loginHtml, /id="lang-km"/);
   assert.match(loginHtml, /id="lang-en"/);
 
-  // 2. Unauthenticated GET /admin redirects to /?next=/admin
+  // 2. Unauthenticated GET /admin redirects to /?next=/admin (and preserves ?create=1)
   const unauthAdmin = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=admin", { method: "GET" }),
     {}
   );
   assert.equal(unauthAdmin.status, 302);
   assert.equal(unauthAdmin.headers.get("Location"), "https://card.ann-associates.com/?next=/admin");
+
+  const unauthAdminCreate = await handleVercelRequest(
+    new Request("https://card.ann-associates.com/api/router?__route=admin&create=1", { method: "GET" }),
+    {}
+  );
+  assert.equal(unauthAdminCreate.status, 302);
+  assert.equal(
+    unauthAdminCreate.headers.get("Location"),
+    "https://card.ann-associates.com/?next=%2Fadmin%3Fcreate%3D1"
+  );
 
   // 3. Unauthenticated GET/POST /api/envelopes rejected with 401
   const unauthList = await handleVercelRequest(
@@ -148,7 +158,8 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   const envHtml = await authedRoot.text();
   assert.match(envHtml, /Ann Sovathana/);
   assert.match(envHtml, /id="recipient-mode-general"/);
-  assert.match(envHtml, /href="\/admin"/);
+  assert.match(envHtml, /id="stage1-admin-link" href="\/admin\?create=1"/);
+  assert.match(envHtml, /id="stage2-admin-link" href="\/admin\?create=1"/);
   assert.match(envHtml, /Create &amp; Manage Links/);
   assert.doesNotMatch(envHtml, /id="stage1-create-btn"/);
 
@@ -173,6 +184,9 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(adminHtml, /id="copy-link-btn"/);
   assert.match(adminHtml, /id="edit-guest-file"/);
   assert.match(adminHtml, /id="edit-custom-sender"/);
+  assert.match(adminHtml, /initialParams\.get\("create"\) === "1"/);
+  assert.match(adminHtml, /openEditModal\(null\)/);
+  assert.match(adminHtml, /history\.replaceState/);
   // Removed clutter: no Connect Gmail, no CSV import, no + General Wish, no Bulk Email, no stats grid, and no created-links table
   assert.doesNotMatch(adminHtml, /id="open-gmail-connect-btn"/);
   assert.doesNotMatch(adminHtml, /id="gmail-connect-dialog"/);
@@ -293,6 +307,11 @@ test("Frozen version1 snapshot is self-contained and isolated from live version2
   assert.doesNotMatch(v2Html, /សំបុត្រភ្ាកផ្អើល/);
   assert.match(v1Html, /\/frozen\/version1\//);
   assert.doesNotMatch(v2Html, /\/frozen\/version1\//);
+  assert.match(v1Html, /id="stage1-admin-link" href="\/admin"/);
+  assert.match(v1Html, /id="stage2-admin-link" href="\/admin"/);
+  assert.doesNotMatch(v1Html, /\/admin\?create=1/);
+  assert.match(v2Html, /id="stage1-admin-link" href="\/admin\?create=1"/);
+  assert.match(v2Html, /id="stage2-admin-link" href="\/admin\?create=1"/);
 
   // Every local static asset inside version1 must point under /frozen/version1/ and exist on disk
   const unversioned = v1Html.match(

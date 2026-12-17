@@ -1676,7 +1676,8 @@ async function handleAdminPage(request, env) {
   const cfEmail = getCfAccessIdentity(request, env);
   const authed = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
   if (!authed) {
-    return Response.redirect(new URL("/?next=/admin", reqUrl.origin).toString(), 302);
+    const nextQuery = reqUrl.search ? encodeURIComponent(`/admin${reqUrl.search}`) : "/admin";
+    return Response.redirect(new URL(`/?next=${nextQuery}`, reqUrl.origin).toString(), 302);
   }
 
   const assetResp = await fetchTemplateHtml("/_admin-shell", reqUrl, env);

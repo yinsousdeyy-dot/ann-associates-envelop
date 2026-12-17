@@ -529,9 +529,15 @@
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       }
 
+      .admin-dialog:modal {
+        overscroll-behavior: contain;
+      }
+
       .admin-dialog::backdrop {
         background: var(--surface-backdrop);
         backdrop-filter: blur(4px);
+        overflow: hidden;
+        overscroll-behavior: contain;
       }
 
       .dialog-inner {
@@ -541,6 +547,7 @@
         padding: clamp(1rem, 2.8vw, 1.35rem);
         max-block-size: min(92dvh, 52rem);
         overflow-y: auto;
+        overscroll-behavior: contain;
       }
 
       .dialog-head {
@@ -884,7 +891,7 @@
           <div class="form-grid-2">
             <div class="field-group">
               <label class="field-label" for="edit-km" data-i18n="nameKm">ឈ្មោះ (ខ្មែរ)</label>
-              <input id="edit-km" name="km" type="text" maxlength="64" class="input" placeholder="ឧ. លោក សុខ ចន្ទ្រា">
+              <input id="edit-km" name="km" type="text" maxlength="64" class="input" placeholder="ឧ. លោក សុខ ចន្ទ្រា" autofocus>
             </div>
             <div class="field-group">
               <label class="field-label" for="edit-en" data-i18n="nameEn">ឈ្មោះ (EN)</label>
@@ -1725,7 +1732,7 @@
       editForm.querySelectorAll('input[name="edit-tone"]').forEach((r) => { r.checked = r.value === activeTone; });
       editShowCorp.checked = env ? env.showCorp !== false : true;
 
-      editDialog.showModal();
+      if (!editDialog.open) editDialog.showModal();
     }
 
     openNewBtn.addEventListener("click", () => openEditModal(null));
@@ -1831,6 +1838,14 @@
     });
 
     applyLanguage(lang);
+
+    const initialParams = new URLSearchParams(window.location.search);
+    if (initialParams.get("create") === "1") {
+      openEditModal(null);
+      initialParams.delete("create");
+      const cleanSearch = initialParams.toString();
+      history.replaceState(null, "", `${window.location.pathname}${cleanSearch ? `?${cleanSearch}` : ""}${window.location.hash}`);
+    }
   </script>
 </body>
 </html>
