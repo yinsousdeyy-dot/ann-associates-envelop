@@ -265,7 +265,7 @@ test("Private envelope template preserves all quality, accessibility, and Genera
   assert.match(homeHtml, /id="poster-recipient-block"/);
 });
 
-test("Frozen version1 snapshot is self-contained and isolated from version2 Khmer update", async () => {
+test("Frozen version1 snapshot is self-contained and isolated from live version2", async () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8"));
   const frozenHeader = cfg.headers.find((h) => h.source === "/frozen/:path*");
   assert.ok(frozenHeader, "vercel.json must configure immutable cache header for /frozen/:path*");
@@ -286,12 +286,13 @@ test("Frozen version1 snapshot is self-contained and isolated from version2 Khme
   const v2AliasHtml = await v2AliasResp.text();
 
   assert.equal(v2Html, v2AliasHtml);
-  // version1 keeps the original Khmer text untouched
+  // Both templates keep the proper Khmer text, while only version1 uses /frozen/version1/ assets
   assert.match(v1Html, /សំបុត្រភ្ញាក់ផ្អើល/);
   assert.doesNotMatch(v1Html, /សំបុត្រភ្ាកផ្អើល/);
-  // version2 applies the requested Khmer text change
-  assert.match(v2Html, /សំបុត្រភ្ាកផ្អើល/);
-  assert.doesNotMatch(v2Html, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.match(v2Html, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.doesNotMatch(v2Html, /សំបុត្រភ្ាកផ្អើល/);
+  assert.match(v1Html, /\/frozen\/version1\//);
+  assert.doesNotMatch(v2Html, /\/frozen\/version1\//);
 
   // Every local static asset inside version1 must point under /frozen/version1/ and exist on disk
   const unversioned = v1Html.match(
@@ -435,8 +436,9 @@ test("version1 links stay frozen, resist edit/delete, and coexist with new versi
   assert.equal(v2Page.status, 200);
   assert.equal(v2Page.headers.get("X-Envelope-Template-Version"), "version2");
   const v2Body = await v2Page.text();
-  assert.match(v2Body, /សំបុត្រភ្ាកផ្អើល/);
-  assert.doesNotMatch(v2Body, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.match(v2Body, /សំបុត្រភ្ញាក់ផ្អើល/);
+  assert.doesNotMatch(v2Body, /សំបុត្រភ្ាកផ្អើល/);
+  assert.doesNotMatch(v2Body, /\/frozen\/version1\//);
   assert.match(
     v2Body,
     /property="og:image" content="https:\/\/card\.ann-associates\.com\/images\/email-envelope-coltd\.jpg"/

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-16-template-version2-v8";
+export const ROUTER_BUILD_VERSION = "2026-12-17-version2-khmer-fix-v9";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
