@@ -19,6 +19,8 @@
     { "source": "/studio/", "destination": "/api/router?__route=studio" },
     { "source": "/admin", "destination": "/api/router?__route=admin" },
     { "source": "/admin/", "destination": "/api/router?__route=admin" },
+    { "source": "/admin/version2", "destination": "/api/router?__route=admin-version2" },
+    { "source": "/admin/version2/", "destination": "/api/router?__route=admin-version2" },
     { "source": "/api/health", "destination": "/api/router?__route=health" },
     { "source": "/api/config", "destination": "/api/router?__route=config" },
     { "source": "/api/admin/session", "destination": "/api/router?__route=admin-session" },

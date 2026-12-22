@@ -14,7 +14,7 @@ function toLocalRow(data, existing = null) {
     token: existing ? existing.token : data.token,
     slug: data.slug || "",
     page_type: data.pageType || "founder",
-    template_version: existing ? existing.template_version || "version1" : data.templateVersion || "version2",
+    template_version: existing ? existing.template_version || "version1" : data.templateVersion || "version3",
     is_general: Boolean(data.isGeneral),
     firm: data.firm || "coltd",
     theme: data.theme || "coltd",
@@ -82,7 +82,7 @@ export async function ensureSchema(sql) {
             token               VARCHAR(32) NOT NULL UNIQUE,
             slug                VARCHAR(80) NOT NULL DEFAULT '',
             page_type           VARCHAR(16) NOT NULL CHECK (page_type IN ('normal', 'founder')),
-            template_version    VARCHAR(32) NOT NULL DEFAULT 'version2',
+            template_version    VARCHAR(32) NOT NULL DEFAULT 'version3',
             is_general          BOOLEAN NOT NULL DEFAULT FALSE,
             firm                VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (firm IN ('coltd', 'academy', 'lawfirm')),
             theme               VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx')),
@@ -187,6 +187,12 @@ export async function ensureSchema(sql) {
           VALUES ('migration_freeze_version1_2026_12_16', '2026-12-16T16:35:00+07:00')
           ON CONFLICT (key) DO NOTHING
         `,
+        sql`ALTER TABLE envelopes ALTER COLUMN template_version SET DEFAULT 'version3'`,
+        sql`
+          INSERT INTO app_settings (key, value)
+          VALUES ('migration_freeze_version2_2026_12_22', '2026-12-22T10:20:00+07:00')
+          ON CONFLICT (key) DO NOTHING
+        `,
       ]);
     })().catch((err) => {
       schemaReadyPromise = null;
@@ -286,7 +292,7 @@ function buildInsertEnvelopeQuery(sql, data) {
       ${data.token},
       ${data.slug},
       ${data.pageType},
-      ${data.templateVersion || "version2"},
+      ${data.templateVersion || "version3"},
       ${Boolean(data.isGeneral)},
       ${data.firm},
       ${data.theme},

@@ -1,0 +1,172 @@
+{
+  "releaseTag": "v2.0.0",
+  "templateVersion": "version2",
+  "description": "Frozen version2 snapshot holding both Create Link and ready-to-copy Email Draft workspace (superseded by link-only version3 per stakeholder request).",
+  "createdAt": "2026-12-22T10:20:00+07:00",
+  "sourceCommit": "6a3bc45c81e7c31eb2ed2ac00384c35cfad59eae",
+  "sourceCommitDate": "2026-12-22T09:30:25+07:00",
+  "databaseCutoff": {
+    "table": "envelopes",
+    "column": "template_version",
+    "value": "version2",
+    "migrationMarkerKey": "migration_freeze_version2_2026_12_22"
+  },
+  "assetPrefix": "/frozen/version2",
+  "shellPath": "/_envelope-shell-version2",
+  "adminShellPath": "/_admin-shell-version2",
+  "adminRoute": "/admin/version2",
+  "fileCount": 25,
+  "totalBytes": 1770059,
+  "files": [
+    {
+      "path": "templates/envelope-version2.html",
+      "bytes": 225482,
+      "sha256": "d4b00b1de93483c85229b8b854f169625629ae15c5f0edae65f825866f8980ad",
+      "encoding": "utf8-lf"
+    },
+    {
+      "path": "templates/admin-version2.html",
+      "bytes": 69666,
+      "sha256": "21f87752935877df2ef449e99cbb72bb4c2649cb02151b0985ab597d78e00980",
+      "encoding": "utf8-lf"
+    },
+    {
+      "path": "db/migration-freeze-version2-2026-12-22.sql",
+      "bytes": 1674,
+      "sha256": "d046142ba81af0ea88694bfbd50f119e8a994dce5bb98af2107e67a7c6d235a8",
+      "encoding": "utf8-lf"
+    },
+    {
+      "path": "public/frozen/version2/csv-utils.js",
+      "bytes": 14347,
+      "sha256": "6c37000484fa42800f97bb0b7a80b46d73fb7476b890ea8e3c7df842513e69ba",
+      "encoding": "utf8-lf"
+    },
+    {
+      "path": "public/frozen/version2/email-template.js",
+      "bytes": 49622,
+      "sha256": "c854f5d30bef78a5c508c4fee35e78aa6ac16565e1d3947a339dce5344f0b011",
+      "encoding": "utf8-lf"
+    },
+    {
+      "path": "public/frozen/version2/envelope-preview.jpg",
+      "bytes": 153572,
+      "sha256": "588388dfe422aae59f887fbdf6fd53d4c1fecd592f2939848917ef38f95fe98f",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/fonts/MiSansKhmer-Bold.ttf",
+      "bytes": 62800,
+      "sha256": "5a1b8bcb4ada89f3859250d743a2a08fd4119a9d965390ef949444ed64dfae58",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/fonts/MiSansKhmer-Medium.ttf",
+      "bytes": 64600,
+      "sha256": "42b5de1e53af78746b2a44c27d1f615b03393ff8c78deaddb070fd4591f972db",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/corner-ornament.png",
+      "bytes": 98857,
+      "sha256": "2be46c95d79607a7013e0de9d18e5bcf0fec2469d3f6d227726221fae433763a",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/corner-ornament.webp",
+      "bytes": 74728,
+      "sha256": "7148a067b27e9d5d4389bea84969dc275e6dcbf861f9fbda039d8697d89cb401",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/email-envelope-academy.jpg",
+      "bytes": 59330,
+      "sha256": "c6a87bd6f52913cf64b4949adc308530f71dcc6f11697eabdf43bb5432b04a91",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/email-envelope-coltd.jpg",
+      "bytes": 72356,
+      "sha256": "dd30308b0001878787673e38b722eb22743788d054a4bfc82cb583e9784b9744",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/email-envelope-lawfirm.jpg",
+      "bytes": 69151,
+      "sha256": "2211e528c570504316c7e7c67517f2f8e01bf947070e8cff8a2cb00cbaa1be29",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/founder-portrait.jpg",
+      "bytes": 86548,
+      "sha256": "bdda1d72a863dd4083af798a1f0e530c1139c58f4fea64f7b073d21adcf623bb",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/founder-portrait.webp",
+      "bytes": 53042,
+      "sha256": "2e034c63cd758cf94ff7a352fac04b2a93646819582a6a1aabc58be25537e68a",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/guest-frame.png",
+      "bytes": 265224,
+      "sha256": "578f6f2c9418d40d97dc0420482d281f23c52fd11b62b3bad5d51bddacd07f78",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/guest-frame.webp",
+      "bytes": 79374,
+      "sha256": "d7cc5f2149994ecf1f61fd5297c6736295d83528f401c5e6d1fa4b9b1ba36a99",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/logo-academy.png",
+      "bytes": 58615,
+      "sha256": "1216067b6903c8cc06a41263812e2f6f5229c0616d8ead0100141a19869d3846",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/logo-academy.webp",
+      "bytes": 27230,
+      "sha256": "029e5dc3d9ea64fafd3af9d9bb52989eaad4de310ed2f203c06a2a8f10925dc5",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/logo-coltd-web.png",
+      "bytes": 26909,
+      "sha256": "ecb351ef56afe824e6da4817142d4bcc84be95bc9fcf0033e30d205d6dbd71f3",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/logo-coltd-web.webp",
+      "bytes": 11648,
+      "sha256": "88bd8db4f326555a096b9db2268db0ad63e16e7237cc7982afe087e6f9fd7ae1",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/logo-law-firm.png",
+      "bytes": 63480,
+      "sha256": "160e369ea3281a714269491ae70fd1394ad3f61a541c8a5a2e8d6658524283c7",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/images/logo-law-firm.webp",
+      "bytes": 28858,
+      "sha256": "644cf9dd1af6b05f572fe0bed81775d36bfba4742584337e83c0144765efaa7a",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/paper-pattern.png",
+      "bytes": 31370,
+      "sha256": "aedebff5d13a6e7e39719b5bc161a8bbade929aecc9d6176d62d71b160150973",
+      "encoding": "binary"
+    },
+    {
+      "path": "public/frozen/version2/paper-pattern.webp",
+      "bytes": 21576,
+      "sha256": "88bc9f1f8afa9ad2f5595305eee10df048128c4ab385d76fc05dd3658fcf38bf",
+      "encoding": "binary"
+    }
+  ]
+}

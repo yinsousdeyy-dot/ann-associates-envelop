@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="theme-color" content="#381610">
-  <title>ANN &amp; Associates — New Year 2027</title>
+  <title>ANN &amp; Associates — Create Link (New Year 2027)</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,14 +104,14 @@
 
     @layer components {
       .admin-shell {
-        max-inline-size: 74rem;
+        max-inline-size: 62rem;
         margin-inline: auto;
         padding-block-start: max(clamp(0.85rem, 1.5dvh, 1.35rem), env(safe-area-inset-top, 0px));
         padding-block-end: max(clamp(1.75rem, 3dvh, 2.5rem), env(safe-area-inset-bottom, 0px));
         padding-inline: max(clamp(0.9rem, 2.8dvw, 2.25rem), env(safe-area-inset-left, 0px)) max(clamp(0.9rem, 2.8dvw, 2.25rem), env(safe-area-inset-right, 0px));
         display: flex;
         flex-direction: column;
-        gap: clamp(0.75rem, 1.2dvw, 1rem);
+        gap: clamp(0.85rem, 1.4dvw, 1.15rem);
       }
 
       /* Compact Header */
@@ -167,47 +167,6 @@
         align-items: center;
         gap: 0.55rem;
         flex-shrink: 0;
-      }
-
-      /* Segmented Pills */
-      .pill-group {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.22rem;
-        border-radius: 999px;
-        border: 1px solid var(--border-soft);
-        background: rgba(20, 8, 5, 0.76);
-        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
-        gap: 0.16rem;
-        flex-wrap: wrap;
-      }
-
-      .pill-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.38rem;
-        min-block-size: 2.3rem;
-        padding: 0.26rem 0.92rem;
-        border-radius: 999px;
-        font-size: clamp(0.8rem, 0.77rem + 0.14dvw, 0.9rem);
-        font-weight: 600;
-        color: var(--ink-muted);
-        white-space: nowrap;
-        transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-      }
-
-      .pill-btn[aria-pressed="true"] {
-        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 52%, #b38728 100%);
-        color: var(--ink-on-gold);
-        font-weight: 700;
-        box-shadow: 0 3px 10px rgba(201, 155, 60, 0.3);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .pill-btn[aria-pressed="false"]:hover {
-          color: var(--ink-primary);
-          background: rgba(248, 239, 196, 0.08);
-        }
       }
 
       .swatch-dot {
@@ -344,7 +303,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .btn, .copy-tip, .pill-btn, .choice-card, .subject-row, .email-sheet img[width="420"] { transition: opacity 0.12s ease; }
+        .btn, .copy-tip, .choice-card, .link-row { transition: opacity 0.12s ease; }
         .copy-tip { transform: none; }
         .copy-tip.is-visible { transform: none; }
       }
@@ -355,7 +314,7 @@
         border-radius: 0.65rem;
         border: 1px solid var(--border-soft);
         background: var(--surface-card);
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         font-weight: 500;
         color: var(--gold-bright);
       }
@@ -372,14 +331,14 @@
         color: var(--danger);
       }
 
-      /* Main Email Template Panel */
+      /* Link-Only Workspace Panel */
       .workspace-panel {
         --entity-accent: #c99b3c;
         container-type: inline-size;
         display: flex;
         flex-direction: column;
-        gap: clamp(0.9rem, 1.5dvw, 1.15rem);
-        padding: clamp(1rem, 2.2dvw, 1.65rem);
+        gap: clamp(1rem, 2dvw, 1.45rem);
+        padding: clamp(1.25rem, 2.8dvw, 2.15rem);
         border-radius: 1.15rem;
         border: 1px solid rgba(248, 239, 196, 0.24);
         background: var(--surface-card);
@@ -387,19 +346,75 @@
         box-shadow: 0 22px 52px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(248, 239, 196, 0.14);
       }
 
-      .workspace-panel:has(#preview-theme-group:not([hidden]) [data-preview-theme="lawfirm"][aria-pressed="true"]),
       .workspace-panel:has(#active-recipient-bar:not([hidden]) .dot-lawfirm) {
         --entity-accent: #3cc60e;
       }
 
-      .workspace-panel:has(#preview-theme-group:not([hidden]) [data-preview-theme="academy"][aria-pressed="true"]),
       .workspace-panel:has(#active-recipient-bar:not([hidden]) .dot-academy) {
         --entity-accent: #fc1e26;
       }
 
-      .workspace-panel:has(#preview-theme-group:not([hidden]) [data-preview-theme="coltd"][aria-pressed="true"]),
       .workspace-panel:has(#active-recipient-bar:not([hidden]) .dot-coltd) {
         --entity-accent: #e2725b;
+      }
+
+      /* Empty Ready State */
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.85rem;
+        padding: clamp(1.5rem, 4dvw, 2.6rem) clamp(0.75rem, 2dvw, 1.5rem);
+        border-radius: 1rem;
+        border: 1px dashed rgba(248, 239, 196, 0.26);
+        background: radial-gradient(ellipse 68% 60% at 50% 0%, rgba(201, 155, 60, 0.12) 0%, rgba(29, 11, 8, 0.48) 72%);
+      }
+
+      .empty-icon {
+        display: grid;
+        place-items: center;
+        inline-size: 3.6rem;
+        block-size: 3.6rem;
+        border-radius: 50%;
+        border: 1.5px solid rgba(248, 239, 196, 0.45);
+        background: rgba(201, 155, 60, 0.14);
+        color: var(--gold-bright);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      }
+
+      .empty-title {
+        font-size: clamp(1.18rem, 1.05rem + 0.55dvw, 1.52rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.25;
+      }
+
+      .empty-desc {
+        max-inline-size: 34rem;
+        font-size: clamp(0.88rem, 0.83rem + 0.18dvw, 0.98rem);
+        color: var(--ink-muted);
+        line-height: 1.55;
+      }
+
+      .hero-btn {
+        margin-block-start: 0.35rem;
+        min-block-size: 2.95rem;
+        padding-inline: 1.6rem;
+        font-size: clamp(0.92rem, 0.88rem + 0.16dvw, 1rem);
+      }
+
+      /* Active Link Result Panel */
+      .link-result-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: clamp(1.1rem, 2.2cqi, 1.5rem);
+        border-radius: 1rem;
+        border: 1px solid rgba(248, 239, 196, 0.28);
+        border-block-start: 4px solid var(--entity-accent);
+        background: rgba(25, 10, 7, 0.62);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
       }
 
       .workspace-toolbar {
@@ -433,7 +448,7 @@
       }
 
       .recipient-pill-entity {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         font-weight: 600;
         color: var(--success);
         opacity: 0.92;
@@ -443,144 +458,59 @@
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.4rem;
+        gap: 0.45rem;
       }
 
-      /* Subject Row */
-      .subject-row {
+      .link-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.46rem 0.52rem 0.46rem 1.05rem;
-        border-radius: 0.78rem;
-        border: 1px solid rgba(248, 239, 196, 0.22);
-        background: rgba(20, 8, 5, 0.66);
-        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+        gap: 0.65rem;
+        padding: 0.52rem 0.58rem 0.52rem 1.05rem;
+        border-radius: 0.82rem;
+        border: 1px solid rgba(248, 239, 196, 0.26);
+        background: rgba(18, 7, 5, 0.86);
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
 
-      .subject-row:focus-within {
-        border-color: rgba(248, 239, 196, 0.55);
-        box-shadow: 0 0 0 3px rgba(248, 239, 196, 0.08), inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      .link-row:focus-within {
+        border-color: rgba(248, 239, 196, 0.6);
+        box-shadow: 0 0 0 3px rgba(248, 239, 196, 0.08), inset 0 1px 4px rgba(0, 0, 0, 0.45);
       }
 
-      .subject-label {
-        font-size: clamp(0.8rem, 0.76rem + 0.14dvw, 0.9rem);
-        font-weight: 600;
+      .link-label {
+        font-size: clamp(0.8rem, 0.76rem + 0.12dvw, 0.88rem);
+        font-weight: 700;
         color: var(--gold-bright);
-        opacity: 0.88;
+        opacity: 0.9;
         padding-inline-end: 0.75rem;
-        border-inline-end: 1px solid rgba(248, 239, 196, 0.16);
+        border-inline-end: 1px solid rgba(248, 239, 196, 0.18);
         flex-shrink: 0;
       }
 
-      .subject-input {
-        flex: 1 1 auto;
+      .link-input {
+        flex: 1 1 14rem;
         min-inline-size: 0;
         background: transparent;
         border: 0;
-        padding: 0.3rem 0.2rem;
-        font-size: clamp(0.9rem, 0.85rem + 0.2dvw, 1.02rem);
+        padding: 0.35rem 0.2rem;
+        font-size: clamp(0.88rem, 0.84rem + 0.18dvw, 0.98rem);
         font-weight: 500;
         color: var(--ink-primary);
         border-radius: 0.35rem;
       }
 
-      .subject-input:focus-visible {
+      .link-input:focus-visible {
         outline: 2px solid transparent;
       }
 
-      /* White Email Paper */
-      .email-sheet {
-        color-scheme: light;
-        background:
-          linear-gradient(var(--entity-accent, #c99b3c) 0 0) top / 100% 5px no-repeat,
-          linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
-        background-origin: border-box, padding-box;
-        color: #202124;
-        border-radius: 1rem;
-        border: 1px solid rgba(248, 239, 196, 0.28);
-        border-block-start: 0;
-        padding: clamp(1.25rem, 2.6cqi, 2.15rem) clamp(1.25rem, 4.8cqi, 4rem);
-        box-shadow:
-          0 20px 44px rgba(0, 0, 0, 0.38),
-          0 2px 8px rgba(0, 0, 0, 0.16);
-        user-select: text;
-        -webkit-user-select: text;
-        overflow-x: auto;
-      }
-
-      .email-sheet > div {
-        max-inline-size: 58rem;
-        margin-inline: auto;
-      }
-
-      .email-sheet p {
-        font-size: clamp(0.94rem, 0.87rem + 0.2cqi, 1.06rem) !important;
-        line-height: 1.7 !important;
-      }
-
-      .email-sheet p[style*="font-size:13px"] {
-        font-size: clamp(0.84rem, 0.8rem + 0.14cqi, 0.94rem) !important;
-        color: #5f6368 !important;
-      }
-
-      .email-sheet strong[style*="font-size:17px"] {
-        font-size: clamp(1.08rem, 0.98rem + 0.32cqi, 1.28rem) !important;
-      }
-
-      .email-sheet p:has(img[width="420"]) {
-        margin-block: clamp(1rem, 2cqi, 1.45rem) !important;
-      }
-
-      .email-sheet :is(a, span):has(> img[width="420"]) {
-        display: block !important;
-        inline-size: min(100%, 38rem);
-      }
-
-      .email-sheet img[width="420"] {
-        inline-size: 100% !important;
-        max-inline-size: 100% !important;
-        block-size: auto !important;
-        border-radius: 0.9rem !important;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
-        transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .email-sheet:not(.is-preview) a:has(> img[width="420"]):hover img {
-          transform: translateY(-2px);
-          box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
-        }
-      }
-
-      .email-sheet a {
-        text-underline-offset: 2px;
-      }
-
-      .email-sheet.is-preview a {
-        pointer-events: none;
-      }
-
-      /* Action Bar */
       .workspace-footer {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        padding-block-start: 0.3rem;
-      }
-
-      .footer-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.65rem;
-      }
-
-      .footer-actions .btn-gold {
-        padding-inline: 1.45rem;
       }
 
       .footer-note {
@@ -588,14 +518,17 @@
         color: var(--ink-muted);
       }
 
-      @container (max-width: 32rem) {
-        .subject-row {
-          gap: 0.5rem;
-          padding-inline-start: 0.78rem;
+      @container (max-width: 34rem) {
+        .link-row {
+          padding-inline-start: 0.85rem;
         }
-        .subject-label {
+        .link-label {
           padding-inline-end: 0;
           border-inline-end: 0;
+        }
+        .link-row .copy-wrap,
+        .link-row .copy-wrap .btn {
+          inline-size: 100%;
         }
       }
 
@@ -607,14 +540,8 @@
         #open-new-btn {
           inline-size: 100%;
         }
-        .footer-actions {
-          inline-size: 100%;
-        }
-        .footer-actions .copy-wrap,
-        .footer-actions .btn-primary-full {
-          flex: 1 1 auto;
-        }
-        .footer-actions .btn-gold {
+        #hero-create-btn,
+        #create-another-btn {
           inline-size: 100%;
         }
       }
@@ -868,7 +795,7 @@
         padding-block-start: 0.25rem;
       }
 
-      /* Quick Create-Link Guide (Workspace Footer & Create Modal) */
+      /* Quick Create-Link Guide */
       .link-guide {
         padding: 0.72rem 0.9rem;
         border-radius: 0.7rem;
@@ -970,6 +897,7 @@
 
       <div class="header-right">
         <a href="/" class="btn btn-ghost btn-sm">← 3D</a>
+        <a href="/admin/version2" class="btn btn-ghost btn-sm" title="Open frozen version2 workspace">v2 Archive</a>
         <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Sign Out</button>
         <button type="button" id="open-new-btn" class="btn btn-gold">+ Create Link</button>
       </div>
@@ -977,69 +905,57 @@
 
     <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
 
-    <!-- Ready-to-Copy Email Template Workspace -->
-    <main class="workspace-panel" aria-label="Email template">
-      <div class="workspace-toolbar">
-        <!-- Entity Selector (preview mode before creating a link) -->
-        <div id="preview-theme-group" class="pill-group" role="group" aria-label="Entity">
-          <button type="button" class="pill-btn" data-preview-theme="lawfirm" aria-pressed="true">
-            <span class="swatch-dot dot-lawfirm" aria-hidden="true"></span>Law Firm
-          </button>
-          <button type="button" class="pill-btn" data-preview-theme="academy" aria-pressed="false">
-            <span class="swatch-dot dot-academy" aria-hidden="true"></span>Academy
-          </button>
-          <button type="button" class="pill-btn" data-preview-theme="coltd" aria-pressed="false">
-            <span class="swatch-dot dot-coltd" aria-hidden="true"></span>Co., Ltd.
-          </button>
+    <!-- Link-Only Workspace (version3) -->
+    <main class="workspace-panel" aria-label="Create wishing card link">
+      <!-- Before Link Creation -->
+      <section id="empty-state" class="empty-state" aria-labelledby="empty-state-title">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
         </div>
+        <h2 id="empty-state-title" class="empty-title">Create Wishing Card Link</h2>
+        <p class="empty-desc">Generate a personalized or general New Year 2027 envelope link, ready to copy and share anywhere.</p>
+        <button type="button" id="hero-create-btn" class="btn btn-gold hero-btn">+ Create Link</button>
+      </section>
 
-        <!-- Active Recipient Badge (after creating a link) -->
-        <div id="active-recipient-bar" class="toolbar-meta-actions" hidden>
+      <!-- After Link Creation -->
+      <section id="link-result-panel" class="link-result-panel" aria-label="Generated card link" hidden>
+        <div id="active-recipient-bar" class="workspace-toolbar">
           <span class="recipient-pill">
             <span id="active-theme-dot" class="swatch-dot dot-lawfirm" aria-hidden="true"></span>
             <span id="active-recipient-name" class="recipient-pill-name"></span>
             <span id="active-recipient-entity" class="recipient-pill-entity"></span>
           </span>
-          <a id="active-open-link" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open</a>
-          <button type="button" id="active-edit-btn" class="btn btn-ghost btn-sm">Edit</button>
+          <div class="toolbar-meta-actions">
+            <a id="active-open-link" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Card</a>
+            <button type="button" id="active-edit-btn" class="btn btn-ghost btn-sm">Edit</button>
+          </div>
         </div>
-      </div>
 
-      <!-- Subject Line -->
-      <div class="subject-row">
-        <label class="subject-label" for="template-subject">Subject</label>
-        <input
-          id="template-subject"
-          type="text"
-          maxlength="180"
-          autocomplete="off"
-          data-lpignore="true"
-          class="subject-input"
-        >
-        <span class="copy-wrap">
-          <button type="button" id="copy-subject-btn" class="btn btn-outline btn-sm" command="--copy" commandfor="template-subject">Copy</button>
-          <span class="copy-tip" role="status"></span>
-        </span>
-      </div>
-
-      <!-- Rendered White Email Sheet (Matches Gmail Paste) -->
-      <div id="template-body-card" class="email-sheet is-preview" tabindex="0" aria-label="Email preview"></div>
-      <input id="active-short-url" type="text" readonly tabindex="-1" aria-hidden="true" class="visually-hidden" value="">
-
-      <!-- Copy Actions -->
-      <div class="workspace-footer">
-        <span id="footer-note" class="footer-note">Preview — create a link to attach card</span>
-        <div class="footer-actions">
-          <span class="copy-wrap" id="copy-link-wrap" hidden>
-            <button type="button" id="copy-link-btn" class="btn btn-outline" command="--copy" commandfor="active-short-url">Copy Link</button>
-            <span class="copy-tip" role="status"></span>
-          </span>
+        <div class="link-row">
+          <label class="link-label" for="active-short-url">Link</label>
+          <input
+            id="active-short-url"
+            type="text"
+            readonly
+            autocomplete="off"
+            data-lpignore="true"
+            class="link-input"
+            value=""
+          >
           <span class="copy-wrap">
-            <button type="button" id="copy-email-btn" class="btn btn-gold">Copy Template</button>
+            <button type="button" id="copy-link-btn" class="btn btn-gold" command="--copy" commandfor="active-short-url">Copy Link</button>
             <span class="copy-tip" role="status"></span>
           </span>
         </div>
-      </div>
+
+        <div class="workspace-footer">
+          <span id="footer-note" class="footer-note">Ready — copy the link above and share it anywhere.</span>
+          <button type="button" id="create-another-btn" class="btn btn-outline btn-sm">+ Create Another</button>
+        </div>
+      </section>
 
       <!-- Short Quick Guide -->
       <div id="workspace-guide" class="workspace-guide">
@@ -1047,7 +963,7 @@
         <ol class="link-guide-steps" role="list">
           <li><span class="guide-num" aria-hidden="true">1</span><span>Click <strong>+ Create Link</strong>.</span></li>
           <li><span class="guide-num" aria-hidden="true">2</span><span>Choose type, name, entity, and tone, then click <strong>Create</strong>.</span></li>
-          <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Copy Link</strong> or <strong>Copy Email</strong> and paste to send.</span></li>
+          <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Copy Link</strong> and share it anywhere.</span></li>
         </ol>
       </div>
     </main>
@@ -1210,7 +1126,7 @@
           <ol class="link-guide-steps" role="list">
             <li><span class="guide-num" aria-hidden="true">1</span><span>Pick <strong>Personal</strong> (enter a name) or <strong>General</strong> (no name).</span></li>
             <li><span class="guide-num" aria-hidden="true">2</span><span>Choose an <strong>Entity</strong> and <strong>Tone</strong>.</span></li>
-            <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Create</strong>, then copy your link or email template.</span></li>
+            <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Create</strong>, then copy your link to share.</span></li>
           </ol>
         </div>
 
@@ -1224,16 +1140,11 @@
 
   <script type="module">
     import { containsKhmer, formatPositionWithCompany } from "/csv-utils.js";
-    import { buildEnvelopeEmail } from "/email-template.js";
 
     const THEME_LABELS = { lawfirm: "Law Firm", academy: "Academy", coltd: "Co., Ltd." };
-    const PREVIEW_URL = "https://preview.invalid/wishing-card";
 
     const MSG = {
-      btnCopyEmail: "Copy Email",
-      btnCopyTemplate: "Copy Template",
-      notePreview: "Preview — create a link to attach card",
-      noteReady: "Ready — copy and paste into your email",
+      noteReady: "Ready — copy the link above and share it anywhere.",
       generalName: "Everyone",
       modalCreateTitle: "Create Link",
       modalEditTitle: "Edit Link",
@@ -1242,7 +1153,7 @@
       btnCreate: "Create",
       btnSave: "Save",
       msgSaving: "Saving...",
-      msgCreated: "Link created — click Copy Email and paste.",
+      msgCreated: "Link created — click Copy Link to share.",
       msgUpdated: "Changes saved.",
       msgNeedName: "Please enter a recipient name.",
       msgNeedSender: "Please enter a sender name.",
@@ -1253,23 +1164,19 @@
 
     const logoutBtn = document.getElementById("logout-btn");
     const openNewBtn = document.getElementById("open-new-btn");
+    const heroCreateBtn = document.getElementById("hero-create-btn");
+    const createAnotherBtn = document.getElementById("create-another-btn");
     const statusBanner = document.getElementById("status-banner");
 
-    const previewThemeGroup = document.getElementById("preview-theme-group");
-    const previewThemeBtns = [...document.querySelectorAll("[data-preview-theme]")];
-    const activeRecipientBar = document.getElementById("active-recipient-bar");
+    const emptyState = document.getElementById("empty-state");
+    const linkResultPanel = document.getElementById("link-result-panel");
     const activeThemeDot = document.getElementById("active-theme-dot");
     const activeRecipientName = document.getElementById("active-recipient-name");
     const activeRecipientEntity = document.getElementById("active-recipient-entity");
     const activeOpenLink = document.getElementById("active-open-link");
     const activeEditBtn = document.getElementById("active-edit-btn");
-
-    const templateSubject = document.getElementById("template-subject");
-    const templateBodyCard = document.getElementById("template-body-card");
     const activeShortUrl = document.getElementById("active-short-url");
     const footerNote = document.getElementById("footer-note");
-    const copyLinkWrap = document.getElementById("copy-link-wrap");
-    const copyEmailBtn = document.getElementById("copy-email-btn");
 
     const editDialog = document.getElementById("edit-dialog");
     const editDialogTitle = document.getElementById("edit-dialog-title");
@@ -1311,9 +1218,7 @@
     const editShowSenderPhoto = document.getElementById("edit-show-sender-photo");
 
     let activeEnvelope = null;
-    let previewTheme = "lawfirm";
-    let currentBuilt = null;
-    let subjectDirty = false;
+    let lastTheme = "lawfirm";
 
     let editingToken = null;
     let uploadedGuestDataUrl = "";
@@ -1419,7 +1324,7 @@
       }
     }
 
-    /* Invoker Commands for Subject & Link copy buttons (with single-path fallback) */
+    /* Invoker Commands for Copy Link button (with single-path fallback) */
     if ("CommandEvent" in window) {
       document.addEventListener("command", (event) => {
         if (event.command === "--copy" && event.source && event.target) {
@@ -1436,136 +1341,30 @@
       });
     }
 
-    function copyRichHtmlEmail(htmlFragment, plainText) {
-      if (navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof window.ClipboardItem === "function") {
-        try {
-          const item = new ClipboardItem({
-            "text/html": new Blob([htmlFragment], { type: "text/html" }),
-            "text/plain": new Blob([plainText], { type: "text/plain" }),
-          });
-          return navigator.clipboard.write([item]).then(() => true).catch(() => legacyCopyRichHtml(htmlFragment, plainText));
-        } catch {
-          return Promise.resolve(legacyCopyRichHtml(htmlFragment, plainText));
-        }
-      }
-      return Promise.resolve(legacyCopyRichHtml(htmlFragment, plainText));
-    }
-
-    function legacyCopyRichHtml(htmlFragment, plainText) {
-      const previousFocus = document.activeElement;
-      const listener = (event) => {
-        if (!event.clipboardData) return;
-        event.preventDefault();
-        event.clipboardData.setData("text/html", htmlFragment);
-        event.clipboardData.setData("text/plain", plainText);
-      };
-      document.addEventListener("copy", listener, { once: true });
-      const field = Object.assign(document.createElement("textarea"), { value: plainText });
-      field.setAttribute("readonly", "");
-      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0;";
-      document.body.append(field);
-      field.select();
-      try {
-        return document.execCommand("copy");
-      } finally {
-        document.removeEventListener("copy", listener);
-        field.remove();
-        previousFocus?.focus?.({ preventScroll: true });
-      }
-    }
-
-    /* Render Ready-to-Copy Email Template */
-    const PREVIEW_LINK_REGEX = new RegExp(
-      `<a\\s+href="${PREVIEW_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*style="([^"]*)"[^>]*>([\\s\\S]*?)<\\/a>`,
-      "gi"
-    );
-
-    function toPreviewHtml(html) {
-      return html.replace(PREVIEW_LINK_REGEX, (_, style, inner) => {
-        const cleaned = inner
-          .replace(/^wishing card$/i, "[wishing card]")
-          .replace(/^កាតជូនពរ$/, "[កាតជូនពរ]");
-        return `<span style="${style}">${cleaned}</span>`;
-      });
-    }
-
-    function toPreviewText(text) {
-      return text
-        .replaceAll(`wishing card: ${PREVIEW_URL}`, "[wishing card]")
-        .replaceAll(`កាតជូនពរ: ${PREVIEW_URL}`, "[កាតជូនពរ]")
-        .replaceAll(PREVIEW_URL, "[wishing card]");
-    }
+    activeShortUrl.addEventListener("focus", () => activeShortUrl.select());
 
     function renderWorkspace() {
       const hasLink = Boolean(activeEnvelope);
-      const theme = hasLink ? (activeEnvelope.theme || "lawfirm") : previewTheme;
-      const fullUrl = hasLink
-        ? (activeEnvelope.shortUrl || `${window.location.origin}${activeEnvelope.shortPath}`)
-        : PREVIEW_URL;
-
-      previewThemeGroup.hidden = hasLink;
-      activeRecipientBar.hidden = !hasLink;
-      copyLinkWrap.hidden = !hasLink;
-      templateBodyCard.classList.toggle("is-preview", !hasLink);
-
-      previewThemeBtns.forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.previewTheme === previewTheme));
-      });
+      emptyState.hidden = hasLink;
+      linkResultPanel.hidden = !hasLink;
 
       if (hasLink) {
+        const theme = activeEnvelope.theme || "lawfirm";
+        const fullUrl = activeEnvelope.shortUrl || `${window.location.origin}${activeEnvelope.shortPath}`;
         const displayName = activeEnvelope.isGeneral
           ? MSG.generalName
           : (activeEnvelope.en || activeEnvelope.km || activeEnvelope.token);
+
         activeThemeDot.className = `swatch-dot dot-${theme}`;
         activeRecipientName.textContent = displayName;
         activeRecipientEntity.textContent = THEME_LABELS[theme] || "";
         activeOpenLink.href = fullUrl;
         activeShortUrl.value = fullUrl;
-        copyEmailBtn.textContent = MSG.btnCopyEmail;
         footerNote.textContent = MSG.noteReady;
       } else {
         activeShortUrl.value = "";
-        copyEmailBtn.textContent = MSG.btnCopyTemplate;
-        footerNote.textContent = MSG.notePreview;
       }
-
-      const sourceEnvelope = hasLink
-        ? { ...activeEnvelope, shortUrl: fullUrl }
-        : { isGeneral: true, theme, tone: "collaborator", shortUrl: PREVIEW_URL };
-
-      const built = buildEnvelopeEmail(sourceEnvelope, {
-        origin: window.location.origin,
-        layout: "image",
-        language: "en",
-      });
-      currentBuilt = built;
-
-      if (!subjectDirty) {
-        templateSubject.value = built.subject;
-      }
-
-      templateBodyCard.innerHTML = hasLink ? built.clipboardHtml : toPreviewHtml(built.clipboardHtml);
     }
-
-    previewThemeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        previewTheme = btn.dataset.previewTheme || "lawfirm";
-        subjectDirty = false;
-        renderWorkspace();
-      });
-    });
-
-    templateSubject.addEventListener("input", () => {
-      subjectDirty = templateSubject.value.trim().length > 0;
-    });
-
-    copyEmailBtn.addEventListener("click", () => {
-      if (!currentBuilt) return;
-      const hasLink = Boolean(activeEnvelope);
-      const html = hasLink ? currentBuilt.clipboardHtml : toPreviewHtml(currentBuilt.clipboardHtml);
-      const text = hasLink ? currentBuilt.text : toPreviewText(currentBuilt.text);
-      copyRichHtmlEmail(html, text).then((ok) => reportCopy(copyEmailBtn, ok));
-    });
 
     logoutBtn.addEventListener("click", async () => {
       try {
@@ -1791,7 +1590,7 @@
       editShowSenderPhoto.checked = Boolean(hasCust && env?.hasCustomSenderPhoto && env?.showSenderPhoto !== false);
       syncSenderPhotoPreview();
 
-      const activeTheme = env?.theme || previewTheme || "lawfirm";
+      const activeTheme = env?.theme || lastTheme || "lawfirm";
       editForm.querySelectorAll('input[name="edit-theme"]').forEach((r) => { r.checked = r.value === activeTheme; });
       const activeTone = env?.tone || "collaborator";
       editForm.querySelectorAll('input[name="edit-tone"]').forEach((r) => { r.checked = r.value === activeTone; });
@@ -1801,6 +1600,8 @@
     }
 
     openNewBtn.addEventListener("click", () => openEditModal(null));
+    heroCreateBtn.addEventListener("click", () => openEditModal(null));
+    createAnotherBtn.addEventListener("click", () => openEditModal(null));
     activeEditBtn.addEventListener("click", () => {
       if (activeEnvelope) openEditModal(activeEnvelope);
     });
@@ -1889,8 +1690,7 @@
           shortPath: data.shortPath || data.envelope?.shortPath || "",
           shortUrl: data.shortUrl || data.envelope?.shortUrl || "",
         };
-        previewTheme = activeEnvelope.theme || theme;
-        subjectDirty = false;
+        lastTheme = activeEnvelope.theme || theme;
         editDialog.close();
         renderWorkspace();
         showBanner(wasEdit ? MSG.msgUpdated : MSG.msgCreated, "success");

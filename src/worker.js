@@ -56,7 +56,7 @@ const FIRM_DISPLAY_NAMES = {
   academy: "Ann & Associates Academy",
 };
 
-const CURRENT_TEMPLATE_VERSION = "version2";
+const CURRENT_TEMPLATE_VERSION = "version3";
 
 const FROZEN_VERSION1_ASSET_PATHS = new Set([
   "/fonts/MiSansKhmer-Bold.ttf",
@@ -81,6 +81,12 @@ const FROZEN_VERSION1_ASSET_PATHS = new Set([
   "/images/email-envelope-lawfirm.jpg",
 ]);
 
+const FROZEN_VERSION2_ASSET_PATHS = new Set([
+  ...FROZEN_VERSION1_ASSET_PATHS,
+  "/csv-utils.js",
+  "/email-template.js",
+]);
+
 const FROZEN_TEMPLATE_VERSIONS = Object.freeze({
   version1: Object.freeze({
     version: "version1",
@@ -88,6 +94,14 @@ const FROZEN_TEMPLATE_VERSIONS = Object.freeze({
     shellPath: "/_envelope-shell-version1",
     assetPrefix: "/frozen/version1",
     assetPaths: FROZEN_VERSION1_ASSET_PATHS,
+  }),
+  version2: Object.freeze({
+    version: "version2",
+    frozen: true,
+    shellPath: "/_envelope-shell-version2",
+    adminShellPath: "/_admin-shell-version2",
+    assetPrefix: "/frozen/version2",
+    assetPaths: FROZEN_VERSION2_ASSET_PATHS,
   }),
 });
 
@@ -1665,9 +1679,9 @@ async function handleRootPage(request, env) {
 /**
  * Admin Workspace (`/admin`):
  *   - Unauthenticated visitor -> redirects to `/?next=/admin` (Sign-In screen)
- *   - Signed-in Admin -> Clean Bilingual Admin Workspace (`/_admin-shell`)
+ *   - Signed-in Admin -> Clean Link-Only Admin Workspace (`/_admin-shell`, version3)
  */
-async function handleAdminPage(request, env) {
+async function handleAdminPage(request, env, { shellPath = "/_admin-shell", basePath = "/admin" } = {}) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
   }
@@ -1676,11 +1690,11 @@ async function handleAdminPage(request, env) {
   const cfEmail = getCfAccessIdentity(request, env);
   const authed = Boolean(cfEmail) || (await hasValidAdminSession(request, env));
   if (!authed) {
-    const nextQuery = reqUrl.search ? encodeURIComponent(`/admin${reqUrl.search}`) : "/admin";
+    const nextQuery = reqUrl.search ? encodeURIComponent(`${basePath}${reqUrl.search}`) : basePath;
     return Response.redirect(new URL(`/?next=${nextQuery}`, reqUrl.origin).toString(), 302);
   }
 
-  const assetResp = await fetchTemplateHtml("/_admin-shell", reqUrl, env);
+  const assetResp = await fetchTemplateHtml(shellPath, reqUrl, env);
   const headers = new Headers(assetResp.headers);
   headers.set("Content-Type", "text/html; charset=utf-8");
   applyPrivateNoIndexHeaders(headers, { isPrivateInvite: true });
@@ -1708,6 +1722,62 @@ function buildEnvelopePageMetaVersion1(serialized, origin, assetPrefix) {
         ? firmLabel
         : "លោក អាន សុវឌ្ឍនា"
       : serialized.from || firmNamesV1[serialized.firm] || "Ann & Associates";
+
+  let ogSiteName;
+  let ogTitle;
+  let ogDesc;
+  let pageTitle;
+
+  if (serialized.isGeneral) {
+    ogSiteName = firmLabel;
+    ogTitle = `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ពី ${senderLabel} — Tap the gold wax seal to open your New Year 2027 greeting.`;
+    pageTitle = `សួស្តីឆ្នាំថ្មី ២០២៧ | ${senderLabel}`;
+  } else {
+    const receiverPrimary = serialized.km || serialized.en || "ភ្ញៀវកិត្តិយស";
+    const hasDistinctEn =
+      Boolean(serialized.km) &&
+      Boolean(serialized.en) &&
+      serialized.km.toLowerCase() !== serialized.en.toLowerCase();
+
+    const combinedReceiver = hasDistinctEn ? `${serialized.km} • ${serialized.en}` : receiverPrimary;
+    ogSiteName = combinedReceiver.length <= 48 ? combinedReceiver : receiverPrimary;
+
+    const receiverRole = serialized.roleKm || serialized.roleEn;
+    const receiverWithRole = receiverRole ? `${receiverPrimary} (${receiverRole})` : receiverPrimary;
+
+    ogTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ • ${senderLabel}`;
+    ogDesc = `សារលិខិតជូនពរឆ្នាំថ្មី ២០២៧ ជូន ${receiverWithRole} — Tap the gold wax seal to open your personal New Year 2027 surprise.`;
+    pageTitle = serialized.hasCustomSender
+      ? `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary}`
+      : `សួស្តីឆ្នាំថ្មី ២០២៧ • ${receiverPrimary} | ${senderLabel}`;
+  }
+
+  const ogThemeKey = ["coltd", "lawfirm", "academy"].includes(serialized.theme) ? serialized.theme : "coltd";
+  const ogImageUrl = new URL(`${assetPrefix}/images/email-envelope-${ogThemeKey}.jpg`, origin).toString();
+  return { pageTitle, ogSiteName, ogTitle, ogDesc, ogImageUrl };
+}
+
+/**
+ * Frozen page <title> & Open Graph metadata builder for immutable `version2` links
+ * (snapshotted 2026-12-22 from commit 6a3bc45). Do NOT edit; modify
+ * `buildEnvelopePageMetaLive` for version3+ changes instead.
+ */
+function buildEnvelopePageMetaVersion2(serialized, origin, assetPrefix) {
+  const firmNamesV2 = {
+    coltd: "Ann & Associates Co., Ltd.",
+    lawfirm: "Ann & Associates Law Firm",
+    academy: "Ann & Associates Academy",
+  };
+  const firmLabel = firmNamesV2[serialized.theme] || "Ann & Associates";
+  const senderLabel =
+    serialized.pageType === "founder"
+      ? serialized.hasCustomSender
+        ? firmLabel
+        : "លោក អាន សុវឌ្ឍនា"
+      : serialized.from || firmNamesV2[serialized.firm] || "Ann & Associates";
 
   let ogSiteName;
   let ogTitle;
@@ -1858,7 +1928,9 @@ async function handleShortLinkPage(rawParam, request, env, { enforceCanonicalSlu
   const { pageTitle, ogSiteName, ogTitle, ogDesc, ogImageUrl } =
     templateCfg.version === "version1"
       ? buildEnvelopePageMetaVersion1(serialized, reqUrl.origin, templateCfg.assetPrefix)
-      : buildEnvelopePageMetaLive(serialized, reqUrl.origin);
+      : templateCfg.version === "version2"
+        ? buildEnvelopePageMetaVersion2(serialized, reqUrl.origin, templateCfg.assetPrefix)
+        : buildEnvelopePageMetaLive(serialized, reqUrl.origin);
 
   html = injectDynamicOgAndBootstrap(html, {
     pageTitle,
@@ -1967,7 +2039,15 @@ export default {
       return handleRootPage(request, env);
     }
 
-    // 3. Admin Workspace (`/admin`) -> Redirects to Sign-In when unauthenticated, Bilingual Admin Page when signed in
+    // 3. Frozen version2 Admin Workspace (`/admin/version2`) — holds Create Link + Copy Email Draft
+    if (pathname === "/admin/version2" || pathname === "/admin/version2/" || pathname === "/admin-version2.html") {
+      return handleAdminPage(request, env, {
+        shellPath: "/_admin-shell-version2",
+        basePath: "/admin/version2",
+      });
+    }
+
+    // 3a. Active version3 Admin Workspace (`/admin`) — Link-only (no draft copy email)
     if (pathname === "/admin" || pathname === "/admin/" || pathname === "/admin.html") {
       return handleAdminPage(request, env);
     }

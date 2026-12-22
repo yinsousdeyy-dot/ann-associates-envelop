@@ -7,7 +7,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html", "/api/*", "/studio", "/studio/", "/admin", "/admin/", "/admin.html", "/to/*", "/e/*", "/firmfounder", "/firmfounder/", "/firmfounder/index.html"]
+    "run_worker_first": ["/", "/index.html", "/api/*", "/studio", "/studio/", "/admin", "/admin/", "/admin/version2", "/admin/version2/", "/admin.html", "/to/*", "/e/*", "/firmfounder", "/firmfounder/", "/firmfounder/index.html"]
   },
   "vars": {
     "DEFAULT_EXPIRY_DAYS": "90",

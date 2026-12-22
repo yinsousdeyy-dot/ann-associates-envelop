@@ -27,6 +27,7 @@ const MIME_TYPES = {
 function mapPathnameToRoute(pathname) {
   if (pathname === "/" || pathname === "/index.html") return { __route: "root" };
   if (pathname === "/studio" || pathname === "/studio/") return { __route: "studio" };
+  if (pathname === "/admin/version2" || pathname === "/admin/version2/") return { __route: "admin-version2" };
   if (pathname === "/admin" || pathname === "/admin/") return { __route: "admin" };
   if (pathname === "/api/health") return { __route: "health" };
   if (pathname === "/api/config") return { __route: "config" };

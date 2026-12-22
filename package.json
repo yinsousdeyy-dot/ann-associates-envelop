@@ -1,6 +1,6 @@
 {
   "name": "ann-associates-envelop",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "Ann & Associates New Year 2027 Digital Envelope — Cloudflare Workers (Node.js compat) + Neon PostgreSQL backend with clean receiver-named short links",

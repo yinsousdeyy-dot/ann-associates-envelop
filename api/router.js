@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import worker from "../src/worker.js";
 
-export const ROUTER_BUILD_VERSION = "2026-12-22-version2-en-guide-v12";
+export const ROUTER_BUILD_VERSION = "2026-12-22-version3-link-only-v1";
 
 function createVercelAssetsBinding(publicOrigin) {
   return {
@@ -34,7 +34,31 @@ function createVercelAssetsBinding(publicOrigin) {
         });
       }
 
-      if (pathname === "/_envelope-shell" || pathname === "/_envelope-shell-version2") {
+      if (pathname === "/_envelope-shell-version2") {
+        // Immutable frozen version2 snapshot (commit 6a3bc45, 2026-12-22)
+        const html = fs.readFileSync(path.join(process.cwd(), "templates", "envelope-version2.html"), "utf8");
+        return new Response(html, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store, max-age=0",
+          },
+        });
+      }
+
+      if (pathname === "/_admin-shell-version2") {
+        // Immutable frozen version2 admin snapshot (Create Link + Copy Email Draft, commit 6a3bc45)
+        const html = fs.readFileSync(path.join(process.cwd(), "templates", "admin-version2.html"), "utf8");
+        return new Response(html, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store, max-age=0",
+          },
+        });
+      }
+
+      if (pathname === "/_envelope-shell" || pathname === "/_envelope-shell-version3") {
         const html = fs.readFileSync(path.join(process.cwd(), "templates", "envelope.html"), "utf8");
         return new Response(html, {
           status: 200,
@@ -45,7 +69,7 @@ function createVercelAssetsBinding(publicOrigin) {
         });
       }
 
-      if (pathname === "/_admin-shell") {
+      if (pathname === "/_admin-shell" || pathname === "/_admin-shell-version3") {
         const html = fs.readFileSync(path.join(process.cwd(), "templates", "admin.html"), "utf8");
         return new Response(html, {
           status: 200,
@@ -99,6 +123,7 @@ export function buildVercelEnv(processEnv = process.env, publicOrigin = "https:/
 function resolveRewrittenPathname(searchParams) {
   const route = searchParams.get("__route") || "";
   if (route === "root") return "/";
+  if (route === "admin-version2") return "/admin/version2";
   if (route === "admin") return "/admin";
   if (route === "studio") return "/studio";
   if (route === "health") return "/api/health";

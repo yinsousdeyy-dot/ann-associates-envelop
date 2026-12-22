@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS envelopes (
 
   -- Envelope experience type, pinned template version & styling (strict allowlist enforced in DB + API)
   page_type           VARCHAR(16) NOT NULL CHECK (page_type IN ('normal', 'founder')),
-  template_version    VARCHAR(32) NOT NULL DEFAULT 'version2',
+  template_version    VARCHAR(32) NOT NULL DEFAULT 'version3',
   is_general          BOOLEAN NOT NULL DEFAULT FALSE,
   firm                VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (firm IN ('coltd', 'academy', 'lawfirm')),
   theme               VARCHAR(16) NOT NULL DEFAULT 'coltd' CHECK (theme IN ('coltd', 'lawfirm', 'academy', 'emerald', 'navy', 'burgundy', 'onyx')),

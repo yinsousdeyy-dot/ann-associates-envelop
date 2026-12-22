@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="theme-color" content="#381610">
+  <title>ANN &amp; Associates — New Year 2027</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23421b13'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23e2725b' stroke='%23fcf6ba' stroke-width='2.2'/%3E%3Cpath d='M12 18 L32 35 L52 18' fill='none' stroke='%23fcf6ba' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23bf953f' stroke='%23fcf6ba' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @layer reset, tokens, base, components;
+
+    @layer tokens {
+      :root {
+        --target-size: 38px;
+        --bg-950: #220d09;
+        --bg-900: #381610;
+        --surface-card: rgba(48, 19, 13, 0.88);
+        --surface-soft: rgba(29, 11, 8, 0.62);
+        --surface-input: rgba(29, 11, 8, 0.92);
+        --surface-input-focus: rgba(54, 22, 15, 0.98);
+        --surface-dialog: linear-gradient(165deg, rgba(96, 40, 29, 0.97) 0%, rgba(50, 20, 14, 0.98) 58%, rgba(28, 11, 8, 0.99) 100%);
+        --surface-backdrop: rgba(18, 7, 5, 0.78);
+        --border-soft: rgba(248, 239, 196, 0.2);
+        --border-strong: rgba(248, 239, 196, 0.46);
+        --gold-bright: #f8efc4;
+        --ink-primary: #fbf4e9;
+        --ink-muted: #e5d1bc;
+        --ink-on-gold: #33120b;
+        --danger: #ff9c96;
+        --danger-bg: rgba(220, 48, 48, 0.16);
+        --success: #b6f5c4;
+        --success-bg: rgba(46, 156, 72, 0.22);
+        --font-khmer: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+        --focus-ring: #f8efc4;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (pointer: coarse) {
+        :root { --target-size: 44px; }
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      h1, h2, h3, p { margin: 0; }
+      fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+      legend { padding: 0; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { background: transparent; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+    }
+
+    @layer base {
+      html {
+        color-scheme: dark;
+        background-color: var(--bg-950);
+        scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      body {
+        min-block-size: 100dvh;
+        font-family: var(--font-khmer);
+        line-height: 1.55;
+        color: var(--ink-primary);
+        overflow-wrap: break-word;
+        background-color: var(--bg-900);
+        background-image:
+          radial-gradient(ellipse 80% 48% at 50% 0%, rgba(226, 114, 91, 0.3) 0%, transparent 64%),
+          radial-gradient(ellipse 110% 95% at 50% 52%, rgba(102, 42, 30, 0.72) 0%, rgba(44, 18, 13, 0.96) 56%, rgba(24, 9, 6, 1) 100%);
+        background-repeat: no-repeat;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1, h2, h3 { text-wrap: balance; }
+      img { max-inline-size: 100%; }
+
+      :where(button, a, input, select, textarea, summary):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      [hidden] { display: none !important; }
+
+      .visually-hidden {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        inline-size: 1px !important;
+        block-size: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    @layer components {
+      .admin-shell {
+        max-inline-size: 74rem;
+        margin-inline: auto;
+        padding-block-start: max(clamp(0.85rem, 1.5dvh, 1.35rem), env(safe-area-inset-top, 0px));
+        padding-block-end: max(clamp(1.75rem, 3dvh, 2.5rem), env(safe-area-inset-bottom, 0px));
+        padding-inline: max(clamp(0.9rem, 2.8dvw, 2.25rem), env(safe-area-inset-left, 0px)) max(clamp(0.9rem, 2.8dvw, 2.25rem), env(safe-area-inset-right, 0px));
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.75rem, 1.2dvw, 1rem);
+      }
+
+      /* Compact Header */
+      .admin-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        padding: clamp(0.9rem, 1.5dvw, 1.15rem) clamp(1.05rem, 2.2dvw, 1.55rem);
+        border-radius: 1.15rem;
+        border: 1px solid rgba(248, 239, 196, 0.24);
+        background: var(--surface-card);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(248, 239, 196, 0.14);
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-inline-size: 0;
+      }
+
+      .brand-avatar {
+        inline-size: clamp(2.65rem, 2.4rem + 0.48dvw, 3.05rem);
+        block-size: clamp(2.65rem, 2.4rem + 0.48dvw, 3.05rem);
+        border-radius: 50%;
+        border: 1.5px solid var(--gold-bright);
+        box-shadow: 0 0 0 3px rgba(248, 239, 196, 0.12), 0 6px 14px rgba(0, 0, 0, 0.32);
+        object-fit: cover;
+        object-position: center 12%;
+        background: #fff;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: clamp(1.06rem, 0.96rem + 0.4dvw, 1.32rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        line-height: 1.22;
+        letter-spacing: 0.01em;
+      }
+
+      .brand-sub {
+        font-size: clamp(0.78rem, 0.74rem + 0.16dvw, 0.88rem);
+        color: var(--ink-muted);
+      }
+
+      .header-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        flex-shrink: 0;
+      }
+
+      /* Segmented Pills */
+      .pill-group {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.22rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: rgba(20, 8, 5, 0.76);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+        gap: 0.16rem;
+        flex-wrap: wrap;
+      }
+
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        min-block-size: 2.3rem;
+        padding: 0.26rem 0.92rem;
+        border-radius: 999px;
+        font-size: clamp(0.8rem, 0.77rem + 0.14dvw, 0.9rem);
+        font-weight: 600;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .pill-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 52%, #b38728 100%);
+        color: var(--ink-on-gold);
+        font-weight: 700;
+        box-shadow: 0 3px 10px rgba(201, 155, 60, 0.3);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .pill-btn[aria-pressed="false"]:hover {
+          color: var(--ink-primary);
+          background: rgba(248, 239, 196, 0.08);
+        }
+      }
+
+      .swatch-dot {
+        display: inline-block;
+        inline-size: 0.62rem;
+        block-size: 0.62rem;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.22);
+        flex-shrink: 0;
+      }
+      .dot-lawfirm { background: #3cc60e; }
+      .dot-academy { background: #fc1e26; }
+      .dot-coltd { background: #e2725b; }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-inline-size: 2.5rem;
+        min-block-size: max(2.65rem, var(--target-size));
+        padding: 0.48rem 1.15rem;
+        border-radius: 0.68rem;
+        font-size: clamp(0.86rem, 0.82rem + 0.15dvw, 0.94rem);
+        font-weight: 600;
+        text-decoration: none;
+        line-height: 1.25;
+        white-space: nowrap;
+        transition: transform 0.12s var(--ease), background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
+      }
+
+      .btn:active:not(:disabled) { transform: scale(0.975); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+      .btn-sm {
+        min-block-size: 2.3rem;
+        padding: 0.34rem 0.88rem;
+        font-size: clamp(0.8rem, 0.77rem + 0.12dvw, 0.88rem);
+        border-radius: 0.56rem;
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #c99b3c 0%, #fcf6ba 48%, #b38728 100%);
+        color: var(--ink-on-gold);
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+      }
+
+      .btn-outline {
+        border: 1px solid var(--border-strong);
+        background: rgba(124, 54, 39, 0.34);
+        color: var(--ink-primary);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-outline:hover:not(:disabled) {
+          border-color: var(--gold-bright);
+          background: rgba(124, 54, 39, 0.68);
+        }
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--border-soft);
+        background: transparent;
+        color: var(--ink-muted);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-ghost:hover:not(:disabled) {
+          color: var(--ink-primary);
+          border-color: var(--border-strong);
+          background: rgba(248, 239, 196, 0.06);
+        }
+      }
+
+      .btn-danger {
+        border: 1px solid rgba(255, 142, 136, 0.32);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-danger:hover:not(:disabled) {
+          background: rgba(220, 48, 48, 0.28);
+        }
+      }
+
+      .btn[data-copied] {
+        border-color: rgba(182, 245, 196, 0.65);
+      }
+
+      .btn[data-failed] {
+        border-color: rgba(255, 156, 150, 0.7);
+      }
+
+      /* Accessible opacity-only copy status tip */
+      .copy-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .copy-tip {
+        position: absolute;
+        inset-block-end: calc(100% + 0.35rem);
+        inset-inline-end: 0;
+        transform: translateY(3px);
+        padding: 0.22rem 0.56rem;
+        border-radius: 0.45rem;
+        background: #1b0b08;
+        border: 1px solid var(--border-strong);
+        color: var(--success);
+        font-size: 0.74rem;
+        font-weight: 600;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.16s ease, transform 0.16s var(--ease);
+        z-index: 10;
+      }
+
+      .copy-tip.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .copy-tip.is-error {
+        color: var(--danger);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .copy-tip, .pill-btn, .choice-card, .subject-row, .email-sheet img[width="420"] { transition: opacity 0.12s ease; }
+        .copy-tip { transform: none; }
+        .copy-tip.is-visible { transform: none; }
+      }
+
+      /* Status Banner */
+      .status-banner {
+        padding: 0.58rem 0.9rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-card);
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--gold-bright);
+      }
+
+      .status-banner.is-success {
+        border-color: rgba(182, 245, 196, 0.36);
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      .status-banner.is-error {
+        border-color: rgba(255, 156, 150, 0.42);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      /* Main Email Template Panel */
+      .workspace-panel {
+        --entity-accent: #c99b3c;
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.9rem, 1.5dvw, 1.15rem);
+        padding: clamp(1rem, 2.2dvw, 1.65rem);
+        border-radius: 1.15rem;
+        border: 1px solid rgba(248, 239, 196, 0.24);
+        background: var(--surface-card);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(248, 239, 196, 0.14);
+      }
+
+      .workspace-panel:has(#preview-theme-group:not([hidden]) [data-preview-theme="lawfirm"][aria-pressed="true"]),
+      .workspace-panel:has(#active-recipient-bar:not([hidden]) .dot-lawfirm) {
+        --entity-accent: #3cc60e;
+      }
+
+      .workspace-panel:has(#preview-theme-group:not([hidden]) [data-preview-theme="academy"][aria-pressed="true"]),
+      .workspace-panel:has(#active-recipient-bar:not([hidden]) .dot-academy) {
+        --entity-accent: #fc1e26;
+      }
+
+      .workspace-panel:has(#preview-theme-group:not([hidden]) [data-preview-theme="coltd"][aria-pressed="true"]),
+      .workspace-panel:has(#active-recipient-bar:not([hidden]) .dot-coltd) {
+        --entity-accent: #e2725b;
+      }
+
+      .workspace-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.7rem;
+      }
+
+      .recipient-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 2.3rem;
+        padding: 0.26rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid rgba(182, 245, 196, 0.42);
+        background: rgba(46, 156, 72, 0.18);
+        color: var(--ink-primary);
+        font-size: clamp(0.86rem, 0.82rem + 0.14dvw, 0.94rem);
+        font-weight: 600;
+        max-inline-size: 100%;
+      }
+
+      .recipient-pill-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-inline-size: min(26rem, 60cqi);
+      }
+
+      .recipient-pill-entity {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--success);
+        opacity: 0.92;
+      }
+
+      .toolbar-meta-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      /* Subject Row */
+      .subject-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.46rem 0.52rem 0.46rem 1.05rem;
+        border-radius: 0.78rem;
+        border: 1px solid rgba(248, 239, 196, 0.22);
+        background: rgba(20, 8, 5, 0.66);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .subject-row:focus-within {
+        border-color: rgba(248, 239, 196, 0.55);
+        box-shadow: 0 0 0 3px rgba(248, 239, 196, 0.08), inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+
+      .subject-label {
+        font-size: clamp(0.8rem, 0.76rem + 0.14dvw, 0.9rem);
+        font-weight: 600;
+        color: var(--gold-bright);
+        opacity: 0.88;
+        padding-inline-end: 0.75rem;
+        border-inline-end: 1px solid rgba(248, 239, 196, 0.16);
+        flex-shrink: 0;
+      }
+
+      .subject-input {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        background: transparent;
+        border: 0;
+        padding: 0.3rem 0.2rem;
+        font-size: clamp(0.9rem, 0.85rem + 0.2dvw, 1.02rem);
+        font-weight: 500;
+        color: var(--ink-primary);
+        border-radius: 0.35rem;
+      }
+
+      .subject-input:focus-visible {
+        outline: 2px solid transparent;
+      }
+
+      /* White Email Paper */
+      .email-sheet {
+        color-scheme: light;
+        background:
+          linear-gradient(var(--entity-accent, #c99b3c) 0 0) top / 100% 5px no-repeat,
+          linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
+        background-origin: border-box, padding-box;
+        color: #202124;
+        border-radius: 1rem;
+        border: 1px solid rgba(248, 239, 196, 0.28);
+        border-block-start: 0;
+        padding: clamp(1.25rem, 2.6cqi, 2.15rem) clamp(1.25rem, 4.8cqi, 4rem);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.38),
+          0 2px 8px rgba(0, 0, 0, 0.16);
+        user-select: text;
+        -webkit-user-select: text;
+        overflow-x: auto;
+      }
+
+      .email-sheet > div {
+        max-inline-size: 58rem;
+        margin-inline: auto;
+      }
+
+      .email-sheet p {
+        font-size: clamp(0.94rem, 0.87rem + 0.2cqi, 1.06rem) !important;
+        line-height: 1.7 !important;
+      }
+
+      .email-sheet p[style*="font-size:13px"] {
+        font-size: clamp(0.84rem, 0.8rem + 0.14cqi, 0.94rem) !important;
+        color: #5f6368 !important;
+      }
+
+      .email-sheet strong[style*="font-size:17px"] {
+        font-size: clamp(1.08rem, 0.98rem + 0.32cqi, 1.28rem) !important;
+      }
+
+      .email-sheet p:has(img[width="420"]) {
+        margin-block: clamp(1rem, 2cqi, 1.45rem) !important;
+      }
+
+      .email-sheet :is(a, span):has(> img[width="420"]) {
+        display: block !important;
+        inline-size: min(100%, 38rem);
+      }
+
+      .email-sheet img[width="420"] {
+        inline-size: 100% !important;
+        max-inline-size: 100% !important;
+        block-size: auto !important;
+        border-radius: 0.9rem !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+        transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .email-sheet:not(.is-preview) a:has(> img[width="420"]):hover img {
+          transform: translateY(-2px);
+          box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+        }
+      }
+
+      .email-sheet a {
+        text-underline-offset: 2px;
+      }
+
+      .email-sheet.is-preview a {
+        pointer-events: none;
+      }
+
+      /* Action Bar */
+      .workspace-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block-start: 0.3rem;
+      }
+
+      .footer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .footer-actions .btn-gold {
+        padding-inline: 1.45rem;
+      }
+
+      .footer-note {
+        font-size: clamp(0.82rem, 0.78rem + 0.14dvw, 0.92rem);
+        color: var(--ink-muted);
+      }
+
+      @container (max-width: 32rem) {
+        .subject-row {
+          gap: 0.5rem;
+          padding-inline-start: 0.78rem;
+        }
+        .subject-label {
+          padding-inline-end: 0;
+          border-inline-end: 0;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .header-right {
+          inline-size: 100%;
+          justify-content: space-between;
+        }
+        #open-new-btn {
+          inline-size: 100%;
+        }
+        .footer-actions {
+          inline-size: 100%;
+        }
+        .footer-actions .copy-wrap,
+        .footer-actions .btn-primary-full {
+          flex: 1 1 auto;
+        }
+        .footer-actions .btn-gold {
+          inline-size: 100%;
+        }
+      }
+
+      /* Modal Dialog */
+      .admin-dialog {
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 1rem;
+        background: var(--surface-dialog);
+        color: var(--ink-primary);
+        inline-size: min(calc(100dvw - 1.25rem), 34rem);
+        max-block-size: min(92dvh, 52rem);
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+
+      .admin-dialog:modal {
+        overscroll-behavior: contain;
+      }
+
+      .admin-dialog::backdrop {
+        background: var(--surface-backdrop);
+        backdrop-filter: blur(4px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+
+      .dialog-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        padding: clamp(1rem, 2.8vw, 1.35rem);
+        max-block-size: min(92dvh, 52rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      .dialog-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .dialog-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+
+      .dialog-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 2.25rem;
+        min-block-size: 2.25rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-soft);
+        color: var(--ink-muted);
+        font-size: 0.95rem;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .dialog-close:hover {
+          color: var(--ink-primary);
+          border-color: var(--border-strong);
+        }
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.78rem;
+      }
+
+      .edit-personal-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 0.72rem;
+      }
+
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.62rem;
+      }
+
+      @media (max-width: 520px) {
+        .form-grid-2 { grid-template-columns: 1fr; }
+      }
+
+      .company-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 0.5rem;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        min-inline-size: 0;
+      }
+
+      .field-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .input {
+        inline-size: 100%;
+        min-block-size: 2.6rem;
+        padding: 0.45rem 0.75rem;
+        border-radius: 0.58rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-input);
+        color: var(--ink-primary);
+        font-size: 0.88rem;
+      }
+
+      .input::placeholder {
+        color: rgba(229, 209, 188, 0.46);
+      }
+
+      .input:focus {
+        border-color: var(--gold-bright);
+        background: var(--surface-input-focus);
+        outline: none;
+      }
+
+      .choice-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .choice-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.48rem;
+      }
+
+      .choice-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.36rem;
+        min-block-size: 2.55rem;
+        padding: 0.42rem 0.55rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-input);
+        color: var(--ink-muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+
+      input:checked + .choice-card {
+        border-color: var(--gold-bright);
+        background: rgba(201, 155, 60, 0.22);
+        color: var(--gold-bright);
+      }
+
+      input:focus-visible + .choice-card {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .toggle-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+        color: var(--ink-primary);
+        cursor: pointer;
+      }
+
+      .toggle-label input[type="checkbox"] {
+        inline-size: 1rem;
+        block-size: 1rem;
+        accent-color: #d9b04c;
+      }
+
+      .extra-section {
+        border: 1px solid var(--border-soft);
+        border-radius: 0.62rem;
+        background: rgba(25, 10, 7, 0.5);
+        padding: 0.55rem 0.75rem;
+      }
+
+      .extra-section summary {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .extra-section summary::after {
+        content: "+";
+        font-size: 1rem;
+        color: var(--gold-bright);
+      }
+
+      .extra-section[open] summary::after {
+        content: "−";
+      }
+
+      .extra-section-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-block-start: 0.65rem;
+      }
+
+      .photo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .photo-thumb {
+        inline-size: 2.75rem;
+        block-size: 3.2rem;
+        border-radius: 0.45rem;
+        border: 1px solid var(--gold-bright);
+        object-fit: cover;
+      }
+
+      .photo-status {
+        font-size: 0.76rem;
+        color: var(--ink-muted);
+      }
+
+      .dialog-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding-block-start: 0.25rem;
+      }
+
+      /* Quick Create-Link Guide (Workspace Footer & Create Modal) */
+      .link-guide {
+        padding: 0.72rem 0.9rem;
+        border-radius: 0.7rem;
+        border: 1px solid rgba(248, 239, 196, 0.2);
+        background: var(--surface-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .workspace-guide {
+        padding-block-start: 0.9rem;
+        border-block-start: 1px solid rgba(248, 239, 196, 0.16);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .link-guide-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        letter-spacing: 0.02em;
+        line-height: 1.3;
+      }
+
+      .link-guide-steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.36rem;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: var(--ink-muted);
+      }
+
+      .link-guide-steps li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        min-inline-size: 0;
+      }
+
+      .link-guide-steps strong {
+        color: var(--ink-primary);
+        font-weight: 600;
+      }
+
+      .guide-num {
+        display: inline-grid;
+        place-items: center;
+        inline-size: 1.28rem;
+        block-size: 1.28rem;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 239, 196, 0.42);
+        background: rgba(201, 155, 60, 0.16);
+        color: var(--gold-bright);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      .workspace-guide .link-guide-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+
+      .workspace-guide .link-guide-steps li {
+        align-items: center;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.68rem;
+        border: 1px solid rgba(248, 239, 196, 0.14);
+        background: var(--surface-soft);
+      }
+
+      @container (max-width: 44rem) {
+        .workspace-guide .link-guide-steps {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Minimal Header -->
+    <header class="admin-header">
+      <div class="brand-group">
+        <img src="/frozen/version2/images/founder-portrait.jpg" alt="" width="40" height="40" class="brand-avatar">
+        <div>
+          <h1 class="brand-title">ANN &amp; Associates</h1>
+          <p class="brand-sub">New Year 2027</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="/" class="btn btn-ghost btn-sm">← 3D</a>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Sign Out</button>
+        <button type="button" id="open-new-btn" class="btn btn-gold">+ Create Link</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Ready-to-Copy Email Template Workspace -->
+    <main class="workspace-panel" aria-label="Email template">
+      <div class="workspace-toolbar">
+        <!-- Entity Selector (preview mode before creating a link) -->
+        <div id="preview-theme-group" class="pill-group" role="group" aria-label="Entity">
+          <button type="button" class="pill-btn" data-preview-theme="lawfirm" aria-pressed="true">
+            <span class="swatch-dot dot-lawfirm" aria-hidden="true"></span>Law Firm
+          </button>
+          <button type="button" class="pill-btn" data-preview-theme="academy" aria-pressed="false">
+            <span class="swatch-dot dot-academy" aria-hidden="true"></span>Academy
+          </button>
+          <button type="button" class="pill-btn" data-preview-theme="coltd" aria-pressed="false">
+            <span class="swatch-dot dot-coltd" aria-hidden="true"></span>Co., Ltd.
+          </button>
+        </div>
+
+        <!-- Active Recipient Badge (after creating a link) -->
+        <div id="active-recipient-bar" class="toolbar-meta-actions" hidden>
+          <span class="recipient-pill">
+            <span id="active-theme-dot" class="swatch-dot dot-lawfirm" aria-hidden="true"></span>
+            <span id="active-recipient-name" class="recipient-pill-name"></span>
+            <span id="active-recipient-entity" class="recipient-pill-entity"></span>
+          </span>
+          <a id="active-open-link" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open</a>
+          <button type="button" id="active-edit-btn" class="btn btn-ghost btn-sm">Edit</button>
+        </div>
+      </div>
+
+      <!-- Subject Line -->
+      <div class="subject-row">
+        <label class="subject-label" for="template-subject">Subject</label>
+        <input
+          id="template-subject"
+          type="text"
+          maxlength="180"
+          autocomplete="off"
+          data-lpignore="true"
+          class="subject-input"
+        >
+        <span class="copy-wrap">
+          <button type="button" id="copy-subject-btn" class="btn btn-outline btn-sm" command="--copy" commandfor="template-subject">Copy</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+      </div>
+
+      <!-- Rendered White Email Sheet (Matches Gmail Paste) -->
+      <div id="template-body-card" class="email-sheet is-preview" tabindex="0" aria-label="Email preview"></div>
+      <input id="active-short-url" type="text" readonly tabindex="-1" aria-hidden="true" class="visually-hidden" value="">
+
+      <!-- Copy Actions -->
+      <div class="workspace-footer">
+        <span id="footer-note" class="footer-note">Preview — create a link to attach card</span>
+        <div class="footer-actions">
+          <span class="copy-wrap" id="copy-link-wrap" hidden>
+            <button type="button" id="copy-link-btn" class="btn btn-outline" command="--copy" commandfor="active-short-url">Copy Link</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+          <span class="copy-wrap">
+            <button type="button" id="copy-email-btn" class="btn btn-gold">Copy Template</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Short Quick Guide -->
+      <div id="workspace-guide" class="workspace-guide">
+        <h2 class="link-guide-title">Quick Guide — How to Create a Link</h2>
+        <ol class="link-guide-steps" role="list">
+          <li><span class="guide-num" aria-hidden="true">1</span><span>Click <strong>+ Create Link</strong>.</span></li>
+          <li><span class="guide-num" aria-hidden="true">2</span><span>Choose type, name, entity, and tone, then click <strong>Create</strong>.</span></li>
+          <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Copy Link</strong> or <strong>Copy Email</strong> and paste to send.</span></li>
+        </ol>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Link Modal -->
+  <dialog id="edit-dialog" class="admin-dialog" closedby="any" aria-labelledby="edit-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="edit-dialog-title" class="dialog-title">Create Link</h2>
+        <button type="button" id="edit-dialog-close" class="dialog-close" aria-label="Close">✕</button>
+      </div>
+
+      <form id="edit-form" class="modal-form" autocomplete="off">
+        <fieldset class="field-group">
+          <legend class="field-label">Type</legend>
+          <div class="choice-row">
+            <div>
+              <input type="radio" id="edit-mode-personal" name="edit-mode" value="personal" class="visually-hidden" checked>
+              <label for="edit-mode-personal" class="choice-card">Personal</label>
+            </div>
+            <div>
+              <input type="radio" id="edit-mode-general" name="edit-mode" value="general" class="visually-hidden">
+              <label for="edit-mode-general" class="choice-card">General</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="edit-personal-fields" class="edit-personal-fields">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="edit-en">Name (EN)</label>
+              <input id="edit-en" name="en" type="text" maxlength="64" class="input" placeholder="e.g. Mr. Sok Chantrea" autofocus>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edit-km">Name (Khmer)</label>
+              <input id="edit-km" name="km" type="text" maxlength="64" class="input" placeholder="Optional Khmer name">
+            </div>
+          </div>
+
+          <div class="company-row">
+            <div class="field-group">
+              <label class="field-label" for="edit-company">Company</label>
+              <input id="edit-company" name="companyName" type="text" maxlength="120" class="input" placeholder="e.g. ABC Bank">
+            </div>
+            <button type="button" id="apply-formula-btn" class="btn btn-outline btn-sm" style="min-block-size: 2.6rem;">+ of</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="edit-role-en">Position (EN)</label>
+              <input id="edit-role-en" name="roleEn" type="text" maxlength="100" class="input" placeholder="e.g. CEO">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edit-role-km">Position (Khmer)</label>
+              <input id="edit-role-km" name="roleKm" type="text" maxlength="100" class="input" placeholder="Optional Khmer position">
+            </div>
+          </div>
+
+          <details id="edit-guest-photo-details" class="extra-section">
+            <summary>Guest Photo (Optional)</summary>
+            <div class="extra-section-body">
+              <div class="photo-row">
+                <img id="edit-guest-thumb" class="photo-thumb" alt="" hidden>
+                <label for="edit-guest-file" class="btn btn-outline btn-sm">Upload</label>
+                <input id="edit-guest-file" type="file" accept="image/*" class="visually-hidden">
+                <button type="button" id="edit-guest-clear" class="btn btn-ghost btn-sm" hidden>Remove</button>
+              </div>
+              <input id="edit-guest-url" type="text" maxlength="500" class="input" placeholder="https://...">
+              <span id="edit-guest-photo-status" class="photo-status"></span>
+            </div>
+          </details>
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="field-label">Entity</legend>
+          <div class="choice-row-3">
+            <div>
+              <input type="radio" id="edit-theme-lawfirm" name="edit-theme" value="lawfirm" class="visually-hidden" checked>
+              <label for="edit-theme-lawfirm" class="choice-card"><span class="swatch-dot dot-lawfirm" aria-hidden="true"></span>Law Firm</label>
+            </div>
+            <div>
+              <input type="radio" id="edit-theme-academy" name="edit-theme" value="academy" class="visually-hidden">
+              <label for="edit-theme-academy" class="choice-card"><span class="swatch-dot dot-academy" aria-hidden="true"></span>Academy</label>
+            </div>
+            <div>
+              <input type="radio" id="edit-theme-coltd" name="edit-theme" value="coltd" class="visually-hidden">
+              <label for="edit-theme-coltd" class="choice-card"><span class="swatch-dot dot-coltd" aria-hidden="true"></span>Co., Ltd.</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">Tone</legend>
+          <div class="choice-row">
+            <div>
+              <input type="radio" id="edit-tone-collaborator" name="edit-tone" value="collaborator" class="visually-hidden" checked>
+              <label for="edit-tone-collaborator" class="choice-card">Partner / Client</label>
+            </div>
+            <div>
+              <input type="radio" id="edit-tone-beloved" name="edit-tone" value="beloved" class="visually-hidden">
+              <label for="edit-tone-beloved" class="choice-card">Family / Friend</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <label class="toggle-label" for="edit-show-corp">
+          <input type="checkbox" id="edit-show-corp" checked>
+          <span>Show title &amp; logo</span>
+        </label>
+
+        <details id="edit-sender-details" class="extra-section">
+          <summary>Custom Sender (Optional)</summary>
+          <div class="extra-section-body">
+            <label class="toggle-label" for="edit-custom-sender">
+              <input type="checkbox" id="edit-custom-sender">
+              <span>Use custom sender</span>
+            </label>
+            <div id="edit-sender-fields" class="edit-personal-fields" hidden>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-en">Name (EN)</label>
+                  <input id="edit-sender-en" type="text" maxlength="64" class="input">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-km">Name (Khmer)</label>
+                  <input id="edit-sender-km" type="text" maxlength="64" class="input">
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-title-en">Title (EN)</label>
+                  <input id="edit-sender-title-en" type="text" maxlength="100" class="input">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="edit-sender-title-km">Title (Khmer)</label>
+                  <input id="edit-sender-title-km" type="text" maxlength="100" class="input">
+                </div>
+              </div>
+              <div class="photo-row">
+                <img id="edit-sender-thumb" class="photo-thumb" alt="" hidden>
+                <label for="edit-sender-file" class="btn btn-outline btn-sm">Upload</label>
+                <input id="edit-sender-file" type="file" accept="image/*" class="visually-hidden">
+                <button type="button" id="edit-sender-clear" class="btn btn-ghost btn-sm" hidden>Remove</button>
+              </div>
+              <input id="edit-sender-url" type="text" maxlength="500" class="input" placeholder="https://...">
+              <span id="edit-sender-photo-status" class="photo-status"></span>
+              <label class="toggle-label" for="edit-show-sender-photo" id="edit-show-sender-photo-wrap" hidden>
+                <input type="checkbox" id="edit-show-sender-photo">
+                <span>Show sender photo</span>
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <p id="edit-form-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+        <div id="create-guide" class="link-guide">
+          <h3 class="link-guide-title">How to create a link</h3>
+          <ol class="link-guide-steps" role="list">
+            <li><span class="guide-num" aria-hidden="true">1</span><span>Pick <strong>Personal</strong> (enter a name) or <strong>General</strong> (no name).</span></li>
+            <li><span class="guide-num" aria-hidden="true">2</span><span>Choose an <strong>Entity</strong> and <strong>Tone</strong>.</span></li>
+            <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Create</strong>, then copy your link or email template.</span></li>
+          </ol>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" id="edit-cancel-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="edit-save-btn" class="btn btn-gold">Create</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { containsKhmer, formatPositionWithCompany } from "/frozen/version2/csv-utils.js";
+    import { buildEnvelopeEmail } from "/frozen/version2/email-template.js";
+
+    const THEME_LABELS = { lawfirm: "Law Firm", academy: "Academy", coltd: "Co., Ltd." };
+    const PREVIEW_URL = "https://preview.invalid/wishing-card";
+
+    const MSG = {
+      btnCopyEmail: "Copy Email",
+      btnCopyTemplate: "Copy Template",
+      notePreview: "Preview — create a link to attach card",
+      noteReady: "Ready — copy and paste into your email",
+      generalName: "Everyone",
+      modalCreateTitle: "Create Link",
+      modalEditTitle: "Edit Link",
+      photoReady: "Photo ready",
+      photoSaved: "Existing photo kept",
+      btnCreate: "Create",
+      btnSave: "Save",
+      msgSaving: "Saving...",
+      msgCreated: "Link created — click Copy Email and paste.",
+      msgUpdated: "Changes saved.",
+      msgNeedName: "Please enter a recipient name.",
+      msgNeedSender: "Please enter a sender name.",
+      msgNetErr: "Unable to connect to the server.",
+      copied: "Copied",
+      copyFailed: "Copy failed",
+    };
+
+    const logoutBtn = document.getElementById("logout-btn");
+    const openNewBtn = document.getElementById("open-new-btn");
+    const statusBanner = document.getElementById("status-banner");
+
+    const previewThemeGroup = document.getElementById("preview-theme-group");
+    const previewThemeBtns = [...document.querySelectorAll("[data-preview-theme]")];
+    const activeRecipientBar = document.getElementById("active-recipient-bar");
+    const activeThemeDot = document.getElementById("active-theme-dot");
+    const activeRecipientName = document.getElementById("active-recipient-name");
+    const activeRecipientEntity = document.getElementById("active-recipient-entity");
+    const activeOpenLink = document.getElementById("active-open-link");
+    const activeEditBtn = document.getElementById("active-edit-btn");
+
+    const templateSubject = document.getElementById("template-subject");
+    const templateBodyCard = document.getElementById("template-body-card");
+    const activeShortUrl = document.getElementById("active-short-url");
+    const footerNote = document.getElementById("footer-note");
+    const copyLinkWrap = document.getElementById("copy-link-wrap");
+    const copyEmailBtn = document.getElementById("copy-email-btn");
+
+    const editDialog = document.getElementById("edit-dialog");
+    const editDialogTitle = document.getElementById("edit-dialog-title");
+    const editDialogClose = document.getElementById("edit-dialog-close");
+    const editCancelBtn = document.getElementById("edit-cancel-btn");
+    const editSaveBtn = document.getElementById("edit-save-btn");
+    const editForm = document.getElementById("edit-form");
+    const createGuide = document.getElementById("create-guide");
+    const editPersonalFields = document.getElementById("edit-personal-fields");
+    const editKm = document.getElementById("edit-km");
+    const editEn = document.getElementById("edit-en");
+    const editCompany = document.getElementById("edit-company");
+    const applyFormulaBtn = document.getElementById("apply-formula-btn");
+    const editRoleKm = document.getElementById("edit-role-km");
+    const editRoleEn = document.getElementById("edit-role-en");
+    const editShowCorp = document.getElementById("edit-show-corp");
+    const editFormFeedback = document.getElementById("edit-form-feedback");
+
+    const editGuestPhotoDetails = document.getElementById("edit-guest-photo-details");
+    const editGuestFile = document.getElementById("edit-guest-file");
+    const editGuestUrl = document.getElementById("edit-guest-url");
+    const editGuestThumb = document.getElementById("edit-guest-thumb");
+    const editGuestClear = document.getElementById("edit-guest-clear");
+    const editGuestPhotoStatus = document.getElementById("edit-guest-photo-status");
+
+    const editSenderDetails = document.getElementById("edit-sender-details");
+    const editCustomSender = document.getElementById("edit-custom-sender");
+    const editSenderFields = document.getElementById("edit-sender-fields");
+    const editSenderKm = document.getElementById("edit-sender-km");
+    const editSenderEn = document.getElementById("edit-sender-en");
+    const editSenderTitleKm = document.getElementById("edit-sender-title-km");
+    const editSenderTitleEn = document.getElementById("edit-sender-title-en");
+    const editSenderFile = document.getElementById("edit-sender-file");
+    const editSenderUrl = document.getElementById("edit-sender-url");
+    const editSenderThumb = document.getElementById("edit-sender-thumb");
+    const editSenderClear = document.getElementById("edit-sender-clear");
+    const editSenderPhotoStatus = document.getElementById("edit-sender-photo-status");
+    const editShowSenderPhotoWrap = document.getElementById("edit-show-sender-photo-wrap");
+    const editShowSenderPhoto = document.getElementById("edit-show-sender-photo");
+
+    let activeEnvelope = null;
+    let previewTheme = "lawfirm";
+    let currentBuilt = null;
+    let subjectDirty = false;
+
+    let editingToken = null;
+    let uploadedGuestDataUrl = "";
+    let keepExistingGuestImg = false;
+    let uploadedSenderDataUrl = "";
+    let keepExistingSenderPhoto = false;
+
+    /* Light-dismiss fallback for <dialog closedby="any"> */
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      editDialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e, editDialog); });
+      editDialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && isOutside(e, editDialog)) editDialog.close();
+        pressedOutside = false;
+      });
+    }
+
+    function redirectToLogin() {
+      window.location.replace("/?next=/admin/version2");
+    }
+
+    let bannerTimer = null;
+    function showBanner(message, type = "info") {
+      clearTimeout(bannerTimer);
+      if (!message) {
+        statusBanner.hidden = true;
+        statusBanner.textContent = "";
+        return;
+      }
+      statusBanner.textContent = message;
+      statusBanner.className = `status-banner${type === "error" ? " is-error" : type === "success" ? " is-success" : ""}`;
+      statusBanner.hidden = false;
+      if (type === "success") {
+        bannerTimer = setTimeout(() => {
+          statusBanner.hidden = true;
+          statusBanner.textContent = "";
+        }, 4000);
+      }
+    }
+
+    /* Accessible Copy Feedback (opacity-only live region + VoiceOver dedupe) */
+    const copyTimers = new WeakMap();
+    let lastAnnouncement = "";
+    function reportCopy(button, ok) {
+      const tip = button?.nextElementSibling;
+      clearTimeout(copyTimers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      let message = ok ? MSG.copied : MSG.copyFailed;
+      if (message === lastAnnouncement) message += "\u00A0";
+      lastAnnouncement = message;
+
+      if (tip) {
+        tip.textContent = "";
+        tip.classList.remove("is-visible", "is-error");
+        if (!ok) tip.classList.add("is-error");
+      }
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      if (tip) {
+        requestAnimationFrame(() => {
+          tip.textContent = message;
+          tip.classList.add("is-visible");
+        });
+      }
+      copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        if (tip) {
+          tip.classList.remove("is-visible", "is-error");
+          tip.textContent = "";
+        }
+      }, 1800));
+    }
+
+    function legacyCopyText(text) {
+      const previousFocus = document.activeElement;
+      const field = Object.assign(document.createElement("textarea"), { value: text });
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0;";
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        previousFocus?.focus?.({ preventScroll: true });
+      }
+    }
+
+    async function copyPlainFromTarget(button, target) {
+      const text = target.matches("input, textarea") ? target.value : target.innerText.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        reportCopy(button, true);
+      } catch {
+        reportCopy(button, legacyCopyText(text));
+      }
+    }
+
+    /* Invoker Commands for Subject & Link copy buttons (with single-path fallback) */
+    if ("CommandEvent" in window) {
+      document.addEventListener("command", (event) => {
+        if (event.command === "--copy" && event.source && event.target) {
+          copyPlainFromTarget(event.source, event.target);
+        }
+      }, true);
+    } else {
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute("commandfor"));
+        if (target) copyPlainFromTarget(button, target);
+      });
+    }
+
+    function copyRichHtmlEmail(htmlFragment, plainText) {
+      if (navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof window.ClipboardItem === "function") {
+        try {
+          const item = new ClipboardItem({
+            "text/html": new Blob([htmlFragment], { type: "text/html" }),
+            "text/plain": new Blob([plainText], { type: "text/plain" }),
+          });
+          return navigator.clipboard.write([item]).then(() => true).catch(() => legacyCopyRichHtml(htmlFragment, plainText));
+        } catch {
+          return Promise.resolve(legacyCopyRichHtml(htmlFragment, plainText));
+        }
+      }
+      return Promise.resolve(legacyCopyRichHtml(htmlFragment, plainText));
+    }
+
+    function legacyCopyRichHtml(htmlFragment, plainText) {
+      const previousFocus = document.activeElement;
+      const listener = (event) => {
+        if (!event.clipboardData) return;
+        event.preventDefault();
+        event.clipboardData.setData("text/html", htmlFragment);
+        event.clipboardData.setData("text/plain", plainText);
+      };
+      document.addEventListener("copy", listener, { once: true });
+      const field = Object.assign(document.createElement("textarea"), { value: plainText });
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0;";
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        document.removeEventListener("copy", listener);
+        field.remove();
+        previousFocus?.focus?.({ preventScroll: true });
+      }
+    }
+
+    /* Render Ready-to-Copy Email Template */
+    const PREVIEW_LINK_REGEX = new RegExp(
+      `<a\\s+href="${PREVIEW_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*style="([^"]*)"[^>]*>([\\s\\S]*?)<\\/a>`,
+      "gi"
+    );
+
+    function toPreviewHtml(html) {
+      return html.replace(PREVIEW_LINK_REGEX, (_, style, inner) => {
+        const cleaned = inner
+          .replace(/^wishing card$/i, "[wishing card]")
+          .replace(/^កាតជូនពរ$/, "[កាតជូនពរ]");
+        return `<span style="${style}">${cleaned}</span>`;
+      });
+    }
+
+    function toPreviewText(text) {
+      return text
+        .replaceAll(`wishing card: ${PREVIEW_URL}`, "[wishing card]")
+        .replaceAll(`កាតជូនពរ: ${PREVIEW_URL}`, "[កាតជូនពរ]")
+        .replaceAll(PREVIEW_URL, "[wishing card]");
+    }
+
+    function renderWorkspace() {
+      const hasLink = Boolean(activeEnvelope);
+      const theme = hasLink ? (activeEnvelope.theme || "lawfirm") : previewTheme;
+      const fullUrl = hasLink
+        ? (activeEnvelope.shortUrl || `${window.location.origin}${activeEnvelope.shortPath}`)
+        : PREVIEW_URL;
+
+      previewThemeGroup.hidden = hasLink;
+      activeRecipientBar.hidden = !hasLink;
+      copyLinkWrap.hidden = !hasLink;
+      templateBodyCard.classList.toggle("is-preview", !hasLink);
+
+      previewThemeBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.previewTheme === previewTheme));
+      });
+
+      if (hasLink) {
+        const displayName = activeEnvelope.isGeneral
+          ? MSG.generalName
+          : (activeEnvelope.en || activeEnvelope.km || activeEnvelope.token);
+        activeThemeDot.className = `swatch-dot dot-${theme}`;
+        activeRecipientName.textContent = displayName;
+        activeRecipientEntity.textContent = THEME_LABELS[theme] || "";
+        activeOpenLink.href = fullUrl;
+        activeShortUrl.value = fullUrl;
+        copyEmailBtn.textContent = MSG.btnCopyEmail;
+        footerNote.textContent = MSG.noteReady;
+      } else {
+        activeShortUrl.value = "";
+        copyEmailBtn.textContent = MSG.btnCopyTemplate;
+        footerNote.textContent = MSG.notePreview;
+      }
+
+      const sourceEnvelope = hasLink
+        ? { ...activeEnvelope, shortUrl: fullUrl }
+        : { isGeneral: true, theme, tone: "collaborator", shortUrl: PREVIEW_URL };
+
+      const built = buildEnvelopeEmail(sourceEnvelope, {
+        origin: window.location.origin,
+        layout: "image",
+        language: "en",
+      });
+      currentBuilt = built;
+
+      if (!subjectDirty) {
+        templateSubject.value = built.subject;
+      }
+
+      templateBodyCard.innerHTML = hasLink ? built.clipboardHtml : toPreviewHtml(built.clipboardHtml);
+    }
+
+    previewThemeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        previewTheme = btn.dataset.previewTheme || "lawfirm";
+        subjectDirty = false;
+        renderWorkspace();
+      });
+    });
+
+    templateSubject.addEventListener("input", () => {
+      subjectDirty = templateSubject.value.trim().length > 0;
+    });
+
+    copyEmailBtn.addEventListener("click", () => {
+      if (!currentBuilt) return;
+      const hasLink = Boolean(activeEnvelope);
+      const html = hasLink ? currentBuilt.clipboardHtml : toPreviewHtml(currentBuilt.clipboardHtml);
+      const text = hasLink ? currentBuilt.text : toPreviewText(currentBuilt.text);
+      copyRichHtmlEmail(html, text).then((ok) => reportCopy(copyEmailBtn, ok));
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
+      } catch {}
+      window.location.replace("/");
+    });
+
+    /* Portrait Image Compression */
+    function compressPortrait(file, targetW = 300, targetH = 366) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.onload = () => {
+            const targetRatio = targetW / targetH;
+            const srcRatio = img.width / img.height;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (srcRatio > targetRatio) {
+              sw = img.height * targetRatio;
+              sx = (img.width - sw) / 2;
+            } else {
+              sh = img.width / targetRatio;
+              sy = Math.max(0, (img.height - sh) * 0.22);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            let best = "";
+            for (const q of [0.88, 0.84, 0.80, 0.78]) {
+              let out = "";
+              try { out = canvas.toDataURL("image/webp", q); } catch {}
+              if (!out || !out.startsWith("data:image/webp")) out = canvas.toDataURL("image/jpeg", q);
+              best = out;
+              if (out.length <= 45000) break;
+            }
+            resolve(best);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function syncGuestPhotoPreview() {
+      const src = uploadedGuestDataUrl || editGuestUrl.value.trim();
+      if (src) {
+        editGuestThumb.src = src;
+        editGuestThumb.hidden = false;
+        editGuestClear.hidden = false;
+        editGuestPhotoStatus.textContent = MSG.photoReady;
+      } else if (keepExistingGuestImg) {
+        editGuestThumb.hidden = true;
+        editGuestClear.hidden = false;
+        editGuestPhotoStatus.textContent = MSG.photoSaved;
+      } else {
+        editGuestThumb.removeAttribute("src");
+        editGuestThumb.hidden = true;
+        editGuestClear.hidden = true;
+        editGuestPhotoStatus.textContent = "";
+      }
+    }
+
+    function syncSenderPhotoPreview() {
+      const src = uploadedSenderDataUrl || editSenderUrl.value.trim();
+      const hasAny = Boolean(src || keepExistingSenderPhoto);
+      if (src) {
+        editSenderThumb.src = src;
+        editSenderThumb.hidden = false;
+        editSenderClear.hidden = false;
+        editSenderPhotoStatus.textContent = MSG.photoReady;
+      } else if (keepExistingSenderPhoto) {
+        editSenderThumb.hidden = true;
+        editSenderClear.hidden = false;
+        editSenderPhotoStatus.textContent = MSG.photoSaved;
+      } else {
+        editSenderThumb.removeAttribute("src");
+        editSenderThumb.hidden = true;
+        editSenderClear.hidden = true;
+        editSenderPhotoStatus.textContent = "";
+      }
+      editShowSenderPhotoWrap.hidden = !hasAny;
+      if (!hasAny) editShowSenderPhoto.checked = false;
+    }
+
+    editGuestFile.addEventListener("change", async () => {
+      const file = editGuestFile.files?.[0];
+      if (!file) return;
+      try {
+        uploadedGuestDataUrl = await compressPortrait(file, 300, 366);
+        editGuestUrl.value = "";
+        keepExistingGuestImg = false;
+        syncGuestPhotoPreview();
+      } catch {
+        editGuestPhotoStatus.textContent = MSG.msgNetErr;
+      }
+    });
+    editGuestUrl.addEventListener("input", () => {
+      uploadedGuestDataUrl = "";
+      editGuestFile.value = "";
+      keepExistingGuestImg = false;
+      syncGuestPhotoPreview();
+    });
+    editGuestClear.addEventListener("click", () => {
+      uploadedGuestDataUrl = "";
+      editGuestUrl.value = "";
+      editGuestFile.value = "";
+      keepExistingGuestImg = false;
+      syncGuestPhotoPreview();
+    });
+
+    editSenderFile.addEventListener("change", async () => {
+      const file = editSenderFile.files?.[0];
+      if (!file) return;
+      try {
+        uploadedSenderDataUrl = await compressPortrait(file, 260, 260);
+        editSenderUrl.value = "";
+        keepExistingSenderPhoto = false;
+        editShowSenderPhoto.checked = true;
+        syncSenderPhotoPreview();
+      } catch {
+        editSenderPhotoStatus.textContent = MSG.msgNetErr;
+      }
+    });
+    editSenderUrl.addEventListener("input", () => {
+      uploadedSenderDataUrl = "";
+      editSenderFile.value = "";
+      keepExistingSenderPhoto = false;
+      editShowSenderPhoto.checked = Boolean(editSenderUrl.value.trim());
+      syncSenderPhotoPreview();
+    });
+    editSenderClear.addEventListener("click", () => {
+      uploadedSenderDataUrl = "";
+      editSenderUrl.value = "";
+      editSenderFile.value = "";
+      keepExistingSenderPhoto = false;
+      editShowSenderPhoto.checked = false;
+      syncSenderPhotoPreview();
+    });
+    editCustomSender.addEventListener("change", () => {
+      editSenderFields.hidden = !editCustomSender.checked;
+      syncSenderPhotoPreview();
+    });
+
+    /* Create / Edit Link Modal */
+    function isEditGeneralMode() {
+      return editForm.querySelector('input[name="edit-mode"]:checked')?.value === "general";
+    }
+
+    function syncEditModeUI() {
+      editPersonalFields.hidden = isEditGeneralMode();
+    }
+
+    editForm.querySelectorAll('input[name="edit-mode"]').forEach((r) => r.addEventListener("change", syncEditModeUI));
+
+    applyFormulaBtn.addEventListener("click", () => {
+      const company = editCompany.value.trim();
+      if (!company) return;
+      const isKm = containsKhmer(company) || (containsKhmer(editRoleKm.value) && !editRoleEn.value.trim());
+      if (isKm) {
+        editRoleKm.value = formatPositionWithCompany(editRoleKm.value, company, { kmConnector: "នៃ" });
+      } else {
+        editRoleEn.value = formatPositionWithCompany(editRoleEn.value, company, { enConnector: "of" });
+      }
+    });
+
+    function showEditFeedback(msg, isError = false) {
+      if (!msg) {
+        editFormFeedback.hidden = true;
+        editFormFeedback.textContent = "";
+        return;
+      }
+      editFormFeedback.textContent = msg;
+      editFormFeedback.className = `status-banner${isError ? " is-error" : " is-success"}`;
+      editFormFeedback.hidden = false;
+    }
+
+    function openEditModal(env = null) {
+      editingToken = env ? env.token : null;
+      showEditFeedback("");
+
+      editDialogTitle.textContent = env ? MSG.modalEditTitle : MSG.modalCreateTitle;
+      editSaveBtn.textContent = env ? MSG.btnSave : MSG.btnCreate;
+      createGuide.hidden = Boolean(env);
+
+      const isGen = Boolean(env?.isGeneral);
+      editForm.querySelectorAll('input[name="edit-mode"]').forEach((r) => {
+        r.checked = r.value === (isGen ? "general" : "personal");
+      });
+      syncEditModeUI();
+
+      editKm.value = env?.km || "";
+      editEn.value = env?.en || "";
+      editCompany.value = env?.companyName || "";
+      editRoleKm.value = env?.roleKm || "";
+      editRoleEn.value = env?.roleEn || "";
+
+      uploadedGuestDataUrl = "";
+      editGuestFile.value = "";
+      editGuestUrl.value = "";
+      keepExistingGuestImg = Boolean(env?.hasGuestImg && !isGen);
+      editGuestPhotoDetails.open = keepExistingGuestImg;
+      syncGuestPhotoPreview();
+
+      const hasCust = Boolean(env?.hasCustomSender);
+      editCustomSender.checked = hasCust;
+      editSenderFields.hidden = !hasCust;
+      editSenderDetails.open = hasCust;
+      editSenderKm.value = hasCust ? env.senderKm || "" : "";
+      editSenderEn.value = hasCust ? env.senderEn || "" : "";
+      editSenderTitleKm.value = hasCust ? env.senderTitleKm || "" : "";
+      editSenderTitleEn.value = hasCust ? env.senderTitleEn || "" : "";
+      uploadedSenderDataUrl = "";
+      editSenderFile.value = "";
+      editSenderUrl.value = "";
+      keepExistingSenderPhoto = Boolean(hasCust && env?.hasCustomSenderPhoto);
+      editShowSenderPhoto.checked = Boolean(hasCust && env?.hasCustomSenderPhoto && env?.showSenderPhoto !== false);
+      syncSenderPhotoPreview();
+
+      const activeTheme = env?.theme || previewTheme || "lawfirm";
+      editForm.querySelectorAll('input[name="edit-theme"]').forEach((r) => { r.checked = r.value === activeTheme; });
+      const activeTone = env?.tone || "collaborator";
+      editForm.querySelectorAll('input[name="edit-tone"]').forEach((r) => { r.checked = r.value === activeTone; });
+      editShowCorp.checked = env ? env.showCorp !== false : true;
+
+      if (!editDialog.open) editDialog.showModal();
+    }
+
+    openNewBtn.addEventListener("click", () => openEditModal(null));
+    activeEditBtn.addEventListener("click", () => {
+      if (activeEnvelope) openEditModal(activeEnvelope);
+    });
+    editDialogClose.addEventListener("click", () => editDialog.close());
+    editCancelBtn.addEventListener("click", () => editDialog.close());
+
+    editForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const isGeneral = isEditGeneralMode();
+      const km = editKm.value.trim();
+      const en = editEn.value.trim();
+      if (!isGeneral && !km && !en) {
+        showEditFeedback(MSG.msgNeedName, true);
+        editEn.focus();
+        return;
+      }
+
+      const customSender = editCustomSender.checked;
+      const senderKm = customSender ? editSenderKm.value.trim() : "";
+      const senderEn = customSender ? editSenderEn.value.trim() : "";
+      if (customSender && !senderKm && !senderEn) {
+        showEditFeedback(MSG.msgNeedSender, true);
+        editSenderEn.focus();
+        return;
+      }
+
+      const theme = editForm.querySelector('input[name="edit-theme"]:checked')?.value || "lawfirm";
+      const tone = editForm.querySelector('input[name="edit-tone"]:checked')?.value || "collaborator";
+      const senderPhoto = customSender ? (uploadedSenderDataUrl || editSenderUrl.value.trim()) : "";
+      const hasSenderPhoto = Boolean(customSender && (senderPhoto || keepExistingSenderPhoto));
+      const guestImg = isGeneral ? "" : (uploadedGuestDataUrl || editGuestUrl.value.trim());
+
+      const payload = {
+        pageType: "founder",
+        isGeneral,
+        km: isGeneral ? "" : km,
+        en: isGeneral ? "" : en,
+        roleKm: isGeneral ? "" : editRoleKm.value.trim(),
+        roleEn: isGeneral ? "" : editRoleEn.value.trim(),
+        companyName: isGeneral ? "" : editCompany.value.trim(),
+        guestImg,
+        theme,
+        tone,
+        showCorp: editShowCorp.checked,
+        hasCustomSender: customSender,
+        senderKm,
+        senderEn,
+        senderTitleKm: customSender ? editSenderTitleKm.value.trim() : "",
+        senderTitleEn: customSender ? editSenderTitleEn.value.trim() : "",
+        hasCustomTitleKm: customSender && Boolean(editSenderTitleKm.value.trim()),
+        hasCustomTitleEn: customSender && Boolean(editSenderTitleEn.value.trim()),
+        senderPhoto,
+        showSenderPhoto: customSender ? Boolean(editShowSenderPhoto.checked && hasSenderPhoto) : true,
+      };
+      if (editingToken) {
+        payload.keepExistingGuestImg = !isGeneral && keepExistingGuestImg && !guestImg;
+        payload.keepExistingSenderPhoto = Boolean(customSender && keepExistingSenderPhoto && !senderPhoto);
+      }
+
+      editSaveBtn.disabled = true;
+      showEditFeedback(MSG.msgSaving);
+
+      try {
+        const url = editingToken ? `/api/envelopes/${encodeURIComponent(editingToken)}` : "/api/envelopes";
+        const method = editingToken ? "PATCH" : "POST";
+        const resp = await fetch(url, {
+          method,
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 401 || data.requiresAdminLogin) {
+          redirectToLogin();
+          return;
+        }
+        if (!resp.ok) {
+          showEditFeedback(data.error || `HTTP ${resp.status}`, true);
+          return;
+        }
+
+        const wasEdit = Boolean(editingToken);
+        activeEnvelope = {
+          ...(data.envelope || {}),
+          token: data.token || data.envelope?.token || editingToken,
+          shortPath: data.shortPath || data.envelope?.shortPath || "",
+          shortUrl: data.shortUrl || data.envelope?.shortUrl || "",
+        };
+        previewTheme = activeEnvelope.theme || theme;
+        subjectDirty = false;
+        editDialog.close();
+        renderWorkspace();
+        showBanner(wasEdit ? MSG.msgUpdated : MSG.msgCreated, "success");
+      } catch {
+        showEditFeedback(MSG.msgNetErr, true);
+      } finally {
+        editSaveBtn.disabled = false;
+      }
+    });
+
+    renderWorkspace();
+
+    const initialParams = new URLSearchParams(window.location.search);
+    if (initialParams.get("create") === "1") {
+      openEditModal(null);
+      initialParams.delete("create");
+      const cleanSearch = initialParams.toString();
+      history.replaceState(null, "", `${window.location.pathname}${cleanSearch ? `?${cleanSearch}` : ""}${window.location.hash}`);
+    }
+  </script>
+</body>
+</html>
