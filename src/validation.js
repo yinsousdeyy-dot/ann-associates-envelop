@@ -479,7 +479,7 @@ export function validateSendEmailInput(body = {}, { fallbackEmail = "" } = {}) {
     };
   }
 
-  const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "bilingual";
+  const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "en";
   if (!ALLOWED_EMAIL_LANGS.has(language)) {
     return {
       ok: false,
@@ -552,7 +552,7 @@ export function validateBulkSendEmailInput(body = {}) {
     return { ok: false, field: "layout", error: "layout must be 'combined', 'inline-card', 'button', or 'image'." };
   }
 
-  const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "bilingual";
+  const language = typeof body.language === "string" ? body.language.trim().toLowerCase() : "en";
   if (!ALLOWED_EMAIL_LANGS.has(language)) {
     return { ok: false, field: "language", error: "language must be 'bilingual', 'km', or 'en'." };
   }

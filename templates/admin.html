@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="km">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -867,6 +867,92 @@
         gap: 0.5rem;
         padding-block-start: 0.25rem;
       }
+
+      /* Quick Create-Link Guide (Workspace Footer & Create Modal) */
+      .link-guide {
+        padding: 0.72rem 0.9rem;
+        border-radius: 0.7rem;
+        border: 1px solid rgba(248, 239, 196, 0.2);
+        background: var(--surface-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .workspace-guide {
+        padding-block-start: 0.9rem;
+        border-block-start: 1px solid rgba(248, 239, 196, 0.16);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .link-guide-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        letter-spacing: 0.02em;
+        line-height: 1.3;
+      }
+
+      .link-guide-steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.36rem;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: var(--ink-muted);
+      }
+
+      .link-guide-steps li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        min-inline-size: 0;
+      }
+
+      .link-guide-steps strong {
+        color: var(--ink-primary);
+        font-weight: 600;
+      }
+
+      .guide-num {
+        display: inline-grid;
+        place-items: center;
+        inline-size: 1.28rem;
+        block-size: 1.28rem;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 239, 196, 0.42);
+        background: rgba(201, 155, 60, 0.16);
+        color: var(--gold-bright);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      .workspace-guide .link-guide-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+
+      .workspace-guide .link-guide-steps li {
+        align-items: center;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.68rem;
+        border: 1px solid rgba(248, 239, 196, 0.14);
+        background: var(--surface-soft);
+      }
+
+      @container (max-width: 44rem) {
+        .workspace-guide .link-guide-steps {
+          grid-template-columns: 1fr;
+        }
+      }
     }
   </style>
 </head>
@@ -878,18 +964,14 @@
         <img src="/images/founder-portrait.jpg" alt="" width="40" height="40" class="brand-avatar">
         <div>
           <h1 class="brand-title">ANN &amp; Associates</h1>
-          <p class="brand-sub" data-i18n="appSub">សំបុត្រជូនពរ ២០២៧</p>
+          <p class="brand-sub">New Year 2027</p>
         </div>
       </div>
 
       <div class="header-right">
-        <div class="pill-group" role="group" aria-label="Language">
-          <button type="button" id="lang-km" class="pill-btn" aria-pressed="true">ខ្មែរ</button>
-          <button type="button" id="lang-en" class="pill-btn" aria-pressed="false">EN</button>
-        </div>
-        <a href="/" class="btn btn-ghost btn-sm" data-i18n="backEnvelope">← 3D</a>
-        <button type="button" id="logout-btn" class="btn btn-danger btn-sm" data-i18n="signOut">ចាកចេញ</button>
-        <button type="button" id="open-new-btn" class="btn btn-gold" data-i18n="btnCreateLink">+ បង្កើតលីង</button>
+        <a href="/" class="btn btn-ghost btn-sm">← 3D</a>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Sign Out</button>
+        <button type="button" id="open-new-btn" class="btn btn-gold">+ Create Link</button>
       </div>
     </header>
 
@@ -918,21 +1000,14 @@
             <span id="active-recipient-name" class="recipient-pill-name"></span>
             <span id="active-recipient-entity" class="recipient-pill-entity"></span>
           </span>
-          <a id="active-open-link" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="btnOpen">បើក</a>
-          <button type="button" id="active-edit-btn" class="btn btn-ghost btn-sm" data-i18n="btnEdit">កែប្រែ</button>
-        </div>
-
-        <!-- Email Language Switch -->
-        <div class="pill-group" role="group" aria-label="Email language">
-          <button type="button" class="pill-btn" data-email-lang="bilingual" aria-pressed="true">ខ្មែរ + EN</button>
-          <button type="button" class="pill-btn" data-email-lang="km" aria-pressed="false">ខ្មែរ</button>
-          <button type="button" class="pill-btn" data-email-lang="en" aria-pressed="false">EN</button>
+          <a id="active-open-link" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open</a>
+          <button type="button" id="active-edit-btn" class="btn btn-ghost btn-sm">Edit</button>
         </div>
       </div>
 
       <!-- Subject Line -->
       <div class="subject-row">
-        <label class="subject-label" for="template-subject" data-i18n="subjectLabel">ប្រធានបទ</label>
+        <label class="subject-label" for="template-subject">Subject</label>
         <input
           id="template-subject"
           type="text"
@@ -942,7 +1017,7 @@
           class="subject-input"
         >
         <span class="copy-wrap">
-          <button type="button" id="copy-subject-btn" class="btn btn-outline btn-sm" command="--copy" commandfor="template-subject" data-i18n="btnCopy">ចម្លង</button>
+          <button type="button" id="copy-subject-btn" class="btn btn-outline btn-sm" command="--copy" commandfor="template-subject">Copy</button>
           <span class="copy-tip" role="status"></span>
         </span>
       </div>
@@ -953,17 +1028,27 @@
 
       <!-- Copy Actions -->
       <div class="workspace-footer">
-        <span id="footer-note" class="footer-note" data-i18n="notePreview">គំរូអ៊ីមែល — បង្កើតលីងដើម្បីភ្ជាប់កាត</span>
+        <span id="footer-note" class="footer-note">Preview — create a link to attach card</span>
         <div class="footer-actions">
           <span class="copy-wrap" id="copy-link-wrap" hidden>
-            <button type="button" id="copy-link-btn" class="btn btn-outline" command="--copy" commandfor="active-short-url" data-i18n="btnCopyLink">ចម្លងលីង</button>
+            <button type="button" id="copy-link-btn" class="btn btn-outline" command="--copy" commandfor="active-short-url">Copy Link</button>
             <span class="copy-tip" role="status"></span>
           </span>
           <span class="copy-wrap">
-            <button type="button" id="copy-email-btn" class="btn btn-gold" data-i18n="btnCopyTemplate">ចម្លងគំរូអ៊ីមែល</button>
+            <button type="button" id="copy-email-btn" class="btn btn-gold">Copy Template</button>
             <span class="copy-tip" role="status"></span>
           </span>
         </div>
+      </div>
+
+      <!-- Short Quick Guide -->
+      <div id="workspace-guide" class="workspace-guide">
+        <h2 class="link-guide-title">Quick Guide — How to Create a Link</h2>
+        <ol class="link-guide-steps" role="list">
+          <li><span class="guide-num" aria-hidden="true">1</span><span>Click <strong>+ Create Link</strong>.</span></li>
+          <li><span class="guide-num" aria-hidden="true">2</span><span>Choose type, name, entity, and tone, then click <strong>Create</strong>.</span></li>
+          <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Copy Link</strong> or <strong>Copy Email</strong> and paste to send.</span></li>
+        </ol>
       </div>
     </main>
   </div>
@@ -972,21 +1057,21 @@
   <dialog id="edit-dialog" class="admin-dialog" closedby="any" aria-labelledby="edit-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-head">
-        <h2 id="edit-dialog-title" class="dialog-title" data-i18n="modalCreateTitle">បង្កើតលីង</h2>
+        <h2 id="edit-dialog-title" class="dialog-title">Create Link</h2>
         <button type="button" id="edit-dialog-close" class="dialog-close" aria-label="Close">✕</button>
       </div>
 
       <form id="edit-form" class="modal-form" autocomplete="off">
         <fieldset class="field-group">
-          <legend class="field-label" data-i18n="modeLabel">ប្រភេទ</legend>
+          <legend class="field-label">Type</legend>
           <div class="choice-row">
             <div>
               <input type="radio" id="edit-mode-personal" name="edit-mode" value="personal" class="visually-hidden" checked>
-              <label for="edit-mode-personal" class="choice-card" data-i18n="optPersonal">បុគ្គល</label>
+              <label for="edit-mode-personal" class="choice-card">Personal</label>
             </div>
             <div>
               <input type="radio" id="edit-mode-general" name="edit-mode" value="general" class="visually-hidden">
-              <label for="edit-mode-general" class="choice-card" data-i18n="optGeneral">ទូទៅ</label>
+              <label for="edit-mode-general" class="choice-card">General</label>
             </div>
           </div>
         </fieldset>
@@ -994,18 +1079,18 @@
         <div id="edit-personal-fields" class="edit-personal-fields">
           <div class="form-grid-2">
             <div class="field-group">
-              <label class="field-label" for="edit-km" data-i18n="nameKm">ឈ្មោះ (ខ្មែរ)</label>
-              <input id="edit-km" name="km" type="text" maxlength="64" class="input" placeholder="ឧ. លោក សុខ ចន្ទ្រា" autofocus>
+              <label class="field-label" for="edit-en">Name (EN)</label>
+              <input id="edit-en" name="en" type="text" maxlength="64" class="input" placeholder="e.g. Mr. Sok Chantrea" autofocus>
             </div>
             <div class="field-group">
-              <label class="field-label" for="edit-en" data-i18n="nameEn">ឈ្មោះ (EN)</label>
-              <input id="edit-en" name="en" type="text" maxlength="64" class="input" placeholder="e.g. Mr. Sok Chantrea">
+              <label class="field-label" for="edit-km">Name (Khmer)</label>
+              <input id="edit-km" name="km" type="text" maxlength="64" class="input" placeholder="Optional Khmer name">
             </div>
           </div>
 
           <div class="company-row">
             <div class="field-group">
-              <label class="field-label" for="edit-company" data-i18n="companyLabel">ក្រុមហ៊ុន</label>
+              <label class="field-label" for="edit-company">Company</label>
               <input id="edit-company" name="companyName" type="text" maxlength="120" class="input" placeholder="e.g. ABC Bank">
             </div>
             <button type="button" id="apply-formula-btn" class="btn btn-outline btn-sm" style="min-block-size: 2.6rem;">+ of</button>
@@ -1013,23 +1098,23 @@
 
           <div class="form-grid-2">
             <div class="field-group">
-              <label class="field-label" for="edit-role-km" data-i18n="roleKm">តួនាទី (ខ្មែរ)</label>
-              <input id="edit-role-km" name="roleKm" type="text" maxlength="100" class="input" placeholder="ឧ. អគ្គនាយក">
+              <label class="field-label" for="edit-role-en">Position (EN)</label>
+              <input id="edit-role-en" name="roleEn" type="text" maxlength="100" class="input" placeholder="e.g. CEO">
             </div>
             <div class="field-group">
-              <label class="field-label" for="edit-role-en" data-i18n="roleEn">តួនាទី (EN)</label>
-              <input id="edit-role-en" name="roleEn" type="text" maxlength="100" class="input" placeholder="e.g. CEO">
+              <label class="field-label" for="edit-role-km">Position (Khmer)</label>
+              <input id="edit-role-km" name="roleKm" type="text" maxlength="100" class="input" placeholder="Optional Khmer position">
             </div>
           </div>
 
           <details id="edit-guest-photo-details" class="extra-section">
-            <summary data-i18n="guestPhotoTitle">រូបភាពភ្ញៀវ (ស្រេចចិត្ត)</summary>
+            <summary>Guest Photo (Optional)</summary>
             <div class="extra-section-body">
               <div class="photo-row">
                 <img id="edit-guest-thumb" class="photo-thumb" alt="" hidden>
-                <label for="edit-guest-file" class="btn btn-outline btn-sm" data-i18n="btnUpload">ជ្រើសរូប</label>
+                <label for="edit-guest-file" class="btn btn-outline btn-sm">Upload</label>
                 <input id="edit-guest-file" type="file" accept="image/*" class="visually-hidden">
-                <button type="button" id="edit-guest-clear" class="btn btn-ghost btn-sm" hidden data-i18n="btnRemove">លុប</button>
+                <button type="button" id="edit-guest-clear" class="btn btn-ghost btn-sm" hidden>Remove</button>
               </div>
               <input id="edit-guest-url" type="text" maxlength="500" class="input" placeholder="https://...">
               <span id="edit-guest-photo-status" class="photo-status"></span>
@@ -1038,7 +1123,7 @@
         </div>
 
         <fieldset class="field-group">
-          <legend class="field-label" data-i18n="entityLabel">អង្គភាព</legend>
+          <legend class="field-label">Entity</legend>
           <div class="choice-row-3">
             <div>
               <input type="radio" id="edit-theme-lawfirm" name="edit-theme" value="lawfirm" class="visually-hidden" checked>
@@ -1056,63 +1141,63 @@
         </fieldset>
 
         <fieldset class="field-group">
-          <legend class="field-label" data-i18n="toneLabel">ទម្រង់សារ</legend>
+          <legend class="field-label">Tone</legend>
           <div class="choice-row">
             <div>
               <input type="radio" id="edit-tone-collaborator" name="edit-tone" value="collaborator" class="visually-hidden" checked>
-              <label for="edit-tone-collaborator" class="choice-card" data-i18n="tonePartner">ដៃគូ / អតិថិជន</label>
+              <label for="edit-tone-collaborator" class="choice-card">Partner / Client</label>
             </div>
             <div>
               <input type="radio" id="edit-tone-beloved" name="edit-tone" value="beloved" class="visually-hidden">
-              <label for="edit-tone-beloved" class="choice-card" data-i18n="toneFamily">គ្រួសារ / មិត្តភក្តិ</label>
+              <label for="edit-tone-beloved" class="choice-card">Family / Friend</label>
             </div>
           </div>
         </fieldset>
 
         <label class="toggle-label" for="edit-show-corp">
           <input type="checkbox" id="edit-show-corp" checked>
-          <span data-i18n="showCorpLabel">បង្ហាញតួនាទី និងឡូហ្គោ</span>
+          <span>Show title &amp; logo</span>
         </label>
 
         <details id="edit-sender-details" class="extra-section">
-          <summary data-i18n="customSenderTitle">អ្នកផ្ញើផ្សេង (ស្រេចចិត្ត)</summary>
+          <summary>Custom Sender (Optional)</summary>
           <div class="extra-section-body">
             <label class="toggle-label" for="edit-custom-sender">
               <input type="checkbox" id="edit-custom-sender">
-              <span data-i18n="enableCustomSender">ប្រើឈ្មោះអ្នកផ្ញើផ្សេង</span>
+              <span>Use custom sender</span>
             </label>
             <div id="edit-sender-fields" class="edit-personal-fields" hidden>
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label class="field-label" for="edit-sender-km" data-i18n="senderKm">ឈ្មោះ (ខ្មែរ)</label>
-                  <input id="edit-sender-km" type="text" maxlength="64" class="input">
+                  <label class="field-label" for="edit-sender-en">Name (EN)</label>
+                  <input id="edit-sender-en" type="text" maxlength="64" class="input">
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="edit-sender-en" data-i18n="senderEn">ឈ្មោះ (EN)</label>
-                  <input id="edit-sender-en" type="text" maxlength="64" class="input">
+                  <label class="field-label" for="edit-sender-km">Name (Khmer)</label>
+                  <input id="edit-sender-km" type="text" maxlength="64" class="input">
                 </div>
               </div>
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label class="field-label" for="edit-sender-title-km" data-i18n="senderTitleKm">តួនាទី (ខ្មែរ)</label>
-                  <input id="edit-sender-title-km" type="text" maxlength="100" class="input">
+                  <label class="field-label" for="edit-sender-title-en">Title (EN)</label>
+                  <input id="edit-sender-title-en" type="text" maxlength="100" class="input">
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="edit-sender-title-en" data-i18n="senderTitleEn">តួនាទី (EN)</label>
-                  <input id="edit-sender-title-en" type="text" maxlength="100" class="input">
+                  <label class="field-label" for="edit-sender-title-km">Title (Khmer)</label>
+                  <input id="edit-sender-title-km" type="text" maxlength="100" class="input">
                 </div>
               </div>
               <div class="photo-row">
                 <img id="edit-sender-thumb" class="photo-thumb" alt="" hidden>
-                <label for="edit-sender-file" class="btn btn-outline btn-sm" data-i18n="btnUpload">ជ្រើសរូប</label>
+                <label for="edit-sender-file" class="btn btn-outline btn-sm">Upload</label>
                 <input id="edit-sender-file" type="file" accept="image/*" class="visually-hidden">
-                <button type="button" id="edit-sender-clear" class="btn btn-ghost btn-sm" hidden data-i18n="btnRemove">លុប</button>
+                <button type="button" id="edit-sender-clear" class="btn btn-ghost btn-sm" hidden>Remove</button>
               </div>
               <input id="edit-sender-url" type="text" maxlength="500" class="input" placeholder="https://...">
               <span id="edit-sender-photo-status" class="photo-status"></span>
               <label class="toggle-label" for="edit-show-sender-photo" id="edit-show-sender-photo-wrap" hidden>
                 <input type="checkbox" id="edit-show-sender-photo">
-                <span data-i18n="showSenderPhoto">បង្ហាញរូបអ្នកផ្ញើ</span>
+                <span>Show sender photo</span>
               </label>
             </div>
           </div>
@@ -1120,9 +1205,18 @@
 
         <p id="edit-form-feedback" class="status-banner" role="status" aria-live="polite" hidden></p>
 
+        <div id="create-guide" class="link-guide">
+          <h3 class="link-guide-title">How to create a link</h3>
+          <ol class="link-guide-steps" role="list">
+            <li><span class="guide-num" aria-hidden="true">1</span><span>Pick <strong>Personal</strong> (enter a name) or <strong>General</strong> (no name).</span></li>
+            <li><span class="guide-num" aria-hidden="true">2</span><span>Choose an <strong>Entity</strong> and <strong>Tone</strong>.</span></li>
+            <li><span class="guide-num" aria-hidden="true">3</span><span>Click <strong>Create</strong>, then copy your link or email template.</span></li>
+          </ol>
+        </div>
+
         <div class="dialog-footer">
-          <button type="button" id="edit-cancel-btn" class="btn btn-ghost" data-i18n="btnCancel">បោះបង់</button>
-          <button type="submit" id="edit-save-btn" class="btn btn-gold" data-i18n="btnCreate">បង្កើត</button>
+          <button type="button" id="edit-cancel-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="edit-save-btn" class="btn btn-gold">Create</button>
         </div>
       </form>
     </div>
@@ -1132,139 +1226,37 @@
     import { containsKhmer, formatPositionWithCompany } from "/csv-utils.js";
     import { buildEnvelopeEmail } from "/email-template.js";
 
-    const LANG_KEY = "ann_admin_lang";
     const THEME_LABELS = { lawfirm: "Law Firm", academy: "Academy", coltd: "Co., Ltd." };
     const PREVIEW_URL = "https://preview.invalid/wishing-card";
 
-    const I18N = {
-      km: {
-        pageTitle: "ANN & Associates — សំបុត្រជូនពរ ២០២៧",
-        appSub: "សំបុត្រជូនពរ ២០២៧",
-        backEnvelope: "← 3D",
-        signOut: "ចាកចេញ",
-        btnCreateLink: "+ បង្កើតលីង",
-        btnOpen: "បើក",
-        btnEdit: "កែប្រែ",
-        subjectLabel: "ប្រធានបទ",
-        btnCopy: "ចម្លង",
-        btnCopyLink: "ចម្លងលីង",
-        btnCopyEmail: "ចម្លងអ៊ីមែល",
-        btnCopyTemplate: "ចម្លងគំរូអ៊ីមែល",
-        notePreview: "គំរូអ៊ីមែល — បង្កើតលីងដើម្បីភ្ជាប់កាត",
-        noteReady: "រួចរាល់ — ចម្លង រួច Paste ក្នុងអ៊ីមែល",
-        generalName: "ទូទៅ",
-        modalCreateTitle: "បង្កើតលីង",
-        modalEditTitle: "កែប្រែលីង",
-        modeLabel: "ប្រភេទ",
-        optPersonal: "បុគ្គល",
-        optGeneral: "ទូទៅ",
-        nameKm: "ឈ្មោះ (ខ្មែរ)",
-        nameEn: "ឈ្មោះ (EN)",
-        companyLabel: "ក្រុមហ៊ុន",
-        roleKm: "តួនាទី (ខ្មែរ)",
-        roleEn: "តួនាទី (EN)",
-        guestPhotoTitle: "រូបភាពភ្ញៀវ (ស្រេចចិត្ត)",
-        btnUpload: "ជ្រើសរូប",
-        btnRemove: "លុប",
-        photoReady: "រូបភាពរួចរាល់",
-        photoSaved: "មានរូបភាពរួចហើយ",
-        entityLabel: "អង្គភាព",
-        toneLabel: "ទម្រង់សារ",
-        tonePartner: "ដៃគូ / អតិថិជន",
-        toneFamily: "គ្រួសារ / មិត្តភក្តិ",
-        showCorpLabel: "បង្ហាញតួនាទី និងឡូហ្គោ",
-        customSenderTitle: "អ្នកផ្ញើផ្សេង (ស្រេចចិត្ត)",
-        enableCustomSender: "ប្រើឈ្មោះអ្នកផ្ញើផ្សេង",
-        senderKm: "ឈ្មោះ (ខ្មែរ)",
-        senderEn: "ឈ្មោះ (EN)",
-        senderTitleKm: "តួនាទី (ខ្មែរ)",
-        senderTitleEn: "តួនាទី (EN)",
-        showSenderPhoto: "បង្ហាញរូបអ្នកផ្ញើ",
-        btnCancel: "បោះបង់",
-        btnCreate: "បង្កើត",
-        btnSave: "រក្សាទុក",
-        msgSaving: "កំពុងរក្សាទុក...",
-        msgCreated: "បានបង្កើតលីងរួចរាល់ — ចុច «ចម្លងអ៊ីមែល» ដើម្បី Paste។",
-        msgUpdated: "បានរក្សាទុកការកែប្រែ។",
-        msgNeedName: "សូមបញ្ចូលឈ្មោះអ្នកទទួល។",
-        msgNeedSender: "សូមបញ្ចូលឈ្មោះអ្នកផ្ញើ។",
-        msgNetErr: "មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។",
-        copied: "បានចម្លង",
-        copyFailed: "ចម្លងមិនបាន",
-      },
-      en: {
-        pageTitle: "ANN & Associates — New Year 2027",
-        appSub: "New Year 2027",
-        backEnvelope: "← 3D",
-        signOut: "Sign Out",
-        btnCreateLink: "+ Create Link",
-        btnOpen: "Open",
-        btnEdit: "Edit",
-        subjectLabel: "Subject",
-        btnCopy: "Copy",
-        btnCopyLink: "Copy Link",
-        btnCopyEmail: "Copy Email",
-        btnCopyTemplate: "Copy Template",
-        notePreview: "Preview — create a link to attach card",
-        noteReady: "Ready — copy and paste into your email",
-        generalName: "Everyone",
-        modalCreateTitle: "Create Link",
-        modalEditTitle: "Edit Link",
-        modeLabel: "Type",
-        optPersonal: "Personal",
-        optGeneral: "General",
-        nameKm: "Name (Khmer)",
-        nameEn: "Name (EN)",
-        companyLabel: "Company",
-        roleKm: "Position (Khmer)",
-        roleEn: "Position (EN)",
-        guestPhotoTitle: "Guest Photo (Optional)",
-        btnUpload: "Upload",
-        btnRemove: "Remove",
-        photoReady: "Photo ready",
-        photoSaved: "Existing photo kept",
-        entityLabel: "Entity",
-        toneLabel: "Tone",
-        tonePartner: "Partner / Client",
-        toneFamily: "Family / Friend",
-        showCorpLabel: "Show title & logo",
-        customSenderTitle: "Custom Sender (Optional)",
-        enableCustomSender: "Use custom sender",
-        senderKm: "Name (Khmer)",
-        senderEn: "Name (EN)",
-        senderTitleKm: "Title (Khmer)",
-        senderTitleEn: "Title (EN)",
-        showSenderPhoto: "Show sender photo",
-        btnCancel: "Cancel",
-        btnCreate: "Create",
-        btnSave: "Save",
-        msgSaving: "Saving...",
-        msgCreated: "Link created — click Copy Email and paste.",
-        msgUpdated: "Changes saved.",
-        msgNeedName: "Please enter a recipient name.",
-        msgNeedSender: "Please enter a sender name.",
-        msgNetErr: "Unable to connect to the server.",
-        copied: "Copied",
-        copyFailed: "Copy failed",
-      },
+    const MSG = {
+      btnCopyEmail: "Copy Email",
+      btnCopyTemplate: "Copy Template",
+      notePreview: "Preview — create a link to attach card",
+      noteReady: "Ready — copy and paste into your email",
+      generalName: "Everyone",
+      modalCreateTitle: "Create Link",
+      modalEditTitle: "Edit Link",
+      photoReady: "Photo ready",
+      photoSaved: "Existing photo kept",
+      btnCreate: "Create",
+      btnSave: "Save",
+      msgSaving: "Saving...",
+      msgCreated: "Link created — click Copy Email and paste.",
+      msgUpdated: "Changes saved.",
+      msgNeedName: "Please enter a recipient name.",
+      msgNeedSender: "Please enter a sender name.",
+      msgNetErr: "Unable to connect to the server.",
+      copied: "Copied",
+      copyFailed: "Copy failed",
     };
 
-    let lang = "km";
-    try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "en" || saved === "km") lang = saved;
-    } catch {}
-    const t = () => I18N[lang];
-
-    const btnLangKm = document.getElementById("lang-km");
-    const btnLangEn = document.getElementById("lang-en");
     const logoutBtn = document.getElementById("logout-btn");
     const openNewBtn = document.getElementById("open-new-btn");
     const statusBanner = document.getElementById("status-banner");
 
     const previewThemeGroup = document.getElementById("preview-theme-group");
     const previewThemeBtns = [...document.querySelectorAll("[data-preview-theme]")];
-    const emailLangBtns = [...document.querySelectorAll("[data-email-lang]")];
     const activeRecipientBar = document.getElementById("active-recipient-bar");
     const activeThemeDot = document.getElementById("active-theme-dot");
     const activeRecipientName = document.getElementById("active-recipient-name");
@@ -1285,6 +1277,7 @@
     const editCancelBtn = document.getElementById("edit-cancel-btn");
     const editSaveBtn = document.getElementById("edit-save-btn");
     const editForm = document.getElementById("edit-form");
+    const createGuide = document.getElementById("create-guide");
     const editPersonalFields = document.getElementById("edit-personal-fields");
     const editKm = document.getElementById("edit-km");
     const editEn = document.getElementById("edit-en");
@@ -1319,7 +1312,6 @@
 
     let activeEnvelope = null;
     let previewTheme = "lawfirm";
-    let emailLang = "bilingual";
     let currentBuilt = null;
     let subjectDirty = false;
 
@@ -1374,7 +1366,7 @@
       clearTimeout(copyTimers.get(button));
       button.removeAttribute("data-copied");
       button.removeAttribute("data-failed");
-      let message = ok ? t().copied : t().copyFailed;
+      let message = ok ? MSG.copied : MSG.copyFailed;
       if (message === lastAnnouncement) message += "\u00A0";
       lastAnnouncement = message;
 
@@ -1505,7 +1497,6 @@
     }
 
     function renderWorkspace() {
-      const s = t();
       const hasLink = Boolean(activeEnvelope);
       const theme = hasLink ? (activeEnvelope.theme || "lawfirm") : previewTheme;
       const fullUrl = hasLink
@@ -1520,25 +1511,22 @@
       previewThemeBtns.forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.previewTheme === previewTheme));
       });
-      emailLangBtns.forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.emailLang === emailLang));
-      });
 
       if (hasLink) {
         const displayName = activeEnvelope.isGeneral
-          ? s.generalName
-          : (activeEnvelope.km || activeEnvelope.en || activeEnvelope.token);
+          ? MSG.generalName
+          : (activeEnvelope.en || activeEnvelope.km || activeEnvelope.token);
         activeThemeDot.className = `swatch-dot dot-${theme}`;
         activeRecipientName.textContent = displayName;
         activeRecipientEntity.textContent = THEME_LABELS[theme] || "";
         activeOpenLink.href = fullUrl;
         activeShortUrl.value = fullUrl;
-        copyEmailBtn.textContent = s.btnCopyEmail;
-        footerNote.textContent = s.noteReady;
+        copyEmailBtn.textContent = MSG.btnCopyEmail;
+        footerNote.textContent = MSG.noteReady;
       } else {
         activeShortUrl.value = "";
-        copyEmailBtn.textContent = s.btnCopyTemplate;
-        footerNote.textContent = s.notePreview;
+        copyEmailBtn.textContent = MSG.btnCopyTemplate;
+        footerNote.textContent = MSG.notePreview;
       }
 
       const sourceEnvelope = hasLink
@@ -1548,7 +1536,7 @@
       const built = buildEnvelopeEmail(sourceEnvelope, {
         origin: window.location.origin,
         layout: "image",
-        language: emailLang,
+        language: "en",
       });
       currentBuilt = built;
 
@@ -1567,14 +1555,6 @@
       });
     });
 
-    emailLangBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        emailLang = btn.dataset.emailLang || "bilingual";
-        subjectDirty = false;
-        renderWorkspace();
-      });
-    });
-
     templateSubject.addEventListener("input", () => {
       subjectDirty = templateSubject.value.trim().length > 0;
     });
@@ -1586,25 +1566,6 @@
       const text = hasLink ? currentBuilt.text : toPreviewText(currentBuilt.text);
       copyRichHtmlEmail(html, text).then((ok) => reportCopy(copyEmailBtn, ok));
     });
-
-    /* Language Switch */
-    function applyLanguage(nextLang) {
-      lang = nextLang === "en" ? "en" : "km";
-      try { localStorage.setItem(LANG_KEY, lang); } catch {}
-      const s = t();
-      document.documentElement.lang = lang;
-      document.title = s.pageTitle;
-      btnLangKm.setAttribute("aria-pressed", String(lang === "km"));
-      btnLangEn.setAttribute("aria-pressed", String(lang === "en"));
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (key && typeof s[key] === "string") el.textContent = s[key];
-      });
-      renderWorkspace();
-    }
-
-    btnLangKm.addEventListener("click", () => applyLanguage("km"));
-    btnLangEn.addEventListener("click", () => applyLanguage("en"));
 
     logoutBtn.addEventListener("click", async () => {
       try {
@@ -1661,11 +1622,11 @@
         editGuestThumb.src = src;
         editGuestThumb.hidden = false;
         editGuestClear.hidden = false;
-        editGuestPhotoStatus.textContent = t().photoReady;
+        editGuestPhotoStatus.textContent = MSG.photoReady;
       } else if (keepExistingGuestImg) {
         editGuestThumb.hidden = true;
         editGuestClear.hidden = false;
-        editGuestPhotoStatus.textContent = t().photoSaved;
+        editGuestPhotoStatus.textContent = MSG.photoSaved;
       } else {
         editGuestThumb.removeAttribute("src");
         editGuestThumb.hidden = true;
@@ -1681,11 +1642,11 @@
         editSenderThumb.src = src;
         editSenderThumb.hidden = false;
         editSenderClear.hidden = false;
-        editSenderPhotoStatus.textContent = t().photoReady;
+        editSenderPhotoStatus.textContent = MSG.photoReady;
       } else if (keepExistingSenderPhoto) {
         editSenderThumb.hidden = true;
         editSenderClear.hidden = false;
-        editSenderPhotoStatus.textContent = t().photoSaved;
+        editSenderPhotoStatus.textContent = MSG.photoSaved;
       } else {
         editSenderThumb.removeAttribute("src");
         editSenderThumb.hidden = true;
@@ -1705,7 +1666,7 @@
         keepExistingGuestImg = false;
         syncGuestPhotoPreview();
       } catch {
-        editGuestPhotoStatus.textContent = t().msgNetErr;
+        editGuestPhotoStatus.textContent = MSG.msgNetErr;
       }
     });
     editGuestUrl.addEventListener("input", () => {
@@ -1732,7 +1693,7 @@
         editShowSenderPhoto.checked = true;
         syncSenderPhotoPreview();
       } catch {
-        editSenderPhotoStatus.textContent = t().msgNetErr;
+        editSenderPhotoStatus.textContent = MSG.msgNetErr;
       }
     });
     editSenderUrl.addEventListener("input", () => {
@@ -1789,12 +1750,12 @@
     }
 
     function openEditModal(env = null) {
-      const s = t();
       editingToken = env ? env.token : null;
       showEditFeedback("");
 
-      editDialogTitle.textContent = env ? s.modalEditTitle : s.modalCreateTitle;
-      editSaveBtn.textContent = env ? s.btnSave : s.btnCreate;
+      editDialogTitle.textContent = env ? MSG.modalEditTitle : MSG.modalCreateTitle;
+      editSaveBtn.textContent = env ? MSG.btnSave : MSG.btnCreate;
+      createGuide.hidden = Boolean(env);
 
       const isGen = Boolean(env?.isGeneral);
       editForm.querySelectorAll('input[name="edit-mode"]').forEach((r) => {
@@ -1848,13 +1809,12 @@
 
     editForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const s = t();
       const isGeneral = isEditGeneralMode();
       const km = editKm.value.trim();
       const en = editEn.value.trim();
       if (!isGeneral && !km && !en) {
-        showEditFeedback(s.msgNeedName, true);
-        editKm.focus();
+        showEditFeedback(MSG.msgNeedName, true);
+        editEn.focus();
         return;
       }
 
@@ -1862,8 +1822,8 @@
       const senderKm = customSender ? editSenderKm.value.trim() : "";
       const senderEn = customSender ? editSenderEn.value.trim() : "";
       if (customSender && !senderKm && !senderEn) {
-        showEditFeedback(s.msgNeedSender, true);
-        editSenderKm.focus();
+        showEditFeedback(MSG.msgNeedSender, true);
+        editSenderEn.focus();
         return;
       }
 
@@ -1901,7 +1861,7 @@
       }
 
       editSaveBtn.disabled = true;
-      showEditFeedback(s.msgSaving);
+      showEditFeedback(MSG.msgSaving);
 
       try {
         const url = editingToken ? `/api/envelopes/${encodeURIComponent(editingToken)}` : "/api/envelopes";
@@ -1933,15 +1893,15 @@
         subjectDirty = false;
         editDialog.close();
         renderWorkspace();
-        showBanner(wasEdit ? s.msgUpdated : s.msgCreated, "success");
+        showBanner(wasEdit ? MSG.msgUpdated : MSG.msgCreated, "success");
       } catch {
-        showEditFeedback(s.msgNetErr, true);
+        showEditFeedback(MSG.msgNetErr, true);
       } finally {
         editSaveBtn.disabled = false;
       }
     });
 
-    applyLanguage(lang);
+    renderWorkspace();
 
     const initialParams = new URLSearchParams(window.location.search);
     if (initialParams.get("create") === "1") {

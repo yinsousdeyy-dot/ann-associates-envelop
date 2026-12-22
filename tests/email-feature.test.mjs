@@ -66,12 +66,16 @@ test("sanitizeEmail & email validators accept valid emails and reject header inj
   assert.equal(validSend.value.to, "client@bank.com");
   assert.equal(validSend.value.customSubject, "Hello 2027");
 
+  const defaultSend = validateSendEmailInput({}, { fallbackEmail: "client@bank.com" });
+  assert.equal(defaultSend.ok, true);
+  assert.equal(defaultSend.value.language, "en");
+
   const validBulk = validateBulkSendEmailInput({
     tokens: ["a7Kx9mQ2vR4n", "a7Kx9mQ2vR4n", "b8Ly0nR3wS5p"],
     layout: "button",
-    language: "en",
   });
   assert.equal(validBulk.ok, true);
+  assert.equal(validBulk.value.language, "en");
   assert.deepEqual(validBulk.value.tokens, ["a7Kx9mQ2vR4n", "b8Ly0nR3wS5p"]);
 });
 
@@ -140,12 +144,16 @@ test("buildEnvelopeEmail renders clickable envelope image + bulletproof HTML but
   assert.match(combined.cardAndButtonHtml, /Open Your Wishing Card/);
   assert.match(combined.text, /wishing card: https:\/\/greetings\.ann-associates\.com\/to\/mr-sok-chantrea-a7Kx9mQ2vR4n/);
 
-  // Default layout ("image"): Card Image Only (NO HTML button & NO raw URL text!) + official brand colors per entity
+  // Default layout ("image") & default language ("en"): Card Image Only, English-only (NO Khmer, NO HTML button & NO raw URL text!)
   const defaultLawFirm = buildEnvelopeEmail(
     { en: "Bong Philen", roleEn: "Admin", theme: "lawfirm", shortUrl },
-    { origin: "https://greetings.ann-associates.com", language: "en" }
+    { origin: "https://greetings.ann-associates.com" }
   );
   assert.equal(defaultLawFirm.layout, "image");
+  assert.equal(defaultLawFirm.language, "en");
+  assert.doesNotMatch(defaultLawFirm.subject, /[\u1780-\u17FF]/);
+  assert.doesNotMatch(defaultLawFirm.html, /[\u1780-\u17FF]/);
+  assert.doesNotMatch(defaultLawFirm.clipboardHtml, /[\u1780-\u17FF]/);
   assert.match(defaultLawFirm.html, /email-envelope-lawfirm\.jpg/);
   assert.match(defaultLawFirm.html, /#3cc60e/i);
   assert.doesNotMatch(defaultLawFirm.html, /Direct link:/i);

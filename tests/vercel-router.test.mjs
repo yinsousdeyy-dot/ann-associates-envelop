@@ -78,8 +78,8 @@ test("handleVercelRequest routes /api/config and ignores spoofed CF-Access heade
   assert.equal(body.adminAuthenticated, false);
 });
 
-test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows 3D Envelope with Manage Client List -> /admin shows clean bilingual admin page without raw link text", async () => {
-  // 1. Unauthenticated GET / shows Sign-In screen (with Khmer/EN switch)
+test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows 3D Envelope with Manage Client List -> /admin shows clean English-only admin page with short Create Link guides", async () => {
+  // 1. Unauthenticated GET / shows Sign-In screen (English-only, no language switcher)
   const unauthRoot = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=root", { method: "GET" }),
     {}
@@ -87,9 +87,11 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.equal(unauthRoot.status, 200);
   assert.match(unauthRoot.headers.get("X-Robots-Tag") || "", /noindex/);
   const loginHtml = await unauthRoot.text();
+  assert.match(loginHtml, /<html lang="en">/);
   assert.match(loginHtml, /id="login-form"/);
-  assert.match(loginHtml, /id="lang-km"/);
-  assert.match(loginHtml, /id="lang-en"/);
+  assert.doesNotMatch(loginHtml, /id="lang-km"/);
+  assert.doesNotMatch(loginHtml, /id="lang-en"/);
+  assert.doesNotMatch(loginHtml, /[\u1780-\u17FF]/);
 
   // 2. Unauthenticated GET /admin redirects to /?next=/admin (and preserves ?create=1)
   const unauthAdmin = await handleVercelRequest(
@@ -163,7 +165,7 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.match(envHtml, /Create &amp; Manage Links/);
   assert.doesNotMatch(envHtml, /id="stage1-create-btn"/);
 
-  // 6. Authenticated GET /admin serves the minimal bilingual Admin Page (Create Link + ready-to-copy email template, no links list or extra buttons)
+  // 6. Authenticated GET /admin serves the minimal English-only Admin Page (Create Link + ready-to-copy email template + short guides)
   const authedAdmin = await handleVercelRequest(
     new Request("https://card.ann-associates.com/api/router?__route=admin", {
       method: "GET",
@@ -174,8 +176,16 @@ test("Complete UX flow: / shows Login first -> after firmAdmin@123 login / shows
   assert.equal(authedAdmin.status, 200);
   assert.match(authedAdmin.headers.get("X-Robots-Tag") || "", /noindex/);
   const adminHtml = await authedAdmin.text();
-  assert.match(adminHtml, /id="lang-km"/);
-  assert.match(adminHtml, /id="lang-en"/);
+  assert.match(adminHtml, /<html lang="en">/);
+  assert.doesNotMatch(adminHtml, /id="lang-km"/);
+  assert.doesNotMatch(adminHtml, /id="lang-en"/);
+  assert.doesNotMatch(adminHtml, /data-email-lang/);
+  assert.doesNotMatch(adminHtml, /ខ្មែរ/);
+  assert.match(adminHtml, /language:\s*"en"/);
+  assert.match(adminHtml, /id="workspace-guide"/);
+  assert.match(adminHtml, /id="create-guide"/);
+  assert.match(adminHtml, /Quick Guide — How to Create a Link/);
+  assert.match(adminHtml, /How to create a link/);
   assert.match(adminHtml, /id="open-new-btn"/);
   assert.match(adminHtml, /id="template-subject"/);
   assert.match(adminHtml, /id="template-body-card"/);

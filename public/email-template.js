@@ -172,7 +172,7 @@ function getSenderDisplay(envelope, themeCfg) {
   return { km, en, combined: `${km} (${en})` };
 }
 
-export function getDefaultEmailSubject(envelope, { language = "bilingual" } = {}) {
+export function getDefaultEmailSubject(envelope, { language = "en" } = {}) {
   const themeCfg = getThemeConfig(envelope?.theme);
 
   if (language === "km") {
@@ -184,18 +184,18 @@ export function getDefaultEmailSubject(envelope, { language = "bilingual" } = {}
   return `សួស្តីឆ្នាំថ្មី ២០២៧ • Happy New Year & Warmest Thanks from ${themeCfg.firmName}`;
 }
 
-export function getDefaultButtonLabel(language = "bilingual") {
+export function getDefaultButtonLabel(language = "en") {
   if (language === "km") return "បើកសំបុត្រជូនពរឆ្នាំថ្មី ✉";
   if (language === "en") return "Open Your Wishing Card ✉";
   return "បើកសំបុត្រជូនពរ • Open Your Wishing Card ✉";
 }
 
-export function getDefaultInlineLinkLabel(language = "bilingual") {
+export function getDefaultInlineLinkLabel(language = "en") {
   if (language === "km") return "កាតជូនពរឆ្នាំថ្មី (wishing card)";
   return "wishing card";
 }
 
-export function getDefaultIntroLines(envelope, { language = "bilingual" } = {}) {
+export function getDefaultIntroLines(envelope, { language = "en" } = {}) {
   const themeCfg = getThemeConfig(envelope?.theme);
   const kmLines = [
     `សួស្តីឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ ពីយើងខ្ញុំទាំងអស់គ្នានៅ ${themeCfg.firmNameKm}!`,
@@ -365,7 +365,7 @@ function buildSalutation(envelope, language) {
 export function buildEnvelopeEmail(envelope = {}, options = {}) {
   const themeKey = EMAIL_THEME_CONFIG[envelope.theme] ? envelope.theme : "coltd";
   const themeCfg = getThemeConfig(themeKey);
-  const language = ["bilingual", "km", "en"].includes(options.language) ? options.language : "bilingual";
+  const language = ["bilingual", "km", "en"].includes(options.language) ? options.language : "en";
   const layout = ["image", "inline-card", "combined", "button"].includes(options.layout) ? options.layout : "image";
   const origin = String(options.origin || "").trim().replace(/\/+$/, "");
 
